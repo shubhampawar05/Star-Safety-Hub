@@ -873,7 +873,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
 <sc-for list="{{ dboard }}" as="b" hint-placeholder-count="5"><button style="{{ b.style }}" onClick="{{ b.pick }}"><span style="font-size: 12px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em">{{ b.label }}</span><span style="{{ b.numStyle }}">{{ b.count }}</span><span class="muted" style="font-size: 12px">{{ b.hint }}</span></button></sc-for>
 </div>
-<sc-if value="{{ dispatchMsg }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px">{{ dispatchMsg }}</section></sc-if>
+<sc-if value="{{ dispatchMsg }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-direction: column; gap: 10px"><span>{{ dispatchMsg }}</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ lastShipPrints }}" as="b" hint-placeholder-count="5"><button class="btn btn-sm" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div></section></sc-if>
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
 <h2 style="margin: 0; font-size: 16px">Step 1 · Ready to pack and dispatch</h2>
 <p class="muted" style="margin: 0 0 8px; font-size: 13px">An order appears here when production marks it ready. It can be packed only when every line, made and bought in, is ready.</p>
@@ -889,46 +889,41 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><section class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Pack and dispatch" style="gap: 16px">
 <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Pack and dispatch {{ pk.id }} · {{ pk.customer }}</h2><button class="btn btn-sm noprint" onClick="{{ closePack }}">Close</button></div>
 <div class="noprint" style="display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 15px">1 · Delivery address and boxes</h3>
+<sc-if value="{{ pk.hasSites }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; background: #F6F6F3; border-radius: 10px; padding: 10px 12px"><span class="lbl" style="margin: 0">Which site is this shipment for?</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ pk.sites }}" as="st" hint-placeholder-count="2"><button type="button" style="{{ st.style }}" aria-pressed="{{ st.on }}" onClick="{{ st.pick }}">{{ st.label }}</button></sc-for></div></div></sc-if>
+<h3 style="margin: 0; font-size: 15px">1 · Delivery address</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
 <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px">
-<span class="lbl" style="margin: 0">Deliver to (this exact address is printed on every box label and saved with the dispatch)</span>
+<span class="lbl" style="margin: 0">Consignee (printed on the parcel labels, forwarding note and packing list)</span>
 <sc-if value="{{ pk.hasBook }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="muted" style="font-size: 13px">Saved addresses for {{ pk.customer }}:</span><sc-for list="{{ pk.book }}" as="b" hint-placeholder-count="2"><button type="button" style="{{ b.style }}" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}">{{ b.label }}</button></sc-for></div></sc-if>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px"><div><label class="lbl" for="pka-name">Contact person and role</label><input id="pka-name" class="field" type="text" value="{{ pk.a.name }}" onChange="{{ pk.set.name }}" placeholder="e.g. R. Meena (Stores In-charge)"></div><div><label class="lbl" for="pka-company">Company</label><input id="pka-company" class="field" type="text" value="{{ pk.a.company }}" onChange="{{ pk.set.company }}" placeholder="e.g. Kaveri Cables Ltd"></div><div style="grid-column: 1 / -1"><label class="lbl" for="pka-line1">Address line 1</label><input id="pka-line1" class="field" type="text" value="{{ pk.a.line1 }}" onChange="{{ pk.set.line1 }}" placeholder="Plot / building, street"></div><div><label class="lbl" for="pka-line2">Address line 2 (optional)</label><input id="pka-line2" class="field" type="text" value="{{ pk.a.line2 }}" onChange="{{ pk.set.line2 }}" placeholder="Area, landmark"></div><div><label class="lbl" for="pka-city">City</label><input id="pka-city" class="field" type="text" value="{{ pk.a.city }}" onChange="{{ pk.set.city }}"></div><div><label class="lbl" for="pka-state">State</label><input id="pka-state" class="field" type="text" value="{{ pk.a.state }}" onChange="{{ pk.set.state }}"></div><div><label class="lbl" for="pka-pin">PIN code</label><input id="pka-pin" class="field" type="text" value="{{ pk.a.pin }}" onChange="{{ pk.set.pin }}" placeholder="6 digits"></div><div><label class="lbl" for="pka-phone">Phone at delivery point</label><input id="pka-phone" class="field" type="text" value="{{ pk.a.phone }}" onChange="{{ pk.set.phone }}"></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px"><div><label class="lbl" for="pka-name">Contact person and role</label><input id="pka-name" class="field" type="text" value="{{ pk.a.name }}" onChange="{{ pk.set.name }}" placeholder="e.g. Mr. Ganesh N (Stores)"></div><div><label class="lbl" for="pka-company">Company</label><input id="pka-company" class="field" type="text" value="{{ pk.a.company }}" onChange="{{ pk.set.company }}"></div><div style="grid-column: 1 / -1"><label class="lbl" for="pka-line1">Address line 1</label><input id="pka-line1" class="field" type="text" value="{{ pk.a.line1 }}" onChange="{{ pk.set.line1 }}" placeholder="Plot / building, street"></div><div><label class="lbl" for="pka-line2">Address line 2 (optional)</label><input id="pka-line2" class="field" type="text" value="{{ pk.a.line2 }}" onChange="{{ pk.set.line2 }}" placeholder="Area, landmark"></div><div><label class="lbl" for="pka-city">City</label><input id="pka-city" class="field" type="text" value="{{ pk.a.city }}" onChange="{{ pk.set.city }}"></div><div><label class="lbl" for="pka-state">State</label><input id="pka-state" class="field" type="text" value="{{ pk.a.state }}" onChange="{{ pk.set.state }}"></div><div><label class="lbl" for="pka-pin">PIN code</label><input id="pka-pin" class="field" type="text" value="{{ pk.a.pin }}" onChange="{{ pk.set.pin }}" placeholder="6 digits"></div><div><label class="lbl" for="pka-phone">Phone at delivery point</label><input id="pka-phone" class="field" type="text" value="{{ pk.a.phone }}" onChange="{{ pk.set.phone }}"></div></div>
 <label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ pk.saveAddr }}" onChange="{{ setPkSaveAddr }}">Save this address to the client's address book</label>
 </div>
-<div><label class="lbl" for="pk-env">Invoice envelope addressed to</label><input id="pk-env" class="field" type="text" value="{{ pk.env }}" onChange="{{ setPkEnv }}"><p class="muted" style="margin: 6px 0 0; font-size: 12px">Address and envelope name are filled from the PO. Change them if the customer asked for a different place or person.</p></div>
+<div><label class="lbl" for="pk-attn">Envelope: Kind Attention</label><input id="pk-attn" class="field" type="text" value="{{ pk.f.attn }}" onChange="{{ pk.setF.attn }}"><p class="muted" style="margin: 6px 0 0; font-size: 12px">The invoice goes in an envelope to this person.</p></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span class="lbl" style="margin: 0">What goes in each box (suggested from the PO sizes; edit if packed differently)</span>
-<sc-for list="{{ pk.boxes }}" as="b" hint-placeholder-count="3"><div style="display: flex; gap: 8px; align-items: center"><strong style="width: 56px; flex: none; font-size: 14px">Box {{ b.n }}</strong><input class="field" type="text" aria-label="{{ b.aria }}" value="{{ b.text }}" onChange="{{ b.set }}"><button class="btn btn-sm" onClick="{{ b.remove }}">Remove</button></div></sc-for>
-<div><button class="btn btn-sm" onClick="{{ addBox }}">Add a box</button></div>
+<h3 style="margin: 0; font-size: 15px">2 · Cartons</h3>
+<p class="muted" style="margin: 0; font-size: 13px">Suggested from the PO sizes, one carton per size. Change it to match how it was really packed, and add the weight of each carton.</p>
+<div style="overflow-x: auto"><div style="min-width: 640px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: 44px 90px minmax(140px, 1fr) minmax(200px, 1.6fr) 80px 70px; gap: 6px; font-size: 12px; font-weight: 600; color: #5D6470"><span>Carton</span><span>Weight (kg)</span><span>Item</span><span>Carton description</span><span>Qty (pcs)</span><span></span></div>
+<sc-for list="{{ pk.cartons }}" as="cr" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 44px 90px minmax(140px, 1fr) minmax(200px, 1.6fr) 80px 70px; gap: 6px; align-items: center"><strong style="font-size: 14px; text-align: center">{{ cr.n }}</strong><input class="field" type="text" inputmode="decimal" aria-label="{{ cr.aria.wt }}" value="{{ cr.wt }}" onChange="{{ cr.set.wt }}"><input class="field" type="text" aria-label="{{ cr.aria.item }}" value="{{ cr.item }}" onChange="{{ cr.set.item }}"><input class="field" type="text" aria-label="{{ cr.aria.desc }}" value="{{ cr.desc }}" onChange="{{ cr.set.desc }}"><input class="field" type="text" inputmode="numeric" aria-label="{{ cr.aria.qty }}" value="{{ cr.qty }}" onChange="{{ cr.set.qty }}"><button type="button" class="btn btn-sm" onClick="{{ cr.remove }}">Remove</button></div></sc-for>
+</div></div>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><button type="button" class="btn btn-sm" onClick="{{ pk.addCarton }}">+ Add carton</button><span style="{{ pk.qtyStyle }}">{{ pk.qtyText }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div><label class="lbl" for="pk-shipnote">Shipment notes (packing list)</label><input id="pk-shipnote" class="field" type="text" value="{{ pk.f.shipNote }}" onChange="{{ pk.setF.shipNote }}"></div>
+<div><label class="lbl" for="pk-addl">Additional notes (packing list)</label><input id="pk-addl" class="field" type="text" value="{{ pk.f.addl }}" onChange="{{ pk.setF.addl }}"></div>
 </div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<h3 class="noprint" style="margin: 0; font-size: 15px">2 · Box labels</h3>
-<p class="muted noprint" style="margin: 0; font-size: 13px">One label per box, made by the system. Print and paste on the boxes. You can also upload a photo of the pasted labels as proof.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px">
-<sc-for list="{{ pk.labels }}" as="lb" hint-placeholder-count="3">
-<div style="border: 2px solid #1B1E23; border-radius: 6px; padding: 12px; font-size: 12px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; break-inside: avoid">
-<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1B1E23; padding-bottom: 6px"><strong style="letter-spacing: .1em; font-size: 14px">DELIVERY</strong><strong style="font-size: 15px">BOX {{ lb.n }} OF {{ lb.total }}</strong></div>
-<div><div style="font-size: 10px; font-weight: 700; color: #5D6470">DELIVER TO</div><div style="font-size: 13px; font-weight: 600; white-space: pre-line">{{ lb.to }}</div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><div><div style="font-size: 10px; font-weight: 700; color: #5D6470">OUR PO REF</div>{{ lb.po }}</div><div><div style="font-size: 10px; font-weight: 700; color: #5D6470">CUSTOMER PO</div>{{ lb.custPo }}</div><div><div style="font-size: 10px; font-weight: 700; color: #5D6470">INVOICE</div>{{ lb.inv }}</div><div><div style="font-size: 10px; font-weight: 700; color: #5D6470">TRANSPORTER</div>{{ lb.lr }}</div></div>
-<div><div style="font-size: 10px; font-weight: 700; color: #5D6470">CONTENTS</div><div style="font-size: 13px">{{ lb.text }}</div></div>
-<div style="border-top: 1px dashed #8A9099; padding-top: 6px; font-size: 11px; color: #3F444C">FROM: Company name, factory address and phone (set once in Settings)</div>
-</div>
-</sc-for>
-</div>
-<div class="noprint" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><button class="btn btn-primary btn-sm" onClick="{{ doPrint }}">Print {{ pk.boxCount }} box labels</button><button class="btn btn-sm" onClick="{{ togglePhoto }}">{{ pk.photoBtn }}</button><sc-if value="{{ pk.photo }}" hint-placeholder-val="{{ false }}"><span style="{{ pk.photoPill }}">labels-photo.jpg attached</span></sc-if></div>
-</div>
-<div class="noprint" style="display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-size: 15px">3 · Invoice and transporter</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-<div><label class="lbl" for="pk-inv">Invoice number (picked up from Busy)</label><input id="pk-inv" class="field" type="text" value="{{ pk.inv }}" onChange="{{ setPkInv }}"></div>
-<div><label class="lbl" for="pk-car">Transporter or courier</label><select id="pk-car" class="field" value="{{ pk.carrier }}" onChange="{{ setPkCarrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
-<div><label class="lbl" for="pk-lr">LR / GR or docket number</label><input id="pk-lr" class="field" type="text" value="{{ pk.lr }}" onChange="{{ setPkLr }}" placeholder="e.g. 171780045"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<div><label class="lbl" for="pk-inv">Invoice No. (from Busy)</label><input id="pk-inv" class="field" type="text" value="{{ pk.inv }}" onChange="{{ setPkInv }}"></div>
+<div><label class="lbl" for="pk-invd">Invoice date (from Busy)</label><input id="pk-invd" class="field" type="date" value="{{ pk.f.invDate }}" onChange="{{ pk.setF.invDate }}"></div>
+<div><label class="lbl" for="pk-car">Transporter</label><select id="pk-car" class="field" value="{{ pk.carrier }}" onChange="{{ setPkCarrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
+<div><label class="lbl" for="pk-station">Station</label><input id="pk-station" class="field" type="text" value="{{ pk.f.station }}" onChange="{{ pk.setF.station }}" placeholder="Destination city"></div>
+<div><label class="lbl" for="pk-lr">GR / LR No.</label><input id="pk-lr" class="field" type="text" value="{{ pk.lr }}" onChange="{{ setPkLr }}" placeholder="e.g. D2008579369"></div>
+<div><label class="lbl" for="pk-grd">GR date</label><input id="pk-grd" class="field" type="date" value="{{ pk.f.grDate }}" onChange="{{ pk.setF.grDate }}"></div>
 <div><label class="lbl" for="pk-exp">Expected delivery</label><input id="pk-exp" class="field" type="date" value="{{ pk.exp }}" onChange="{{ setPkExp }}"></div>
 </div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ pk.f.grPaid }}" onChange="{{ pk.setTick.grPaid }}">GR paid (untick for To-Pay)</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ pk.f.cc }}" onChange="{{ pk.setTick.cc }}">CC attach</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ pk.f.door }}" onChange="{{ pk.setTick.door }}">Door delivery</label></div>
+<div><label class="lbl" for="pk-note">Note for the transporter</label><input id="pk-note" class="field" type="text" value="{{ pk.f.note }}" onChange="{{ pk.setF.note }}"></div>
+<p class="muted" style="margin: 0; font-size: 13px">After saving you can print the packing list, packing cover, forwarding note, parcel labels and envelope.</p>
 <sc-if value="{{ pk.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ pk.err }}</p></sc-if>
 <div><button class="btn btn-primary" onClick="{{ savePack }}">Save dispatch</button></div>
 </div>
@@ -959,11 +954,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="padding: 0 16px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; align-content: start">
 <div><div class="lbl">Against PO</div><div>{{ s.po }}</div></div>
-<div><div class="lbl">Invoice envelope sent to</div><div>{{ s.env }}</div></div>
-<div style="grid-column: 1 / -1"><div class="lbl">Packing (box-wise)</div><div>{{ s.boxes }}</div></div>
+<div><div class="lbl">Invoice envelope: Kind Attention</div><div>{{ s.env }}</div></div>
+<div style="grid-column: 1 / -1"><div class="lbl">Packing (carton-wise)</div><div>{{ s.boxes }}</div></div>
 <div><div class="lbl">Delivery address</div><div style="white-space: pre-line">{{ s.addrText }}</div></div>
-<div><div class="lbl">Box labels</div><div>{{ s.labelText }}</div><sc-if value="{{ s.hasLabels }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" style="margin-top: 6px" onClick="{{ s.toggleLabels }}">{{ s.labelsBtn }}</button></sc-if></div>
-<sc-if value="{{ s.showLabels }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px"><sc-for list="{{ s.labels }}" as="lb" hint-placeholder-count="2"><div style="border: 2px solid #1B1E23; border-radius: 6px; padding: 8px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF"><div style="display: flex; justify-content: space-between"><strong>DELIVERY</strong><strong>BOX {{ lb.n }} OF {{ lb.total }}</strong></div><div style="white-space: pre-line; font-weight: 600">{{ lb.to }}</div><div>{{ lb.text }}</div><div class="muted">{{ lb.po }} · {{ lb.inv }} · {{ lb.lr }}</div></div></sc-for></div></sc-if>
+<div><div class="lbl">Documents</div><div>{{ s.labelText }}</div></div>
+<sc-if value="{{ s.hasPack }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ s.prints }}" as="b" hint-placeholder-count="5"><button class="abtn" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div></sc-if>
 <sc-if value="{{ s.hasPod }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1"><div class="lbl">Proof of delivery</div><div>{{ s.podText }}</div></div></sc-if>
 </div>
 <div style="display: flex; flex-direction: column">
@@ -2211,7 +2206,8 @@ class Component extends DCLogic {
         openFollow: () => this.setState({ sfFor: x.id, sfF: { how: 'Called transporter', who: '', exp: '', note: '' }, sfErr: '' }),
         openUpdate: () => this.setState({ suFor: x.id, suF: { stage: 'In transit', place: '', date: '2026-11-25', time: '', recv: '', note: '', pod: '' }, suErr: '' }),
         addrText: x.addr || (x.env.split(', ').slice(1).join(', ')),
-        labelText: x.labels ? x.labels.length + ' labels printed from the system' + (x.labelPhoto ? ' · photo of pasted labels attached' : '') : 'Sent before go-live (no label copy)',
+        labelText: x.pack ? 'Packing list, packing cover, forwarding note, ' + (x.pack.cartons || []).length + ' parcel label' + ((x.pack.cartons || []).length === 1 ? '' : 's') + ' and envelope, all from the system' : 'Sent before go-live (no copies in the system)',
+        hasPack: !!x.pack, prints: x.pack ? ['pl', 'cover', 'fwd', 'label', 'env'].map((kx) => ({ label: { pl: 'Packing list', cover: 'Packing cover', fwd: 'Forwarding note', label: 'Parcel labels', env: 'Envelope' }[kx], go: () => this.setState({ pv: { kind: kx, ship: x.id } }) })) : [],
         hasLabels: !!x.labels, showLabels: !!x.labels && s.viewLabels === x.id, labels: x.labels || [],
         labelsBtn: s.viewLabels === x.id ? 'Hide labels' : 'View printed labels',
         toggleLabels: () => this.setState({ viewLabels: s.viewLabels === x.id ? '' : x.id }),
@@ -2251,14 +2247,35 @@ class Component extends DCLogic {
       });
       return out;
     };
+    const nQ = (v) => Number(String(v || '').replace(/[^0-9.]/g, '')) || 0;
+    const splitQty = (ln, part) => {
+      const sz = String(ln.size).split(' / '); const full = String(ln.qty).split(' / ').map(nQ);
+      if (part === undefined) return sz.map((z, k) => ({ z: z, q: full[k] || 0 }));
+      if (String(part).indexOf('/') >= 0) { const pq = String(part).split(' / ').map(nQ); return sz.map((z, k) => ({ z: z, q: pq[k] || 0 })); }
+      const want = nQ(part); const tot = full.reduce((t, x) => t + x, 0) || 1; let left = want;
+      return sz.map((z, k) => { const q = k === sz.length - 1 ? left : Math.round(want * (full[k] || 0) / tot); left -= q; return { z: z, q: q }; });
+    };
+    const cartonsFor = (o, si) => {
+      const site = si >= 0 && o.sites ? o.sites[si] : null; const out = [];
+      o.lines.forEach((ln, li) => splitQty(ln, site ? (site.qty || [])[li] : undefined).forEach((r) => { if (!r.q) return; out.push({ wt: '', item: ln.item, desc: (ln.code ? 'Item Code: ' + ln.code + ' ' : '') + (/free/i.test(r.z) ? 'Free size' : r.z) + ' – ' + r.q.toLocaleString('en-IN') + ' Pcs.', qty: String(r.q) }); }));
+      return out;
+    };
+    const firstOpenSite = (o) => (o.sites ? o.sites.findIndex((st) => !st.ship) : -1);
+    const packTotal = (o, si) => cartonsFor(o, si).reduce((t, x) => t + nQ(x.qty), 0);
+    const openPack = (o) => {
+      const si = firstOpenSite(o); const site = si >= 0 ? o.sites[si] : null; const cl = clientOf(o.id);
+      const A0 = site ? Object.assign({}, site.a) : addrFromOrder(o); const crt = cartonsFor(o, si); const inv = 'SSH/26-27/' + (2401 + s.shipments.length);
+      this.setState({ packFor: o.id, pkSite: si, pkA: A0, pkBookIdx: site ? -1 : ((cl && (cl.addresses || []).length) ? 0 : -1), pkSaveAddr: !site, pkEnv: o.env || ('Purchase Manager, ' + o.customer), pkInv: inv, pkCarrier: 'TCI', pkLr: '', pkExp: '', pkPhoto: false, pkErr: '', dispatchMsg: '', lastShip: '',
+        pkCartons: crt, pkF: { attn: String(A0.name || '').replace(/\s*\(.*\)\s*$/, ''), shipNote: 'Material in ' + crt.length + ' Carton' + (crt.length === 1 ? '' : 's'), addl: 'Single GR for 1 Invoices (' + inv + ')', invDate: '2026-11-25', station: A0.city || '', grDate: '2026-11-25', grPaid: true, cc: true, door: true, note: 'Material Deliver Without Appointment' } });
+    };
     const readyRows = s.orders.filter((o) => o.prod === 'Ready for packing').map((o) => {
       const ok = o.lines.every(isReady);
       const mk = o.lines.filter((x) => x.type === 'Make').length;
       return { id: o.id, customer: o.customer, plant: o.plant, deliver: o.deliver, ready: ok,
-        linesText: mk + ' made' + (o.lines.length - mk ? ' · ' + (o.lines.length - mk) + ' bought in' : ''),
+        linesText: mk + ' made' + (o.lines.length - mk ? ' · ' + (o.lines.length - mk) + ' bought in' : '') + (o.sites ? ' · ' + o.sites.filter((st) => st.ship).length + ' of ' + o.sites.length + ' sites sent' : ''),
         statusText: ok ? 'All lines ready' : 'Waiting for bought-in items', pill: pill(ok ? 'green' : 'amber'),
         open: goTo('po', { poId: o.id }),
-        start: () => this.setState({ packFor: o.id, pkA: addrFromOrder(o), pkBookIdx: (clientOf(o.id) && (clientOf(o.id).addresses || []).length) ? 0 : -1, pkSaveAddr: true, pkEnv: o.env || ('Purchase Manager, ' + o.customer), pkBoxes: splitBoxes(o), pkInv: 'SSH/26-27/' + (2401 + s.shipments.length), pkCarrier: 'TCI', pkLr: '', pkExp: '', pkPhoto: false, pkErr: '', dispatchMsg: '' }) };
+        start: () => openPack(o) };
     });
     const PK = s.orders.find((o) => o.id === s.packFor);
     const clientOf = (poId) => s.leads.find((l) => (l.pos || []).indexOf(poId) >= 0);
@@ -2267,43 +2284,65 @@ class Component extends DCLogic {
     const addrFromOrder = (o) => { const c = clientOf(o.id); const bk = c && c.addresses && c.addresses[0]; if (bk) return Object.assign({}, bk); return { name: 'Stores In-charge', company: o.customer, line1: o.plant, line2: '', city: o.city || '', state: '', pin: '', phone: '' }; };
     const pkAddrText = fmtAddr(s.pkA || {});
     const lrText = (c, n) => (['DTDC', 'Delhivery'].indexOf(c) >= 0 ? 'Docket ' : 'LR ') + n;
+    const PF = s.pkF || {}; const PC = s.pkCartons || [];
+    const putPF = (patch) => this.setState({ pkF: Object.assign({}, this.state.pkF, patch), pkErr: '' });
+    const putPC = (list) => this.setState({ pkCartons: list, pkErr: '', pkF: Object.assign({}, this.state.pkF, { shipNote: 'Material in ' + list.length + ' Carton' + (list.length === 1 ? '' : 's') }) });
+    const pkWant = PK ? packTotal(PK, PK.sites ? (s.pkSite === undefined ? -1 : s.pkSite) : -1) : 0;
+    const pkGot = PC.reduce((t, x) => t + nQ(x.qty), 0);
     const pk = PK ? {
       open: true, id: PK.id, customer: PK.customer, addr: s.pkAddr, env: s.pkEnv, inv: s.pkInv, carrier: s.pkCarrier, lr: s.pkLr, exp: s.pkExp,
-      photo: s.pkPhoto, photoPill: pill('green'), photoBtn: s.pkPhoto ? 'Remove label photo' : 'Upload photo of pasted labels',
-      hasErr: !!s.pkErr, err: s.pkErr, boxCount: s.pkBoxes.length,
-      boxes: s.pkBoxes.map((t, i) => ({ n: i + 1, text: t, aria: 'Contents of box ' + (i + 1),
-        set: (e) => this.setState({ pkBoxes: s.pkBoxes.map((y, k) => (k === i ? e.target.value : y)) }),
-        remove: () => this.setState({ pkBoxes: s.pkBoxes.filter((y, k) => k !== i) }) })),
-      a: s.pkA, customer: PK.customer,
+      hasErr: !!s.pkErr, err: s.pkErr,
+      f: PF, setF: ['attn', 'shipNote', 'addl', 'invDate', 'station', 'grDate', 'note'].reduce((m, k) => { m[k] = (e) => putPF({ [k]: e.target.value }); return m; }, {}),
+      setTick: ['grPaid', 'cc', 'door'].reduce((m, k) => { m[k] = (e) => putPF({ [k]: !!e.target.checked }); return m; }, {}),
+      cartons: PC.map((c, i) => ({ n: i + 1, wt: c.wt, item: c.item, desc: c.desc, qty: c.qty,
+        aria: { wt: 'Carton ' + (i + 1) + ' weight in kg', item: 'Carton ' + (i + 1) + ' item', desc: 'Carton ' + (i + 1) + ' description', qty: 'Carton ' + (i + 1) + ' quantity' },
+        set: ['wt', 'item', 'desc', 'qty'].reduce((m, k) => { m[k] = (e) => this.setState({ pkCartons: PC.map((y, j) => (j === i ? Object.assign({}, y, { [k]: e.target.value }) : y)), pkErr: '' }); return m; }, {}),
+        remove: () => putPC(PC.filter((y, j) => j !== i)) })),
+      addCarton: () => putPC(PC.concat([{ wt: '', item: (PC[PC.length - 1] || {}).item || '', desc: '', qty: '' }])),
+      qtyText: 'To send: ' + pkWant.toLocaleString('en-IN') + ' pcs · In these cartons: ' + pkGot.toLocaleString('en-IN') + ' pcs',
+      qtyStyle: 'font-size: 13px; font-weight: 600; ' + (pkWant === pkGot ? 'color: #15803D' : 'color: #B45309'),
+      hasSites: !!PK.sites,
+      sites: (PK.sites || []).map((st, si) => { const on = s.pkSite === si; return { label: st.label + (st.ship ? ' · sent' : ''), on: on ? 'true' : 'false',
+        pick: () => { if (st.ship) return; const crt = cartonsFor(PK, si); this.setState({ pkSite: si, pkA: Object.assign({}, st.a), pkBookIdx: -1, pkCartons: crt, pkErr: '', pkF: Object.assign({}, this.state.pkF, { attn: String(st.a.name || '').replace(/\s*\(.*\)\s*$/, ''), station: st.a.city || '', shipNote: 'Material in ' + crt.length + ' Carton' + (crt.length === 1 ? '' : 's') }) }); },
+        style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: ' + (st.ship ? 'not-allowed; opacity: .55' : 'pointer') + '; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF') }; }),
+      a: s.pkA,
       set: ['name', 'company', 'line1', 'line2', 'city', 'state', 'pin', 'phone'].reduce((m, k) => { m[k] = (e) => this.setState({ pkA: Object.assign({}, s.pkA, { [k]: e.target.value }), pkBookIdx: -1 }); return m; }, {}),
       saveAddr: s.pkSaveAddr,
-      book: ((clientOf(PK.id) || {}).addresses || []).map((b, i) => ({ label: b.label + ' · ' + b.city, on: s.pkBookIdx === i ? 'true' : 'false', pick: () => this.setState({ pkA: Object.assign({}, b), pkBookIdx: i }),
+      book: ((clientOf(PK.id) || {}).addresses || []).map((b, i) => ({ label: b.label + ' · ' + b.city, on: s.pkBookIdx === i ? 'true' : 'false', pick: () => this.setState({ pkA: Object.assign({}, b), pkBookIdx: i, pkF: Object.assign({}, this.state.pkF, { station: b.city || '', attn: String(b.name || '').replace(/\s*\(.*\)\s*$/, '') }) }),
         style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer; ' + (s.pkBookIdx === i ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF') })),
-      hasBook: ((clientOf(PK.id) || {}).addresses || []).length > 0,
-      labels: s.pkBoxes.map((t, i) => ({ n: i + 1, total: s.pkBoxes.length, text: t, to: pkAddrText, po: PK.id, custPo: PK.custPo || 'As per PO', inv: s.pkInv || '—', lr: s.pkLr ? s.pkCarrier + ' · ' + lrText(s.pkCarrier, s.pkLr) : s.pkCarrier + ' · LR ________' }))
-    } : { open: false, boxes: [], labels: [] };
+      hasBook: ((clientOf(PK.id) || {}).addresses || []).length > 0
+    } : { open: false, cartons: [], sites: [] };
     const savePack = () => {
       if (!PK) return;
-      if (!s.pkLr.trim()) { this.setState({ pkErr: 'Enter the LR or docket number to save the dispatch.' }); return; }
-      if (!s.pkBoxes.length) { this.setState({ pkErr: 'Add at least one box.' }); return; }
+      if (PK.sites && !(s.pkSite >= 0)) { this.setState({ pkErr: 'Choose which site this shipment is for.' }); return; }
+      if (!s.pkLr.trim()) { this.setState({ pkErr: 'Enter the GR / LR number to save the dispatch.' }); return; }
+      if (!PC.length) { this.setState({ pkErr: 'Add at least one carton.' }); return; }
+      if (PC.some((c) => !nQ(c.qty))) { this.setState({ pkErr: 'Every carton needs a quantity.' }); return; }
       const A = s.pkA || {};
       if (!(A.name || '').trim() || !(A.company || '').trim() || !(A.line1 || '').trim() || !(A.city || '').trim()) { this.setState({ pkErr: 'Fill the delivery address: contact person, company, address line 1 and city.' }); return; }
       if (!/^[0-9]{6}$/.test((A.pin || '').trim())) { this.setState({ pkErr: 'Enter a 6-digit PIN code for the delivery address.' }); return; }
-      const labelsCopy = s.pkBoxes.map((t, i) => ({ n: i + 1, total: s.pkBoxes.length, text: t, to: pkAddrText, po: PK.id, inv: s.pkInv, lr: s.pkCarrier + ' · ' + lrText(s.pkCarrier, s.pkLr.trim()) }));
       const CL = clientOf(PK.id);
       const known = CL && (CL.addresses || []).some((b) => b.line1 === A.line1 && b.pin === A.pin);
       const sid = 'S' + (s.shipments.length + 1);
-      const boxesText = s.pkBoxes.length + ' boxes · ' + s.pkBoxes.map((t, i) => 'Box ' + (i + 1) + ': ' + t).join(' · ');
-      const ship = { id: sid, inv: s.pkInv, customer: PK.customer, dest: PK.city || PK.plant, carrier: s.pkCarrier, lr: lrText(s.pkCarrier, s.pkLr.trim()), sent: '25 Nov 2026', exp: this.fmt(s.pkExp) || '2 Dec 2026', state: 'transit', late: 'On time', po: PK.id, boxes: boxesText, env: s.pkEnv, addr: pkAddrText, addrObj: Object.assign({}, A), labels: labelsCopy, labelPhoto: s.pkPhoto, follow: '', trk: [{ stage: 'Packed', at: nowAt(), src: 'by ' + me, place: '', note: s.pkBoxes.length + ' boxes' }, { stage: 'Dispatched', at: nowAt(), src: 'by ' + me, place: 'Faridabad', note: 'Handed to ' + s.pkCarrier + ', ' + lrText(s.pkCarrier, s.pkLr.trim()) }] };
-      const closed = Object.assign({}, PK, { prod: 'Dispatched', packed: '25 Nov 2026', boxes: boxesText, lines: PK.lines.map((y) => Object.assign({}, y, { status: 'Dispatched' })) });
+      const grNo = s.pkLr.trim();
+      const boxesText = PC.length + ' carton' + (PC.length === 1 ? '' : 's') + ' · ' + PC.map((c, i) => 'Carton ' + (i + 1) + ': ' + c.desc).join(' · ');
+      const site = PK.sites ? PK.sites[s.pkSite] : null;
+      const sitesAfter = PK.sites ? PK.sites.map((st, i) => (i === s.pkSite ? Object.assign({}, st, { ship: sid }) : st)) : null;
+      const allSent = !sitesAfter || sitesAfter.every((st) => st.ship);
+      const share = PK.sites ? pkWant / (PK.lines.reduce((t, x) => t + sumQty(x.qty), 0) || 1) : 1;
+      const amount = PK.value && nQ(PK.value) ? '₹' + Math.round(nQ(PK.value) * share).toLocaleString('en-IN') : PK.value;
+      const ship = { id: sid, inv: s.pkInv, customer: PK.customer, dest: A.city || PK.city || PK.plant, carrier: s.pkCarrier, lr: 'GR ' + grNo, sent: '25 Nov 2026', exp: this.fmt(s.pkExp) || '2 Dec 2026', state: 'transit', late: 'On time', po: PK.id + (site ? ' (' + site.label + ')' : ''), boxes: boxesText, env: (PF.attn || '') + ', ' + PK.customer, addr: fmtAddr(A), addrObj: Object.assign({}, A), follow: '',
+        pack: { invDate: this.fmt(PF.invDate) || '25 Nov 2026', station: PF.station || A.city || '', grNo: grNo, grDate: this.fmt(PF.grDate) || '25 Nov 2026', grPaid: PF.grPaid !== false, cc: PF.cc !== false, door: PF.door !== false, note: PF.note || '', attn: PF.attn || '', shipNote: PF.shipNote || '', addl: PF.addl || '', orderQty: pkWant, cartons: PC.map((c) => Object.assign({}, c)) },
+        trk: [{ stage: 'Packed', at: nowAt(), src: 'by ' + me, place: '', note: PC.length + ' cartons' }, { stage: 'Dispatched', at: nowAt(), src: 'by ' + me, place: 'Faridabad', note: 'Handed to ' + s.pkCarrier + ', GR ' + grNo }] };
+      const closed = Object.assign({}, PK, { sites: sitesAfter || PK.sites, prod: 'Dispatched', packed: '25 Nov 2026', boxes: boxesText, lines: PK.lines.map((y) => Object.assign({}, y, { status: 'Dispatched' })) });
       this.setState({
-        orders: s.orders.filter((o) => o.id !== PK.id), closedOrders: s.closedOrders.concat([closed]),
-        shipments: s.shipments.concat([ship]), openShip: sid, shipFilter: 'All',
-        payments: s.payments.concat([{ inv: s.pkInv, customer: PK.customer, amount: PK.value, received: '₹0', ded: '–', bal: PK.value, days: '0 days', status: 'Not due yet', kind: 'blue' }]),
+        orders: allSent ? s.orders.filter((o) => o.id !== PK.id) : s.orders.map((o) => (o.id === PK.id ? Object.assign({}, o, { sites: sitesAfter }) : o)), closedOrders: allSent ? s.closedOrders.concat([closed]) : s.closedOrders,
+        shipments: s.shipments.concat([ship]), openShip: sid, shipFilter: 'All', lastShip: sid,
+        payments: s.payments.concat([{ inv: s.pkInv, date: this.fmt(PF.invDate) || '25 Nov 2026', customer: PK.customer, amount: amount, received: '₹0', ded: '–', bal: amount, days: '0 days', status: 'Not due yet', kind: 'blue' }]),
         packFor: '', pkErr: '',
         leads: CL ? s.leads.map((l) => (l.id === CL.id ? Object.assign({}, l, { addresses: (s.pkSaveAddr && !known) ? (l.addresses || []).concat([Object.assign({}, A, { label: (A.city || 'Delivery') + ' · ' + (A.line1 || '').split(',')[0] })]) : (l.addresses || []),
-          activity: [{ date: '25 Nov 2026', type: 'Dispatched', by: me, note: PK.id + ' · ' + s.pkInv + ' by ' + s.pkCarrier + ' ' + lrText(s.pkCarrier, s.pkLr.trim()) + ' · ' + s.pkBoxes.length + ' boxes to ' + shortAddr(A), next: '' }].concat(l.activity) }) : l)) : s.leads,
-        dispatchMsg: PK.id + ' dispatched with ' + s.pkInv + ' by ' + s.pkCarrier + '. It now shows under Shipments below' + (CL ? ', on the client page' : '') + ' and in Payments (invoice not due yet). The address and a copy of the box labels are saved with the shipment.'
+          activity: [{ date: '25 Nov 2026', type: 'Dispatched', by: me, note: PK.id + (site ? ' (' + site.label + ')' : '') + ' · ' + s.pkInv + ' by ' + s.pkCarrier + ' GR ' + grNo + ' · ' + PC.length + ' cartons to ' + shortAddr(A), next: '' }].concat(l.activity) }) : l)) : s.leads,
+        dispatchMsg: PK.id + (site ? ' (' + site.label + ')' : '') + ' dispatched with ' + s.pkInv + ' by ' + s.pkCarrier + '.' + (allSent ? '' : ' The other site' + (sitesAfter.filter((st) => !st.ship).length > 1 ? 's are' : ' is') + ' still to be packed.') + ' Print the documents for this shipment:'
       });
     };
     const remAll = [];
@@ -2691,7 +2730,7 @@ class Component extends DCLogic {
         numStyle: 'font-size: 28px; font-weight: 700; color: ' + (b.warn && b.count !== '0' ? '#B91C1C' : '#1B1E23'),
         style: 'font: inherit; text-align: left; cursor: pointer; color: #1B1E23; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; ' + ((s.shipFilter || 'All') === b.f ? 'background: #FDEEE6; border: 1px solid #C2410C' : 'background: #FFFFFF; border: 1px solid #E4E4DE') })),
       shipRows: shipRows, flow: flow,
-      readyRows: readyRows, noReady: readyRows.length === 0, pk: pk, savePack: savePack, dispatchMsg: s.dispatchMsg,
+      readyRows: readyRows, noReady: readyRows.length === 0, pk: pk, savePack: savePack, dispatchMsg: s.dispatchMsg, lastShipPrints: s.lastShip ? D.pvBtn(s.lastShip) : [],
       closePack: () => this.setState({ packFor: '', pkErr: '' }),
       addBox: () => this.setState({ pkBoxes: s.pkBoxes.concat(['']) }),
       togglePhoto: () => this.setState({ pkPhoto: !s.pkPhoto }),
