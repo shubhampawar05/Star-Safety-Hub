@@ -977,13 +977,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Comes from: invoices of dispatched orders. Read from Busy; payments are still entered in Busy as today. Invoices unpaid for more than 45 days after delivery are flagged.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Comes from: invoices of dispatched orders, read from Busy. Payments are still entered in Busy as today. Our invoice terms say interest @ 18% p.a. is charged if payment is not made within 45 days, so invoices unpaid after 45 days are flagged.</p></div>
 <div class="card" style="padding: 0; overflow-x: auto">
-<div style="min-width: 980px">
-<div class="th" style="grid-template-columns: 100px minmax(170px, 2fr) 110px 110px minmax(150px, 1.4fr) 110px 100px 130px"><span>Invoice</span><span>Customer</span><span>Amount</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Days</span><span>Status</span></div>
+<div style="min-width: 1080px">
+<div class="th" style="grid-template-columns: 130px 100px minmax(170px, 2fr) 110px 110px minmax(150px, 1.4fr) 110px 90px 130px"><span>Invoice</span><span>Date</span><span>Customer</span><span>Grand total</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Days</span><span>Status</span></div>
 <sc-for list="{{ payRows }}" as="p" hint-placeholder-count="5">
-<div class="tr" style="grid-template-columns: 100px minmax(170px, 2fr) 110px 110px minmax(150px, 1.4fr) 110px 100px 130px">
-<strong>{{ p.inv }}</strong><span>{{ p.customer }}</span><span>{{ p.amount }}</span><span>{{ p.received }}</span><span class="muted" style="font-size: 13px">{{ p.ded }}</span><span style="font-weight: 600">{{ p.bal }}</span><span>{{ p.days }}</span><span><span style="{{ p.pillStyle }}">{{ p.status }}</span></span>
+<div class="tr" style="grid-template-columns: 130px 100px minmax(170px, 2fr) 110px 110px minmax(150px, 1.4fr) 110px 90px 130px">
+<strong>{{ p.inv }}</strong><span class="muted" style="font-size: 13px">{{ p.date }}</span><span>{{ p.customer }}</span><span>{{ p.amount }}</span><span>{{ p.received }}</span><span class="muted" style="font-size: 13px">{{ p.ded }}</span><span style="font-weight: 600">{{ p.bal }}</span><span>{{ p.days }}</span><span><span style="{{ p.pillStyle }}">{{ p.status }}</span></span>
 </div>
 </sc-for>
 </div>
@@ -993,7 +993,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isCat }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Products and standards</h1><p class="muted" style="margin: 4px 0 0">The product list used in leads, quotations and POs. Made items go to the production queue; bought-in items are purchased and shipped with the order.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Products and fabrics</h1><p class="muted" style="margin: 4px 0 0">The product list used in leads, quotations and POs. Made items go to the production queue; bought-in items are purchased and shipped with the order.</p></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 860px">
 <div class="th" style="grid-template-columns: minmax(200px, 2fr) 170px minmax(170px, 1.4fr) minmax(200px, 2fr) 100px"><span>Product</span><span>Category</span><span>Standard</span><span>Customisation</span><span>Type</span></div>
@@ -1002,11 +1002,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </sc-for>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-<section class="card" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px"><h2 style="margin: 0 0 4px; font-size: 16px">Sizes and colours</h2><span>Sizes: S, M, L, XL, XXL (vests also free size)</span><span>Colours: fluorescent yellow, fluorescent orange, or the customer's colour</span></section>
-<section class="card" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px"><h2 style="margin: 0 0 4px; font-size: 16px">Logo and name</h2><span>Logo: screen print, embroidery or DTF</span><span>Name or ID on the garment</span></section>
-<section class="card" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px"><h2 style="margin: 0 0 4px; font-size: 16px">Tape and accessories</h2><span>3M Scotchlite reflective tape, reflective trim, PVC reflective tape</span><span>Transparent ID pocket, D-ring, YKK zipper</span></section>
+<section class="card" style="padding: 0; overflow-x: auto">
+<div style="padding: 16px 16px 4px"><h2 style="margin: 0; font-size: 16px">Fabrics</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Used in the sample sheet, TDS, quotation and production sheet. FR fabrics also have a packing cover, the card that goes inside each packet.</p></div>
+<div style="min-width: 900px">
+<div class="th" style="grid-template-columns: minmax(190px, 1.4fr) 80px minmax(220px, 2fr) 70px 100px minmax(200px, 1.6fr) 130px"><span>Fabric</span><span>Type</span><span>Blend</span><span>GSM</span><span>Weave</span><span>Main standard</span><span></span></div>
+<sc-for list="{{ fabricRows }}" as="f" hint-placeholder-count="6">
+<div class="tr" style="grid-template-columns: minmax(190px, 1.4fr) 80px minmax(220px, 2fr) 70px 100px minmax(200px, 1.6fr) 130px; font-size: 13px"><strong style="font-size: 14px">{{ f.name }}</strong><span><span style="{{ f.kindPill }}">{{ f.kind }}</span></span><span>{{ f.blend }}</span><span>{{ f.gsm }}</span><span>{{ f.weave }}</span><span class="muted">{{ f.std }}</span><span><sc-if value="{{ f.fr }}" hint-placeholder-val="{{ true }}"><button class="abtn" onClick="{{ f.print }}">Packing cover</button></sc-if></span></div>
+</sc-for>
 </div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<h2 style="margin: 0 0 4px; font-size: 16px">Company details on every print</h2>
+<p class="muted" style="margin: 0 0 6px; font-size: 13px">Set once. Used as the sender on forwarding notes and parcel labels, and on the letterhead of quotations, TDS and packing lists.</p>
+<div style="display: grid; grid-template-columns: 170px 1fr; gap: 6px 12px"><span class="muted">Name</span><strong>{{ company.name }} ({{ company.brand }})</strong><span class="muted">Address</span><span>{{ company.addr1 }}, {{ company.addr2 }}</span><span class="muted">Telephone</span><span>{{ company.phone }}</span><span class="muted">Email and website</span><span>{{ company.email }} · {{ company.web }}</span><span class="muted">GSTIN</span><span>{{ company.gstin }}</span><span class="muted">Signs quotations</span><span>{{ company.signatory }} ({{ company.sigRole }})</span></div>
+</section>
 </div>
 </sc-if>
 
@@ -2389,7 +2398,7 @@ class Component extends DCLogic {
         latest: (c.pos[c.pos.length - 1]) + ' · ' + lbl, pillStyle: pill(lbl === 'Paid' ? 'green' : lbl === 'In queue' ? 'neutral' : 'blue'),
         open: () => this.setState({ screen: 'lead', leadId: c.id, leadPoSel: '', lostOpen: false, aiOpen: false, docOpen: false }) };
     });
-    const payRows = s.payments.map((p) => Object.assign({}, p, { pillStyle: pill(p.kind) }));
+    const payRows = s.payments.map((p) => Object.assign({}, p, { date: p.date || '–', pillStyle: pill(p.kind) }));
     const over45 = s.payments.filter((p) => p.kind === 'red');
 
     const openCount = visibleLeads.filter((l) => isOpenStage(l.stage)).length;
@@ -2534,7 +2543,7 @@ class Component extends DCLogic {
           { title: 'Sales', items: [item('dashboard', 'Dashboard'), item('leads', 'Leads', badge(followLeads.length, 'amber'), followLeads.length + ' follow-ups due'), item('clients', 'Clients')] },
           { title: 'Operations', items: [item('orders', 'Orders', badge(nq, 'amber'), nq + ' not in production queue'), item('production', 'Production queue', badge(pendingReqs.length, 'accent'), pendingReqs.length + ' requests to approve'), item('dispatch', 'Dispatch and tracking', badge(overdue.length, 'red'), overdue.length + ' overdue shipments')] },
           { title: 'Accounts', items: [item('payments', 'Payments', badge(over45.length, 'red'), over45.length + ' payments over 45 days')] },
-          { title: 'Setup', items: [item('catalogue', 'Products and standards')] }
+          { title: 'Setup', items: [item('catalogue', 'Products and fabrics')] }
         ];
       })(this),
       userCard: admin ? { initials: 'OW', name: 'Owner', role: 'Admin · approves changes' } : { initials: 'RO', name: 'Rohit', role: 'Sales' },

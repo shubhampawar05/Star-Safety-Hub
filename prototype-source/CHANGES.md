@@ -1,3 +1,46 @@
+# Real documents: correction against the client's own formats, 29 Nov 2026
+
+The client sent 12 real documents. The prototype fields were guesses from the meeting recording; they now follow these documents. The aim is to keep the system simple for an 8–10 person non-technical team: type once, and each document is filled in from the step before, so staff check it and print.
+
+`index.html` is still the old export. Download a new export from the preview canvas and replace it before merging.
+
+## How the documents link
+Inquiry mail and BOQ Excel → lead → sample sheet (0228) → TDS (A-337) → quotation (3200, shows the sample no.) → customer PO → production sheet (job 1015) → invoice in Busy (SSH/26-27/2400) → packing list (same serial), forwarding note (NUG = cartons), parcel labels, packing cover, envelope → payment (interest after 45 days, as printed on the invoice).
+
+## Sales
+- New lead: "Inquiry received by" (Mail, Phone, WhatsApp, Visit), inquiry date, attach the inquiry mail or BOQ Excel. "Fill products from the BOQ" reads the lines. Each product is marked Make or Buy-in.
+- Lead page: an Inquiry card with what the customer asked us to include, and the site-wise BOQ table (12 sites in the example).
+- Documents card: Create sample sheet, Create TDS, Create quotation. Each opens a form already filled from the lead (the TDS from the latest sample sheet; the quotation from the latest TDS and sample sheet), saves to the lead and opens a print page in the client's layout. Saved documents can be edited and printed again.
+- One spec form with the labels from the client's sheets (FABRIC, TAPE, CLOSURE, BINDING, UPPER POCKET, LOWER POCKET, CHEST POCKET, CUFF, ADD-ONS, LOGO, BOTTOM, PANT POCKET, BACK POCKET, ACCESSORIES). Picking a style (Vest, Jacket, Trouser, Coverall, Other) shows only that style's fields. Each field is a text box with suggestions.
+- Quotation terms default to the client's usual text. A BOQ inquiry also gets quantities, line totals, transport for all locations and a grand total.
+- Each contact has "Print envelope".
+
+## Orders and production
+- Upload PO: item code, rate (order value is now worked out), size boxes S to 6XL instead of "M / L / XL" text, "Same spec as" a quotation line, sample sheet or TDS, LD Yes/No with terms, and the delivery date (DP).
+- Split across delivery sites: one row per site with address, contact and quantity per item; the form checks the site quantities add up to the PO.
+- The guessed colour, logo method, tape and closure selects are removed.
+- PO page: "Production sheets", one per Make item with its own job number, printed like the client's sheet (job no. and date, LD, DP, customer, P.O., item code, spec, size quantities, total). A "Delivery sites" card shows each site and whether it has been sent.
+- Production queue shows the job number with each item.
+
+## Dispatch
+- Pack and dispatch: pick the site (split orders), consignee address, envelope Kind Attention, a cartons table (weight, item, carton description, quantity) suggested from the sizes, packing-list shipment and additional notes, invoice no. and date from Busy, transporter, station, GR / LR no. and date, GR paid / To pay, CC attach, door delivery and a note for the transporter.
+- After saving, and from each shipment's details: Packing list (PL/SSH/26-27/<invoice serial>), Packing cover (one card per FR fabric in the order), Forwarding note, Parcel labels (one per carton) and Envelope, all in the client's layouts.
+- A split order stays in Ready to pack until every site is sent; each site gets its own invoice and payment row.
+
+## Payments and setup
+- Payments show the invoice date and grand total. The 45-day flag now refers to the invoice's own terms (interest @ 18% p.a. after 45 days).
+- "Products and standards" is now "Products and fabrics": the product list, a fabric list (10 FR fabrics from the packing cover file plus the hi-vis fabrics in the documents) with a packing cover print for each FR fabric, and the company details used on every print.
+
+## Sample data
+- Rebased on the documents: ABC Limited (sample 0228, job 1015, two sites Bengaluru and Kannur), AGG Limited (TDS A-337, quotation 3200), a 12-location BOQ inquiry, and invoice SSH/26-27/2400. Invoice numbers use the SSH/26-27/ format.
+- The prototype is hosted publicly, so the customer and people from the real inquiry mail and invoice are renamed (Pearl Retail Pvt Ltd, Arka Energy Pvt Ltd) and phone numbers and emails are made up. Bank details are not included.
+- Shipments that pointed to POs that did not exist now have their closed orders.
+
+## Still open
+- The real production stages (still placeholders).
+- "CC ATTACH" on the forwarding note is read as a copy of the invoice attached. To confirm with the client.
+- Pictures (garment sketch, fabric photo) are placeholders; uploading pictures can come later.
+
 # Feedback branch: Vikas review, 27 Nov 2026
 
 Source of the prototype (Design canvas format). `index.html` on this branch is still the old export; download a new export from the preview canvas and replace it before merging.
