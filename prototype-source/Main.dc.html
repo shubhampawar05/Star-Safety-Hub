@@ -245,14 +245,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><label class="lbl" for="nl-phone">Phone *</label><input id="nl-phone" class="field" type="tel" value="{{ nl.phone }}" onChange="{{ nl.set.phone }}" placeholder="10-digit mobile"></div>
 <div><label class="lbl" for="nl-email">Email</label><input id="nl-email" class="field" type="email" value="{{ nl.email }}" onChange="{{ nl.set.email }}" placeholder="name@company.com"></div>
 </div>
+<p class="sec">Inquiry</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div><label class="lbl" for="nl-inqby">Inquiry received by</label><select id="nl-inqby" class="field" value="{{ nl.inqBy }}" onChange="{{ nl.set.inqBy }}"><option>Mail</option><option>Phone</option><option>WhatsApp</option><option>Visit</option></select></div>
+<div><label class="lbl" for="nl-inqdate">Inquiry date</label><input id="nl-inqdate" class="field" type="date" value="{{ nl.inqDate }}" onChange="{{ nl.set.inqDate }}"></div>
+<div><label class="lbl" for="nl-inqfile">Inquiry mail or BOQ Excel (optional)</label><input id="nl-inqfile" class="field" type="file" onChange="{{ nl.setFile }}"></div>
+</div>
+<sc-if value="{{ nl.hasFile }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #E8EEFC; border-radius: 8px; padding: 8px 12px; font-size: 13px"><span>{{ nl.fileText }}</span><button type="button" class="btn btn-sm" onClick="{{ nl.readBoq }}">Fill products from the BOQ</button></div></sc-if>
 <p class="sec">Products needed</p>
-<p class="muted" style="margin: 0; font-size: 13px">One row per product. Pick from the list or type a product that is not listed.</p>
+<p class="muted" style="margin: 0; font-size: 13px">One row per product. Pick from the list or type a product that is not listed. Mark items we buy from the market as Buy-in.</p>
 <datalist id="prod-list"><option value="Reflective Safety Jacket"></option><option value="Hi-Vis Reflective Vest"></option><option value="LED Reflective Safety Jacket"></option><option value="Auto-Glow Reflective Safety Jacket"></option><option value="FR Coverall"></option><option value="FR Jacket"></option><option value="FR Trousers"></option><option value="FR Hood"></option><option value="3M Scotchlite reflective tape"></option><option value="Safety helmet"></option><option value="Safety gloves"></option><option value="Safety shoes"></option></datalist>
 <sc-for list="{{ nl.lines }}" as="ln" hint-placeholder-count="2">
 <div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end">
 <div style="grid-column: span 2"><label class="lbl" for="{{ ln.pid }}">Product {{ ln.n }} *</label><input id="{{ ln.pid }}" class="field" type="text" list="prod-list" value="{{ ln.product }}" onChange="{{ ln.set.product }}" placeholder="Choose or type"></div>
 <div><label class="lbl" for="{{ ln.sid }}">Sizes</label><input id="{{ ln.sid }}" class="field" type="text" value="{{ ln.sizes }}" onChange="{{ ln.set.sizes }}" placeholder="e.g. M, L, XL"></div>
 <div><label class="lbl" for="{{ ln.qid }}">Quantity per year</label><input id="{{ ln.qid }}" class="field" type="text" inputmode="numeric" value="{{ ln.qty }}" onChange="{{ ln.set.qty }}" placeholder="e.g. 5000"></div>
+<div><label class="lbl" for="{{ ln.tid }}">Make or Buy-in</label><select id="{{ ln.tid }}" class="field" value="{{ ln.type }}" onChange="{{ ln.set.type }}"><option>Make</option><option>Buy-in</option></select></div>
 <div><label class="lbl" for="{{ ln.rid }}">Target price (₹ / piece)</label><input id="{{ ln.rid }}" class="field" type="text" inputmode="numeric" value="{{ ln.price }}" onChange="{{ ln.set.price }}" placeholder="e.g. 240"></div>
 <div style="grid-column: 1 / -1; display: flex; gap: 8px; align-items: end"><div style="flex: 1"><label class="lbl" for="{{ ln.cid }}">Customisation</label><input id="{{ ln.cid }}" class="field" type="text" value="{{ ln.custom }}" onChange="{{ ln.set.custom }}" placeholder="Colour, logo (screen print / embroidery / DTF), tape, ID pocket"></div><sc-if value="{{ ln.canRemove }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-sm" style="min-height: 40px" onClick="{{ ln.remove }}" aria-label="{{ ln.removeAria }}">Remove</button></sc-if></div>
 </div>
@@ -559,7 +567,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><h1 style="margin: 0; font-size: 24px">Orders (POs)</h1><p class="muted" style="margin: 4px 0 0">Every order not yet dispatched. Open one to see its items, dates, production status and history.</p></div>
 <button class="btn btn-primary" onClick="{{ toggleUpload }}">+ New order (upload PO)</button>
 </div>
-<sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Print production chart</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the client</button></div></section></sc-if>
+<sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Open the PO to print production sheets</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the client</button></div></section></sc-if>
 <sc-if value="{{ uploadOpen }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Upload a customer PO"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Upload a customer PO</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 
@@ -589,32 +597,51 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><span class="lbl">Customer</span><div style="font-size: 14px; min-height: 40px; display: flex; align-items: center">{{ up.customer }}</div></div>
 <div><label class="lbl" for="up-cpo">Customer PO number</label><input id="up-cpo" class="field" type="text" value="{{ up.custPo }}" onChange="{{ up.set.custPo }}"></div>
 <div><label class="lbl" for="up-date">PO date</label><input id="up-date" class="field" type="date" value="{{ up.date }}" onChange="{{ up.set.date }}"></div>
-<div><label class="lbl" for="up-del">Deliver by</label><input id="up-del" class="field" type="date" value="{{ up.deliver }}" onChange="{{ up.set.deliver }}"></div>
-<div><label class="lbl" for="up-ld">Late-delivery penalty</label><input id="up-ld" class="field" type="text" value="{{ up.ld }}" onChange="{{ up.set.ld }}"></div>
+<div><label class="lbl" for="up-del">Delivery date (DP)</label><input id="up-del" class="field" type="date" value="{{ up.deliver }}" onChange="{{ up.set.deliver }}"></div>
+<div><label class="lbl" for="up-ldon">Late-delivery penalty (LD)</label><select id="up-ldon" class="field" value="{{ up.ldOn }}" onChange="{{ up.set.ldOn }}"><option>Yes</option><option>No</option></select></div>
+<sc-if value="{{ up.showLd }}" hint-placeholder-val="{{ true }}"><div><label class="lbl" for="up-ld">LD terms</label><input id="up-ld" class="field" type="text" value="{{ up.ld }}" onChange="{{ up.set.ld }}"></div></sc-if>
 <div><label class="lbl" for="up-terms">Payment terms</label><input id="up-terms" class="field" type="text" value="{{ up.terms }}" onChange="{{ up.set.terms }}"></div>
 </div>
 <span class="lbl" style="margin: 4px 0 0">Items on the PO</span>
 <datalist id="prod-list2"><option value="Reflective Safety Jacket"></option><option value="Hi-Vis Reflective Vest"></option><option value="LED Reflective Safety Jacket"></option><option value="Auto-Glow Reflective Safety Jacket"></option><option value="FR Coverall"></option><option value="FR Jacket"></option><option value="FR Trousers"></option><option value="FR Hood"></option><option value="3M Scotchlite reflective tape"></option><option value="Safety helmet"></option><option value="Safety gloves"></option><option value="Safety shoes"></option></datalist>
 <sc-for list="{{ up.lines }}" as="ln" hint-placeholder-count="2">
-<div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end">
+<div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end">
 <div style="grid-column: span 2"><label class="lbl" for="{{ ln.iid }}">Item {{ ln.n }}</label><input id="{{ ln.iid }}" class="field" type="text" list="prod-list2" value="{{ ln.item }}" onChange="{{ ln.set.item }}"></div>
-<div><label class="lbl" for="{{ ln.sid }}">Sizes (use /)</label><input id="{{ ln.sid }}" class="field" type="text" value="{{ ln.size }}" onChange="{{ ln.set.size }}" placeholder="M / L / XL"></div>
-<div><label class="lbl" for="{{ ln.qid }}">Quantity per size (use /)</label><input id="{{ ln.qid }}" class="field" type="text" value="{{ ln.qty }}" onChange="{{ ln.set.qty }}" placeholder="200 / 300 / 100"></div>
+<div><label class="lbl" for="{{ ln.cid }}">Item code</label><input id="{{ ln.cid }}" class="field" type="text" value="{{ ln.code }}" onChange="{{ ln.set.code }}" placeholder="From the PO"></div>
+<div><label class="lbl" for="{{ ln.rid }}">Rate (Rs. each)</label><input id="{{ ln.rid }}" class="field" type="text" inputmode="decimal" value="{{ ln.rate }}" onChange="{{ ln.set.rate }}"></div>
 <div style="display: flex; gap: 6px; align-items: end"><div role="group" aria-label="{{ ln.typeAria }}" style="display: flex; gap: 4px"><button type="button" aria-pressed="{{ ln.isMake }}" style="{{ ln.makeStyle }}" onClick="{{ ln.setMake }}">Make</button><button type="button" aria-pressed="{{ ln.isBuy }}" style="{{ ln.buyStyle }}" onClick="{{ ln.setBuy }}">Buy-in</button></div><sc-if value="{{ ln.canRemove }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-sm" style="min-height: 36px" aria-label="{{ ln.removeAria }}" onClick="{{ ln.remove }}">×</button></sc-if></div>
+</div>
+<sc-if value="{{ ln.make }}" hint-placeholder-val="{{ true }}">
+<div><label class="lbl" for="{{ ln.fid }}">Same spec as</label><select id="{{ ln.fid }}" class="field" value="{{ ln.from }}" onChange="{{ ln.setFrom }}"><sc-for list="{{ ln.fromOpts }}" as="fo" hint-placeholder-count="2"><option value="{{ fo.v }}">{{ fo.label }}</option></sc-for></select><span class="muted" style="font-size: 12px">{{ ln.specText }}</span></div>
+<div><span class="lbl">Quantity by size</span><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px"><sc-for list="{{ ln.sizes }}" as="z" hint-placeholder-count="9"><div><label class="lbl" for="{{ z.id }}" style="margin-bottom: 2px; text-align: center">{{ z.size }}</label><input id="{{ z.id }}" class="field" type="text" inputmode="numeric" style="text-align: center; padding: 6px" value="{{ z.value }}" onChange="{{ z.set }}"></div></sc-for></div><span class="muted" style="font-size: 12px">Total: {{ ln.total }} pcs</span></div>
+</sc-if>
+<sc-if value="{{ ln.buy }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px"><div><label class="lbl" for="{{ ln.sid }}">Size</label><input id="{{ ln.sid }}" class="field" type="text" value="{{ ln.size }}" onChange="{{ ln.set.size }}" placeholder="e.g. 9 or Free size"></div><div><label class="lbl" for="{{ ln.qid }}">Quantity</label><input id="{{ ln.qid }}" class="field" type="text" inputmode="numeric" value="{{ ln.qty }}" onChange="{{ ln.set.qty }}"></div></div>
+</sc-if>
 </div>
 </sc-for>
 <div><button type="button" class="btn btn-sm" onClick="{{ up.addLine }}">+ Add item</button></div>
-<p class="muted" style="margin: 0; font-size: 12px">Make items go to the production queue. Buy-in items are bought from the market and shipped with the order.</p>
-<h3 style="margin: 0; font-size: 14px">Step 3 · Production details for the chart</h3>
-<label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ upQueueNow }}" onChange="{{ setUpQueueNow }}">Add to the production queue now (untick if something is still pending, such as artwork)</label>
-<p class="muted" style="margin: 0; font-size: 13px">Filled from the lead's customisation. These go on the production chart that is printed for the factory floor as soon as you save.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
-<div><label class="lbl" for="ch-colour">Colour</label><select id="ch-colour" class="field" value="{{ ch.colour }}" onChange="{{ ch.setColour }}"><option>Fluorescent yellow</option><option>Fluorescent orange</option><option>Navy</option><option>Red</option><option>Customer colour (see notes)</option></select></div>
-<div><label class="lbl" for="ch-logo">Logo method</label><select id="ch-logo" class="field" value="{{ ch.logo }}" onChange="{{ ch.setLogo }}"><option>Screen print</option><option>Embroidery</option><option>DTF</option><option>No logo</option></select></div>
-<div><label class="lbl" for="ch-tape">Reflective tape</label><select id="ch-tape" class="field" value="{{ ch.tape }}" onChange="{{ ch.setTape }}"><option>3M Scotchlite 50 mm</option><option>3M Scotchlite 25 mm</option><option>Reflective trim</option><option>PVC reflective tape</option><option>No tape</option></select></div>
-<div><label class="lbl" for="ch-zip">Closure</label><select id="ch-zip" class="field" value="{{ ch.zip }}" onChange="{{ ch.setZip }}"><option>YKK zipper</option><option>Velcro</option><option>Buttons</option></select></div>
+<p class="muted" style="margin: 0; font-size: 12px">Make items go to the production queue. Buy-in items are bought from the market and shipped with the order. Order value: <strong>{{ up.valueText }}</strong> (before GST).</p>
+<h3 style="margin: 0; font-size: 14px">Step 3 · Delivery sites</h3>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ up.split }}" onChange="{{ up.setSplit }}">Split this order across more than one delivery site</label>
+<sc-if value="{{ up.split }}" hint-placeholder-val="{{ false }}">
+<p class="muted" style="margin: 0; font-size: 13px">One row per site. Each site is packed and dispatched separately, with its own packing list and labels.</p>
+<sc-for list="{{ up.sites }}" as="st" hint-placeholder-count="2">
+<div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end">
+<div><label class="lbl" for="{{ st.ids.l }}">Site {{ st.n }}</label><input id="{{ st.ids.l }}" class="field" type="text" value="{{ st.label }}" onChange="{{ st.set.label }}" placeholder="e.g. Bengaluru warehouse"></div>
+<div style="grid-column: span 2"><label class="lbl" for="{{ st.ids.a }}">Address</label><input id="{{ st.ids.a }}" class="field" type="text" value="{{ st.addr }}" onChange="{{ st.set.addr }}" placeholder="Street, city - PIN"></div>
+<div><label class="lbl" for="{{ st.ids.c }}">Contact</label><input id="{{ st.ids.c }}" class="field" type="text" value="{{ st.contact }}" onChange="{{ st.set.contact }}"></div>
+<div><label class="lbl" for="{{ st.ids.p }}">Phone</label><input id="{{ st.ids.p }}" class="field" type="text" value="{{ st.phone }}" onChange="{{ st.set.phone }}"></div>
+<sc-for list="{{ st.qty }}" as="q" hint-placeholder-count="1"><div><label class="lbl" for="{{ q.id }}">{{ q.label }}</label><input id="{{ q.id }}" class="field" type="text" inputmode="numeric" value="{{ q.value }}" onChange="{{ q.set }}"></div></sc-for>
+<sc-if value="{{ st.canRemove }}" hint-placeholder-val="{{ true }}"><div><button type="button" class="btn btn-sm" onClick="{{ st.remove }}">Remove site</button></div></sc-if>
 </div>
-<div><label class="lbl" for="ch-notes">Notes for the floor (optional)</label><input id="ch-notes" class="field" type="text" value="{{ ch.notes }}" onChange="{{ ch.setNotes }}" placeholder="e.g. transparent ID pocket on left chest, name on back"></div>
+</sc-for>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><button type="button" class="btn btn-sm" onClick="{{ up.addSite }}">+ Add site</button><span style="{{ up.siteCheckStyle }}">{{ up.siteCheck }}</span></div>
+</sc-if>
+<h3 style="margin: 0; font-size: 14px">Step 4 · Production</h3>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ upQueueNow }}" onChange="{{ setUpQueueNow }}">Add to the production queue now (untick if something is still pending, such as artwork)</label>
+<p class="muted" style="margin: 0; font-size: 13px">Each Make item gets its own job number and production sheet, printed from the PO page.</p>
 <sc-if value="{{ upHasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ upErr }}</p></sc-if>
 <div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ saveUpload }}">{{ upSaveLabel }}</button><button class="btn" onClick="{{ toggleUpload }}">Cancel</button></div>
 </section>
@@ -683,34 +710,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="tr" style="grid-template-columns: minmax(180px, 2fr) 100px minmax(200px, 2fr) 100px 130px 150px; border-bottom: 0; font-weight: 700"><span>Total</span><span></span><span></span><span>{{ po.totalPcs }}</span><span></span><span></span></div>
 </div>
 </section>
-<sc-if value="{{ po.hasMake }}" hint-placeholder-val="{{ true }}">
-<section class="card" style="display: flex; flex-direction: column; gap: 12px">
-<div class="noprint" style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 16px">Production chart</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Made when the PO was saved. Print it for the factory floor; reprint it if anything changes.</p></div><div style="display: flex; gap: 8px"><button class="btn btn-sm" onClick="{{ toggleChart }}">{{ po.chartBtn }}</button><sc-if value="{{ chartOpen }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ doPrint }}">Print</button></sc-if></div></div>
-<sc-if value="{{ chartOpen }}" hint-placeholder-val="{{ true }}">
-<div style="border: 2px solid #1B1E23; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; background: #FFFFFF">
-<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid #1B1E23; padding-bottom: 8px"><strong style="font-size: 16px; letter-spacing: .06em">PRODUCTION CHART</strong><strong style="font-size: 16px">{{ po.id }} · Queue {{ po.posText }}</strong></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px">
-<div><div class="lbl" style="margin: 0">Customer</div>{{ po.customer }}, {{ po.plant }}</div>
-<div><div class="lbl" style="margin: 0">Customer PO</div>{{ po.chart.custPo }}</div>
-<div><div class="lbl" style="margin: 0">PO date</div>{{ po.date }}</div>
-<div><div class="lbl" style="margin: 0">Ready by (target)</div><strong>{{ po.chart.target }}</strong></div>
-<div><div class="lbl" style="margin: 0">Customer delivery</div>{{ po.deliver }}</div>
-</div>
-<div>
-<div style="display: grid; grid-template-columns: minmax(160px, 2fr) 90px 110px; gap: 8px; font-weight: 700; border-bottom: 1px solid #1B1E23; padding: 4px 0"><span>Item</span><span>Size</span><span>Quantity</span></div>
-<sc-for list="{{ po.chart.rows }}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(160px, 2fr) 90px 110px; gap: 8px; border-bottom: 1px solid #E4E4DE; padding: 6px 0"><span>{{ r.item }}</span><span>{{ r.size }}</span><span>{{ r.qty }}</span></div></sc-for>
-<div style="display: grid; grid-template-columns: minmax(160px, 2fr) 90px 110px; gap: 8px; font-weight: 700; padding: 6px 0"><span>Total to make</span><span></span><span>{{ po.chart.total }} pcs</span></div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px">
-<div><div class="lbl" style="margin: 0">Colour</div>{{ po.chart.colour }}</div>
-<div><div class="lbl" style="margin: 0">Logo method</div>{{ po.chart.logo }}</div>
-<div><div class="lbl" style="margin: 0">Reflective tape</div>{{ po.chart.tape }}</div>
-<div><div class="lbl" style="margin: 0">Closure</div>{{ po.chart.zip }}</div>
-</div>
-<div><div class="lbl" style="margin: 0">Notes</div>{{ po.chart.notes }}</div>
-<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px dashed #8A9099; padding-top: 10px; font-size: 12px; color: #3F444C"><span>Printed 25 Nov 2026 by {{ me }} · Sequence approved by {{ lastApprover }}</span><span>Cutting ________ Stitching ________ Checked by ________</span></div>
-</div>
+<sc-if value="{{ po.hasSites }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div><h2 style="margin: 0; font-size: 16px">Delivery sites</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">This order is split across {{ po.siteCount }} sites. Each site is packed and dispatched on its own.</p></div>
+<sc-for list="{{ po.siteRows }}" as="st" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid #EFEFEA; padding-top: 10px; font-size: 14px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ st.label }}</strong><span class="muted" style="font-size: 13px">{{ st.addr }}</span><span style="font-size: 13px">{{ st.qty }}</span></div><span style="{{ st.pill }}">{{ st.status }}</span></div></sc-for>
+</section>
 </sc-if>
+<sc-if value="{{ po.hasMake }}" hint-placeholder-val="{{ true }}">
+<section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div><h2 style="margin: 0; font-size: 16px">Production sheets</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">One sheet for each item we make, with its own job number. Print it for the factory floor; reprint it if anything changes.</p></div>
+<sc-for list="{{ po.sheets }}" as="sh" hint-placeholder-count="1"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; border-top: 1px solid #EFEFEA; padding-top: 10px; font-size: 14px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>Job {{ sh.job }} · {{ sh.item }}</strong><span class="muted" style="font-size: 13px">{{ sh.meta }}</span></div><button class="btn btn-sm btn-primary" onClick="{{ sh.print }}">View and print</button></div></sc-for>
 </section>
 </sc-if>
 <section class="card noprint" style="display: flex; flex-direction: column; gap: 10px">
@@ -1102,7 +1111,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 15px"><span><strong>Party Name:</strong> <span class="pv-red">{{ pv.s.party }}</span></span><span>Item Code: <span class="pv-red">{{ pv.s.code }}</span></span></div>
 <div style="display: grid; grid-template-columns: 200px 1fr; gap: 6px; margin-top: 12px; font-size: 18px; font-weight: 700"><span style="color: #0F6B63">FABRIC</span><span style="color: #0EA5E9">{{ pv.s.fabric }}</span><span style="color: #0F6B63">REFLECTIVE TAPE</span><span style="color: #6B7280">{{ pv.s.tape }}</span></div>
 <sc-for list="{{ pv.s.garments }}" as="g" hint-placeholder-count="2">
-<div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin-top: 16px"><div class="pv-pic" style="height: 180px">Sketch of {{ g.style }} (front / back)</div><div style="background: #FEF3D0; padding: 12px; font-size: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 20px; font-weight: 700">STYLE: <span style="color: #0F6B63">{{ g.style }}</span></div><sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="5"><div><strong>{{ f.label }}:</strong> <span class="pv-red">{{ f.value }}</span></div></sc-for></div></div>
+<div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin-top: 16px"><div class="pv-pic" style="height: 180px"><span>Sketch of {{ g.style }} (front / back)</span></div><div style="background: #FEF3D0; padding: 12px; font-size: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 20px; font-weight: 700">STYLE: <span style="color: #0F6B63">{{ g.style }}</span></div><sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="5"><div><strong>{{ f.label }}:</strong> <span class="pv-red">{{ f.value }}</span></div></sc-for></div></div>
 </sc-for>
 <sc-raw-table class="pv-table" style="margin-top: 16px; text-align: center"><sc-raw-thead><sc-raw-tr><sc-raw-th></sc-raw-th><sc-for list="{{ pv.s.sizes }}" as="z" hint-placeholder-count="9"><sc-raw-th>{{ z.z }}</sc-raw-th></sc-for></sc-raw-tr></sc-raw-thead><sc-raw-tbody><sc-for list="{{ pv.s.rows }}" as="r" hint-placeholder-count="2"><sc-raw-tr><sc-raw-td style="font-weight: 700">{{ r.style }}</sc-raw-td><sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="9"><sc-raw-td>{{ cl.v }}</sc-raw-td></sc-for></sc-raw-tr></sc-for></sc-raw-tbody></sc-raw-table>
 </div>
@@ -1112,7 +1121,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="pv-page" style="font-family: Georgia, serif">
 <div style="display: flex; gap: 28px; align-items: center; font-size: 22px; font-weight: 700"><span style="background: #0F6B63; color: #FFFFFF; padding: 4px 6px">{{ pv.p.job }} ({{ pv.p.jobDate }})</span><span>LD: <span style="{{ pv.p.ldStyle }}">{{ pv.p.ld }}</span></span><span style="color: #0F6B63; font-size: 17px">DP: {{ pv.p.dp }}</span></div>
 <div style="display: flex; gap: 40px; margin-top: 12px; font-size: 15px; font-weight: 700"><span class="pv-red">{{ pv.p.customer }}</span><span>P.O.: <span class="pv-red">{{ pv.p.po }}</span> Item Code: <span style="font-weight: 400">{{ pv.p.code }}</span></span></div>
-<div class="pv-pic" style="height: 260px; margin: 18px 40px">Picture of {{ pv.p.item }} (front / back)</div>
+<div class="pv-pic" style="height: 260px; margin: 18px 40px"><span>Picture of {{ pv.p.item }} (front / back)</span></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 22px; font-weight: 700"><div>FABRIC: <span style="color: #16A34A">{{ pv.p.fabric }}</span></div><div>TAPE: <span class="pv-red">{{ pv.p.tape }}</span></div><sc-if value="{{ pv.p.hasPair }}" hint-placeholder-val="{{ true }}"><div>CLOSURE: <span class="pv-red">{{ pv.p.closure }}</span></div><div>BINDING: <span class="pv-red">{{ pv.p.binding }}</span></div></sc-if></div>
 <sc-for list="{{ pv.p.rest }}" as="f" hint-placeholder-count="4"><div style="font-size: 22px; font-weight: 700; margin-top: 10px">{{ f.label }}: <span class="pv-red">{{ f.value }}</span></div></sc-for>
 <div style="display: flex; gap: 6px; margin-top: 24px; flex-wrap: wrap"><sc-for list="{{ pv.p.cells }}" as="cl" hint-placeholder-count="7"><div style="min-width: 64px; text-align: center"><div style="color: #1E3A8A; font-size: 22px; font-weight: 700">{{ cl.z }}</div><div style="font-size: 32px; font-weight: 800">{{ cl.q }}</div></div></sc-for></div>
@@ -2005,7 +2014,7 @@ class Component extends DCLogic {
     const posOf = (id) => s.queue.indexOf(id) + 1;
     const pendingFor = (id) => s.requests.some((r) => r.po === id && r.status === 'Pending');
     const prodKind = (p) => (p === 'In production' ? 'blue' : p === 'Ready for packing' ? 'green' : p === 'Not in queue' ? 'amber' : 'neutral');
-    const makeText = (o) => o.lines.filter((x) => x.type === 'Make').map((x) => x.item + ' ' + x.qty).join(', ');
+    const makeText = (o) => o.lines.filter((x) => x.type === 'Make').map((x) => (x.job ? 'Job ' + x.job + ': ' : '') + x.item + ' ' + sumQty(x.qty).toLocaleString('en-IN') + ' pcs').join(', ');
     const stageOf = (o) => (o.prod === 'Not in queue' ? 'Not in queue' : o.prod === 'In production' ? 'In production' : o.prod === 'Ready for packing' ? (o.lines.every((x) => ['Ready', 'Received'].indexOf(x.status) >= 0) ? 'Ready to dispatch' : 'Waiting for bought-in') : 'Waiting');
     const orderFilterList = ['All', 'Not in queue', 'Waiting', 'In production', 'Ready to dispatch'];
     const orderRowsAll = s.orders.map((o) => {
@@ -2076,6 +2085,9 @@ class Component extends DCLogic {
         if (P0.prodDone && !(P0.ptl || []).length) h.push({ date: P0.prodDone, title: 'Production done', detail: 'Made items ready for packing' });
         return h.map((e, i) => Object.assign({ i: i }, e)).sort((x, y) => ((dayNo(y.date) || 99999999) - (dayNo(x.date) || 99999999)) || (y.i - x.i));
       })(),
+      sheets: P0.lines.map((x, li) => ({ x: x, li: li })).filter((r) => r.x.type === 'Make').map((r) => ({ job: r.x.job || '—', item: r.x.item, meta: (r.x.code ? 'Item code ' + r.x.code + ' · ' : '') + sumQty(r.x.qty).toLocaleString('en-IN') + ' pcs · ' + breakdownOf(r.x) + (r.x.spec && r.x.spec.fabric ? ' · ' + r.x.spec.fabric : ''), print: () => this.setState({ pv: { kind: 'prod', po: P0.id, li: r.li } }) })),
+      hasSites: !!(P0.sites && P0.sites.length), siteCount: (P0.sites || []).length,
+      siteRows: (P0.sites || []).map((st) => { const shp = st.ship ? s.shipments.find((x) => x.id === st.ship) : null; return { label: st.label, addr: [st.a.name, st.a.line1, st.a.line2, st.a.city, st.a.pin].filter(Boolean).join(', '), qty: P0.lines.map((x, li) => x.item + ': ' + sumQty((st.qty || [])[li] || '0').toLocaleString('en-IN') + ' pcs').join(' · '), status: shp ? 'Dispatched · ' + shp.inv : 'Not dispatched yet', pill: pill(shp ? 'green' : 'neutral') }; }),
       hasMake: chRows.length > 0, chartBtn: s.chartOpen ? 'Hide chart' : 'Show production chart',
       chart: { colour: CH.colour, logo: CH.logo, tape: CH.tape, zip: CH.zip, notes: CH.notes || 'None', custPo: P0.custPo || 'As per PO', target: minusDays(P0.deliver, 5), rows: chRows, total: chTotal.toLocaleString('en-IN') },
       remHint: 'The customer has reminded ' + P0.reminders.length + ' time' + (P0.reminders.length > 1 ? 's' : '') + '. If it cannot wait for its turn, ask the admin to move it up.',
@@ -2364,18 +2376,51 @@ class Component extends DCLogic {
       { k: 'Delivery address', v: 'Stores, ' + PDF.name + ', ' + PDF.plant }
     ];
     const UF = s.upF || {};
-    const UL = s.upLines || [{ item: 'Reflective Safety Jacket', size: 'M / L / XL', qty: '200 / 300 / 100', type: 'Make' }, { item: 'Safety gloves', size: '9', qty: '600', type: 'Buy-in' }];
+    const RD = this.refData();
+    const UL = s.upLines || [{ item: 'Reflective Safety Jacket', sq: { M: '200', L: '300', XL: '100' }, type: 'Make', code: '', rate: '210', from: 'lead' }, { item: 'Safety gloves', size: '9', qty: '600', type: 'Buy-in', code: '', rate: '45' }];
     const tStyle = (on) => 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 10px; border-radius: 8px; cursor: pointer; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF');
-    const setUL = (i, patch) => this.setState({ upLines: UL.map((x, j) => (j === i ? Object.assign({}, x, patch) : x)) });
+    const setUL = (i, patch) => this.setState({ upLines: UL.map((x, j) => (j === i ? Object.assign({}, x, patch) : x)), upErr: '' });
+    const upLeadRec = s.leads.find((l) => l.id === s.upLead);
+    const nOf = (v) => Number(String(v || '').replace(/[^0-9.]/g, '')) || 0;
+    const lineTotal = (x) => (x.type === 'Make' ? Object.keys(x.sq || {}).reduce((t, z) => t + nOf(x.sq[z]), 0) : nOf(x.qty));
+    const specSrc = (from, x) => {
+      if (from && from !== 'lead') { const pr = from.split(':'); const pp = s.papers.find((q) => q.id === pr[0]); const it = pp && pp.items[Number(pr[1]) || 0]; if (it) return Object.assign({ style: it.style }, pp.kind === 'sample' ? { fabric: pp.head.fabric, tape: pp.head.tape } : {}, it.spec); }
+      return RD.specFor(x.item, upLeadRec ? upLeadRec.custom : '');
+    };
+    const fromOpts = [{ v: 'lead', label: "The lead's requirement" }].concat(s.papers.filter((pp) => upLeadRec && pp.leadId === upLeadRec.id && pp.kind !== 'tds').reduce((acc, pp) => acc.concat(pp.items.map((it, k) => ({ v: pp.id + ':' + k, label: (pp.kind === 'quote' ? 'Quotation ' : 'Sample sheet ') + pp.head.no + ' · item ' + (k + 1) + ' · ' + (it.title || it.style) }))), []))
+      .concat(s.papers.filter((pp) => upLeadRec && pp.leadId === upLeadRec.id && pp.kind === 'tds').map((pp) => ({ v: pp.id + ':0', label: 'TDS ' + pp.head.no + ' · ' + pp.head.title })));
+    const UF2 = s.upSites || null;
+    const defaultSites = () => { const ad = (upLeadRec && upLeadRec.addresses) || []; const one = (a, i) => ({ label: a ? a.label : 'Site ' + (i + 1), addr: a ? [a.line1, a.line2, a.city].filter(Boolean).join(', ') + (a.pin ? ' - ' + a.pin : '') : '', contact: a ? a.name : '', phone: a ? a.phone : '', q: UL.map(() => '') }); return [one(ad[0], 0), one(ad[1], 1)]; };
+    const SITES = UF2 || [];
+    const putSites = (list) => this.setState({ upSites: list, upErr: '' });
+    const orderValue = UL.reduce((t, x) => t + nOf(x.rate) * lineTotal(x), 0);
+    const siteMismatch = UL.map((x, i) => ({ x: x, i: i, tot: lineTotal(x), got: SITES.reduce((t, st) => t + nOf((st.q || [])[i]), 0) })).filter((r) => r.tot !== r.got);
     const up = { customer: PDF.name + ', ' + PDF.plant, custPo: UF.custPo !== undefined ? UF.custPo : pdfCustPo, date: UF.date || '2026-11-25', deliver: UF.deliver || '2026-12-26',
+      ldOn: UF.ldOn || 'Yes', showLd: (UF.ldOn || 'Yes') === 'Yes',
       ld: UF.ld !== undefined ? UF.ld : '0.5% per week after delivery date, max 5%', terms: UF.terms !== undefined ? UF.terms : '30 days after delivery',
-      set: ['custPo', 'date', 'deliver', 'ld', 'terms'].reduce((m, k) => { m[k] = (e) => this.setState({ upF: Object.assign({}, UF, { [k]: e.target.value }) }); return m; }, {}),
-      addLine: () => this.setState({ upLines: UL.concat([{ item: '', size: '', qty: '', type: 'Make' }]) }),
-      lines: UL.map((x, i) => Object.assign({}, x, { n: i + 1, iid: 'up-i' + i, sid: 'up-s' + i, qid: 'up-q' + i, typeAria: 'Item ' + (i + 1) + ' made or bought in', removeAria: 'Remove item ' + (i + 1),
+      set: ['custPo', 'date', 'deliver', 'ld', 'terms', 'ldOn'].reduce((m, k) => { m[k] = (e) => this.setState({ upF: Object.assign({}, UF, { [k]: e.target.value }) }); return m; }, {}),
+      addLine: () => this.setState({ upLines: UL.concat([{ item: '', sq: {}, size: '', qty: '', type: 'Make', code: '', rate: '', from: 'lead' }]), upSites: UF2 ? UF2.map((st) => Object.assign({}, st, { q: (st.q || []).concat(['']) })) : UF2 }),
+      valueText: orderValue ? '₹' + orderValue.toLocaleString('en-IN') : 'add rates to see it',
+      split: !!UF2, setSplit: (e) => putSites(e.target.checked ? defaultSites() : null),
+      addSite: () => putSites(SITES.concat([{ label: '', addr: '', contact: '', phone: '', q: UL.map(() => '') }])),
+      siteCheck: siteMismatch.length ? 'Check: ' + siteMismatch.map((r) => (r.x.item || 'Item ' + (r.i + 1)) + ' has ' + r.tot + ' on the PO but ' + r.got + ' across sites').join('; ') : 'Site quantities add up to the PO.',
+      siteCheckStyle: 'font-size: 13px; font-weight: 600; ' + (siteMismatch.length ? 'color: #B45309' : 'color: #15803D'),
+      sites: SITES.map((st, si) => ({ n: si + 1, label: st.label, addr: st.addr, contact: st.contact, phone: st.phone, canRemove: SITES.length > 2,
+        ids: { l: 'up-sl' + si, a: 'up-sa' + si, c: 'up-sc' + si, p: 'up-sp' + si },
+        remove: () => putSites(SITES.filter((y, j) => j !== si)),
+        set: ['label', 'addr', 'contact', 'phone'].reduce((m, k) => { m[k] = (e) => putSites(SITES.map((y, j) => (j === si ? Object.assign({}, y, { [k]: e.target.value }) : y))); return m; }, {}),
+        qty: UL.map((x, li) => ({ id: 'up-sq' + si + '-' + li, label: (x.item || 'Item ' + (li + 1)) + ' (pcs)', value: (st.q || [])[li] || '',
+          set: (e) => putSites(SITES.map((y, j) => (j === si ? Object.assign({}, y, { q: UL.map((z, k) => (k === li ? e.target.value : (y.q || [])[k] || '')) }) : y))) })) })),
+      lines: UL.map((x, i) => { const sp = x.type === 'Make' ? specSrc(x.from, x) : {}; return Object.assign({}, x, { n: i + 1, iid: 'up-i' + i, sid: 'up-s' + i, qid: 'up-q' + i, cid: 'up-c' + i, rid: 'up-r' + i, fid: 'up-f' + i, typeAria: 'Item ' + (i + 1) + ' made or bought in', removeAria: 'Remove item ' + (i + 1),
         isMake: x.type === 'Make' ? 'true' : 'false', isBuy: x.type === 'Buy-in' ? 'true' : 'false', makeStyle: tStyle(x.type === 'Make'), buyStyle: tStyle(x.type === 'Buy-in'),
+        make: x.type === 'Make', buy: x.type === 'Buy-in', from: x.from || 'lead', fromOpts: fromOpts,
+        setFrom: (e) => { const v = e.target.value; const pr = v.split(':'); const pp = s.papers.find((q) => q.id === pr[0]); const it = pp && pp.items[Number(pr[1]) || 0]; setUL(i, Object.assign({ from: v }, !String(x.item || '').trim() && it && it.title ? { item: it.title.charAt(0) + it.title.slice(1).toLowerCase() } : {}, pp && pp.kind === 'quote' && it && it.price && !x.rate ? { rate: it.price } : {})); },
+        specText: x.type === 'Make' ? 'Production sheet will show: ' + ['fabric', 'tape', 'closure', 'lower', 'logo'].map((k) => sp[k]).filter((v) => v && !/^-+$/.test(v)).join(' · ') : '',
+        sizes: RD.SIZES.map((z) => ({ id: 'up-z' + i + z, size: z, value: (x.sq || {})[z] || '', set: (e) => setUL(i, { sq: Object.assign({}, x.sq || {}, { [z]: e.target.value }) }) })),
+        total: lineTotal(x).toLocaleString('en-IN'),
         setMake: () => setUL(i, { type: 'Make' }), setBuy: () => setUL(i, { type: 'Buy-in' }), canRemove: UL.length > 1,
-        remove: () => this.setState({ upLines: UL.filter((y, j) => j !== i) }),
-        set: ['item', 'size', 'qty'].reduce((m, k) => { m[k] = (e) => setUL(i, { [k]: e.target.value }); return m; }, {}) })) };
+        remove: () => this.setState({ upLines: UL.filter((y, j) => j !== i), upSites: UF2 ? UF2.map((st) => Object.assign({}, st, { q: (st.q || []).filter((y, j) => j !== i) })) : UF2 }),
+        set: ['item', 'size', 'qty', 'code', 'rate'].reduce((m, k) => { m[k] = (e) => setUL(i, { [k]: e.target.value }); return m; }, {}) }); }) };
     const upRec = s.leads.find((l) => l.id === s.upLead);
     const upIsRepeat = !!upRec && isClient(upRec) && s.upRepeat;
     const activeLeads = visibleLeads.filter((l) => isOpenStage(l.stage) && !isClient(l));
@@ -2418,14 +2463,17 @@ class Component extends DCLogic {
       setReason: (e) => this.setState({ reqReason: e.target.value }),
       submit: (e) => { if (e && e.preventDefault) e.preventDefault(); const reason = s.reqReason.trim() || 'Urgent customer request'; this.setState({ reqFor: '', reqReason: '', requests: s.requests.concat([{ id: 'R' + (s.requests.length + 1), po: RQ.id, by: me, reason: reason, status: 'Pending' }]) }); } } : { open: false };
     const NF = s.nlF || {};
-    const nlBlank = () => ({ product: '', sizes: '', custom: '', qty: '', price: '' });
+    const nlBlank = () => ({ product: '', sizes: '', custom: '', qty: '', price: '', type: 'Make' });
     const nl = Object.assign({}, NF, { hasErr: !!s.nlErr, err: s.nlErr,
-      set: ['company', 'plant', 'industry', 'source', 'cname', 'crole', 'cdept', 'phone', 'email', 'owner'].reduce((m, k) => { m[k] = (e) => this.setState({ nlF: Object.assign({}, NF, { [k]: e.target.value }), nlErr: '' }); return m; }, {}),
+      hasFile: !!NF.file, fileText: NF.boq ? NF.file + ' read: ' + NF.boq.lines.length + ' items across ' + NF.boq.sites.length + ' sites. Check the products below.' : NF.file + ' attached.',
+      setFile: (e) => this.setState({ nlF: Object.assign({}, NF, { file: e.target.files && e.target.files[0] ? e.target.files[0].name : '' }) }),
+      readBoq: () => { const src = (s.leads.find((l) => l.id === 'L15') || {}).boq; if (!src) return; this.setState({ nlF: Object.assign({}, NF, { boq: JSON.parse(JSON.stringify(src)), inqBy: 'Mail' }), nlErr: '', nlLines: src.lines.map((b) => ({ product: b.desc, sizes: '', custom: '', qty: String(b.q.reduce((t, x) => t + x, 0)), price: '', type: b.type, uom: b.uom })) }); },
+      set: ['company', 'plant', 'industry', 'source', 'cname', 'crole', 'cdept', 'phone', 'email', 'owner', 'inqBy', 'inqDate'].reduce((m, k) => { m[k] = (e) => this.setState({ nlF: Object.assign({}, NF, { [k]: e.target.value }), nlErr: '' }); return m; }, {}),
       addLine: () => this.setState({ nlLines: s.nlLines.concat([nlBlank()]) }),
-      lines: s.nlLines.map((ln, i) => Object.assign({}, ln, { n: i + 1, pid: 'nl-p' + i, sid: 'nl-s' + i, qid: 'nl-q' + i, rid: 'nl-r' + i, cid: 'nl-c' + i,
+      lines: s.nlLines.map((ln, i) => Object.assign({}, ln, { n: i + 1, tid: 'nl-t' + i, pid: 'nl-p' + i, sid: 'nl-s' + i, qid: 'nl-q' + i, rid: 'nl-r' + i, cid: 'nl-c' + i,
         canRemove: s.nlLines.length > 1, removeAria: 'Remove product ' + (i + 1),
         remove: () => this.setState({ nlLines: s.nlLines.filter((x, j) => j !== i) }),
-        set: ['product', 'sizes', 'custom', 'qty', 'price'].reduce((m, k) => { m[k] = (e) => this.setState({ nlLines: s.nlLines.map((x, j) => (j === i ? Object.assign({}, x, { [k]: e.target.value }) : x)), nlErr: '' }); return m; }, {}) })) });
+        set: ['product', 'sizes', 'custom', 'qty', 'price', 'type'].reduce((m, k) => { m[k] = (e) => this.setState({ nlLines: s.nlLines.map((x, j) => (j === i ? Object.assign({}, x, { [k]: e.target.value }) : x)), nlErr: '' }); return m; }, {}) })) });
     const D = this.docVals({ me: me, L: L, pill: pill });
     return Object.assign(D, {
       me: me, isAdmin: admin,
@@ -2477,7 +2525,7 @@ class Component extends DCLogic {
       leadsSub: (admin ? 'All leads, every salesperson. ' : 'Your leads only. ') + leadsOnly.length + ' in total. A lead moves to Clients as soon as its first PO is uploaded.',
       leadFilters: ['All', 'Open', 'Lost'].map((f) => ({ label: f, style: chip(s.leadFilter === f), pick: () => this.setState({ leadFilter: f }) })),
       leadRows: leadRows,
-      newLeadOpen: s.newLeadOpen, toggleNewLead: () => this.setState({ newLeadOpen: true, nlErr: '', nlLines: [nlBlank()], nlF: { company: '', plant: '', industry: 'Oil and gas', source: 'Referral', cname: '', crole: '', cdept: 'Purchase', phone: '', email: '', owner: 'Rohit' } }),
+      newLeadOpen: s.newLeadOpen, toggleNewLead: () => this.setState({ newLeadOpen: true, nlErr: '', nlLines: [nlBlank()], nlF: { inqBy: 'Mail', inqDate: '2026-11-25', file: '', boq: null, company: '', plant: '', industry: 'Oil and gas', source: 'Referral', cname: '', crole: '', cdept: 'Purchase', phone: '', email: '', owner: 'Rohit' } }),
       nlCompany: s.nlCompany, nlProduct: s.nlProduct, nlQty: s.nlQty, nlSource: s.nlSource,
       setNlCompany: (e) => this.setState({ nlCompany: e.target.value }),
       setNlProduct: (e) => this.setState({ nlProduct: e.target.value }),
@@ -2500,16 +2548,17 @@ class Component extends DCLogic {
         if (digits(NF.phone).length < 10) { this.setState({ nlErr: 'Enter a 10-digit phone number for the contact person.' }); return; }
         if (!lines.length) { this.setState({ nlErr: 'Add at least one product.' }); return; }
         const fmtN = (v) => { const n = Number(digits(v)); return n ? n.toLocaleString('en-IN') : ''; };
-        const items = lines.map((x) => ({ product: x.product.trim(), sizes: x.sizes.trim() || 'Not set', custom: x.custom.trim() || 'Not set', qty: fmtN(x.qty) || 'Not set', price: digits(x.price) ? '₹' + fmtN(x.price) : 'Not set' }));
+        const items = lines.map((x) => ({ product: x.product.trim(), sizes: x.sizes.trim() || 'Not set', custom: x.custom.trim() || 'Not set', qty: fmtN(x.qty) || 'Not set', price: digits(x.price) ? '₹' + fmtN(x.price) : 'Not set', type: x.type || 'Make', uom: x.uom || 'Pcs.' }));
         const total = lines.reduce((t, x) => t + (Number(digits(x.qty)) || 0), 0);
         const id = 'L' + (s.leads.length + 1);
         const owner = admin ? (NF.owner || 'Rohit') : me;
         const nl2 = { id: id, name: NF.company.trim(), plant: (NF.plant || '').trim() || 'Plant not set', industry: NF.industry || 'Other', items: items,
           product: items.map((x) => x.product).join(', '), sizes: items.map((x) => x.sizes).join(' / '), custom: items.map((x) => x.custom).join(' / '), qty: total ? total.toLocaleString('en-IN') : 'Not set', price: items.length > 1 ? 'Varies' : items[0].price,
           owner: owner, source: NF.source || 'Referral', stage: 'New', follow: 'Not set', due: false, lostReason: '',
+          inquiryBy: NF.inqBy || 'Mail', inquiryDate: this.fmt(NF.inqDate) || '25 Nov 2026', boq: NF.boq || undefined,
           contacts: [{ name: NF.cname.trim(), role: (NF.crole || '').trim() || 'Not set', dept: NF.cdept || 'Purchase', phone: NF.phone.trim(), email: (NF.email || '').trim() }],
           purchase: { status: 'Pending', note: '' }, safety: { status: 'Pending', note: '' },
-          activity: [{ date: '25 Nov 2026', type: 'Lead created', by: me, withWho: [NF.cname.trim() + ' (' + ((NF.crole || '').trim() || 'contact') + ', ' + (NF.cdept || 'Purchase') + ')'], note: 'Source: ' + (NF.source || 'Referral') + '. ' + items.length + ' product' + (items.length > 1 ? 's' : '') + ' needed.', next: '' }], docs: [] };
+          activity: [{ date: '25 Nov 2026', type: 'Lead created', by: me, withWho: [NF.cname.trim() + ' (' + ((NF.crole || '').trim() || 'contact') + ', ' + (NF.cdept || 'Purchase') + ')'], note: 'Source: ' + (NF.source || 'Referral') + '. ' + items.length + ' product' + (items.length > 1 ? 's' : '') + ' needed.', next: '' }], docs: NF.file ? [{ name: NF.file, type: NF.boq ? 'Excel · BOQ' : 'Inquiry', date: '25 Nov 2026', by: me, adminOnly: false }] : [] };
         this.setState({ leads: [nl2].concat(s.leads), newLeadOpen: false, leadFilter: 'All' });
       },
 
@@ -2562,7 +2611,7 @@ class Component extends DCLogic {
       orderFilters: orderFilterList.map((f) => ({ label: f + ' (' + orderRowsAll.filter((o) => f === 'All' || o.stage === f || (f === 'Ready to dispatch' && o.stage === 'Waiting for bought-in')).length + ')', style: chip((s.orderFilter || 'All') === f), pick: () => this.setState({ orderFilter: f }) })),
       po: po, queueLen: s.queue.length,
       uploadOpen: s.uploadOpen, uploadDone: s.uploadDone, aiFields: aiFields, aiLines: aiLines,
-      toggleUpload: () => this.setState(Object.assign({ upQueueNow: true, upF: {}, upLines: null, uploadOpen: !s.uploadOpen, uploadDone: false, upErr: '', pdfLead: 'L8', upRepeat: false, upDdOpen: false, upLead: activeLeads.some((l) => l.id === 'L8') ? 'L8' : '' }, chartFrom(activeLeads.some((l) => l.id === 'L8') ? (s.leads.find((l) => l.id === 'L8') || {}).custom : ''))),
+      toggleUpload: () => this.setState(Object.assign({ upQueueNow: true, upF: {}, upLines: null, upSites: null, uploadOpen: !s.uploadOpen, uploadDone: false, upErr: '', pdfLead: 'L8', upRepeat: false, upDdOpen: false, upLead: activeLeads.some((l) => l.id === 'L8') ? 'L8' : '' }, chartFrom(activeLeads.some((l) => l.id === 'L8') ? (s.leads.find((l) => l.id === 'L8') || {}).custom : ''))),
       upIsRepeat: upIsRepeat, upNotRepeat: !upIsRepeat, upRepeatName: upRec ? upRec.name : '', upNoOpts: upLeadOpts.length === 0,
       upDdOpen: !!s.upDdOpen, upDdExpanded: s.upDdOpen ? 'true' : 'false', toggleDd: () => this.setState({ upDdOpen: !s.upDdOpen }),
       upDdLabel: upTarget && !upIsRepeat ? upTarget.name + ' · ' + upTarget.plant + ' · ' + upTarget.stage : 'Choose an active lead', upDdLabelStyle: upTarget ? 'color: #1B1E23; font-weight: 600' : 'color: #5D6470',
@@ -2572,19 +2621,33 @@ class Component extends DCLogic {
       openUpLead: () => { const t = s.leads.find((l) => l.id === s.upLead); if (t) this.setState({ screen: 'lead', leadId: t.id, leadPoSel: '' }); },
       saveUpload: () => {
         if (!upTarget) { this.setState({ upErr: 'Choose the lead this PO belongs to first.' }); return; }
-        const goodLines = UL.filter((x) => (x.item || '').trim() && sumQty(x.qty) > 0);
+        const goodLines = UL.filter((x) => (x.item || '').trim() && lineTotal(x) > 0);
         if (!goodLines.length) { this.setState({ upErr: 'Add at least one item with a quantity.' }); return; }
         if (!String(up.custPo).trim()) { this.setState({ upErr: 'Enter the customer PO number.' }); return; }
+        if (UF2 && siteMismatch.length) { this.setState({ upErr: 'The site quantities do not add up to the PO. ' + up.siteCheck.replace('Check: ', '') + '.' }); return; }
+        if (UF2 && UF2.some((st) => !String(st.label || '').trim() || !String(st.addr || '').trim())) { this.setState({ upErr: 'Give every site a name and an address.' }); return; }
         const newId = 'PO-' + (4480 + s.uploadCount);
         const isWC = upTarget.id === 'L8';
         const o = { id: newId, chart: { colour: s.chColour, logo: s.chLogo, tape: s.chTape, zip: s.chZip, notes: s.chNotes.trim() }, custPo: pdfCustPo, addr: isWC ? 'Stores In-charge\nWestern Cement Ltd, Kota plant\nKota, Rajasthan' : 'Stores\n' + upTarget.name + '\n' + upTarget.plant, env: 'Purchase Manager, ' + upTarget.name, city: isWC ? 'Kota' : upTarget.plant, customer: upTarget.name, plant: upTarget.plant, date: '25 Nov 2026', deliver: '26 Dec 2026', ldStart: '27 Dec 2026', ld: '0.5% per week, max 5%', value: '₹1,35,000', prod: 'Waiting',
           lines: [{ item: 'Reflective Safety Jacket', size: 'M / L / XL', qty: '200 / 300 / 100', type: 'Make', status: 'Waiting' }, { item: 'Safety gloves', size: '9', qty: '600', type: 'Buy-in', status: 'To buy' }], reminders: [] };
-        Object.assign(o, { custPo: String(up.custPo).trim(), date: this.fmt(up.date), deliver: this.fmt(up.deliver), ldStart: minusDays(this.fmt(up.deliver), -1), ld: up.ld, terms: up.terms,
-          lines: goodLines.map((x) => ({ item: x.item.trim(), size: (x.size || '').trim() || 'Free size', qty: x.qty.trim(), type: x.type, status: x.type === 'Make' ? (s.upQueueNow === false ? 'Not started' : 'Waiting') : 'To buy' })) });
+        let jobNo = s.nextJob || 1016;
+        const ldOn = up.ldOn === 'Yes';
+        const outLines = goodLines.map((x) => {
+          const st = x.type === 'Make' ? (s.upQueueNow === false ? 'Not started' : 'Waiting') : 'To buy';
+          const base = { item: x.item.trim(), type: x.type, status: st, code: (x.code || '').trim(), rate: nOf(x.rate), uom: 'Pcs.' };
+          if (x.type !== 'Make') return Object.assign(base, { size: (x.size || '').trim() || 'Free size', qty: String(nOf(x.qty)) });
+          const zs = RD.SIZES.filter((z) => nOf((x.sq || {})[z]) > 0);
+          const job = String(jobNo); jobNo += 1;
+          return Object.assign(base, { size: zs.join(' / '), qty: zs.map((z) => String(nOf(x.sq[z]))).join(' / '), job: job, jobDate: this.fmt(up.date), spec: specSrc(x.from, x) });
+        });
+        const splitSites = UF2 ? UF2.map((st) => ({ label: st.label.trim(), a: { name: (st.contact || '').trim() || 'Stores', company: upTarget.name, line1: st.addr.trim(), line2: '', city: st.label.trim().split(' ')[0], state: '', pin: (st.addr.match(/(\d{6})\s*$/) || [])[1] || '', phone: (st.phone || '').trim() }, qty: goodLines.map((x) => String(nOf((st.q || [])[UL.indexOf(x)]))), ship: '' })) : null;
+        Object.assign(o, { custPo: String(up.custPo).trim(), date: this.fmt(up.date), deliver: this.fmt(up.deliver), ldOn: ldOn, ldStart: ldOn ? minusDays(this.fmt(up.deliver), -1) : '', ld: ldOn ? up.ld : 'No late-delivery penalty', terms: up.terms,
+          value: orderValue ? '₹' + orderValue.toLocaleString('en-IN') : 'Not set', lines: outLines, sites: splitSites || undefined });
+        delete o.chart;
         const qNow = s.upQueueNow !== false; o.ptl = qNow ? [{ stage: 'Added to queue', at: nowAt(), by: me }] : []; if (!qNow) { o.prod = 'Not in queue'; o.holdNote = 'Saved without adding to the production queue.'; }
         const repeat = isClient(upTarget);
-        this.setState({ orders: s.orders.concat([o]), queue: qNow ? s.queue.concat([newId]) : s.queue, uploadOpen: false, uploadDone: true, upRepeat: false, lastUp: newId, chartOpen: true, uploadCount: s.uploadCount + 1, upErr: '', leadPoSel: newId,
-          uploadMsg: newId + (repeat ? ' saved for the client ' : ' saved under the lead ') + upTarget.name + (repeat ? ' (repeat order)' : '. The lead has moved from Leads to Clients') + (qNow ? '. A production queue entry was created at position ' + (s.queue.length + 1) + ' and its production chart is ready to print.' : '. It is not in the production queue yet. Open the PO and click Add to production queue when ready.'),
+        this.setState({ nextJob: jobNo, upSites: null, orders: s.orders.concat([o]), queue: qNow ? s.queue.concat([newId]) : s.queue, uploadOpen: false, uploadDone: true, upRepeat: false, lastUp: newId, chartOpen: true, uploadCount: s.uploadCount + 1, upErr: '', leadPoSel: newId,
+          uploadMsg: newId + (repeat ? ' saved for the client ' : ' saved under the lead ') + upTarget.name + (repeat ? ' (repeat order)' : '. The lead has moved from Leads to Clients') + (qNow ? '. A production queue entry was created at position ' + (s.queue.length + 1) + ' and its production sheets are ready to print from the PO page.' : '. It is not in the production queue yet. Open the PO and click Add to production queue when ready.'),
           leads: s.leads.map((l) => (l.id === upTarget.id ? Object.assign({}, l, { stage: 'Won', pos: (l.pos || []).concat([newId]), follow: 'Closed', due: false,
             docs: [{ name: 'Customer PO ' + o.custPo, kind: 'Customer PO', type: 'PDF · ' + pdfFile, date: '25 Nov 2026', by: me, adminOnly: false }].concat(l.docs),
             activity: [{ date: '25 Nov 2026', type: 'PO received', by: me, note: 'Customer PO ' + o.custPo + ' uploaded as ' + newId + (repeat ? ' (repeat order).' : '. Lead became a client.'), next: '' }].concat(l.activity) }) : l)),
