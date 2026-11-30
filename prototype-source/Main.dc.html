@@ -958,8 +958,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; font-size: 14px; background: #F6F6F3; border-radius: 10px; padding: 12px">
 <sc-for list="{{ od.facts }}" as="fa" hint-placeholder-count="6"><div><div class="lbl" style="margin-bottom: 2px">{{ fa.k }}</div><div>{{ fa.v }}</div></div></sc-for>
 </div>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 15px">1 · All documents, from production to delivery</h3>
+<sc-for list="{{ od.stages }}" as="sg" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em; padding-top: 4px">{{ sg.name }}</span>
+<sc-for list="{{ sg.docs }}" as="dc" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ dc.name }}</span><span class="muted" style="font-size: 13px">{{ dc.note }}</span></div><sc-if value="{{ dc.canOpen }}" hint-placeholder-val="{{ true }}"><button class="abtn" onClick="{{ dc.open }}">Open</button></sc-if></div></sc-for>
+</div></sc-for>
+<label class="abtn" style="cursor: pointer; position: relative; align-self: flex-start">Add proof of delivery<input type="file" accept="image/*,.pdf" aria-label="Add proof of delivery" style="position: absolute; width: 1px; height: 1px; opacity: 0" onChange="{{ od.addDeliv }}"></label>
+</section>
 <section style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 15px">1 · Items and quantities</h3>
+<h3 style="margin: 0; font-size: 15px">2 · Items and quantities</h3>
 <div style="overflow-x: auto"><div style="min-width: 520px">
 <div style="display: grid; grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.2fr) minmax(120px, 1.2fr) 90px; gap: 8px; font-size: 12px; font-weight: 600; color: #5D6470; padding: 6px 0; border-bottom: 1px solid #EFEFEA"><span>Item</span><span>Sizes</span><span>Quantity</span><span>Type</span></div>
 <sc-for list="{{ od.items }}" as="it" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.2fr) minmax(120px, 1.2fr) 90px; gap: 8px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><strong style="font-weight: 600">{{ it.item }}</strong><span>{{ it.size }}</span><span>{{ it.qty }}</span><span class="muted">{{ it.type }}</span></div></sc-for>
@@ -967,7 +975,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <span style="font-size: 13px; font-weight: 600">{{ od.totalText }}</span>
 </section>
 <section style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 15px">2 · What was packed</h3>
+<h3 style="margin: 0; font-size: 15px">3 · What was packed</h3>
 <sc-if value="{{ od.hasCartons }}" hint-placeholder-val="{{ true }}"><div style="overflow-x: auto"><div style="min-width: 520px">
 <div style="display: grid; grid-template-columns: 60px minmax(140px, 1fr) minmax(180px, 1.6fr) 90px 90px; gap: 8px; font-size: 12px; font-weight: 600; color: #5D6470; padding: 6px 0; border-bottom: 1px solid #EFEFEA"><span>Carton</span><span>Item</span><span>Description</span><span>Qty (pcs)</span><span>Weight (kg)</span></div>
 <sc-for list="{{ od.cartons }}" as="pc" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 60px minmax(140px, 1fr) minmax(180px, 1.6fr) 90px 90px; gap: 8px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><span>{{ pc.n }}</span><span>{{ pc.item }}</span><span class="muted">{{ pc.desc }}</span><span>{{ pc.qty }}</span><span>{{ pc.wt }}</span></div></sc-for>
@@ -975,30 +983,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ od.noCartons }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px">{{ od.boxes }}</p></sc-if>
 </section>
 <section style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 15px">3 · Product photos</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px">
-<sc-for list="{{ od.photos }}" as="ph" hint-placeholder-count="2"><div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px">
-<sc-if value="{{ ph.has }}" hint-placeholder-val="{{ false }}"><img src="{{ ph.url }}" alt="{{ ph.alt }}" style="width: 100%; height: 110px; object-fit: cover; border-radius: 6px; background: #F1F1EC"></sc-if>
-<sc-if value="{{ ph.none }}" hint-placeholder-val="{{ true }}"><div style="height: 110px; border-radius: 6px; background: #F1F1EC; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5D6470">No photo yet</div></sc-if>
-<span style="font-size: 13px; font-weight: 600">{{ ph.item }}</span>
-<label class="abtn" style="cursor: pointer; position: relative; align-self: flex-start">{{ ph.addLabel }}<input type="file" accept="image/*" aria-label="{{ ph.aria }}" style="position: absolute; width: 1px; height: 1px; opacity: 0" onChange="{{ ph.add }}"></label>
-</div></sc-for>
-</div>
-</section>
-<section style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 15px">4 · Delivery</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 14px">
 <div><div class="lbl">Delivery address</div><div style="white-space: pre-line">{{ od.addr }}</div></div>
 <div><div class="lbl">Delivery status</div><div>{{ od.delivText }}</div></div>
 </div>
-<div class="lbl" style="margin: 4px 0 0">Delivery photos and proof</div>
-<sc-if value="{{ od.noDelivPhotos }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 13px">Nothing added yet.</p></sc-if>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px"><sc-for list="{{ od.delivPhotos }}" as="dp" hint-placeholder-count="1"><div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><sc-if value="{{ dp.isImg }}" hint-placeholder-val="{{ true }}"><img src="{{ dp.url }}" alt="{{ dp.name }}" style="width: 100%; height: 110px; object-fit: cover; border-radius: 6px; background: #F1F1EC"></sc-if><span style="font-size: 13px; word-break: break-word">{{ dp.name }}</span></div></sc-for></div>
-<label class="abtn" style="cursor: pointer; position: relative; align-self: flex-start">Add delivery photo or proof<input type="file" accept="image/*,.pdf" aria-label="Add delivery photo or proof" style="position: absolute; width: 1px; height: 1px; opacity: 0" onChange="{{ od.addDeliv }}"></label>
-</section>
-<section style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 15px">5 · Documents</h3>
-<sc-for list="{{ od.docs }}" as="dc" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ dc.name }}</span><span class="muted" style="font-size: 13px">{{ dc.note }}</span></div><sc-if value="{{ dc.canOpen }}" hint-placeholder-val="{{ true }}"><button class="abtn" onClick="{{ dc.open }}">Open</button></sc-if></div></sc-for>
 </section>
 </section></div>
 </sc-if>
@@ -2519,16 +2508,27 @@ class Component extends DCLogic {
       const x = ODx; const pkx = x.pack || {}; const O = allOrd(String(x.po).split(' ')[0]); const lines = O ? O.lines : [];
       const all = x.trk || []; const sentE = all.find((e) => e.stage === 'Dispatched'); const delE = all.find((e) => e.stage === 'Delivered');
       const st = shipStatus(x); const cs = pkx.cartons || [];
-      const PH = s.prodPhotos || {}; const DP = (s.delivPhotos || {})[x.id] || [];
+      const DP = (s.delivPhotos || {})[x.id] || [];
       const pcsOf = (q) => String(q).split(' / ').reduce((t, v) => t + nQ(v), 0);
-      const docs = [];
-      docs.push({ name: 'Customer PO', note: O && O.custPo ? (/mail/i.test(O.custPo) ? 'Received by mail' : 'PO no. ' + O.custPo) + ' · ' + (O.date || '') : (O ? 'Order ' + O.id + ' · ' + (O.date || '') : x.po), canOpen: false, open: () => {} });
-      lines.forEach((ln, li) => { if (ln.job) docs.push({ name: 'Production sheet · Job ' + ln.job, note: ln.item, canOpen: true, open: () => self.setState({ pv: { kind: 'prod', po: O.id, li: li } }) }); });
-      if (x.pack) [['pl', 'Packing list'], ['fwd', 'Forwarding note'], ['label', 'Parcel labels'], ['env', 'Envelope']].forEach((d) => docs.push({ name: d[1], note: 'Printed from the system', canOpen: true, open: () => self.setState({ pv: { kind: d[0], ship: x.id } }) }));
-      else docs.push({ name: 'Packing list, forwarding note, labels, envelope', note: 'Sent before go-live: no copies in the system', canOpen: false, open: () => {} });
-      (pkx.covers || []).filter((c) => c.fabric).forEach((c) => docs.push({ name: 'Packing cover · ' + c.fabric, note: 'For ' + c.item, canOpen: false, open: () => {} }));
-      (pkx.docs || []).forEach((d) => docs.push({ name: d, note: 'Uploaded while packing', canOpen: false, open: () => {} }));
-      DP.forEach((d) => docs.push({ name: d.name, note: 'Delivery photo or proof', canOpen: false, open: () => {} }));
+      const D0 = (name, note, open) => ({ name: name, note: note, canOpen: !!open, open: open || (() => {}) });
+      const pr = (k) => () => self.setState({ pv: { kind: k, ship: x.id } });
+      const noCopy = 'Sent before go-live: no copy in the system';
+      const COVF = self.fabCovers();
+      const stOrder = [D0('Customer PO', O && O.custPo ? (/mail/i.test(O.custPo) ? 'Received by mail' : 'PO no. ' + O.custPo) + ' · ' + (O.date || '') : (O ? 'Order ' + O.id + ' · ' + (O.date || '') : x.po))];
+      const made = lines.map((ln, li) => ({ ln: ln, li: li })).filter((r) => r.ln.type === 'Make');
+      const stProd = made.length ? made.map((r) => (r.ln.job ? D0('Production sheet · Job ' + r.ln.job, r.ln.item, () => self.setState({ pv: { kind: 'prod', po: O.id, li: r.li } })) : D0('Production sheet', r.ln.item + ' · ' + noCopy))) : [D0('No production', 'All items were bought in')];
+      const stPack = [];
+      (pkx.covers || []).filter((c) => c.fabric).forEach((c) => stPack.push(D0('Packing cover · ' + c.fabric, (COVF[c.fabric] || c.fabric) + ' · for ' + c.item)));
+      (pkx.docs || []).forEach((d) => stPack.push(D0(d, 'Uploaded while packing')));
+      stPack.push(x.pack ? D0('Packing list', 'PL/SSH/26-27/' + String(x.inv).split('/').pop(), pr('pl')) : D0('Packing list', noCopy));
+      stPack.push(x.pack ? D0('Parcel labels', cs.length + ' label' + (cs.length === 1 ? '' : 's'), pr('label')) : D0('Parcel labels', noCopy));
+      const stDisp = [D0('Invoice ' + x.inv, 'Made in Busy' + (pkx.invDate ? ' · ' + pkx.invDate : '')),
+        x.pack ? D0('Envelope', 'Kind Attention: ' + (pkx.attn || x.env), pr('env')) : D0('Envelope', noCopy),
+        x.pack ? D0('Forwarding note', x.carrier + ' · ' + x.lr, pr('fwd')) : D0('Forwarding note', noCopy),
+        D0('GR / LR', x.carrier + ' · ' + x.lr + (sentE ? ' · ' + sentE.at : ''))];
+      const stDel = DP.map((d) => D0(d.name, 'Proof of delivery', d.url ? () => { if (typeof window !== 'undefined') window.open(d.url, '_blank'); } : null));
+      if (delE) stDel.unshift(D0('Delivery confirmation', (delE.note || 'Delivered') + ' · ' + delE.at));
+      if (!stDel.length) stDel.push(D0('Proof of delivery', st === 'Delivered' ? 'No proof added yet' : 'Not delivered yet'));
       const tot = lines.reduce((t, ln) => t + pcsOf(ln.qty), 0);
       return { open: true, title: x.inv + ' · ' + x.customer, sub: 'Order ' + x.po + (O && O.plant ? ' · ' + O.plant : ''),
         status: st === 'Overdue' ? x.late : st, pill: pill(st === 'Delivered' ? 'green' : st === 'Overdue' ? 'red' : st === 'Out for delivery' ? 'amber' : 'blue'),
@@ -2538,13 +2538,10 @@ class Component extends DCLogic {
         totalText: lines.length ? lines.length + ' item' + (lines.length === 1 ? '' : 's') + ' · ' + tot.toLocaleString('en-IN') + ' pcs in the order' : 'Item list not in the system',
         hasCartons: cs.length > 0, noCartons: cs.length === 0, boxes: x.boxes || '–',
         cartons: cs.map((c, i) => ({ n: i + 1, item: c.item, desc: c.desc, qty: nQ(c.qty).toLocaleString('en-IN'), wt: c.wt || '—' })),
-        photos: lines.map((ln, i) => { const u = (PH[ln.item] || [])[0]; return { item: ln.item, has: !!u, none: !u, url: u || '', alt: 'Photo of ' + ln.item, aria: 'Add a photo of ' + ln.item, addLabel: u ? 'Change photo' : 'Add photo',
-          add: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const url = URL.createObjectURL(f); self.setState({ prodPhotos: Object.assign({}, self.state.prodPhotos, { [ln.item]: [url] }) }); } }; }),
         addr: x.addrObj ? fmtAddr(x.addrObj) : (x.addr || x.env), delivText: delE ? (delE.note || 'Delivered') + ' · ' + delE.at : st,
-        delivPhotos: DP.map((d) => ({ name: d.name, url: d.url, isImg: !!d.isImg })), noDelivPhotos: DP.length === 0,
         addDeliv: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const cur = self.state.delivPhotos || {}; self.setState({ delivPhotos: Object.assign({}, cur, { [x.id]: (cur[x.id] || []).concat([{ name: f.name, url: URL.createObjectURL(f), isImg: /^image\//.test(f.type) }]) }) }); },
-        docs: docs };
-    })(this) : { open: false, facts: [], items: [], cartons: [], photos: [], delivPhotos: [], docs: [] };
+        stages: [{ name: 'Order', docs: stOrder }, { name: 'Production', docs: stProd }, { name: 'Packing', docs: stPack }, { name: 'Dispatch', docs: stDisp }, { name: 'Delivery', docs: stDel }] };
+    })(this) : { open: false, facts: [], items: [], cartons: [], stages: [] };
     const CS = clientStats(L);
     const cl = {
       since: CS.ords.length ? CS.ords[0].date : '–',
