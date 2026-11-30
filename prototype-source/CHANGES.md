@@ -5,7 +5,7 @@ The client sent 12 real documents. The prototype fields were guesses from the me
 `index.html` is still the old export. Download a new export from the preview canvas and replace it before merging.
 
 ## How the documents link
-Inquiry mail and BOQ Excel → lead → sample sheet (0228) → TDS (A-337) → quotation (3200, shows the sample no.) → customer PO → production sheet (job 1015) → invoice in Busy (SSH/26-27/2400) → packing list (same serial), forwarding note (NUG = cartons), parcel labels, packing cover, envelope → payment (interest after 45 days, as printed on the invoice).
+Inquiry mail and BOQ Excel → lead → sample sheet (0228) → TDS (A-337) → quotation (3200, shows the sample no.) → customer PO → production sheet (job 1015) → invoice in Busy (SSH/26-27/2400) → packing list (same serial), forwarding note (NUG = cartons), parcel labels, envelope → payment (interest after 45 days, as printed on the invoice).
 
 ## Sales
 - New lead: "Inquiry received by" (Mail, Phone, WhatsApp, Visit), inquiry date, attach the inquiry mail or BOQ Excel. "Fill products from the BOQ" reads the lines. Each product is marked Make or Buy-in.
@@ -23,13 +23,16 @@ Inquiry mail and BOQ Excel → lead → sample sheet (0228) → TDS (A-337) → 
 - Production queue shows the job number with each item.
 
 ## Dispatch
-- Pack and dispatch: pick the site (split orders), consignee address, envelope Kind Attention, a cartons table (weight, item, carton description, quantity) suggested from the sizes, packing-list shipment and additional notes, invoice no. and date from Busy, transporter, station, GR / LR no. and date, GR paid / To pay, CC attach, door delivery and a note for the transporter.
-- After saving, and from each shipment's details: Packing list (PL/SSH/26-27/<invoice serial>), Packing cover (one card per FR fabric in the order), Forwarding note, Parcel labels (one per carton) and Envelope, all in the client's layouts.
-- A split order stays in Ready to pack until every site is sent; each site gets its own invoice and payment row.
+- Packing and dispatch are two separate steps.
+- Pack: pick the site (split orders), consignee address, envelope Kind Attention, a cartons table (weight, item, carton description, quantity) suggested from the sizes, packing-list shipment and additional notes, invoice no. and date from Busy, and an optional upload for any packing instructions or documents. "Mark as packed" saves it.
+- Packed, waiting for dispatch: a list of every packed shipment with its cartons (item, description, quantity, weight), uploaded packing documents, and prints (Packing list, Parcel labels, Envelope). "Edit packing" corrects anything until it is dispatched.
+- Dispatch: a separate button opens transporter, station, GR / LR no. and date, expected delivery, GR paid / To pay, CC attach, door delivery and a note for the transporter. "Dispatch now" marks it dispatched; after that there is no edit option, and the Forwarding note can be printed.
+- Packing instructions are generic: no carton type or packing cover is enforced. The packing cover print is removed.
+- A split order stays in Ready to pack until every site is packed, and stays open until every site is dispatched; each site gets its own invoice and payment row.
 
 ## Payments and setup
 - Payments show the invoice date and grand total. The 45-day flag now refers to the invoice's own terms (interest @ 18% p.a. after 45 days).
-- "Products and standards" is now "Products and fabrics": the product list, a fabric list (10 FR fabrics from the packing cover file plus the hi-vis fabrics in the documents) with a packing cover print for each FR fabric, and the company details used on every print.
+- "Products and standards" is now "Products and fabrics": the product list, a fabric list (10 FR fabrics plus the hi-vis fabrics in the documents), and the company details used on every print.
 
 ## Sample data
 - Rebased on the documents: ABC Limited (sample 0228, job 1015, two sites Bengaluru and Kannur), AGG Limited (TDS A-337, quotation 3200), a 12-location BOQ inquiry, and invoice SSH/26-27/2400. Invoice numbers use the SSH/26-27/ format.
@@ -70,13 +73,22 @@ Source of the prototype (Design canvas format). `index.html` on this branch is s
 - Open question: the real production stages are not confirmed yet. The stages above are placeholders.
 
 ## Dispatch and tracking changes
-- Summary boxes: Ready to pack, In transit, Out for delivery, Overdue, Delivered. Clicking one filters the list.
+- Summary boxes: Ready to pack, Packed, In transit, Out for delivery, Overdue, Delivered. Clicking one filters the list.
 - Shipments list: invoice and PO, customer and city, transporter and LR, dispatched date and time, expected date with days left or days late, last tracking update with time and source (transporter website or a named person), status.
 - Shipment details: PO, envelope, box-wise packing, delivery address, printed labels, proof of delivery, and a tracking timeline (Packed → Dispatched → In transit hubs → Out for delivery → Delivered, plus follow-ups) with date, time and source.
 - Log follow-up popup: how, who you spoke to, what they said, optional new expected date (keeps the first promised date).
 - Update status popup for transporters without online tracking: In transit (with place), Out for delivery, or Delivered (received by, proof of delivery file).
-- Pack and dispatch now opens as a popup. Saving it records the Packed and Dispatched entries with time.
+- Pack and Dispatch each open as a popup. Packing records the Packed entry with time; Dispatch records the Dispatched entry later.
 
 ## Header and sidebar
 - Header back to the earlier white style (orange mark, "Star Safety Hub", "Lead to Payment · prototype with sample data", black and white role buttons), keeping the notification bell.
 - Sidebar grouped into Sales, Operations, Accounts and Setup, with an icon per item, a clearer active state, counts (follow-ups due, orders not in queue, requests to approve, overdue shipments, payments over 45 days) and a user card with Busy sync and office network status at the bottom.
+
+## Step-by-step guidance (30 Nov)
+- Shorter page descriptions on Production queue and Payments.
+- Dispatch steps say which button to click; Step 3 has a one-line hint; the empty Packed list says what to do.
+- Pack and Dispatch popups open with one line on what to fill and which button to click.
+
+## Dispatched order details (30 Nov)
+- Each dispatched shipment has a "View full details" button. It opens one popup with every document used for that order, grouped by stage: Order (customer PO), Production (production sheets), Packing (packing covers, uploaded packing documents, packing list, parcel labels), Dispatch (invoice, envelope, forwarding note, GR / LR) and Delivery (delivery confirmation, proof of delivery files). Printed documents open with one click; documents from before go-live are marked as having no copy. Below that: items and quantities, what was packed, and the delivery address and status. "Add proof of delivery" uploads a file to the order.
+- A proof-of-delivery file added in "Update status" also shows in the popup.

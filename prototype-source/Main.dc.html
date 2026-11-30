@@ -763,7 +763,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
-<div><h1 style="margin: 0; font-size: 24px">Production queue</h1><p class="muted" style="margin: 4px 0 0">Comes from: made lines of every saved PO. Shows when each order joined the queue and when it passed each stage. First in, first out; any change in order needs admin approval and is logged. When an order is marked ready, it leaves this queue and moves to Dispatch.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Production queue</h1><p class="muted" style="margin: 4px 0 0">Orders being made, first come first served. Changing the order needs admin approval. When an order is ready, it moves to Dispatch.</p></div>
 <button class="btn" onClick="{{ togglePrint }}">Print sequence for the floor</button>
 </div>
 <sc-if value="{{ printOpen }}" hint-placeholder-val="{{ false }}">
@@ -873,23 +873,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
 <sc-for list="{{ dboard }}" as="b" hint-placeholder-count="5"><button style="{{ b.style }}" onClick="{{ b.pick }}"><span style="font-size: 12px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em">{{ b.label }}</span><span style="{{ b.numStyle }}">{{ b.count }}</span><span class="muted" style="font-size: 12px">{{ b.hint }}</span></button></sc-for>
 </div>
-<sc-if value="{{ dispatchMsg }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-direction: column; gap: 10px"><span>{{ dispatchMsg }}</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ lastShipPrints }}" as="b" hint-placeholder-count="5"><button class="btn btn-sm" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div></section></sc-if>
+<sc-if value="{{ dispatchMsg }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-direction: column; gap: 10px"><span>{{ dispatchMsg }}</span></section></sc-if>
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-size: 16px">Step 1 · Ready to pack and dispatch</h2>
-<p class="muted" style="margin: 0 0 8px; font-size: 13px">An order appears here when production marks it ready. It can be packed only when every line, made and bought in, is ready.</p>
+<h2 style="margin: 0; font-size: 16px">Step 1 · Ready to pack</h2>
+<p class="muted" style="margin: 0 0 8px; font-size: 13px">Click <strong>Pack</strong>, fill in the cartons, then click <strong>Mark as packed</strong>. Orders show here when production marks them ready.</p>
 <sc-if value="{{ noReady }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing waiting. Mark an order ready in the Production queue.</p></sc-if>
 <sc-for list="{{ readyRows }}" as="r" hint-placeholder-count="2">
 <div style="border-top: 1px solid #EFEFEA; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 4px"><span><button class="linkbtn" onClick="{{ r.open }}">{{ r.id }}</button> · {{ r.customer }}, {{ r.plant }}</span><span class="muted" style="font-size: 13px">{{ r.linesText }} · deliver by {{ r.deliver }}</span></div>
-<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="{{ r.pill }}">{{ r.statusText }}</span><sc-if value="{{ r.ready }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ r.start }}">Pack and dispatch</button></sc-if></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="{{ r.pill }}">{{ r.statusText }}</span><sc-if value="{{ r.ready }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ r.start }}">Pack</button></sc-if></div>
 </div>
 </sc-for>
 </section>
 <sc-if value="{{ pk.open }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><section class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Pack and dispatch" style="gap: 16px">
-<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Pack and dispatch {{ pk.id }} · {{ pk.customer }}</h2><button class="btn btn-sm noprint" onClick="{{ closePack }}">Close</button></div>
+<div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><section class="modal modal-lg" role="dialog" aria-modal="true" aria-label="{{ pk.title }}" style="gap: 16px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">{{ pk.title }} {{ pk.id }} · {{ pk.customer }}</h2><button class="btn btn-sm noprint" onClick="{{ closePack }}">Close</button></div>
 <div class="noprint" style="display: flex; flex-direction: column; gap: 12px">
-<sc-if value="{{ pk.hasSites }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; background: #F6F6F3; border-radius: 10px; padding: 10px 12px"><span class="lbl" style="margin: 0">Which site is this shipment for?</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ pk.sites }}" as="st" hint-placeholder-count="2"><button type="button" style="{{ st.style }}" aria-pressed="{{ st.on }}" onClick="{{ st.pick }}">{{ st.label }}</button></sc-for></div></div></sc-if>
+<p style="margin: 0; font-size: 14px; background: #FDEEE6; border-radius: 8px; padding: 8px 12px">{{ pk.intro }}</p>
+<sc-if value="{{ pk.hasSites }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; background: #F6F6F3; border-radius: 10px; padding: 10px 12px"><span class="lbl" style="margin: 0">{{ pk.siteQ }}</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ pk.sites }}" as="st" hint-placeholder-count="2"><button type="button" style="{{ st.style }}" aria-pressed="{{ st.on }}" onClick="{{ st.pick }}">{{ st.label }}</button></sc-for></div></div></sc-if>
 <h3 style="margin: 0; font-size: 15px">1 · Delivery address</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
 <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px">
@@ -907,29 +908,109 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-for list="{{ pk.cartons }}" as="cr" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 44px 90px minmax(140px, 1fr) minmax(200px, 1.6fr) 80px 70px; gap: 6px; align-items: center"><strong style="font-size: 14px; text-align: center">{{ cr.n }}</strong><input class="field" type="text" inputmode="decimal" aria-label="{{ cr.aria.wt }}" value="{{ cr.wt }}" onChange="{{ cr.set.wt }}"><input class="field" type="text" aria-label="{{ cr.aria.item }}" value="{{ cr.item }}" onChange="{{ cr.set.item }}"><input class="field" type="text" aria-label="{{ cr.aria.desc }}" value="{{ cr.desc }}" onChange="{{ cr.set.desc }}"><input class="field" type="text" inputmode="numeric" aria-label="{{ cr.aria.qty }}" value="{{ cr.qty }}" onChange="{{ cr.set.qty }}"><button type="button" class="btn btn-sm" onClick="{{ cr.remove }}">Remove</button></div></sc-for>
 </div></div>
 <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><button type="button" class="btn btn-sm" onClick="{{ pk.addCarton }}">+ Add carton</button><span style="{{ pk.qtyStyle }}">{{ pk.qtyText }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #F6F6F3; border-radius: 10px; padding: 10px 12px">
+<span class="lbl" style="margin: 0">Packing cover for each item (optional)</span>
+<sc-for list="{{ pk.coverRows }}" as="cv" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; align-items: center"><label for="{{ cv.id }}" style="font-size: 14px">{{ cv.item }}</label><select id="{{ cv.id }}" class="field" value="{{ cv.value }}" onChange="{{ cv.set }}"><sc-for list="{{ cv.options }}" as="op" hint-placeholder-count="3"><option value="{{ op.v }}">{{ op.t }}</option></sc-for></select></div></sc-for>
+<p class="muted" style="margin: 0; font-size: 12px">Filled from the cover saved for the item's fabric in Products and fabrics. Choose None if no cover goes in.</p>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
 <div><label class="lbl" for="pk-shipnote">Shipment notes (packing list)</label><input id="pk-shipnote" class="field" type="text" value="{{ pk.f.shipNote }}" onChange="{{ pk.setF.shipNote }}"></div>
 <div><label class="lbl" for="pk-addl">Additional notes (packing list)</label><input id="pk-addl" class="field" type="text" value="{{ pk.f.addl }}" onChange="{{ pk.setF.addl }}"></div>
 </div>
-<h3 style="margin: 0; font-size: 15px">3 · Invoice and transporter</h3>
+<h3 style="margin: 0; font-size: 15px">3 · Invoice (from Busy)</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
-<div><label class="lbl" for="pk-inv">Invoice No. (from Busy)</label><input id="pk-inv" class="field" type="text" value="{{ pk.inv }}" onChange="{{ setPkInv }}"></div>
-<div><label class="lbl" for="pk-invd">Invoice date (from Busy)</label><input id="pk-invd" class="field" type="date" value="{{ pk.f.invDate }}" onChange="{{ pk.setF.invDate }}"></div>
-<div><label class="lbl" for="pk-car">Transporter</label><select id="pk-car" class="field" value="{{ pk.carrier }}" onChange="{{ setPkCarrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
-<div><label class="lbl" for="pk-station">Station</label><input id="pk-station" class="field" type="text" value="{{ pk.f.station }}" onChange="{{ pk.setF.station }}" placeholder="Destination city"></div>
-<div><label class="lbl" for="pk-lr">GR / LR No.</label><input id="pk-lr" class="field" type="text" value="{{ pk.lr }}" onChange="{{ setPkLr }}" placeholder="e.g. D2008579369"></div>
-<div><label class="lbl" for="pk-grd">GR date</label><input id="pk-grd" class="field" type="date" value="{{ pk.f.grDate }}" onChange="{{ pk.setF.grDate }}"></div>
-<div><label class="lbl" for="pk-exp">Expected delivery</label><input id="pk-exp" class="field" type="date" value="{{ pk.exp }}" onChange="{{ setPkExp }}"></div>
+<div><label class="lbl" for="pk-inv">Invoice No.</label><input id="pk-inv" class="field" type="text" value="{{ pk.inv }}" onChange="{{ setPkInv }}"></div>
+<div><label class="lbl" for="pk-invd">Invoice date</label><input id="pk-invd" class="field" type="date" value="{{ pk.f.invDate }}" onChange="{{ pk.setF.invDate }}"></div>
 </div>
-<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ pk.f.grPaid }}" onChange="{{ pk.setTick.grPaid }}">GR paid (untick for To-Pay)</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ pk.f.cc }}" onChange="{{ pk.setTick.cc }}">CC attach</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ pk.f.door }}" onChange="{{ pk.setTick.door }}">Door delivery</label></div>
-<div><label class="lbl" for="pk-note">Note for the transporter</label><input id="pk-note" class="field" type="text" value="{{ pk.f.note }}" onChange="{{ pk.setF.note }}"></div>
-<p class="muted" style="margin: 0; font-size: 13px">After saving you can print the packing list, packing cover, forwarding note, parcel labels and envelope.</p>
+<h3 style="margin: 0; font-size: 15px">4 · Other documents (optional)</h3>
+<div><label class="lbl" for="pk-docs">Upload any other packing instructions or documents, if you have them</label><input id="pk-docs" class="field" type="file" multiple onChange="{{ pk.addDocs }}"></div>
+<sc-if value="{{ pk.hasDocs }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{ pk.docs }}" as="dc" hint-placeholder-count="1"><div style="display: flex; gap: 8px; align-items: center; font-size: 14px"><span>{{ dc.name }}</span><button type="button" class="btn btn-sm" onClick="{{ dc.remove }}">Remove</button></div></sc-for></div></sc-if>
+<p class="muted" style="margin: 0; font-size: 13px">{{ pk.saveHint }}</p>
 <sc-if value="{{ pk.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ pk.err }}</p></sc-if>
-<div><button class="btn btn-primary" onClick="{{ savePack }}">Save dispatch</button></div>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ savePack }}">{{ pk.saveLabel }}</button><button class="btn" type="button" onClick="{{ closePack }}">Cancel</button></div>
 </div>
 </section></div>
 </sc-if>
-<h2 class="noprint" style="margin: 8px 0 0; font-size: 16px">Step 2 · Shipments</h2>
+<section class="card" style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 16px">Step 2 · Packed, waiting for dispatch</h2>
+<p class="muted" style="margin: 0 0 8px; font-size: 13px">Check the cartons and print the papers. Fix mistakes with <strong>Edit packing</strong>. When the goods leave, click <strong>Dispatch</strong>. After dispatch, changes are not allowed.</p>
+<sc-if value="{{ noPacked }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing packed yet. Pack an order from Step 1.</p></sc-if>
+<sc-for list="{{ packedRows }}" as="pr" hint-placeholder-count="1">
+<div style="border-top: 1px solid #EFEFEA; padding: 14px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 4px"><strong>{{ pr.title }}</strong><span class="muted" style="font-size: 13px">{{ pr.meta }}</span><span class="muted" style="font-size: 13px">To: {{ pr.addr }}</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="{{ pr.pill }}">Packed</span><button class="btn btn-sm" onClick="{{ pr.edit }}">Edit packing</button><button class="btn btn-primary btn-sm" onClick="{{ pr.dispatch }}">Dispatch</button></div>
+</div>
+<div style="overflow-x: auto"><div style="min-width: 560px">
+<div style="display: grid; grid-template-columns: 60px minmax(140px, 1fr) minmax(200px, 1.6fr) 90px 90px; gap: 8px; font-size: 12px; font-weight: 600; color: #5D6470; padding: 6px 0; border-bottom: 1px solid #EFEFEA"><span>Carton</span><span>Item</span><span>Description</span><span>Qty (pcs)</span><span>Weight (kg)</span></div>
+<sc-for list="{{ pr.cartons }}" as="pc" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 60px minmax(140px, 1fr) minmax(200px, 1.6fr) 90px 90px; gap: 8px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><span>{{ pc.n }}</span><span>{{ pc.item }}</span><span class="muted">{{ pc.desc }}</span><span>{{ pc.qty }}</span><span>{{ pc.wt }}</span></div></sc-for>
+</div></div>
+<span style="font-size: 13px; font-weight: 600">{{ pr.total }}</span>
+<span class="muted" style="font-size: 13px">Packing covers: {{ pr.coversText }}</span>
+<sc-if value="{{ pr.hasDocs }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">Other documents: {{ pr.docsText }}</span></sc-if>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ pr.prints }}" as="b" hint-placeholder-count="3"><button class="abtn" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div>
+</div>
+</sc-for>
+</section>
+<sc-if value="{{ od.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><section class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Dispatched order details" style="gap: 18px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 18px">{{ od.title }}</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ od.sub }}</p></div><div style="display: flex; gap: 8px; align-items: center"><span style="{{ od.pill }}">{{ od.status }}</span><button class="btn btn-sm" onClick="{{ od.close }}">Close</button></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; font-size: 14px; background: #F6F6F3; border-radius: 10px; padding: 12px">
+<sc-for list="{{ od.facts }}" as="fa" hint-placeholder-count="6"><div><div class="lbl" style="margin-bottom: 2px">{{ fa.k }}</div><div>{{ fa.v }}</div></div></sc-for>
+</div>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 15px">1 · All documents, from production to delivery</h3>
+<sc-for list="{{ od.stages }}" as="sg" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em; padding-top: 4px">{{ sg.name }}</span>
+<sc-for list="{{ sg.docs }}" as="dc" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ dc.name }}</span><span class="muted" style="font-size: 13px">{{ dc.note }}</span></div><sc-if value="{{ dc.canOpen }}" hint-placeholder-val="{{ true }}"><button class="abtn" onClick="{{ dc.open }}">Open</button></sc-if></div></sc-for>
+</div></sc-for>
+<label class="abtn" style="cursor: pointer; position: relative; align-self: flex-start">Add proof of delivery<input type="file" accept="image/*,.pdf" aria-label="Add proof of delivery" style="position: absolute; width: 1px; height: 1px; opacity: 0" onChange="{{ od.addDeliv }}"></label>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 15px">2 · Items and quantities</h3>
+<div style="overflow-x: auto"><div style="min-width: 520px">
+<div style="display: grid; grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.2fr) minmax(120px, 1.2fr) 90px; gap: 8px; font-size: 12px; font-weight: 600; color: #5D6470; padding: 6px 0; border-bottom: 1px solid #EFEFEA"><span>Item</span><span>Sizes</span><span>Quantity</span><span>Type</span></div>
+<sc-for list="{{ od.items }}" as="it" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.2fr) minmax(120px, 1.2fr) 90px; gap: 8px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><strong style="font-weight: 600">{{ it.item }}</strong><span>{{ it.size }}</span><span>{{ it.qty }}</span><span class="muted">{{ it.type }}</span></div></sc-for>
+</div></div>
+<span style="font-size: 13px; font-weight: 600">{{ od.totalText }}</span>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 15px">3 · What was packed</h3>
+<sc-if value="{{ od.hasCartons }}" hint-placeholder-val="{{ true }}"><div style="overflow-x: auto"><div style="min-width: 520px">
+<div style="display: grid; grid-template-columns: 60px minmax(140px, 1fr) minmax(180px, 1.6fr) 90px 90px; gap: 8px; font-size: 12px; font-weight: 600; color: #5D6470; padding: 6px 0; border-bottom: 1px solid #EFEFEA"><span>Carton</span><span>Item</span><span>Description</span><span>Qty (pcs)</span><span>Weight (kg)</span></div>
+<sc-for list="{{ od.cartons }}" as="pc" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 60px minmax(140px, 1fr) minmax(180px, 1.6fr) 90px 90px; gap: 8px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #F4F4F0"><span>{{ pc.n }}</span><span>{{ pc.item }}</span><span class="muted">{{ pc.desc }}</span><span>{{ pc.qty }}</span><span>{{ pc.wt }}</span></div></sc-for>
+</div></div></sc-if>
+<sc-if value="{{ od.noCartons }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px">{{ od.boxes }}</p></sc-if>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 15px">4 · Delivery</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 14px">
+<div><div class="lbl">Delivery address</div><div style="white-space: pre-line">{{ od.addr }}</div></div>
+<div><div class="lbl">Delivery status</div><div>{{ od.delivText }}</div></div>
+</div>
+</section>
+</section></div>
+</sc-if>
+<sc-if value="{{ ds.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><section class="modal" role="dialog" aria-modal="true" aria-label="Dispatch" style="gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Dispatch {{ ds.title }}</h2><button class="btn btn-sm" onClick="{{ ds.close }}">Close</button></div>
+<p style="margin: 0; font-size: 14px; background: #FDEEE6; border-radius: 8px; padding: 8px 12px">Fill in the transporter details, then click Dispatch now.</p>
+<p class="muted" style="margin: 0; font-size: 13px">{{ ds.info }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<div><label class="lbl" for="ds-car">Transporter</label><select id="ds-car" class="field" value="{{ ds.f.carrier }}" onChange="{{ ds.set.carrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
+<div><label class="lbl" for="ds-station">Station</label><input id="ds-station" class="field" type="text" value="{{ ds.f.station }}" onChange="{{ ds.set.station }}" placeholder="Destination city"></div>
+<div><label class="lbl" for="ds-lr">GR / LR No. *</label><input id="ds-lr" class="field" type="text" value="{{ ds.f.lr }}" onChange="{{ ds.set.lr }}" placeholder="e.g. D2008579369"></div>
+<div><label class="lbl" for="ds-grd">GR date</label><input id="ds-grd" class="field" type="date" value="{{ ds.f.grDate }}" onChange="{{ ds.set.grDate }}"></div>
+<div><label class="lbl" for="ds-exp">Expected delivery</label><input id="ds-exp" class="field" type="date" value="{{ ds.f.exp }}" onChange="{{ ds.set.exp }}"></div>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.grPaid }}" onChange="{{ ds.tick.grPaid }}">GR paid (untick for To-Pay)</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.cc }}" onChange="{{ ds.tick.cc }}">CC attach</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.door }}" onChange="{{ ds.tick.door }}">Door delivery</label></div>
+<div><label class="lbl" for="ds-note">Note for the transporter</label><input id="ds-note" class="field" type="text" value="{{ ds.f.note }}" onChange="{{ ds.set.note }}"></div>
+<p class="muted" style="margin: 0; font-size: 13px">After dispatch the packing is locked and cannot be edited. The forwarding note can then be printed.</p>
+<sc-if value="{{ ds.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ ds.err }}</p></sc-if>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ ds.save }}">Dispatch now</button><button class="btn" type="button" onClick="{{ ds.close }}">Cancel</button></div>
+</section></div>
+</sc-if>
+<div class="noprint" style="margin: 8px 0 0"><h2 style="margin: 0; font-size: 16px">Step 3 · Dispatched shipments</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Goods on the way. Use <strong>Update status</strong> or <strong>Log follow-up</strong> until they are delivered.</p></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 1140px">
@@ -947,6 +1028,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <span><span style="{{ s.pillStyle }}">{{ s.statusText }}</span></span>
 <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
 <button class="btn btn-sm" aria-expanded="{{ s.expanded }}" onClick="{{ s.toggle }}">{{ s.toggleLabel }}</button>
+<button class="btn btn-sm" onClick="{{ s.openFull }}">View full details</button>
 <sc-if value="{{ s.canAct }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ s.openFollow }}">Log follow-up</button><button class="btn btn-sm" onClick="{{ s.openUpdate }}">Update status</button></sc-if>
 </div>
 </div>
@@ -977,7 +1059,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Comes from: invoices of dispatched orders, read from Busy. Payments are still entered in Busy as today. Our invoice terms say interest @ 18% p.a. is charged if payment is not made within 45 days, so invoices unpaid after 45 days are flagged.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Invoices of dispatched orders, read from Busy. Keep entering payments in Busy as today. Invoices unpaid after 45 days are marked in red (18% interest applies).</p></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 1080px">
 <div class="th" style="grid-template-columns: 130px 100px minmax(170px, 2fr) 110px 110px minmax(150px, 1.4fr) 110px 90px 130px"><span>Invoice</span><span>Date</span><span>Customer</span><span>Grand total</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Days</span><span>Status</span></div>
@@ -1003,11 +1085,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </div>
 <section class="card" style="padding: 0; overflow-x: auto">
-<div style="padding: 16px 16px 4px"><h2 style="margin: 0; font-size: 16px">Fabrics</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Used in the sample sheet, TDS, quotation and production sheet. FR fabrics also have a packing cover, the card that goes inside each packet.</p></div>
-<div style="min-width: 900px">
-<div class="th" style="grid-template-columns: minmax(190px, 1.4fr) 80px minmax(220px, 2fr) 70px 100px minmax(200px, 1.6fr) 130px"><span>Fabric</span><span>Type</span><span>Blend</span><span>GSM</span><span>Weave</span><span>Main standard</span><span></span></div>
+<div style="padding: 16px 16px 4px"><h2 style="margin: 0; font-size: 16px">Fabrics</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Used in the sample sheet, TDS, quotation and production sheet. Upload each fabric's packing cover once here; it is then picked automatically when packing.</p></div>
+<div style="min-width: 1120px">
+<div class="th" style="grid-template-columns: minmax(190px, 1.4fr) 80px minmax(220px, 2fr) 70px 100px minmax(200px, 1.6fr) minmax(220px, 1.6fr)"><span>Fabric</span><span>Type</span><span>Blend</span><span>GSM</span><span>Weave</span><span>Main standard</span><span>Packing cover</span></div>
 <sc-for list="{{ fabricRows }}" as="f" hint-placeholder-count="6">
-<div class="tr" style="grid-template-columns: minmax(190px, 1.4fr) 80px minmax(220px, 2fr) 70px 100px minmax(200px, 1.6fr) 130px; font-size: 13px"><strong style="font-size: 14px">{{ f.name }}</strong><span><span style="{{ f.kindPill }}">{{ f.kind }}</span></span><span>{{ f.blend }}</span><span>{{ f.gsm }}</span><span>{{ f.weave }}</span><span class="muted">{{ f.std }}</span><span><sc-if value="{{ f.fr }}" hint-placeholder-val="{{ true }}"><button class="abtn" onClick="{{ f.print }}">Packing cover</button></sc-if></span></div>
+<div class="tr" style="grid-template-columns: minmax(190px, 1.4fr) 80px minmax(220px, 2fr) 70px 100px minmax(200px, 1.6fr) minmax(220px, 1.6fr); font-size: 13px"><strong style="font-size: 14px">{{ f.name }}</strong><span><span style="{{ f.kindPill }}">{{ f.kind }}</span></span><span>{{ f.blend }}</span><span>{{ f.gsm }}</span><span>{{ f.weave }}</span><span class="muted">{{ f.std }}</span><div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="{{ f.coverStyle }}">{{ f.coverText }}</span><label class="abtn" style="cursor: pointer">{{ f.uploadLabel }}<input type="file" accept=".xlsx,.xls,.pdf,.jpg,.jpeg,.png" aria-label="{{ f.uploadAria }}" style="position: absolute; width: 1px; height: 1px; opacity: 0" onChange="{{ f.upload }}"></label></div></div>
 </sc-for>
 </div>
 </section>
@@ -1176,24 +1258,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-if>
 
-<sc-if value="{{ pv.isCover }}" hint-placeholder-val="{{ false }}">
-<sc-if value="{{ pv.noCovers }}" hint-placeholder-val="{{ false }}"><div class="pv-page"><p style="font-size: 15px">No FR fabric in this shipment, so no packing cover is needed. Packing covers are printed only for FR garments.</p></div></sc-if>
-<sc-for list="{{ pv.covers }}" as="cv" hint-placeholder-count="1">
-<div class="pv-page" style="border-left: 6px solid #0F6B63">
-<div style="display: flex; justify-content: space-between; align-items: center; background: #DDEBE6; padding: 14px 16px; border-bottom: 8px solid #0F6B63"><span style="font-family: Georgia, serif; font-size: 34px; color: #0F6B63">{{ cv.name }}</span><div><div class="lh-brand">IN LIGHT<sup style="font-size: 10px">®</sup></div><div class="lh-sub">Be Seen Be Safe</div></div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px">
-<div><div class="cv-h">Fabric Description</div><sc-raw-table class="pv-table cv-t"><sc-raw-tbody><sc-raw-tr><sc-raw-th>PRODUCT NAME</sc-raw-th><sc-raw-td>{{ cv.name }}</sc-raw-td></sc-raw-tr><sc-raw-tr><sc-raw-th>FIBER BLEND</sc-raw-th><sc-raw-td>{{ cv.blend }}</sc-raw-td></sc-raw-tr><sc-raw-tr><sc-raw-th>WEIGHT</sc-raw-th><sc-raw-td>{{ cv.gsm }}</sc-raw-td></sc-raw-tr><sc-raw-tr><sc-raw-th>WEAVE</sc-raw-th><sc-raw-td>{{ cv.weave }}</sc-raw-td></sc-raw-tr></sc-raw-tbody></sc-raw-table></div>
-<div><div class="cv-h">Functional Properties</div><sc-raw-table class="pv-table cv-t"><sc-raw-tbody><sc-for list="{{ cv.props }}" as="pp" hint-placeholder-count="2"><sc-raw-tr><sc-raw-th>{{ pp.k }}</sc-raw-th><sc-raw-td>{{ pp.v }}</sc-raw-td></sc-raw-tr></sc-for></sc-raw-tbody></sc-raw-table></div>
-</div>
-<div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; margin-top: 16px">
-<div><div class="cv-h">Accessories Checklist</div><div style="border: 1px solid #C9C9C1"><div style="background: #0F6B63; color: #FFFFFF; font-weight: 700; text-align: center; padding: 4px">CHECKLIST ITEMS</div><sc-for list="{{ cv.acc }}" as="ac" hint-placeholder-count="5"><div style="padding: 4px 8px; border-top: 1px solid #E4E4DE; font-weight: 700; color: #0F6B63">✔ {{ ac.t }}</div></sc-for></div></div>
-<div><div class="cv-h">Wash Care Instruction</div><div style="display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid #1B1E23"><sc-for list="{{ pv.wash }}" as="w" hint-placeholder-count="5"><div style="padding: 10px 4px; text-align: center; font-size: 11px; border-right: 1px solid #1B1E23">{{ w.t }}</div></sc-for></div></div>
-</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px"><div class="pv-pic" style="height: 220px">Garment pictures (coverall, jacket, trouser)</div><div style="text-align: center; color: #0F6B63; font-family: Georgia, serif; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center">HIGH PERFORMANCE<br>FABRICS</div></div>
-<div style="margin-top: 16px; font-size: 13px; font-weight: 700">{{ pv.co.web }}</div>
-</div>
-</sc-for>
-</sc-if>
 
 </div>
 </sc-if>
@@ -1734,7 +1798,6 @@ class Component extends DCLogic {
     const shortItem = (t) => (/vest|jacket/i.test(t) && !/FR/.test(t) ? (/vest/i.test(t) ? 'Vest' : 'Jacket') : /coverall/i.test(t) ? 'Coverall' : t);
     const V = s.pv; let pv = { open: false };
     const env = (attn, company, a, phone) => ({ attn: attn, company: company, lines: [[a.line1, a.line2].filter(Boolean).join(', '), [a.city, a.state].filter(Boolean).join(', ') + (a.pin ? ' – ' + a.pin : '')].filter((x) => x.trim()).map((t) => ({ t: t })), tel: phone || a.phone || '' });
-    const coverOf = (f) => ({ name: f.name, blend: f.blend, gsm: f.gsm + ' GSM (+ 5%)', weave: f.weave, props: f.props.map((p) => ({ k: p[0], v: p[1] })), acc: f.acc.map((t) => ({ t: t })) });
     if (V) {
       const base = { open: true, kind: V.kind, co: R.COMPANY, wash: R.WASH.map((t) => ({ t: t })) };
       const P = V.id ? s.papers.find((p) => p.id === V.id) : null;
@@ -1772,10 +1835,9 @@ class Component extends DCLogic {
           const a = sh.addrObj || {}; const company = a.company || sh.customer; const attn = pk.attn || nameOnly(a.name);
           const cartons = pk.cartons || [];
           const shippedBy = {}; cartons.forEach((x) => { const kx = shortItem(x.item); shippedBy[kx] = (shippedBy[kx] || 0) + num(x.qty); });
-          const frFabrics = []; ((o && o.lines) || []).forEach((ln) => { const f = R.findFabric((ln.spec || {}).fabric); if (f && f.fr && frFabrics.indexOf(f) < 0) frFabrics.push(f); });
           pv = Object.assign(base, {
-            isPl: V.kind === 'pl', isFwd: V.kind === 'fwd', isLabel: V.kind === 'label', isEnv: V.kind === 'env', isCover: V.kind === 'cover',
-            title: { pl: 'Packing list', fwd: 'Forwarding note', label: 'Parcel labels', env: 'Envelope', cover: 'Packing cover' }[V.kind] + ' · ' + sh.inv,
+            isPl: V.kind === 'pl', isFwd: V.kind === 'fwd', isLabel: V.kind === 'label', isEnv: V.kind === 'env',
+            title: { pl: 'Packing list', fwd: 'Forwarding note', label: 'Parcel labels', env: 'Envelope' }[V.kind] + ' · ' + sh.inv,
             pl: { no: 'PL/SSH/26-27/' + String(sh.inv).split('/').pop(), date: dmyT(pk.invDate || sh.sent), company: company, addr: [a.line2 || a.line1, a.city].filter(Boolean).join(', ') + (a.pin ? ' - ' + a.pin : ''),
               poNo: (o && o.custPo) || 'By Mail', poDate: o ? dmyT(o.date) : '', inv: sh.inv, invDate: dmyT(pk.invDate || sh.sent),
               cartons: cartons.map((x, i) => ({ n: (i + 1) + '.', wt: x.wt || '—', item: x.item, desc: x.desc, qty: pcs(num(x.qty)) + ' Pcs.' })),
@@ -1784,19 +1846,16 @@ class Component extends DCLogic {
             fwd: { carrier: carrierFull(sh.carrier), company: company, addr: addrLine(a) + (a.state ? ', ' + a.state : ''), tel: (a.phone || '') + (attn ? ' (' + attn + ')' : ''), nug: String(cartons.length),
               ticks: [pk.grPaid ? 'GR PAID' : 'TO PAY', pk.cc ? 'CC ATTACH' : '', pk.door ? 'DOOR DELIVERY' : 'GODOWN DELIVERY'].filter(Boolean).map((t) => ({ t: t })), note: pk.note || '', hasNote: !!pk.note },
             labels: cartons.map((x, i) => Object.assign(env('', company, a, a.phone), { n: i + 1, total: cartons.length })),
-            env: env(attn, company, a, a.phone),
-            covers: frFabrics.map(coverOf), noCovers: frFabrics.length === 0
+            env: env(attn, company, a, a.phone)
           });
         }
       } else if (V.kind === 'env' && V.leadId) {
         const l = s.leads.find((x) => x.id === V.leadId); const ct = l && l.contacts[V.ci];
         if (l && ct) { const a = (l.addresses || [])[0] || { line1: l.plant }; pv = Object.assign(base, { isEnv: true, title: 'Envelope · ' + ct.name, env: env(ct.name, (a.company || l.name), a, ct.phone) }); }
-      } else if (V.kind === 'cover' && V.fab) {
-        const f = R.FABRICS.find((x) => x.name === V.fab);
-        if (f) pv = Object.assign(base, { isCover: true, title: 'Packing cover · ' + f.name, covers: [coverOf(f)], noCovers: false });
       }
     }
-    const pvBtn = (ship) => ['pl', 'cover', 'fwd', 'label', 'env'].map((kx) => ({ label: { pl: 'Packing list', cover: 'Packing cover', fwd: 'Forwarding note', label: 'Parcel labels', env: 'Envelope' }[kx], go: () => this.setState({ pv: { kind: kx, ship: ship } }) }));
+    const pvBtn = (ship) => { const sh0 = s.shipments.find((x) => x.id === ship); const packedOnly = sh0 && sh0.state === 'packed';
+      return ['pl', 'fwd', 'label', 'env'].filter((kx) => !(packedOnly && kx === 'fwd')).map((kx) => ({ label: { pl: 'Packing list', fwd: 'Forwarding note', label: 'Parcel labels', env: 'Envelope' }[kx], go: () => this.setState({ pv: { kind: kx, ship: ship } }) })); };
 
     return {
       ed: ed, pv: pv, pvBtn: pvBtn, leadPapers: leadPapers, noLeadPapers: leadPapers.length === 0, inquiry: inquiry,
@@ -1804,10 +1863,18 @@ class Component extends DCLogic {
       closePv: () => this.setState({ pv: null }), printPv: () => { if (typeof window !== 'undefined' && window.print) window.print(); },
       envFor: (i) => () => this.setState({ pv: { kind: 'env', leadId: L.id, ci: i } }),
       prodSheet: (po, li) => () => this.setState({ pv: { kind: 'prod', po: po, li: li } }),
-      fabricRows: R.FABRICS.map((f) => ({ name: f.name, blend: f.blend, gsm: f.gsm, weave: f.weave, fr: f.fr, kind: f.fr ? 'FR' : 'Hi-vis', kindPill: c.pill(f.fr ? 'accent' : 'blue'), std: f.props.length ? f.props[0][1] : '—', print: () => this.setState({ pv: { kind: 'cover', fab: f.name } }) })),
+      fabricRows: R.FABRICS.map((f) => { const COV = this.fabCovers(); const has = !!COV[f.name]; return { name: f.name, blend: f.blend, gsm: f.gsm, weave: f.weave, fr: f.fr, kind: f.fr ? 'FR' : 'Hi-vis', kindPill: c.pill(f.fr ? 'accent' : 'blue'), std: f.props.length ? f.props[0][1] : '—',
+        coverText: has ? COV[f.name] : 'Not uploaded', coverStyle: has ? 'font-size: 13px' : 'font-size: 13px; color: #5D6470', uploadLabel: has ? 'Replace' : 'Upload packing cover', uploadAria: 'Upload packing cover for ' + f.name,
+        upload: (e) => { const fl = e.target.files && e.target.files[0]; if (fl) this.setState({ fabCovers: Object.assign({}, this.fabCovers(), { [f.name]: fl.name }) }); } }; }),
       company: R.COMPANY,
       helpers: { sizeMap: sizeMap, sizeCells: sizeCells, num: num, pcs: pcs, inr: inr, dmyT: dmyT, bulletsOf: bulletsOf, carrierFull: carrierFull }
     };
+  }
+
+  fabCovers() {
+    if (this.state.fabCovers) return this.state.fabCovers;
+    const out = {}; this.refData().FABRICS.filter((f) => f.fr).forEach((f) => { out[f.name] = 'Packing Cover.xlsx (sheet ' + f.name + ')'; });
+    return out;
   }
 
   renderVals() {
@@ -1857,7 +1924,7 @@ class Component extends DCLogic {
     const minusDays = (txt, n) => { const p = String(txt).split(' '); const d = new Date(Number(p[2]), MON.indexOf(p[1]), Number(p[0])); if (isNaN(d)) return txt; d.setDate(d.getDate() - n); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
     const stdOf = (p) => { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; };
     const digits = (t) => String(t || '').replace(/[^0-9]/g, '');
-    const closeAll = () => this.setState({ ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', sfFor: '', suFor: '' });
+    const closeAll = () => this.setState({ ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', dsFor: '', odFor: '', sfFor: '', suFor: '' });
     const dayNo = (t) => { const q = String(t).split(' '); const d = new Date(Number(q[2]), MON.indexOf(q[1]), Number(q[0])); return isNaN(d) ? NaN : Math.round(d.getTime() / 86400000); };
     const daysLeft = (t) => { const n = dayNo(t) - dayNo('25 Nov 2026'); if (isNaN(n)) return { text: '', style: '' }; return n < 0 ? { text: 'Late by ' + (-n) + ' day' + (n === -1 ? '' : 's'), style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : n === 0 ? { text: 'Due today', style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : { text: n + ' day' + (n === 1 ? '' : 's') + ' left', style: 'font-size: 13px; ' + (n <= 7 ? 'color: #B45309; font-weight: 600' : 'color: #5D6470') }; };
     const sumQty = (q) => String(q).split('/').reduce((t, x) => t + (Number(String(x).replace(/[^0-9]/g, '')) || 0), 0);
@@ -1887,7 +1954,7 @@ class Component extends DCLogic {
     const openById = {};
     s.orders.forEach((o) => { openById[o.id] = o; });
     const lastPo = (l) => (l.pos && l.pos.length ? l.pos[l.pos.length - 1] : '');
-    const shipFor = (id) => s.shipments.find((x) => x.po === id);
+    const shipFor = (id) => s.shipments.find((x) => x.po === id && x.state !== 'packed');
     const payFor = (inv) => s.payments.find((p) => p.inv === inv);
     const orderShort = (l) => {
       const lp = lastPo(l);
@@ -1896,6 +1963,7 @@ class Component extends DCLogic {
       if (pay && pay.kind === 'green') return 'Client · Paid';
       if (sh && sh.state === 'delivered') return 'Client · Delivered';
       if (sh) return 'Client · Dispatched';
+      if (s.shipments.some((x) => x.orderId === lp && x.state === 'packed')) return 'Client · Packed';
       const o = openById[lp];
       return 'Client · ' + (o && o.prod === 'Not in queue' ? 'Not in queue' : o && o.prod === 'In production' ? 'In production' : o && o.prod === 'Ready for packing' ? 'Ready to dispatch' : 'In queue');
     };
@@ -2072,9 +2140,10 @@ class Component extends DCLogic {
       itemsSummary: P0.lines.length + ' item' + (P0.lines.length === 1 ? '' : 's') + ' · ' + P0.lines.filter((x) => x.type === 'Make').length + ' to make, ' + P0.lines.filter((x) => x.type === 'Buy-in').length + ' to buy in',
       totalPcs: P0.lines.reduce((t, x) => t + sumQty(x.qty), 0).toLocaleString('en-IN') + ' units',
       steps: (function () {
-        const labels = ['PO received', 'In queue', 'In production', 'Ready to pack', 'Dispatched', 'Delivered', 'Paid'];
-        const cur = P0.prod === 'Not in queue' ? 0 : P0.prod === 'In production' ? 2 : P0.prod === 'Ready for packing' ? 3 : 1;
-        const dates = [P0.date, P0.date, P0.prod === 'In production' ? 'now' : '', P0.prodDone || '', '', '', ''];
+        const labels = ['PO received', 'In queue', 'In production', 'Ready to pack', 'Packed', 'Dispatched', 'Delivered', 'Paid'];
+        const packedNow = s.shipments.some((x) => x.orderId === P0.id && x.state === 'packed');
+        const cur = P0.prod === 'Not in queue' ? 0 : P0.prod === 'In production' ? 2 : P0.prod === 'Ready for packing' ? (packedNow ? 4 : 3) : 1;
+        const dates = [P0.date, P0.date, P0.prod === 'In production' ? 'now' : '', P0.prodDone || '', P0.packed || '', '', '', ''];
         return labels.map((lb, i) => ({ label: lb, date: i <= cur ? dates[i] : '', arrow: i < labels.length - 1,
           dot: 'width: 10px; height: 10px; border-radius: 50%; flex: none; ' + (i < cur ? 'background: #15803D' : i === cur ? 'background: #C2410C; box-shadow: 0 0 0 4px #FDEEE6' : 'background: #D6D6CF'),
           text: 'font-size: 13px; ' + (i === cur ? 'font-weight: 700; color: #1B1E23' : i < cur ? 'color: #1B1E23' : 'color: #5D6470') }));
@@ -2091,7 +2160,7 @@ class Component extends DCLogic {
       })(),
       sheets: P0.lines.map((x, li) => ({ x: x, li: li })).filter((r) => r.x.type === 'Make').map((r) => ({ job: r.x.job || '—', item: r.x.item, meta: (r.x.code ? 'Item code ' + r.x.code + ' · ' : '') + sumQty(r.x.qty).toLocaleString('en-IN') + ' pcs · ' + breakdownOf(r.x) + (r.x.spec && r.x.spec.fabric ? ' · ' + r.x.spec.fabric : ''), print: () => this.setState({ pv: { kind: 'prod', po: P0.id, li: r.li } }) })),
       hasSites: !!(P0.sites && P0.sites.length), siteCount: (P0.sites || []).length,
-      siteRows: (P0.sites || []).map((st) => { const shp = st.ship ? s.shipments.find((x) => x.id === st.ship) : null; return { label: st.label, addr: [st.a.name, st.a.line1, st.a.line2, st.a.city, st.a.pin].filter(Boolean).join(', '), qty: P0.lines.map((x, li) => x.item + ': ' + sumQty((st.qty || [])[li] || '0').toLocaleString('en-IN') + ' pcs').join(' · '), status: shp ? 'Dispatched · ' + shp.inv : 'Not dispatched yet', pill: pill(shp ? 'green' : 'neutral') }; }),
+      siteRows: (P0.sites || []).map((st) => { const shp = st.ship ? s.shipments.find((x) => x.id === st.ship) : null; return { label: st.label, addr: [st.a.name, st.a.line1, st.a.line2, st.a.city, st.a.pin].filter(Boolean).join(', '), qty: P0.lines.map((x, li) => x.item + ': ' + sumQty((st.qty || [])[li] || '0').toLocaleString('en-IN') + ' pcs').join(' · '), status: shp ? (shp.state === 'packed' ? 'Packed · not dispatched' : 'Dispatched · ' + shp.inv) : 'Not packed yet', pill: pill(shp ? (shp.state === 'packed' ? 'amber' : 'green') : 'neutral') }; }),
       hasMake: chRows.length > 0, chartBtn: s.chartOpen ? 'Hide chart' : 'Show production chart',
       chart: { colour: CH.colour, logo: CH.logo, tape: CH.tape, zip: CH.zip, notes: CH.notes || 'None', custPo: P0.custPo || 'As per PO', target: minusDays(P0.deliver, 5), rows: chRows, total: chTotal.toLocaleString('en-IN') },
       remHint: 'The customer has reminded ' + P0.reminders.length + ' time' + (P0.reminders.length > 1 ? 's' : '') + '. If it cannot wait for its turn, ask the admin to move it up.',
@@ -2190,12 +2259,12 @@ class Component extends DCLogic {
       approve: () => this.approveReq(r), reject: () => this.rejectReq(r)
     }));
 
-    const shipKind = { overdue: 'red', transit: 'blue', delivered: 'green' };
+    const shipKind = { overdue: 'red', transit: 'blue', delivered: 'green', packed: 'amber' };
     const TST = ['Packed', 'Dispatched', 'In transit', 'Out for delivery', 'Delivered'];
     const lastStage = (x) => { const st = (x.trk || []).filter((e) => TST.indexOf(e.stage) >= 0); return st.length ? st[st.length - 1] : null; };
     const shipStatus = (x) => { if (x.state === 'delivered') return 'Delivered'; const ls = lastStage(x); if (x.state === 'overdue') return 'Overdue'; return ls && ls.stage === 'Out for delivery' ? 'Out for delivery' : 'In transit'; };
     const shipFilterList = ['All', 'Overdue', 'In transit', 'Out for delivery', 'Delivered'];
-    const shipMatch = (x, f) => (f === 'All' ? true : shipStatus(x) === f);
+    const shipMatch = (x, f) => x.state !== 'packed' && (f === 'All' ? true : shipStatus(x) === f);
     const shipRows = s.shipments.filter((x) => shipMatch(x, s.shipFilter || 'All')).map((x) => {
       const st = shipStatus(x); const ls = lastStage(x); const all = x.trk || []; const last = all[all.length - 1];
       const sent = all.find((e) => e.stage === 'Dispatched'); const deliv = all.find((e) => e.stage === 'Delivered');
@@ -2211,12 +2280,13 @@ class Component extends DCLogic {
         lastMeta: last ? last.at + ' · ' + (last.src === 'auto' ? 'from transporter website' : last.src) : '',
         open: s.openShip === x.id, expanded: s.openShip === x.id ? 'true' : 'false', toggleLabel: s.openShip === x.id ? 'Hide details' : 'Details',
         toggle: () => this.setState({ openShip: s.openShip === x.id ? '' : x.id }),
+        openFull: () => this.setState({ odFor: x.id }),
         canAct: st !== 'Delivered',
         openFollow: () => this.setState({ sfFor: x.id, sfF: { how: 'Called transporter', who: '', exp: '', note: '' }, sfErr: '' }),
         openUpdate: () => this.setState({ suFor: x.id, suF: { stage: 'In transit', place: '', date: '2026-11-25', time: '', recv: '', note: '', pod: '' }, suErr: '' }),
         addrText: x.addr || (x.env.split(', ').slice(1).join(', ')),
-        labelText: x.pack ? 'Packing list, packing cover, forwarding note, ' + (x.pack.cartons || []).length + ' parcel label' + ((x.pack.cartons || []).length === 1 ? '' : 's') + ' and envelope, all from the system' : 'Sent before go-live (no copies in the system)',
-        hasPack: !!x.pack, prints: x.pack ? ['pl', 'cover', 'fwd', 'label', 'env'].map((kx) => ({ label: { pl: 'Packing list', cover: 'Packing cover', fwd: 'Forwarding note', label: 'Parcel labels', env: 'Envelope' }[kx], go: () => this.setState({ pv: { kind: kx, ship: x.id } }) })) : [],
+        labelText: x.pack ? 'Packing list, forwarding note, ' + (x.pack.cartons || []).length + ' parcel label' + ((x.pack.cartons || []).length === 1 ? '' : 's') + ' and envelope, all from the system' : 'Sent before go-live (no copies in the system)',
+        hasPack: !!x.pack, prints: x.pack ? ['pl', 'fwd', 'label', 'env'].map((kx) => ({ label: { pl: 'Packing list', fwd: 'Forwarding note', label: 'Parcel labels', env: 'Envelope' }[kx], go: () => this.setState({ pv: { kind: kx, ship: x.id } }) })) : [],
         hasLabels: !!x.labels, showLabels: !!x.labels && s.viewLabels === x.id, labels: x.labels || [],
         labelsBtn: s.viewLabels === x.id ? 'Hide labels' : 'View printed labels',
         toggleLabels: () => this.setState({ viewLabels: s.viewLabels === x.id ? '' : x.id }),
@@ -2238,12 +2308,13 @@ class Component extends DCLogic {
     const su = SUx ? { open: true, title: SUx.inv + ' · ' + SUx.carrier + ' ' + SUx.lr, stage: SU.stage, place: SU.place, date: SU.date, time: SU.time, recv: SU.recv, note: SU.note,
       isDelivered: SU.stage === 'Delivered', hasErr: !!s.suErr, err: s.suErr,
       set: ['stage', 'place', 'date', 'time', 'recv', 'note'].reduce((m, k2) => { m[k2] = (e) => this.setState({ suF: Object.assign({}, SU, { [k2]: e.target.value }), suErr: '' }); return m; }, {}),
-      setPod: (e) => this.setState({ suF: Object.assign({}, SU, { pod: e.target.files && e.target.files[0] ? e.target.files[0].name : '' }) }),
+      setPod: (e) => { const f = e.target.files && e.target.files[0]; this.setState({ suF: Object.assign({}, SU, { pod: f ? f.name : '', podUrl: f ? URL.createObjectURL(f) : '', podImg: !!(f && /^image\//.test(f.type)) }) }); },
       save: (e) => { if (e && e.preventDefault) e.preventDefault();
         if (SU.stage === 'Delivered' && !(SU.recv || '').trim()) { this.setState({ suErr: 'Enter who received the goods.' }); return; }
         const at = (this.fmt(SU.date) || '25 Nov 2026') + ', ' + (SU.time || nowAt().split(', ')[1]);
         const note = [SU.stage === 'Delivered' ? 'Received by ' + SU.recv.trim() : '', SU.pod ? 'proof of delivery: ' + SU.pod : '', (SU.note || '').trim()].filter(Boolean).join(' · ');
-        this.setState({ suFor: '', shipments: s.shipments.map((y) => (y.id === SUx.id ? Object.assign({}, y, SU.stage === 'Delivered' ? { state: 'delivered', late: 'Delivered ' + at.split(' ').slice(0, 2).join(' ').replace(',', '') } : {}, { trk: (y.trk || []).concat([{ stage: SU.stage, at: at, src: 'by ' + me, place: (SU.place || '').trim(), note: note }]) }) : y)) }); } } : { open: false };
+        const dpAll = s.delivPhotos || {}; const dpNew = SU.pod ? Object.assign({}, dpAll, { [SUx.id]: (dpAll[SUx.id] || []).concat([{ name: SU.pod, url: SU.podUrl || '', isImg: !!SU.podImg }]) }) : dpAll;
+        this.setState({ delivPhotos: dpNew, suFor: '', shipments: s.shipments.map((y) => (y.id === SUx.id ? Object.assign({}, y, SU.stage === 'Delivered' ? { state: 'delivered', late: 'Delivered ' + at.split(' ').slice(0, 2).join(' ').replace(',', '') } : {}, { trk: (y.trk || []).concat([{ stage: SU.stage, at: at, src: 'by ' + me, place: (SU.place || '').trim(), note: note }]) }) : y)) }); } } : { open: false };
     const overdue = s.shipments.filter((x) => x.state === 'overdue');
     const overdueShips = overdue.map((x) => Object.assign({}, x, { pillStyle: pill('red') }));
     const isReady = (x) => ['Ready', 'Received'].indexOf(x.status) >= 0;
@@ -2271,17 +2342,29 @@ class Component extends DCLogic {
     };
     const firstOpenSite = (o) => (o.sites ? o.sites.findIndex((st) => !st.ship) : -1);
     const packTotal = (o, si) => cartonsFor(o, si).reduce((t, x) => t + nQ(x.qty), 0);
+    const coverDefaults = (o) => { const COV = this.fabCovers(); const RD = this.refData(); return o.lines.map((ln) => { const f = RD.findFabric((ln.spec || {}).fabric); return f && COV[f.name] ? f.name : ''; }); };
     const openPack = (o) => {
       const si = firstOpenSite(o); const site = si >= 0 ? o.sites[si] : null; const cl = clientOf(o.id);
       const A0 = site ? Object.assign({}, site.a) : addrFromOrder(o); const crt = cartonsFor(o, si); const inv = 'SSH/26-27/' + (2401 + s.shipments.length);
-      this.setState({ packFor: o.id, pkSite: si, pkA: A0, pkBookIdx: site ? -1 : ((cl && (cl.addresses || []).length) ? 0 : -1), pkSaveAddr: !site, pkEnv: o.env || ('Purchase Manager, ' + o.customer), pkInv: inv, pkCarrier: 'TCI', pkLr: '', pkExp: '', pkPhoto: false, pkErr: '', dispatchMsg: '', lastShip: '',
-        pkCartons: crt, pkF: { attn: String(A0.name || '').replace(/\s*\(.*\)\s*$/, ''), shipNote: 'Material in ' + crt.length + ' Carton' + (crt.length === 1 ? '' : 's'), addl: 'Single GR for 1 Invoices (' + inv + ')', invDate: '2026-11-25', station: A0.city || '', grDate: '2026-11-25', grPaid: true, cc: true, door: true, note: 'Material Deliver Without Appointment' } });
+      this.setState({ packFor: o.id, pkSite: si, pkA: A0, pkBookIdx: site ? -1 : ((cl && (cl.addresses || []).length) ? 0 : -1), pkSaveAddr: !site, pkEnv: o.env || ('Purchase Manager, ' + o.customer), pkInv: inv, pkEdit: '', pkDocs: [], pkCovers: coverDefaults(o), pkErr: '', dispatchMsg: '', lastShip: '',
+        pkCartons: crt, pkF: { attn: String(A0.name || '').replace(/\s*\(.*\)\s*$/, ''), shipNote: 'Material in ' + crt.length + ' Carton' + (crt.length === 1 ? '' : 's'), addl: 'Single GR for 1 Invoices (' + inv + ')', invDate: '2026-11-25' } });
     };
-    const readyRows = s.orders.filter((o) => o.prod === 'Ready for packing').map((o) => {
+    // Edit packing: only while the shipment is still packed (not dispatched).
+    const openEditPack = (x) => {
+      if (x.state !== 'packed') return; const pkx = x.pack || {};
+      this.setState({ packFor: x.orderId, pkEdit: x.id, pkSite: x.siteIdx === undefined ? -1 : x.siteIdx, pkA: Object.assign({}, x.addrObj), pkBookIdx: -1, pkSaveAddr: false, pkInv: x.inv, pkErr: '', dispatchMsg: '', lastShip: '',
+        pkCartons: (pkx.cartons || []).map((c) => Object.assign({}, c)), pkDocs: (pkx.docs || []).slice(), pkCovers: (pkx.covers || []).map((c) => c.fabric), pkF: { attn: pkx.attn || '', shipNote: pkx.shipNote || '', addl: pkx.addl || '', invDate: pkx.invDateIso || '' } });
+    };
+    const openDispatch = (x) => {
+      if (x.state !== 'packed') return; const pkx = x.pack || {};
+      this.setState({ dsFor: x.id, dsErr: '', dispatchMsg: '', lastShip: '', dsF: { carrier: 'TCI', station: (x.addrObj || {}).city || x.dest || '', lr: '', grDate: '2026-11-25', exp: '', grPaid: true, cc: true, door: true, note: 'Material Deliver Without Appointment' } });
+    };
+    const packedOf = (o) => s.shipments.some((x) => x.orderId === o.id && x.state === 'packed');
+    const readyRows = s.orders.filter((o) => o.prod === 'Ready for packing' && (o.sites ? firstOpenSite(o) >= 0 : !packedOf(o))).map((o) => {
       const ok = o.lines.every(isReady);
       const mk = o.lines.filter((x) => x.type === 'Make').length;
       return { id: o.id, customer: o.customer, plant: o.plant, deliver: o.deliver, ready: ok,
-        linesText: mk + ' made' + (o.lines.length - mk ? ' · ' + (o.lines.length - mk) + ' bought in' : '') + (o.sites ? ' · ' + o.sites.filter((st) => st.ship).length + ' of ' + o.sites.length + ' sites sent' : ''),
+        linesText: mk + ' made' + (o.lines.length - mk ? ' · ' + (o.lines.length - mk) + ' bought in' : '') + (o.sites ? ' · ' + o.sites.filter((st) => st.ship).length + ' of ' + o.sites.length + ' sites packed' : ''),
         statusText: ok ? 'All lines ready' : 'Waiting for bought-in items', pill: pill(ok ? 'green' : 'amber'),
         open: goTo('po', { poId: o.id }),
         start: () => openPack(o) };
@@ -2297,12 +2380,22 @@ class Component extends DCLogic {
     const putPF = (patch) => this.setState({ pkF: Object.assign({}, this.state.pkF, patch), pkErr: '' });
     const putPC = (list) => this.setState({ pkCartons: list, pkErr: '', pkF: Object.assign({}, this.state.pkF, { shipNote: 'Material in ' + list.length + ' Carton' + (list.length === 1 ? '' : 's') }) });
     const pkWant = PK ? packTotal(PK, PK.sites ? (s.pkSite === undefined ? -1 : s.pkSite) : -1) : 0;
+    const PD = s.pkDocs || [];
+    const PCV = s.pkCovers || []; const COVS = this.fabCovers();
     const pkGot = PC.reduce((t, x) => t + nQ(x.qty), 0);
     const pk = PK ? {
-      open: true, id: PK.id, customer: PK.customer, addr: s.pkAddr, env: s.pkEnv, inv: s.pkInv, carrier: s.pkCarrier, lr: s.pkLr, exp: s.pkExp,
+      open: true, id: PK.id, customer: PK.customer, addr: s.pkAddr, env: s.pkEnv, inv: s.pkInv,
+      title: s.pkEdit ? 'Edit packing' : 'Pack',
+      intro: s.pkEdit ? 'Make your changes, then click Save changes at the bottom.' : 'Fill in parts 1 to 4, then click Mark as packed at the bottom.', saveLabel: s.pkEdit ? 'Save changes' : 'Mark as packed',
+      siteQ: s.pkEdit ? 'Site for this shipment (cannot be changed here)' : 'Which site is this shipment for?',
+      saveHint: s.pkEdit ? 'Changes are allowed until the order is dispatched.' : 'After saving, the order moves to Packed. Check the packed list, print the packing list, parcel labels and envelope, and edit if needed. Dispatch it when it leaves.',
+      coverRows: PK.lines.map((ln, i) => ({ id: 'pk-cov-' + i, item: ln.item, value: PCV[i] || '',
+        options: [{ v: '', t: 'None' }].concat(Object.keys(COVS).map((n) => ({ v: n, t: n }))),
+        set: (e) => { const nx = PK.lines.map((y, j) => (j === i ? e.target.value : (PCV[j] || ''))); this.setState({ pkCovers: nx }); } })),
+      docs: PD.map((nm, i) => ({ name: nm, remove: () => this.setState({ pkDocs: PD.filter((y, j) => j !== i) }) })), hasDocs: PD.length > 0,
+      addDocs: (e) => { const fl = e.target.files ? Array.from(e.target.files).map((f) => f.name) : []; if (fl.length) this.setState({ pkDocs: PD.concat(fl) }); },
       hasErr: !!s.pkErr, err: s.pkErr,
-      f: PF, setF: ['attn', 'shipNote', 'addl', 'invDate', 'station', 'grDate', 'note'].reduce((m, k) => { m[k] = (e) => putPF({ [k]: e.target.value }); return m; }, {}),
-      setTick: ['grPaid', 'cc', 'door'].reduce((m, k) => { m[k] = (e) => putPF({ [k]: !!e.target.checked }); return m; }, {}),
+      f: PF, setF: ['attn', 'shipNote', 'addl', 'invDate'].reduce((m, k) => { m[k] = (e) => putPF({ [k]: e.target.value }); return m; }, {}),
       cartons: PC.map((c, i) => ({ n: i + 1, wt: c.wt, item: c.item, desc: c.desc, qty: c.qty,
         aria: { wt: 'Carton ' + (i + 1) + ' weight in kg', item: 'Carton ' + (i + 1) + ' item', desc: 'Carton ' + (i + 1) + ' description', qty: 'Carton ' + (i + 1) + ' quantity' },
         set: ['wt', 'item', 'desc', 'qty'].reduce((m, k) => { m[k] = (e) => this.setState({ pkCartons: PC.map((y, j) => (j === i ? Object.assign({}, y, { [k]: e.target.value }) : y)), pkErr: '' }); return m; }, {}),
@@ -2311,9 +2404,9 @@ class Component extends DCLogic {
       qtyText: 'To send: ' + pkWant.toLocaleString('en-IN') + ' pcs · In these cartons: ' + pkGot.toLocaleString('en-IN') + ' pcs',
       qtyStyle: 'font-size: 13px; font-weight: 600; ' + (pkWant === pkGot ? 'color: #15803D' : 'color: #B45309'),
       hasSites: !!PK.sites,
-      sites: (PK.sites || []).map((st, si) => { const on = s.pkSite === si; return { label: st.label + (st.ship ? ' · sent' : ''), on: on ? 'true' : 'false',
-        pick: () => { if (st.ship) return; const crt = cartonsFor(PK, si); this.setState({ pkSite: si, pkA: Object.assign({}, st.a), pkBookIdx: -1, pkCartons: crt, pkErr: '', pkF: Object.assign({}, this.state.pkF, { attn: String(st.a.name || '').replace(/\s*\(.*\)\s*$/, ''), station: st.a.city || '', shipNote: 'Material in ' + crt.length + ' Carton' + (crt.length === 1 ? '' : 's') }) }); },
-        style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: ' + (st.ship ? 'not-allowed; opacity: .55' : 'pointer') + '; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF') }; }),
+      sites: (PK.sites || []).map((st, si) => { const on = s.pkSite === si; const stSh = st.ship ? s.shipments.find((x) => x.id === st.ship) : null; const locked = !!st.ship || !!s.pkEdit; return { label: st.label + (stSh ? (stSh.state === 'packed' ? ' · packed' : ' · sent') : ''), on: on ? 'true' : 'false',
+        pick: () => { if (locked) return; const crt = cartonsFor(PK, si); this.setState({ pkSite: si, pkA: Object.assign({}, st.a), pkBookIdx: -1, pkCartons: crt, pkErr: '', pkF: Object.assign({}, this.state.pkF, { attn: String(st.a.name || '').replace(/\s*\(.*\)\s*$/, ''), station: st.a.city || '', shipNote: 'Material in ' + crt.length + ' Carton' + (crt.length === 1 ? '' : 's') }) }); },
+        style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: ' + (locked && !on ? 'not-allowed; opacity: .55' : locked ? 'default' : 'pointer') + '; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF') }; }),
       a: s.pkA,
       set: ['name', 'company', 'line1', 'line2', 'city', 'state', 'pin', 'phone'].reduce((m, k) => { m[k] = (e) => this.setState({ pkA: Object.assign({}, s.pkA, { [k]: e.target.value }), pkBookIdx: -1 }); return m; }, {}),
       saveAddr: s.pkSaveAddr,
@@ -2323,8 +2416,9 @@ class Component extends DCLogic {
     } : { open: false, cartons: [], sites: [] };
     const savePack = () => {
       if (!PK) return;
-      if (PK.sites && !(s.pkSite >= 0)) { this.setState({ pkErr: 'Choose which site this shipment is for.' }); return; }
-      if (!s.pkLr.trim()) { this.setState({ pkErr: 'Enter the GR / LR number to save the dispatch.' }); return; }
+      const EX = s.pkEdit ? s.shipments.find((x) => x.id === s.pkEdit) : null;
+      if (s.pkEdit && (!EX || EX.state !== 'packed')) { this.setState({ pkErr: 'This order has already been dispatched, so the packing can no longer be changed.' }); return; }
+      if (!EX && PK.sites && !(s.pkSite >= 0)) { this.setState({ pkErr: 'Choose which site this shipment is for.' }); return; }
       if (!PC.length) { this.setState({ pkErr: 'Add at least one carton.' }); return; }
       if (PC.some((c) => !nQ(c.qty))) { this.setState({ pkErr: 'Every carton needs a quantity.' }); return; }
       const A = s.pkA || {};
@@ -2332,28 +2426,63 @@ class Component extends DCLogic {
       if (!/^[0-9]{6}$/.test((A.pin || '').trim())) { this.setState({ pkErr: 'Enter a 6-digit PIN code for the delivery address.' }); return; }
       const CL = clientOf(PK.id);
       const known = CL && (CL.addresses || []).some((b) => b.line1 === A.line1 && b.pin === A.pin);
-      const sid = 'S' + (s.shipments.length + 1);
-      const grNo = s.pkLr.trim();
+      const sid = EX ? EX.id : 'S' + (s.shipments.length + 1);
       const boxesText = PC.length + ' carton' + (PC.length === 1 ? '' : 's') + ' · ' + PC.map((c, i) => 'Carton ' + (i + 1) + ': ' + c.desc).join(' · ');
       const site = PK.sites ? PK.sites[s.pkSite] : null;
+      const pack = { invDate: this.fmt(PF.invDate) || '', invDateIso: PF.invDate || '', attn: PF.attn || '', shipNote: PF.shipNote || '', addl: PF.addl || '', orderQty: pkWant, cartons: PC.map((c) => Object.assign({}, c)), docs: PD.slice(), covers: PK.lines.map((ln, i) => ({ item: ln.item, fabric: PCV[i] || '' })) };
+      const fields = { inv: (s.pkInv || '').trim(), dest: A.city || PK.city || PK.plant, boxes: boxesText, env: (PF.attn || '') + ', ' + PK.customer, addr: fmtAddr(A), addrObj: Object.assign({}, A) };
+      const ship = EX
+        ? Object.assign({}, EX, fields, { pack: Object.assign({}, EX.pack, pack), trk: (EX.trk || []).concat([{ stage: 'Packing changed', at: nowAt(), src: 'by ' + me, place: '', note: PC.length + ' carton' + (PC.length === 1 ? '' : 's') }]) })
+        : Object.assign({ id: sid, orderId: PK.id, siteIdx: site ? s.pkSite : -1, customer: PK.customer, carrier: '', lr: '', sent: '', exp: '', state: 'packed', late: 'Packed, not dispatched', po: PK.id + (site ? ' (' + site.label + ')' : ''), follow: '' }, fields,
+          { pack: pack, trk: [{ stage: 'Packed', at: nowAt(), src: 'by ' + me, place: '', note: PC.length + ' carton' + (PC.length === 1 ? '' : 's') }] });
       const sitesAfter = PK.sites ? PK.sites.map((st, i) => (i === s.pkSite ? Object.assign({}, st, { ship: sid }) : st)) : null;
-      const allSent = !sitesAfter || sitesAfter.every((st) => st.ship);
-      const share = PK.sites ? pkWant / (PK.lines.reduce((t, x) => t + sumQty(x.qty), 0) || 1) : 1;
-      const amount = PK.value && nQ(PK.value) ? '₹' + Math.round(nQ(PK.value) * share).toLocaleString('en-IN') : PK.value;
-      const ship = { id: sid, inv: s.pkInv, customer: PK.customer, dest: A.city || PK.city || PK.plant, carrier: s.pkCarrier, lr: 'GR ' + grNo, sent: '25 Nov 2026', exp: this.fmt(s.pkExp) || '2 Dec 2026', state: 'transit', late: 'On time', po: PK.id + (site ? ' (' + site.label + ')' : ''), boxes: boxesText, env: (PF.attn || '') + ', ' + PK.customer, addr: fmtAddr(A), addrObj: Object.assign({}, A), follow: '',
-        pack: { invDate: this.fmt(PF.invDate) || '25 Nov 2026', station: PF.station || A.city || '', grNo: grNo, grDate: this.fmt(PF.grDate) || '25 Nov 2026', grPaid: PF.grPaid !== false, cc: PF.cc !== false, door: PF.door !== false, note: PF.note || '', attn: PF.attn || '', shipNote: PF.shipNote || '', addl: PF.addl || '', orderQty: pkWant, cartons: PC.map((c) => Object.assign({}, c)) },
-        trk: [{ stage: 'Packed', at: nowAt(), src: 'by ' + me, place: '', note: PC.length + ' cartons' }, { stage: 'Dispatched', at: nowAt(), src: 'by ' + me, place: 'Faridabad', note: 'Handed to ' + s.pkCarrier + ', GR ' + grNo }] };
-      const closed = Object.assign({}, PK, { sites: sitesAfter || PK.sites, prod: 'Dispatched', packed: '25 Nov 2026', boxes: boxesText, lines: PK.lines.map((y) => Object.assign({}, y, { status: 'Dispatched' })) });
+      const label = PK.id + (site ? ' (' + site.label + ')' : '');
       this.setState({
-        orders: allSent ? s.orders.filter((o) => o.id !== PK.id) : s.orders.map((o) => (o.id === PK.id ? Object.assign({}, o, { sites: sitesAfter }) : o)), closedOrders: allSent ? s.closedOrders.concat([closed]) : s.closedOrders,
-        shipments: s.shipments.concat([ship]), openShip: sid, shipFilter: 'All', lastShip: sid,
-        payments: s.payments.concat([{ inv: s.pkInv, date: this.fmt(PF.invDate) || '25 Nov 2026', customer: PK.customer, amount: amount, received: '₹0', ded: '–', bal: amount, days: '0 days', status: 'Not due yet', kind: 'blue' }]),
-        packFor: '', pkErr: '',
+        orders: s.orders.map((o) => (o.id === PK.id ? Object.assign({}, o, { sites: sitesAfter || o.sites, packed: '25 Nov 2026', boxes: boxesText }) : o)),
+        shipments: EX ? s.shipments.map((x) => (x.id === sid ? ship : x)) : s.shipments.concat([ship]), lastShip: sid,
+        packFor: '', pkEdit: '', pkErr: '',
         leads: CL ? s.leads.map((l) => (l.id === CL.id ? Object.assign({}, l, { addresses: (s.pkSaveAddr && !known) ? (l.addresses || []).concat([Object.assign({}, A, { label: (A.city || 'Delivery') + ' · ' + (A.line1 || '').split(',')[0] })]) : (l.addresses || []),
-          activity: [{ date: '25 Nov 2026', type: 'Dispatched', by: me, note: PK.id + (site ? ' (' + site.label + ')' : '') + ' · ' + s.pkInv + ' by ' + s.pkCarrier + ' GR ' + grNo + ' · ' + PC.length + ' cartons to ' + shortAddr(A), next: '' }].concat(l.activity) }) : l)) : s.leads,
-        dispatchMsg: PK.id + (site ? ' (' + site.label + ')' : '') + ' dispatched with ' + s.pkInv + ' by ' + s.pkCarrier + '.' + (allSent ? '' : ' The other site' + (sitesAfter.filter((st) => !st.ship).length > 1 ? 's are' : ' is') + ' still to be packed.') + ' Print the documents for this shipment:'
+          activity: [{ date: '25 Nov 2026', type: EX ? 'Packing changed' : 'Packed', by: me, note: label + ' · ' + PC.length + ' cartons for ' + shortAddr(A), next: '' }].concat(l.activity) }) : l)) : s.leads,
+        dispatchMsg: label + (EX ? ' packing updated.' : ' packed.') + " It's now in Step 2 below."
       });
     };
+    const DSx = s.shipments.find((x) => x.id === s.dsFor && x.state === 'packed'); const DF = s.dsF || {};
+    const saveDispatch = () => {
+      const x = s.shipments.find((y) => y.id === s.dsFor);
+      if (!x || x.state !== 'packed') { this.setState({ dsErr: 'This order is already dispatched.' }); return; }
+      if (!(x.inv || '').trim()) { this.setState({ dsErr: 'Add the invoice number from Busy first: Close, then Edit packing.' }); return; }
+      if (!(DF.lr || '').trim()) { this.setState({ dsErr: 'Enter the GR / LR number to dispatch.' }); return; }
+      const O = s.orders.find((o) => o.id === x.orderId); const grNo = DF.lr.trim();
+      const done = Object.assign({}, x, { carrier: DF.carrier, lr: 'GR ' + grNo, sent: '25 Nov 2026', exp: this.fmt(DF.exp) || '2 Dec 2026', state: 'transit', late: 'On time',
+        pack: Object.assign({}, x.pack, { station: DF.station || '', grNo: grNo, grDate: this.fmt(DF.grDate) || '25 Nov 2026', grPaid: DF.grPaid !== false, cc: DF.cc !== false, door: DF.door !== false, note: DF.note || '' }),
+        trk: (x.trk || []).concat([{ stage: 'Dispatched', at: nowAt(), src: 'by ' + me, place: 'Faridabad', note: 'Handed to ' + DF.carrier + ', GR ' + grNo }]) });
+      const shipsAfter = s.shipments.map((y) => (y.id === x.id ? done : y));
+      const allSent = !O || !O.sites || O.sites.every((st) => st.ship && (shipsAfter.find((y) => y.id === st.ship) || {}).state !== 'packed');
+      const share = O && O.sites ? nQ((x.pack || {}).orderQty) / (O.lines.reduce((t, ln) => t + sumQty(ln.qty), 0) || 1) : 1;
+      const amount = O && O.value && nQ(O.value) ? '₹' + Math.round(nQ(O.value) * share).toLocaleString('en-IN') : (O ? O.value : '');
+      const closed = O && allSent ? Object.assign({}, O, { prod: 'Dispatched', lines: O.lines.map((y) => Object.assign({}, y, { status: 'Dispatched' })) }) : null;
+      const CL = O ? clientOf(O.id) : null; const left = O && O.sites ? O.sites.filter((st) => !st.ship || (shipsAfter.find((y) => y.id === st.ship) || {}).state === 'packed').length : 0;
+      this.setState({
+        shipments: shipsAfter, dsFor: '', dsErr: '', openShip: x.id, shipFilter: 'All', lastShip: x.id,
+        orders: closed ? s.orders.filter((o) => o.id !== O.id) : s.orders, closedOrders: closed ? s.closedOrders.concat([closed]) : s.closedOrders,
+        payments: s.payments.concat([{ inv: x.inv, date: (x.pack || {}).invDate || '25 Nov 2026', customer: x.customer, amount: amount, received: '₹0', ded: '–', bal: amount, days: '0 days', status: 'Not due yet', kind: 'blue' }]),
+        leads: CL ? s.leads.map((l) => (l.id === CL.id ? Object.assign({}, l, { activity: [{ date: '25 Nov 2026', type: 'Dispatched', by: me, note: x.po + ' · ' + x.inv + ' by ' + DF.carrier + ' GR ' + grNo + ' · ' + ((x.pack || {}).cartons || []).length + ' cartons to ' + shortAddr(x.addrObj || {}), next: '' }].concat(l.activity) }) : l)) : s.leads,
+        dispatchMsg: x.po + " dispatched. It's now in Step 3 below." + (left ? ' ' + left + ' other site' + (left > 1 ? 's are' : ' is') + ' still to be packed or dispatched.' : '')
+      });
+    };
+    const ds = DSx ? { open: true, title: DSx.po + ' · ' + DSx.customer, info: 'Invoice ' + (DSx.inv || 'not entered') + ' · ' + ((DSx.pack || {}).cartons || []).length + ' cartons · to ' + shortAddr(DSx.addrObj || {}),
+      f: DF, hasErr: !!s.dsErr, err: s.dsErr, save: saveDispatch, close: () => this.setState({ dsFor: '', dsErr: '' }),
+      set: ['carrier', 'station', 'lr', 'grDate', 'exp', 'note'].reduce((m, k) => { m[k] = (e) => this.setState({ dsF: Object.assign({}, this.state.dsF, { [k]: e.target.value }), dsErr: '' }); return m; }, {}),
+      tick: ['grPaid', 'cc', 'door'].reduce((m, k) => { m[k] = (e) => this.setState({ dsF: Object.assign({}, this.state.dsF, { [k]: !!e.target.checked }) }); return m; }, {}) } : { open: false };
+    const packedRows = s.shipments.filter((x) => x.state === 'packed').map((x) => {
+      const pkx = x.pack || {}; const cs = pkx.cartons || []; const p0 = (x.trk || []).find((e) => e.stage === 'Packed') || {}; const tot = cs.reduce((t, c) => t + nQ(c.qty), 0);
+      return { id: x.id, title: x.po + ' · ' + x.customer, meta: 'Packed ' + (p0.at || '') + ' ' + (p0.src || '') + ' · Invoice ' + (x.inv || 'not entered yet'), addr: shortAddr(x.addrObj || {}), pill: pill('amber'),
+        cartons: cs.map((c, i) => ({ n: i + 1, item: c.item, desc: c.desc, qty: nQ(c.qty).toLocaleString('en-IN'), wt: c.wt || '—' })),
+        total: cs.length + ' carton' + (cs.length === 1 ? '' : 's') + ' · ' + tot.toLocaleString('en-IN') + ' pcs packed' + (pkx.orderQty ? ' of ' + Number(pkx.orderQty).toLocaleString('en-IN') + ' to send' : ''),
+        hasDocs: (pkx.docs || []).length > 0, docsText: (pkx.docs || []).join(', '),
+        coversText: (pkx.covers || []).filter((c) => c.fabric).map((c) => c.item + ': ' + c.fabric).join(' · ') || 'None',
+        prints: ['pl', 'label', 'env'].map((kx) => ({ label: { pl: 'Packing list', label: 'Parcel labels', env: 'Envelope' }[kx], go: () => this.setState({ pv: { kind: kx, ship: x.id } }) })), edit: () => openEditPack(x), dispatch: () => openDispatch(x) };
+    });
     const remAll = [];
     s.orders.concat(s.closedOrders).forEach((o) => o.reminders.forEach((r, i) => remAll.push({ po: o.id, customer: o.customer, n: i + 1, total: o.reminders.length, date: r.date, via: r.via, note: r.note, by: r.by || 'Not recorded', prod: o.prod })));
     const dval = (t) => { const p = String(t).split(' '); return Number(p[2]) * 10000 + MON.indexOf(p[1]) * 100 + Number(p[0]); };
@@ -2374,6 +2503,45 @@ class Component extends DCLogic {
       const recd = pays.reduce((t, p) => t + num0(p.received), 0);
       return { ords: ords, pays: pays, value: value, out: out, recd: recd, openOrders: ords.filter((o) => openById[o.id]).length, over45: pays.filter((p) => p.kind === 'red').length };
     };
+    const ODx = s.shipments.find((x) => x.id === s.odFor && x.state !== 'packed');
+    const od = ODx ? (function (self) {
+      const x = ODx; const pkx = x.pack || {}; const O = allOrd(String(x.po).split(' ')[0]); const lines = O ? O.lines : [];
+      const all = x.trk || []; const sentE = all.find((e) => e.stage === 'Dispatched'); const delE = all.find((e) => e.stage === 'Delivered');
+      const st = shipStatus(x); const cs = pkx.cartons || [];
+      const DP = (s.delivPhotos || {})[x.id] || [];
+      const pcsOf = (q) => String(q).split(' / ').reduce((t, v) => t + nQ(v), 0);
+      const D0 = (name, note, open) => ({ name: name, note: note, canOpen: !!open, open: open || (() => {}) });
+      const pr = (k) => () => self.setState({ pv: { kind: k, ship: x.id } });
+      const noCopy = 'Sent before go-live: no copy in the system';
+      const COVF = self.fabCovers();
+      const stOrder = [D0('Customer PO', O && O.custPo ? (/mail/i.test(O.custPo) ? 'Received by mail' : 'PO no. ' + O.custPo) + ' · ' + (O.date || '') : (O ? 'Order ' + O.id + ' · ' + (O.date || '') : x.po))];
+      const made = lines.map((ln, li) => ({ ln: ln, li: li })).filter((r) => r.ln.type === 'Make');
+      const stProd = made.length ? made.map((r) => (r.ln.job ? D0('Production sheet · Job ' + r.ln.job, r.ln.item, () => self.setState({ pv: { kind: 'prod', po: O.id, li: r.li } })) : D0('Production sheet', r.ln.item + ' · ' + noCopy))) : [D0('No production', 'All items were bought in')];
+      const stPack = [];
+      (pkx.covers || []).filter((c) => c.fabric).forEach((c) => stPack.push(D0('Packing cover · ' + c.fabric, (COVF[c.fabric] || c.fabric) + ' · for ' + c.item)));
+      (pkx.docs || []).forEach((d) => stPack.push(D0(d, 'Uploaded while packing')));
+      stPack.push(x.pack ? D0('Packing list', 'PL/SSH/26-27/' + String(x.inv).split('/').pop(), pr('pl')) : D0('Packing list', noCopy));
+      stPack.push(x.pack ? D0('Parcel labels', cs.length + ' label' + (cs.length === 1 ? '' : 's'), pr('label')) : D0('Parcel labels', noCopy));
+      const stDisp = [D0('Invoice ' + x.inv, 'Made in Busy' + (pkx.invDate ? ' · ' + pkx.invDate : '')),
+        x.pack ? D0('Envelope', 'Kind Attention: ' + (pkx.attn || x.env), pr('env')) : D0('Envelope', noCopy),
+        x.pack ? D0('Forwarding note', x.carrier + ' · ' + x.lr, pr('fwd')) : D0('Forwarding note', noCopy),
+        D0('GR / LR', x.carrier + ' · ' + x.lr + (sentE ? ' · ' + sentE.at : ''))];
+      const stDel = DP.map((d) => D0(d.name, 'Proof of delivery', d.url ? () => { if (typeof window !== 'undefined') window.open(d.url, '_blank'); } : null));
+      if (delE) stDel.unshift(D0('Delivery confirmation', (delE.note || 'Delivered') + ' · ' + delE.at));
+      if (!stDel.length) stDel.push(D0('Proof of delivery', st === 'Delivered' ? 'No proof added yet' : 'Not delivered yet'));
+      const tot = lines.reduce((t, ln) => t + pcsOf(ln.qty), 0);
+      return { open: true, title: x.inv + ' · ' + x.customer, sub: 'Order ' + x.po + (O && O.plant ? ' · ' + O.plant : ''),
+        status: st === 'Overdue' ? x.late : st, pill: pill(st === 'Delivered' ? 'green' : st === 'Overdue' ? 'red' : st === 'Out for delivery' ? 'amber' : 'blue'),
+        close: () => self.setState({ odFor: '' }),
+        facts: [{ k: 'Invoice', v: x.inv + (pkx.invDate ? ' · ' + pkx.invDate : '') }, { k: 'Transporter', v: x.carrier + ' · ' + x.lr }, { k: 'Dispatched', v: sentE ? sentE.at : x.sent }, { k: 'Expected', v: x.exp }, { k: 'Delivered', v: delE ? delE.at : 'Not yet' }, { k: 'Cartons', v: cs.length ? String(cs.length) : (String(x.boxes || '').split(' · ')[0] || '–') }],
+        items: lines.map((ln) => ({ item: ln.item, size: ln.size, qty: ln.qty + ' pcs', type: ln.type })),
+        totalText: lines.length ? lines.length + ' item' + (lines.length === 1 ? '' : 's') + ' · ' + tot.toLocaleString('en-IN') + ' pcs in the order' : 'Item list not in the system',
+        hasCartons: cs.length > 0, noCartons: cs.length === 0, boxes: x.boxes || '–',
+        cartons: cs.map((c, i) => ({ n: i + 1, item: c.item, desc: c.desc, qty: nQ(c.qty).toLocaleString('en-IN'), wt: c.wt || '—' })),
+        addr: x.addrObj ? fmtAddr(x.addrObj) : (x.addr || x.env), delivText: delE ? (delE.note || 'Delivered') + ' · ' + delE.at : st,
+        addDeliv: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const cur = self.state.delivPhotos || {}; self.setState({ delivPhotos: Object.assign({}, cur, { [x.id]: (cur[x.id] || []).concat([{ name: f.name, url: URL.createObjectURL(f), isImg: /^image\//.test(f.type) }]) }) }); },
+        stages: [{ name: 'Order', docs: stOrder }, { name: 'Production', docs: stProd }, { name: 'Packing', docs: stPack }, { name: 'Dispatch', docs: stDisp }, { name: 'Delivery', docs: stDel }] };
+    })(this) : { open: false, facts: [], items: [], cartons: [], stages: [] };
     const CS = clientStats(L);
     const cl = {
       since: CS.ords.length ? CS.ords[0].date : '–',
@@ -2384,8 +2552,8 @@ class Component extends DCLogic {
         { label: 'Outstanding', value: inr(CS.out), hint: CS.out ? 'Still to be paid' : 'Nothing pending', numStyle: num(CS.over45 > 0) },
         { label: 'Over 45 days', value: String(CS.over45), hint: 'MSME payment rule', numStyle: num(CS.over45 > 0) }
       ],
-      ships: s.shipments.filter((x) => x.customer === L.name).map((x) => Object.assign({}, x, { pillStyle: pill(shipKind[x.state]), addrShort: x.addrObj ? shortAddr(x.addrObj) : x.dest })),
-      addrs: (L.addresses || []).map((a) => ({ label: a.label, text: fmtAddr(a), used: (function (n) { return n === 0 ? 'No dispatches here yet' : n + (n === 1 ? ' dispatch' : ' dispatches') + ' sent here'; })(s.shipments.filter((x) => x.addrObj && x.addrObj.line1 === a.line1 && x.addrObj.pin === a.pin).length) })),
+      ships: s.shipments.filter((x) => x.customer === L.name).map((x) => Object.assign({}, x, x.state === 'packed' ? { carrier: 'Not dispatched yet', lr: '–', sent: '–' } : {}, { pillStyle: pill(shipKind[x.state]), addrShort: x.addrObj ? shortAddr(x.addrObj) : x.dest })),
+      addrs: (L.addresses || []).map((a) => ({ label: a.label, text: fmtAddr(a), used: (function (n) { return n === 0 ? 'No dispatches here yet' : n + (n === 1 ? ' dispatch' : ' dispatches') + ' sent here'; })(s.shipments.filter((x) => x.state !== 'packed' && x.addrObj && x.addrObj.line1 === a.line1 && x.addrObj.pin === a.pin).length) })),
       pays: CS.pays.map((p) => Object.assign({}, p, { pillStyle: pill(p.kind) }))
     };
     cl.noAddr = cl.addrs.length === 0; cl.noShips = cl.ships.length === 0; cl.noPays = cl.pays.length === 0;
@@ -2731,6 +2899,7 @@ class Component extends DCLogic {
       noShipRows: shipRows.length === 0, sf: sf, su: su,
       dboard: [
         { label: 'Ready to pack', count: String(readyRows.filter((r) => r.ready).length), hint: 'Waiting for packing', f: '' },
+        { label: 'Packed', count: String(packedRows.length), hint: 'Waiting for dispatch', f: '' },
         { label: 'In transit', count: String(shipCount('In transit')), hint: 'On the way', f: 'In transit' },
         { label: 'Out for delivery', count: String(shipCount('Out for delivery')), hint: 'Arriving today', f: 'Out for delivery' },
         { label: 'Overdue', count: String(shipCount('Overdue')), hint: 'Past expected date', f: 'Overdue', warn: true },
@@ -2739,16 +2908,11 @@ class Component extends DCLogic {
         numStyle: 'font-size: 28px; font-weight: 700; color: ' + (b.warn && b.count !== '0' ? '#B91C1C' : '#1B1E23'),
         style: 'font: inherit; text-align: left; cursor: pointer; color: #1B1E23; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; ' + ((s.shipFilter || 'All') === b.f ? 'background: #FDEEE6; border: 1px solid #C2410C' : 'background: #FFFFFF; border: 1px solid #E4E4DE') })),
       shipRows: shipRows, flow: flow,
-      readyRows: readyRows, noReady: readyRows.length === 0, pk: pk, savePack: savePack, dispatchMsg: s.dispatchMsg, lastShipPrints: s.lastShip ? D.pvBtn(s.lastShip) : [],
-      closePack: () => this.setState({ packFor: '', pkErr: '' }),
-      addBox: () => this.setState({ pkBoxes: s.pkBoxes.concat(['']) }),
-      togglePhoto: () => this.setState({ pkPhoto: !s.pkPhoto }),
+      readyRows: readyRows, noReady: readyRows.length === 0, od: od, pk: pk, savePack: savePack, packedRows: packedRows, noPacked: packedRows.length === 0, ds: ds, dispatchMsg: s.dispatchMsg, lastShipPrints: s.lastShip ? D.pvBtn(s.lastShip) : [],
+      closePack: () => this.setState({ packFor: '', pkEdit: '', pkErr: '' }),
       setPkSaveAddr: (e) => this.setState({ pkSaveAddr: !!e.target.checked }),
       setPkEnv: (e) => this.setState({ pkEnv: e.target.value }),
       setPkInv: (e) => this.setState({ pkInv: e.target.value }),
-      setPkCarrier: (e) => this.setState({ pkCarrier: e.target.value }),
-      setPkLr: (e) => this.setState({ pkLr: e.target.value, pkErr: '' }),
-      setPkExp: (e) => this.setState({ pkExp: e.target.value }),
       payRows: payRows,
       catRows: [
         { name: 'Reflective Safety Jacket', cat: 'High-visibility', std: 'IS 15809:2017 · EN ISO 20471', custom: 'Colour, logo, name/ID, tape, ID pocket, D-ring, YKK zipper', type: 'Make' },
