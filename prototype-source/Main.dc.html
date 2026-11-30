@@ -111,15 +111,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </nav>
 
 <main class="mainc" style="flex: 999 1 560px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
-<sc-if value="{{ guide.show }}" hint-placeholder-val="{{ false }}">
-<section class="card noprint" aria-label="Where you are in the work" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px">
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><sc-for list="{{ guide.steps }}" as="g" hint-placeholder-count="5"><li><button type="button" style="{{ g.style }}" aria-current="{{ g.current }}" onClick="{{ g.go }}">{{ g.label }}</button></li></sc-for></ol>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 20px; font-size: 14px">
-<div><strong>What to do here:</strong> {{ guide.todo }}</div>
-<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span><strong>Next:</strong> {{ guide.next }}</span><button type="button" class="btn btn-sm" onClick="{{ guide.goNext }}">{{ guide.nextLabel }} →</button></div>
-</div>
-</section>
-</sc-if>
 
 <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 20px">
@@ -2661,21 +2652,6 @@ class Component extends DCLogic {
       asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '' }),
       nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue') },
       go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue') },
-      guide: (function () {
-        const G = [
-          { k: 'leads', label: 'Leads', todo: 'Add each new inquiry with New lead. Log calls and meetings, and set the next follow-up date.', next: 'When the customer sends a PO, add it in Orders.' },
-          { k: 'orders', label: 'Orders', todo: 'Add each customer PO with + New order. Open an order to see its items, dates and status.', next: 'Items to be made go to the Production queue.' },
-          { k: 'production', label: 'Production', todo: 'Click Move to … on an order as work moves on the floor, stage by stage.', next: 'Ready orders go to Dispatch for packing.' },
-          { k: 'dispatch', label: 'Pack and dispatch', todo: 'Pack ready orders, check them, then dispatch. Follow each shipment until it is delivered.', next: 'Dispatched invoices show in Payments.' },
-          { k: 'payments', label: 'Payments', todo: 'See which invoices are paid, part paid or late. Follow up on the ones in red.', next: 'This is the last step. New work starts again in Leads.' }
-        ];
-        const i = G.findIndex((g) => g.k === sc);
-        if (i < 0) return { show: false, steps: [] };
-        const nx = G[(i + 1) % G.length];
-        return { show: true, todo: G[i].todo, next: G[i].next, nextLabel: 'Go to ' + nx.label, goNext: goTo(nx.k),
-          steps: G.map((g, j) => ({ label: (j + 1) + '. ' + g.label, current: j === i ? 'step' : 'false', go: goTo(g.k),
-            style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer; ' + (j === i ? 'background: #C2410C; color: #FFFFFF; border: 1px solid #C2410C' : j < i ? 'background: #FDEEE6; color: #9A3412; border: 1px solid #F3C7B1' : 'background: #FFFFFF; color: #3F444C; border: 1px solid #D6D6CF') })) };
-      })(),
       isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isCat: sc === 'catalogue',
       hasPending: pendingReqs.length > 0, pendingCount: pendingReqs.length, hasOverdue: overdue.length > 0, overdueCount: overdue.length,
       tiles: tiles, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
