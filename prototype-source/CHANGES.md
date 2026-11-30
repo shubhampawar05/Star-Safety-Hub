@@ -95,3 +95,8 @@ Source of the prototype (Design canvas format). `index.html` on this branch is s
 
 ## Sales can update production (30 Nov)
 - With no separate operations person, the sales user can now start production and move orders through the stages, up to Ready for packing. Every change still records who made it. Approving priority changes stays with Admin.
+
+## Finishing touches (30 Nov)
+- Less text: page descriptions, form hints and step notes cut to one short line (about 40 texts). Sample data is unchanged.
+- Dashboard: the three cards in the middle row are now the same height.
+- Every page opens at the top when you switch pages from the menu.
