@@ -774,7 +774,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 </sc-if>
 <section class="card" style="display: flex; flex-direction: column; gap: 10px">
-<div><h2 style="margin: 0; font-size: 16px">On the floor now</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Which order is at which stage. The admin updates the stage when the floor reports progress, and every change is saved with date, time and name.</p></div>
+<div><h2 style="margin: 0; font-size: 16px">On the floor now</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Which order is at which stage. Admin or sales updates the stage when the floor reports progress, and every change is saved with date, time and name.</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px">
 <sc-for list="{{ board }}" as="col" hint-placeholder-count="8"><div style="{{ col.style }}"><span style="font-size: 11px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em">{{ col.label }}</span><strong style="font-size: 22px">{{ col.count }}</strong><sc-for list="{{ col.items }}" as="it" hint-placeholder-count="1"><button class="linkbtn" style="font-size: 13px" onClick="{{ it.open }}">{{ it.text }}</button></sc-for></div></sc-for>
 </div>
@@ -2220,9 +2220,9 @@ class Component extends DCLogic {
         remText: rc ? rc + ' customer reminder' + (rc > 1 ? 's' : '') : 'No reminders',
         remStyle: 'font-size: 13px; ' + (rc ? 'color: #B91C1C; font-weight: 600' : 'color: #5D6470'),
         canRequest: o.prod === 'Waiting' && !hasReq && i > 0,
-        canStart: admin && o.prod === 'Waiting' && i === 0 && !someInProd,
+        canStart: o.prod === 'Waiting' && i === 0 && !someInProd,
         start: () => this.setState({ orders: s.orders.map((x) => (x.id === id ? stampOrder(x, 'Cutting', { prod: 'In production', lines: x.lines.map((y) => (y.type === 'Make' ? Object.assign({}, y, { status: 'In production' }) : y)) }) : x)), log: [{ text: id + ' started production (cutting)', detail: 'Updated by ' + me + ' · 25 Nov 2026' }].concat(s.log) }),
-        canNext: admin && o.prod === 'In production', nextLabel: PSTAGES[ci + 1] === 'Ready for packing' ? 'Mark ready for packing' : 'Move to ' + (PSTAGES[ci + 1] || '').replace('Logo printing / embroidery', 'logo / embroidery').toLowerCase(), next: advance,
+        canNext: o.prod === 'In production', nextLabel: PSTAGES[ci + 1] === 'Ready for packing' ? 'Mark ready for packing' : 'Move to ' + (PSTAGES[ci + 1] || '').replace('Logo printing / embroidery', 'logo / embroidery').toLowerCase(), next: advance,
         canFinish: false, finish: advance,
         tl: tlEntries, tlOpen: s.openTl === id, tlExpanded: s.openTl === id ? 'true' : 'false', tlLabel: s.openTl === id ? 'Hide timeline' : 'Timeline',
         toggleTl: () => this.setState({ openTl: s.openTl === id ? '' : id }),
