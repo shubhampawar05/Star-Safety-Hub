@@ -92,3 +92,11 @@ Source of the prototype (Design canvas format). `index.html` on this branch is s
 ## Dispatched order details (30 Nov)
 - Each dispatched shipment has a "View full details" button. It opens one popup with every document used for that order, grouped by stage: Order (customer PO), Production (production sheets), Packing (packing covers, uploaded packing documents, packing list, parcel labels), Dispatch (invoice, envelope, forwarding note, GR / LR) and Delivery (delivery confirmation, proof of delivery files). Printed documents open with one click; documents from before go-live are marked as having no copy. Below that: items and quantities, what was packed, and the delivery address and status. "Add proof of delivery" uploads a file to the order.
 - A proof-of-delivery file added in "Update status" also shows in the popup.
+
+## Sales can update production (30 Nov)
+- With no separate operations person, the sales user can now start production and move orders through the stages, up to Ready for packing. Every change still records who made it. Approving priority changes stays with Admin.
+
+## Finishing touches (30 Nov)
+- Less text: page descriptions, form hints and step notes cut to one short line (about 40 texts). Sample data is unchanged.
+- Dashboard: the three cards in the middle row are now the same height.
+- Every page opens at the top when you switch pages from the menu.
