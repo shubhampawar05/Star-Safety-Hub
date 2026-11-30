@@ -88,3 +88,7 @@ Source of the prototype (Design canvas format). `index.html` on this branch is s
 - Shorter page descriptions on Production queue and Payments.
 - Dispatch steps say which button to click; Step 3 has a one-line hint; the empty Packed list says what to do.
 - Pack and Dispatch popups open with one line on what to fill and which button to click.
+
+## Dispatched order details (30 Nov)
+- Each dispatched shipment has a "View full details" button. It opens one popup with: invoice, transporter, dates; items and quantities from the order; what was packed (carton-wise); product photos (add or change per item); full delivery address, delivery status, and delivery photos or proof; and every document in one list (customer PO, production sheets, packing list, forwarding note, parcel labels, envelope, packing covers, uploaded files), with Open for the prints.
+- A proof-of-delivery file added in "Update status" also shows in the popup.
