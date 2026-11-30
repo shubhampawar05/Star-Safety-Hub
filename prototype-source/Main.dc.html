@@ -111,6 +111,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </nav>
 
 <main class="mainc" style="flex: 999 1 560px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<sc-if value="{{ guide.show }}" hint-placeholder-val="{{ false }}">
+<section class="card noprint" aria-label="Where you are in the work" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><sc-for list="{{ guide.steps }}" as="g" hint-placeholder-count="5"><li><button type="button" style="{{ g.style }}" aria-current="{{ g.current }}" onClick="{{ g.go }}">{{ g.label }}</button></li></sc-for></ol>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 20px; font-size: 14px">
+<div><strong>What to do here:</strong> {{ guide.todo }}</div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span><strong>Next:</strong> {{ guide.next }}</span><button type="button" class="btn btn-sm" onClick="{{ guide.goNext }}">{{ guide.nextLabel }} →</button></div>
+</div>
+</section>
+</sc-if>
 
 <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 20px">
@@ -763,7 +772,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
-<div><h1 style="margin: 0; font-size: 24px">Production queue</h1><p class="muted" style="margin: 4px 0 0">Comes from: made lines of every saved PO. Shows when each order joined the queue and when it passed each stage. First in, first out; any change in order needs admin approval and is logged. When an order is marked ready, it leaves this queue and moves to Dispatch.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Production queue</h1><p class="muted" style="margin: 4px 0 0">Orders being made, first come first served. Changing the order needs admin approval. When an order is ready, it moves to Dispatch.</p></div>
 <button class="btn" onClick="{{ togglePrint }}">Print sequence for the floor</button>
 </div>
 <sc-if value="{{ printOpen }}" hint-placeholder-val="{{ false }}">
@@ -876,7 +885,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ dispatchMsg }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-direction: column; gap: 10px"><span>{{ dispatchMsg }}</span></section></sc-if>
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
 <h2 style="margin: 0; font-size: 16px">Step 1 · Ready to pack</h2>
-<p class="muted" style="margin: 0 0 8px; font-size: 13px">An order appears here when production marks it ready. It can be packed only when every line, made and bought in, is ready.</p>
+<p class="muted" style="margin: 0 0 8px; font-size: 13px">Click <strong>Pack</strong>, fill in the cartons, then click <strong>Mark as packed</strong>. Orders show here when production marks them ready.</p>
 <sc-if value="{{ noReady }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing waiting. Mark an order ready in the Production queue.</p></sc-if>
 <sc-for list="{{ readyRows }}" as="r" hint-placeholder-count="2">
 <div style="border-top: 1px solid #EFEFEA; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
@@ -889,6 +898,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><section class="modal modal-lg" role="dialog" aria-modal="true" aria-label="{{ pk.title }}" style="gap: 16px">
 <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">{{ pk.title }} {{ pk.id }} · {{ pk.customer }}</h2><button class="btn btn-sm noprint" onClick="{{ closePack }}">Close</button></div>
 <div class="noprint" style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; background: #FDEEE6; border-radius: 8px; padding: 8px 12px">{{ pk.intro }}</p>
 <sc-if value="{{ pk.hasSites }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; background: #F6F6F3; border-radius: 10px; padding: 10px 12px"><span class="lbl" style="margin: 0">{{ pk.siteQ }}</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ pk.sites }}" as="st" hint-placeholder-count="2"><button type="button" style="{{ st.style }}" aria-pressed="{{ st.on }}" onClick="{{ st.pick }}">{{ st.label }}</button></sc-for></div></div></sc-if>
 <h3 style="margin: 0; font-size: 15px">1 · Delivery address</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
@@ -932,8 +942,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </sc-if>
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
 <h2 style="margin: 0; font-size: 16px">Step 2 · Packed, waiting for dispatch</h2>
-<p class="muted" style="margin: 0 0 8px; font-size: 13px">Check what was packed. You can edit the packing until it is dispatched. Click Dispatch when the goods leave with the transporter; after that the packing cannot be changed.</p>
-<sc-if value="{{ noPacked }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing packed and waiting.</p></sc-if>
+<p class="muted" style="margin: 0 0 8px; font-size: 13px">Check the cartons and print the papers. Fix mistakes with <strong>Edit packing</strong>. When the goods leave, click <strong>Dispatch</strong>. After dispatch, changes are not allowed.</p>
+<sc-if value="{{ noPacked }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing packed yet. Pack an order from Step 1.</p></sc-if>
 <sc-for list="{{ packedRows }}" as="pr" hint-placeholder-count="1">
 <div style="border-top: 1px solid #EFEFEA; padding: 14px 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start">
@@ -954,6 +964,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ ds.open }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><section class="modal" role="dialog" aria-modal="true" aria-label="Dispatch" style="gap: 14px">
 <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Dispatch {{ ds.title }}</h2><button class="btn btn-sm" onClick="{{ ds.close }}">Close</button></div>
+<p style="margin: 0; font-size: 14px; background: #FDEEE6; border-radius: 8px; padding: 8px 12px">Fill in the transporter details, then click Dispatch now.</p>
 <p class="muted" style="margin: 0; font-size: 13px">{{ ds.info }}</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
 <div><label class="lbl" for="ds-car">Transporter</label><select id="ds-car" class="field" value="{{ ds.f.carrier }}" onChange="{{ ds.set.carrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
@@ -969,7 +980,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ ds.save }}">Dispatch now</button><button class="btn" type="button" onClick="{{ ds.close }}">Cancel</button></div>
 </section></div>
 </sc-if>
-<h2 class="noprint" style="margin: 8px 0 0; font-size: 16px">Step 3 · Dispatched shipments</h2>
+<div class="noprint" style="margin: 8px 0 0"><h2 style="margin: 0; font-size: 16px">Step 3 · Dispatched shipments</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Goods on the way. Use <strong>Update status</strong> or <strong>Log follow-up</strong> until they are delivered.</p></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 1140px">
@@ -1017,7 +1028,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Comes from: invoices of dispatched orders, read from Busy. Payments are still entered in Busy as today. Our invoice terms say interest @ 18% p.a. is charged if payment is not made within 45 days, so invoices unpaid after 45 days are flagged.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Invoices of dispatched orders, read from Busy. Keep entering payments in Busy as today. Invoices unpaid after 45 days are marked in red (18% interest applies).</p></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 1080px">
 <div class="th" style="grid-template-columns: 130px 100px minmax(170px, 2fr) 110px 110px minmax(150px, 1.4fr) 110px 90px 130px"><span>Invoice</span><span>Date</span><span>Customer</span><span>Grand total</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Days</span><span>Status</span></div>
@@ -2341,7 +2352,8 @@ class Component extends DCLogic {
     const pkGot = PC.reduce((t, x) => t + nQ(x.qty), 0);
     const pk = PK ? {
       open: true, id: PK.id, customer: PK.customer, addr: s.pkAddr, env: s.pkEnv, inv: s.pkInv,
-      title: s.pkEdit ? 'Edit packing' : 'Pack', saveLabel: s.pkEdit ? 'Save changes' : 'Mark as packed',
+      title: s.pkEdit ? 'Edit packing' : 'Pack',
+      intro: s.pkEdit ? 'Make your changes, then click Save changes at the bottom.' : 'Fill in parts 1 to 4, then click Mark as packed at the bottom.', saveLabel: s.pkEdit ? 'Save changes' : 'Mark as packed',
       siteQ: s.pkEdit ? 'Site for this shipment (cannot be changed here)' : 'Which site is this shipment for?',
       saveHint: s.pkEdit ? 'Changes are allowed until the order is dispatched.' : 'After saving, the order moves to Packed. Check the packed list, print the packing list, parcel labels and envelope, and edit if needed. Dispatch it when it leaves.',
       coverRows: PK.lines.map((ln, i) => ({ id: 'pk-cov-' + i, item: ln.item, value: PCV[i] || '',
@@ -2649,6 +2661,21 @@ class Component extends DCLogic {
       asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '' }),
       nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue') },
       go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue') },
+      guide: (function () {
+        const G = [
+          { k: 'leads', label: 'Leads', todo: 'Add each new inquiry with New lead. Log calls and meetings, and set the next follow-up date.', next: 'When the customer sends a PO, add it in Orders.' },
+          { k: 'orders', label: 'Orders', todo: 'Add each customer PO with + New order. Open an order to see its items, dates and status.', next: 'Items to be made go to the Production queue.' },
+          { k: 'production', label: 'Production', todo: 'Click Move to … on an order as work moves on the floor, stage by stage.', next: 'Ready orders go to Dispatch for packing.' },
+          { k: 'dispatch', label: 'Pack and dispatch', todo: 'Pack ready orders, check them, then dispatch. Follow each shipment until it is delivered.', next: 'Dispatched invoices show in Payments.' },
+          { k: 'payments', label: 'Payments', todo: 'See which invoices are paid, part paid or late. Follow up on the ones in red.', next: 'This is the last step. New work starts again in Leads.' }
+        ];
+        const i = G.findIndex((g) => g.k === sc);
+        if (i < 0) return { show: false, steps: [] };
+        const nx = G[(i + 1) % G.length];
+        return { show: true, todo: G[i].todo, next: G[i].next, nextLabel: 'Go to ' + nx.label, goNext: goTo(nx.k),
+          steps: G.map((g, j) => ({ label: (j + 1) + '. ' + g.label, current: j === i ? 'step' : 'false', go: goTo(g.k),
+            style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer; ' + (j === i ? 'background: #C2410C; color: #FFFFFF; border: 1px solid #C2410C' : j < i ? 'background: #FDEEE6; color: #9A3412; border: 1px solid #F3C7B1' : 'background: #FFFFFF; color: #3F444C; border: 1px solid #D6D6CF') })) };
+      })(),
       isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isCat: sc === 'catalogue',
       hasPending: pendingReqs.length > 0, pendingCount: pendingReqs.length, hasOverdue: overdue.length > 0, overdueCount: overdue.length,
       tiles: tiles, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,

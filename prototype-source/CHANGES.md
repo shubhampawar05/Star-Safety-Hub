@@ -83,3 +83,9 @@ Source of the prototype (Design canvas format). `index.html` on this branch is s
 ## Header and sidebar
 - Header back to the earlier white style (orange mark, "Star Safety Hub", "Lead to Payment · prototype with sample data", black and white role buttons), keeping the notification bell.
 - Sidebar grouped into Sales, Operations, Accounts and Setup, with an icon per item, a clearer active state, counts (follow-ups due, orders not in queue, requests to approve, overdue shipments, payments over 45 days) and a user card with Busy sync and office network status at the bottom.
+
+## Step-by-step guidance (30 Nov)
+- A guide bar on Leads, Orders, Production queue, Dispatch and Payments: the five steps (current one highlighted), "What to do here" and "Next" with a button to the next page.
+- Shorter page descriptions on Production queue and Payments.
+- Dispatch steps say which button to click; Step 3 has a one-line hint; the empty Packed list says what to do.
+- Pack and Dispatch popups open with one line on what to fill and which button to click.
