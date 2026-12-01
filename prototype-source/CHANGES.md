@@ -1,3 +1,14 @@
+# Orders, production queue, employees: 1 Dec 2026
+
+`index.html` is still the old export. Download a new export from the preview canvas and replace it before merging.
+
+## Changes
+- Sidebar: "Clients" is now "Projects" (page title and subtitle too), and "Orders" is now "Purchase orders".
+- Purchase orders: new "Delivered" filter showing only orders whose shipments are all delivered, with the delivery date and a green Delivered status. Clicking the PO opens its shipment in Dispatch and tracking. "All" now lists open and delivered orders.
+- Production queue: the owner can drag waiting orders up or down to change the sequence. A "Save order" / "Cancel" bar appears when the sequence changes. Saving logs the change and adds "Moved from #x to #y" to each moved order's timeline. Orders already in production cannot be moved. Sales still use Request priority.
+- New "Employees" tab under Setup (admin only): list of employees with designation, access (Admin, Sales, Production, Dispatch, Accounts), phone, email and invite status. Add and edit employees in a popup. "Send invite" / "Resend invite" shows the invite email before sending. In the prototype no real email is sent, and access is a label only.
+- Dispatch and tracking: clicking any top card scrolls to "Step 3 · Dispatched shipments" and filters it (Ready to pack and Packed show all).
+
 # Real documents: correction against the client's own formats, 29 Nov 2026
 
 The client sent 12 real documents. The prototype fields were guesses from the meeting recording; they now follow these documents. The aim is to keep the system simple for an 8–10 person non-technical team: type once, and each document is filled in from the step before, so staff check it and print.
