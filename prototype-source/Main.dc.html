@@ -198,7 +198,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Clients</h1><p class="muted" style="margin: 4px 0 0">{{ clientsSub }}</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Projects</h1><p class="muted" style="margin: 4px 0 0">{{ clientsSub }}</p></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 960px">
 <div class="th" style="grid-template-columns: minmax(200px, 2fr) 140px 90px 120px 120px minmax(150px, 1.3fr) 90px"><span>Client / plant</span><span>Industry</span><span>Orders</span><span>Order value</span><span>Outstanding</span><span>Latest order</span><span>Handler</span></div>
@@ -564,7 +564,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
-<div><h1 style="margin: 0; font-size: 24px">Orders (POs)</h1><p class="muted" style="margin: 4px 0 0">Orders not yet dispatched.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Orders (POs)</h1><p class="muted" style="margin: 4px 0 0">{{ ordersSub }}</p></div>
 <button class="btn btn-primary" onClick="{{ toggleUpload }}">+ New order (upload PO)</button>
 </div>
 <sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Open the PO to print production sheets</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the client</button></div></section></sc-if>
@@ -572,7 +572,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Upload a customer PO"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Upload a customer PO</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div><h2 style="margin: 0; font-size: 16px">New PO from "{{ pdfFile }}"</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Every PO belongs to a lead. The lead then moves to Clients.</p></div>
+<div><h2 style="margin: 0; font-size: 16px">New PO from "{{ pdfFile }}"</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Every PO belongs to a lead. The lead then moves to Projects.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 14px">Step 1 · Which lead is this PO for?</h3>
 <sc-if value="{{ upIsRepeat }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; padding: 10px 12px; border-radius: 8px; background: #E8EEFC; color: #1D4ED8">Repeat order for the client <strong>{{ upRepeatName }}</strong>. It will be added to their client page.</div></sc-if>
@@ -779,13 +779,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-for list="{{ board }}" as="col" hint-placeholder-count="8"><div style="{{ col.style }}"><span style="font-size: 11px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em">{{ col.label }}</span><strong style="font-size: 22px">{{ col.count }}</strong><sc-for list="{{ col.items }}" as="it" hint-placeholder-count="1"><button class="linkbtn" style="font-size: 13px" onClick="{{ it.open }}">{{ it.text }}</button></sc-for></div></sc-for>
 </div>
 </section>
+<sc-if value="{{ canDragQueue }}" hint-placeholder-val="{{ true }}"><p class="muted" style="margin: 0; font-size: 13px">Drag a waiting order up or down to change the sequence, then click Save order. Orders already in production stay where they are.</p></sc-if>
+<sc-if value="{{ qChanged }}" hint-placeholder-val="{{ false }}"><div role="status" class="card" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-color: #F3C9A8; background: #FFF4EC"><span style="font-size: 14px; font-weight: 600">Sequence changed. Save it to update the floor.</span><div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" onClick="{{ saveQueueOrder }}">Save order</button><button class="btn btn-sm" onClick="{{ cancelQueueOrder }}">Cancel</button></div></div></sc-if>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 1080px">
 <div class="th" style="grid-template-columns: 40px minmax(170px, 1.4fr) minmax(170px, 1.6fr) 150px minmax(180px, 1.5fr) 120px 200px"><span>#</span><span>PO / customer</span><span>What to make</span><span>In queue since</span><span>Stage now</span><span>Deliver by</span><span>Action</span></div>
 <sc-for list="{{ queueRows }}" as="q" hint-placeholder-count="5">
-<div style="border-bottom: 1px solid #EFEFEA">
+<div style="{{ q.rowStyle }}" draggable="{{ q.draggable }}" onDragStart="{{ q.dragStart }}" onDragEnter="{{ q.dragEnter }}" onDragOver="{{ q.dragOver }}" onDragEnd="{{ q.dragEnd }}">
 <div class="tr" style="grid-template-columns: 40px minmax(170px, 1.4fr) minmax(170px, 1.6fr) 150px minmax(180px, 1.5fr) 120px 200px; border-bottom: 0; align-items: start">
-<strong>{{ q.pos }}</strong>
+<span style="display: flex; align-items: center; gap: 4px"><sc-if value="{{ q.canDrag }}" hint-placeholder-val="{{ true }}"><svg role="img" aria-label="{{ q.dragAria }}" width="12" height="16" viewBox="0 0 12 16" style="color: #9A9A92; flex: none"><circle cx="3" cy="3" r="1.4" fill="currentColor"></circle><circle cx="9" cy="3" r="1.4" fill="currentColor"></circle><circle cx="3" cy="8" r="1.4" fill="currentColor"></circle><circle cx="9" cy="8" r="1.4" fill="currentColor"></circle><circle cx="3" cy="13" r="1.4" fill="currentColor"></circle><circle cx="9" cy="13" r="1.4" fill="currentColor"></circle></svg></sc-if><strong>{{ q.pos }}</strong></span>
 <div style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ q.open }}">{{ q.id }}</button><span>{{ q.customer }}</span><span style="{{ q.remStyle }}">{{ q.remText }}</span></div>
 <span class="muted" style="font-size: 13px">{{ q.make }}</span>
 <div style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>{{ q.since }}</span><span class="muted">{{ q.waitText }}</span></div>
@@ -875,7 +877,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 <sc-if value="{{ dispatchMsg }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-direction: column; gap: 10px"><span>{{ dispatchMsg }}</span></section></sc-if>
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-size: 16px">Step 1 · Ready to pack</h2>
+<h2 id="disp-step1" style="margin: 0; font-size: 16px; scroll-margin-top: 16px">Step 1 · Ready to pack</h2>
 <p class="muted" style="margin: 0 0 8px; font-size: 13px">Click <strong>Pack</strong> on an order to start.</p>
 <sc-if value="{{ noReady }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing waiting. Mark an order ready in the Production queue.</p></sc-if>
 <sc-for list="{{ readyRows }}" as="r" hint-placeholder-count="2">
@@ -932,7 +934,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section></div>
 </sc-if>
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-size: 16px">Step 2 · Packed, waiting for dispatch</h2>
+<h2 id="disp-step2" style="margin: 0; font-size: 16px; scroll-margin-top: 16px">Step 2 · Packed, waiting for dispatch</h2>
 <p class="muted" style="margin: 0 0 8px; font-size: 13px">Check and print. Click <strong>Dispatch</strong> when the goods leave.</p>
 <sc-if value="{{ noPacked }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing packed yet. Pack an order from Step 1.</p></sc-if>
 <sc-for list="{{ packedRows }}" as="pr" hint-placeholder-count="1">
@@ -1010,7 +1012,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ ds.save }}">Dispatch now</button><button class="btn" type="button" onClick="{{ ds.close }}">Cancel</button></div>
 </section></div>
 </sc-if>
-<div class="noprint" style="margin: 8px 0 0"><h2 style="margin: 0; font-size: 16px">Step 3 · Dispatched shipments</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Track each shipment until it is delivered.</p></div>
+<div class="noprint" id="disp-step3" style="margin: 8px 0 0; scroll-margin-top: 16px"><h2 style="margin: 0; font-size: 16px">Step 3 · Dispatched shipments</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Track each shipment until it is delivered.</p></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div style="min-width: 1140px">
@@ -1071,6 +1073,65 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </div>
 </div>
+</sc-if>
+
+<sc-if value="{{ isEmp }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div><h1 style="margin: 0; font-size: 24px">Employees</h1><p class="muted" style="margin: 4px 0 0">Your team and what each person can see. {{ empCount }} in total.</p></div>
+<button class="btn btn-primary" onClick="{{ openEmp }}">+ Add employee</button>
+</div>
+<sc-if value="{{ hasEmpMsg }}" hint-placeholder-val="{{ false }}"><div role="status" class="card" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-color: #B7DFC3; background: #F0FAF3"><span style="font-size: 14px; font-weight: 600; color: #15803D">{{ empMsg }}</span><button type="button" class="xbtn" aria-label="Dismiss" onClick="{{ closeEmpMsg }}">×</button></div></sc-if>
+<div class="card" style="padding: 0; overflow-x: auto">
+<div style="min-width: 980px">
+<div class="th" style="grid-template-columns: minmax(200px, 1.6fr) minmax(170px, 1.3fr) 130px minmax(200px, 1.5fr) 150px 150px"><span>Name / designation</span><span>Access</span><span>Phone</span><span>Email</span><span>Status</span><span>Action</span></div>
+<sc-for list="{{ empRows }}" as="e" hint-placeholder-count="6">
+<div class="tr" style="grid-template-columns: minmax(200px, 1.6fr) minmax(170px, 1.3fr) 130px minmax(200px, 1.5fr) 150px 150px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ e.name }}</strong><span class="muted" style="font-size: 13px">{{ e.desig }}</span><span class="muted" style="font-size: 12px">{{ e.joined }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ e.access }}</span><span class="muted" style="font-size: 12px">{{ e.accessText }}</span></div>
+<span style="font-size: 13px">{{ e.phone }}</span>
+<span style="font-size: 13px; overflow-wrap: anywhere">{{ e.email }}</span>
+<span><span style="{{ e.statusPill }}">{{ e.statusText }}</span></span>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><sc-if value="{{ e.canInvite }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ e.invite }}">{{ e.inviteLabel }}</button></sc-if><button class="btn btn-sm" onClick="{{ e.edit }}">Edit</button></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{ em.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><div class="modal" role="dialog" aria-modal="true" aria-label="{{ em.title }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">{{ em.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ em.save }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div><label class="lbl" for="em-name">Full name *</label><input id="em-name" class="field" type="text" value="{{ em.name }}" onChange="{{ em.set.name }}"></div>
+<div><label class="lbl" for="em-desig">Designation</label><input id="em-desig" class="field" type="text" value="{{ em.desig }}" onChange="{{ em.set.desig }}" placeholder="e.g. Sales executive"></div>
+<div><label class="lbl" for="em-access">Access *</label><select id="em-access" class="field" value="{{ em.access }}" onChange="{{ em.set.access }}"><option>Sales</option><option>Production</option><option>Dispatch</option><option>Accounts</option><option>Admin</option></select><p class="muted" style="margin: 4px 0 0; font-size: 12px">Can see: {{ em.accessHint }}</p></div>
+<div><label class="lbl" for="em-phone">Phone *</label><input id="em-phone" class="field" type="tel" value="{{ em.phone }}" onChange="{{ em.set.phone }}" placeholder="10-digit mobile"></div>
+<div><label class="lbl" for="em-email">Email *</label><input id="em-email" class="field" type="email" value="{{ em.email }}" onChange="{{ em.set.email }}"></div>
+<div><label class="lbl" for="em-joined">Joining date</label><input id="em-joined" class="field" type="text" value="{{ em.joined }}" onChange="{{ em.set.joined }}" placeholder="e.g. 25 Nov 2026"></div>
+</div>
+<sc-if value="{{ em.isNew }}" hint-placeholder-val="{{ true }}"><label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ em.sendNow }}" onChange="{{ em.setSendNow }}">Email an invite now so they can set a password and sign in</label></sc-if>
+<sc-if value="{{ em.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ em.err }}</p></sc-if>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">{{ em.saveLabel }}</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
+</form>
+</div></div>
+</sc-if>
+<sc-if value="{{ empInv.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Invite {{ empInv.name }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Invite {{ empInv.name }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+<p class="muted" style="margin: 0; font-size: 14px">This email will be sent:</p>
+<div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; background: #FAFAF7">
+<div><span class="lbl">To</span> {{ empInv.email }}</div>
+<div><span class="lbl">Subject</span> You are invited to Star Safety Hub</div>
+<div style="border-top: 1px solid #EFEFEA; padding-top: 10px; display: flex; flex-direction: column; gap: 8px">
+<span>Hi {{ empInv.first }},</span>
+<span>{{ me }} has added you to Star Safety Hub with <strong>{{ empInv.access }}</strong> access ({{ empInv.accessText }}).</span>
+<span>Click the button below to set your password and sign in. The link works for 7 days.</span>
+<span><span class="btn btn-primary btn-sm" style="pointer-events: none">Accept invite</span></span>
+</div>
+</div>
+<p class="muted" style="margin: 0; font-size: 12px">Prototype: no real email is sent.</p>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ empInv.send }}">{{ empInv.sendLabel }}</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
+</div></div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{ isCat }}" hint-placeholder-val="{{ false }}">
@@ -1275,7 +1336,7 @@ class Component extends DCLogic {
       chColour: 'Fluorescent yellow', chLogo: 'Screen print', chTape: '3M Scotchlite 50 mm', chZip: 'YKK zipper', chNotes: '', chartOpen: false, lastUp: '',
       remOpen: false, remVia: 'Email (PDF uploaded)', remNote: '', remFile: '',
       docOpen: false, docType: 'Quotation', docFile: '', docNote: '', docAdmin: false,
-      reqFor: '', reqReason: '', openShip: 'S1', prodFocus: '', remFilter: 'All', openTl: '', orderFilter: 'All', upF: {}, upLines: null,
+      reqFor: '', reqReason: '', openShip: 'S1', prodFocus: '', qDraft: null, qDrag: '', remFilter: 'All', openTl: '', orderFilter: 'All', upF: {}, upLines: null,
       packFor: '', pkAddr: '', pkEnv: '', pkBoxes: [], pkInv: '', pkCarrier: 'TCI', pkLr: '', pkExp: '', pkPhoto: false, pkErr: '', dispatchMsg: '', pkA: {}, pkBookIdx: -1, pkSaveAddr: true, viewLabels: '',
       leads: [
         { id: 'L9', name: 'Indus Highways Ltd', plant: 'NH-48 Jaipur package', industry: 'Road construction', product: 'Reflective Safety Jacket', sizes: 'M, L, XL', custom: 'Embroidery logo, fluorescent yellow, 3M Scotchlite tape, transparent ID pocket', qty: '1,800', price: '₹236', owner: 'Rohit', source: 'Website form', stage: 'Won', follow: 'Closed', due: false, lostReason: '', pos: ['PO-4352', 'PO-4477'], addresses: [{ label: 'Jaipur site office', name: 'L. Agarwal (Purchase Manager)', company: 'Indus Highways Ltd', line1: 'NH-48 Project Site Office, Km 212', line2: 'Near Shahpura toll plaza', city: 'Jaipur', state: 'Rajasthan', pin: '303103', phone: '0142 222 0000' }],
@@ -1468,7 +1529,15 @@ class Component extends DCLogic {
       ]
     };
     Object.assign(this.state, {
-      actOpen: false, actF: {}, actErr: '', contactOpen: false, ctF: {}, ctErr: '', docView: '', notifOpen: false, notifRead: [],
+      actOpen: false, actF: {}, actErr: '', contactOpen: false, ctF: {}, ctErr: '', empF: null, empErr: '', empInvite: '', empMsg: '',
+      employees: [
+        { id: 'E1', name: 'Owner', desig: 'Owner', access: 'Admin', phone: '98100 00001', email: 'owner@starsafety.example', joined: '1 Apr 2018', status: 'Active' },
+        { id: 'E2', name: 'Rohit Verma', desig: 'Sales executive', access: 'Sales', phone: '98100 00002', email: 'rohit@starsafety.example', joined: '12 Jun 2021', status: 'Active' },
+        { id: 'E3', name: 'Neha Gupta', desig: 'Sales executive', access: 'Sales', phone: '98100 00003', email: 'neha@starsafety.example', joined: '3 Jan 2022', status: 'Active' },
+        { id: 'E4', name: 'Amit Singh', desig: 'Sales manager', access: 'Sales', phone: '98100 00004', email: 'amit@starsafety.example', joined: '15 Aug 2020', status: 'Active' },
+        { id: 'E5', name: 'Suresh Yadav', desig: 'Production supervisor', access: 'Production', phone: '98100 00005', email: 'suresh@starsafety.example', joined: '20 Nov 2026', status: 'Invite sent', invited: '24 Nov 2026' },
+        { id: 'E6', name: 'Pooja Jain', desig: 'Accountant', access: 'Accounts', phone: '98100 00006', email: 'pooja@starsafety.example', joined: '25 Nov 2026', status: 'Not invited' }
+      ], docView: '', notifOpen: false, notifRead: [],
       nlF: {}, nlLines: [], nlErr: ''
     });
     const PTL = {
@@ -1924,7 +1993,7 @@ class Component extends DCLogic {
     const minusDays = (txt, n) => { const p = String(txt).split(' '); const d = new Date(Number(p[2]), MON.indexOf(p[1]), Number(p[0])); if (isNaN(d)) return txt; d.setDate(d.getDate() - n); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
     const stdOf = (p) => { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; };
     const digits = (t) => String(t || '').replace(/[^0-9]/g, '');
-    const closeAll = () => this.setState({ ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', dsFor: '', odFor: '', sfFor: '', suFor: '' });
+    const closeAll = () => this.setState({ empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', dsFor: '', odFor: '', sfFor: '', suFor: '' });
     const dayNo = (t) => { const q = String(t).split(' '); const d = new Date(Number(q[2]), MON.indexOf(q[1]), Number(q[0])); return isNaN(d) ? NaN : Math.round(d.getTime() / 86400000); };
     const daysLeft = (t) => { const n = dayNo(t) - dayNo('25 Nov 2026'); if (isNaN(n)) return { text: '', style: '' }; return n < 0 ? { text: 'Late by ' + (-n) + ' day' + (n === -1 ? '' : 's'), style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : n === 0 ? { text: 'Due today', style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : { text: n + ' day' + (n === 1 ? '' : 's') + ' left', style: 'font-size: 13px; ' + (n <= 7 ? 'color: #B45309; font-weight: 600' : 'color: #5D6470') }; };
     const sumQty = (q) => String(q).split('/').reduce((t, x) => t + (Number(String(x).replace(/[^0-9]/g, '')) || 0), 0);
@@ -2081,6 +2150,48 @@ class Component extends DCLogic {
     const ct = Object.assign({}, CF, { hasErr: !!s.ctErr, err: s.ctErr,
       set: ['name', 'role', 'dept', 'phone', 'email'].reduce((m, k) => { m[k] = (e) => this.setState({ ctF: Object.assign({}, CF, { [k]: e.target.value }), ctErr: '' }); return m; }, {}) });
 
+    // Employees (admin only)
+    const EMP_ACCESS = { Admin: 'Everything, and approves changes', Sales: 'Leads, projects, orders and payments for their own clients', Production: 'Production queue', Dispatch: 'Dispatch and tracking', Accounts: 'Payments' };
+    const EF = s.empF || {};
+    const empStatusKind = (st) => (st === 'Active' ? 'green' : st === 'Invite sent' ? 'amber' : 'neutral');
+    const empRows = s.employees.map((e) => ({
+      id: e.id, name: e.name, desig: e.desig || 'Not set', access: e.access, accessText: EMP_ACCESS[e.access] || '', phone: e.phone, email: e.email,
+      joined: e.joined ? 'Joined ' + e.joined : '',
+      statusText: e.status === 'Invite sent' ? 'Invite sent · ' + e.invited : e.status, statusPill: pill(empStatusKind(e.status)),
+      canInvite: e.status !== 'Active', inviteLabel: e.status === 'Invite sent' ? 'Resend invite' : 'Send invite',
+      invite: () => this.setState({ empInvite: e.id, empMsg: '' }),
+      edit: () => this.setState({ empF: { id: e.id, name: e.name, desig: e.desig, access: e.access, phone: e.phone, email: e.email, joined: e.joined || '', sendNow: false }, empErr: '', empMsg: '' })
+    }));
+    const EI = s.employees.find((e) => e.id === s.empInvite);
+    const sendInvite = (id) => {
+      const e = s.employees.find((x) => x.id === id); if (!e) return;
+      this.setState({ empInvite: '', employees: s.employees.map((x) => (x.id === id ? Object.assign({}, x, { status: 'Invite sent', invited: '25 Nov 2026' }) : x)), empMsg: 'Invite email sent to ' + e.name + ' at ' + e.email + '.' });
+    };
+    const em = Object.assign({}, EF, {
+      open: !!s.empF, isEdit: !!EF.id, isNew: !EF.id, title: EF.id ? 'Edit employee · ' + (EF.name || '') : 'Add an employee', saveLabel: EF.id ? 'Save changes' : (EF.sendNow ? 'Add and send invite' : 'Add employee'),
+      accessHint: EMP_ACCESS[EF.access] || '', hasErr: !!s.empErr, err: s.empErr,
+      set: ['name', 'desig', 'access', 'phone', 'email', 'joined'].reduce((m, k) => { m[k] = (e) => this.setState({ empF: Object.assign({}, EF, { [k]: e.target.value }), empErr: '' }); return m; }, {}),
+      setSendNow: (e) => this.setState({ empF: Object.assign({}, EF, { sendNow: !!e.target.checked }) }),
+      save: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const name = (EF.name || '').trim(); const email = (EF.email || '').trim();
+        if (!name) { this.setState({ empErr: 'Enter the employee name.' }); return; }
+        if (digits(EF.phone).length < 10) { this.setState({ empErr: 'Enter a 10-digit phone number.' }); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ empErr: 'Enter a valid email address. The invite is sent to it.' }); return; }
+        if (s.employees.some((x) => x.id !== EF.id && x.email.toLowerCase() === email.toLowerCase())) { this.setState({ empErr: 'Another employee already uses this email.' }); return; }
+        const rec = { name: name, desig: (EF.desig || '').trim(), access: EF.access || 'Sales', phone: EF.phone.trim(), email: email, joined: (EF.joined || '').trim() };
+        if (EF.id) {
+          this.setState({ empF: null, employees: s.employees.map((x) => (x.id === EF.id ? Object.assign({}, x, rec) : x)), empMsg: name + ' updated.' });
+        } else {
+          const nid = 'E' + (s.employees.reduce((mx, x) => Math.max(mx, parseInt(x.id.slice(1), 10) || 0), 0) + 1);
+          const sent = !!EF.sendNow;
+          this.setState({ empF: null, employees: s.employees.concat([Object.assign({ id: nid, status: sent ? 'Invite sent' : 'Not invited', invited: sent ? '25 Nov 2026' : '' }, rec)]),
+            empMsg: name + ' added.' + (sent ? ' Invite email sent to ' + email + '.' : ' Click Send invite when you want them to sign in.') });
+        }
+      }
+    });
+    const empInv = EI ? { open: true, name: EI.name, email: EI.email, first: EI.name.split(' ')[0], access: EI.access, accessText: EMP_ACCESS[EI.access] || '', resend: EI.status === 'Invite sent', sendLabel: EI.status === 'Invite sent' ? 'Resend invite' : 'Send invite', send: () => sendInvite(EI.id) } : { open: false };
+
     const ordersById = {};
     s.orders.forEach((o) => { ordersById[o.id] = o; });
     const posOf = (id) => s.queue.indexOf(id) + 1;
@@ -2088,7 +2199,7 @@ class Component extends DCLogic {
     const prodKind = (p) => (p === 'In production' ? 'blue' : p === 'Ready for packing' ? 'green' : p === 'Not in queue' ? 'amber' : 'neutral');
     const makeText = (o) => o.lines.filter((x) => x.type === 'Make').map((x) => (x.job ? 'Job ' + x.job + ': ' : '') + x.item + ' ' + sumQty(x.qty).toLocaleString('en-IN') + ' pcs').join(', ');
     const stageOf = (o) => (o.prod === 'Not in queue' ? 'Not in queue' : o.prod === 'In production' ? 'In production' : o.prod === 'Ready for packing' ? (o.lines.every((x) => ['Ready', 'Received'].indexOf(x.status) >= 0) ? 'Ready to dispatch' : 'Waiting for bought-in') : 'Waiting');
-    const orderFilterList = ['All', 'Not in queue', 'Waiting', 'In production', 'Ready to dispatch'];
+    const orderFilterList = ['All', 'Not in queue', 'Waiting', 'In production', 'Ready to dispatch', 'Delivered'];
     const orderRowsAll = s.orders.map((o) => {
       const mk = o.lines.filter((x) => x.type === 'Make').length;
       const bi = o.lines.length - mk;
@@ -2108,7 +2219,19 @@ class Component extends DCLogic {
         openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) this.setState({ screen: 'lead', leadId: c.id, leadPoSel: o.id }); }
       });
     });
-    const orderRows = orderRowsAll.filter((o) => (s.orderFilter || 'All') === 'All' || o.stage === s.orderFilter || (s.orderFilter === 'Ready to dispatch' && o.stage === 'Waiting for bought-in'));
+    const shipsOfOrder = (o) => s.shipments.filter((x) => x.orderId === o.id || (x.po || '').split(' ')[0] === o.id);
+    const deliveredRows = s.closedOrders.filter((o) => { const sh = shipsOfOrder(o); return sh.length > 0 && sh.every((x) => x.state === 'delivered'); }).map((o) => {
+      const sh = shipsOfOrder(o); const last = sh[sh.length - 1];
+      return Object.assign({}, o, {
+        daysText: last.late || 'Delivered', daysStyle: 'color: #15803D; font-size: 13px', stage: 'Delivered', stageText: 'Delivered', pillStyle: pill('green'),
+        itemsText: o.lines.map((x) => x.item + ' × ' + sumQty(x.qty).toLocaleString('en-IN') + (x.type === 'Buy-in' ? ' (buy-in)' : '')).join(', '),
+        remText: o.reminders.length ? o.reminders.length + ' reminder' + (o.reminders.length > 1 ? 's' : '') : 'None', remStyle: 'color: #5D6470',
+        open: goTo('dispatch', { openShip: last.id, shipFilter: 'All' }),
+        hasClient: !!s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0), noClient: !s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0),
+        openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) this.setState({ screen: 'lead', leadId: c.id, leadPoSel: o.id }); }
+      });
+    });
+    const orderRows = s.orderFilter === 'Delivered' ? deliveredRows : (s.orderFilter || 'All') === 'All' ? orderRowsAll.concat(deliveredRows) : orderRowsAll.filter((o) => (s.orderFilter || 'All') === 'All' || o.stage === s.orderFilter || (s.orderFilter === 'Ready to dispatch' && o.stage === 'Waiting for bought-in'));
 
     const P0 = ordersById[s.poId] || s.orders[0];
     const readyLines = P0.lines.filter((x) => x.status === 'Received' || x.status === 'Ready').length;
@@ -2181,8 +2304,21 @@ class Component extends DCLogic {
     });
 
     const stampOrder = (x, stage, extra) => Object.assign({}, x, extra || {}, { ptl: (x.ptl || []).concat([{ stage: stage, at: nowAt(), by: me }]) });
-    const queueRows = s.queue.map((id, i) => {
+    const qList = s.qDraft || s.queue;
+    const qChanged = !!s.qDraft && s.qDraft.join() !== s.queue.join();
+    const saveQueueOrder = () => {
+      if (!qChanged) { this.setState({ qDraft: null, qDrag: '' }); return; }
+      const at = nowAt();
+      const moved = s.qDraft.filter((id, k) => s.queue.indexOf(id) !== k);
+      this.setState({
+        queue: s.qDraft, qDraft: null, qDrag: '', lastApprover: me + ', 25 Nov 2026',
+        orders: s.orders.map((x) => (moved.indexOf(x.id) >= 0 ? Object.assign({}, x, { ptl: (x.ptl || []).concat([{ stage: 'Moved from #' + (s.queue.indexOf(x.id) + 1) + ' to #' + (s.qDraft.indexOf(x.id) + 1), at: at, by: me, note: 'queue order changed' }]) }) : x)),
+        log: [{ text: 'Production queue order changed', detail: 'New order: ' + s.qDraft.map((id, k) => (k + 1) + '. ' + id).join(', ') + ' · Saved by ' + me + ' · 25 Nov 2026' }].concat(s.log)
+      });
+    };
+    const queueRows = qList.map((id, i) => {
       const o = ordersById[id];
+      const canDrag = admin && o.prod === 'Waiting';
       const rc = o.reminders.length;
       const hasReq = pendingFor(id);
       const cs = curStage(o);
@@ -2233,7 +2369,19 @@ class Component extends DCLogic {
         setReason: (e) => this.setState({ reqReason: e.target.value }),
         openReq: () => this.setState({ reqFor: id, reqReason: '' }),
         closeReq: () => this.setState({ reqFor: '' }),
-        open: goTo('po', { poId: id, chartOpen: false, remOpen: false })
+        open: goTo('po', { poId: id, chartOpen: false, remOpen: false }),
+        canDrag: canDrag, draggable: canDrag ? 'true' : 'false', dragAria: 'Drag to move ' + id + ' in the queue',
+        rowStyle: 'border-bottom: 1px solid #EFEFEA; ' + (canDrag ? 'cursor: grab; ' : '') + (s.qDrag === id ? 'background: #FFF4EC; opacity: .7' : s.qDraft && s.queue.indexOf(id) !== i ? 'background: #FFFBF5' : ''),
+        dragStart: (e) => { if (!canDrag) return; if (e && e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } this.setState({ qDrag: id, qDraft: s.qDraft || s.queue.slice() }); },
+        dragEnter: () => {
+          const cur = this.state.qDraft || this.state.queue; const dg = this.state.qDrag;
+          if (!dg || dg === id || o.prod !== 'Waiting') return;
+          const arr = cur.slice(); const from = arr.indexOf(dg); const to = arr.indexOf(id);
+          if (from < 0 || to < 0) return;
+          arr.splice(from, 1); arr.splice(to, 0, dg); this.setState({ qDraft: arr });
+        },
+        dragOver: (e) => { if (this.state.qDrag && e && e.preventDefault) e.preventDefault(); },
+        dragEnd: () => this.setState({ qDrag: '' })
       };
     });
     const boardCols = [{ k: 'nq', label: 'Not in queue' }, { k: 'w', label: 'Waiting' }].concat(PSTAGES.slice(1, 6).map((st) => ({ k: st, label: st.replace('Logo printing / embroidery', 'Logo / embroidery') }))).concat([{ k: 'r', label: 'Ready for packing' }]);
@@ -2703,15 +2851,16 @@ class Component extends DCLogic {
           production: 'M2.5 17V9l4 2.5V9l4 2.5V9l4 2.5V4h3v13zM6 14h1.5M10 14h1.5',
           dispatch: 'M2 5h10v9H2zM12 8h3.5l2.5 3v3h-6M5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14.5 16.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
           payments: 'M2.5 5h15v10h-15zM2.5 8.5h15M5.5 12.5h3',
-          catalogue: 'M3 6.5L10 3l7 3.5v7L10 17l-7-3.5zM3 6.5l7 3.5 7-3.5M10 10v7'
+          catalogue: 'M3 6.5L10 3l7 3.5v7L10 17l-7-3.5zM3 6.5l7 3.5 7-3.5M10 10v7',
+          employees: 'M7.5 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 17c0-3 2.4-5 5.5-5s5.5 2 5.5 5M13.5 3.2a3 3 0 0 1 0 5.6M15 12.3c1.8.6 3 2.4 3 4.7'
         };
         const item = (key, label, b, aria) => Object.assign({ label: label, icon: I[key], cls: 'navi' + (navKey === key ? ' on' : ''), current: navKey === key ? 'page' : 'false', go: goTo(key, key === 'production' ? { prodFocus: '' } : {}), badgeAria: aria || '' }, b || { hasBadge: false });
         const nq = s.orders.filter((o) => o.prod === 'Not in queue').length;
         return [
-          { title: 'Sales', items: [item('dashboard', 'Dashboard'), item('leads', 'Leads', badge(followLeads.length, 'amber'), followLeads.length + ' follow-ups due'), item('clients', 'Clients')] },
-          { title: 'Operations', items: [item('orders', 'Orders', badge(nq, 'amber'), nq + ' not in production queue'), item('production', 'Production queue', badge(pendingReqs.length, 'accent'), pendingReqs.length + ' requests to approve'), item('dispatch', 'Dispatch and tracking', badge(overdue.length, 'red'), overdue.length + ' overdue shipments')] },
+          { title: 'Sales', items: [item('dashboard', 'Dashboard'), item('leads', 'Leads', badge(followLeads.length, 'amber'), followLeads.length + ' follow-ups due'), item('clients', 'Projects')] },
+          { title: 'Operations', items: [item('orders', 'Purchase orders', badge(nq, 'amber'), nq + ' not in production queue'), item('production', 'Production queue', badge(pendingReqs.length, 'accent'), pendingReqs.length + ' requests to approve'), item('dispatch', 'Dispatch and tracking', badge(overdue.length, 'red'), overdue.length + ' overdue shipments')] },
           { title: 'Accounts', items: [item('payments', 'Payments', badge(over45.length, 'red'), over45.length + ' payments over 45 days')] },
-          { title: 'Setup', items: [item('catalogue', 'Products and fabrics')] }
+          { title: 'Setup', items: [item('catalogue', 'Products and fabrics')].concat(admin ? [item('employees', 'Employees')] : []) }
         ];
       })(this),
       userCard: admin ? { initials: 'OW', name: 'Owner', role: 'Admin · approves changes' } : { initials: 'RO', name: 'Rohit', role: 'Sales' },
@@ -2719,6 +2868,8 @@ class Component extends DCLogic {
       markAllRead: () => this.setState({ notifRead: nItems.map((n) => n.id) }),
       closeAll: closeAll, modalBg: (e) => { if (e && e.target === e.currentTarget) closeAll(); }, modalKey: (e) => { if (e && e.key === 'Escape') closeAll(); },
       reqModal: reqModal, nl: nl,
+      empRows: empRows, empCount: s.employees.length, em: em, empInv: empInv, empMsg: s.empMsg, hasEmpMsg: !!s.empMsg, closeEmpMsg: () => this.setState({ empMsg: '' }),
+      openEmp: () => this.setState({ empF: { name: '', desig: '', access: 'Sales', phone: '', email: '', joined: '25 Nov 2026', sendNow: true }, empErr: '', empMsg: '' }),
       actOpen: s.actOpen, act: act, openAct: () => openAct([]), contactRows: contactRows, contactOpen: s.contactOpen, ct: ct, dv: dv,
       openContact: () => this.setState({ contactOpen: true, ctF: { name: '', role: '', dept: 'Purchase', phone: '', email: '' }, ctErr: '' }),
       addContact: (e) => {
@@ -2731,9 +2882,9 @@ class Component extends DCLogic {
       roleAdminStyle: roleBtn(admin), roleSalesStyle: roleBtn(!admin),
       asAdmin: () => this.setState({ role: 'admin' }),
       asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '' }),
-      nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue') },
-      go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue') },
-      isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isCat: sc === 'catalogue',
+      nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue'), employees: navBtn(navKey === 'employees') },
+      go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue'), employees: goTo('employees') },
+      isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
       hasPending: pendingReqs.length > 0, pendingCount: pendingReqs.length, hasOverdue: overdue.length > 0, overdueCount: overdue.length,
       tiles: tiles, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
       followLeads: followLeads, noFollow: followLeads.length === 0, overdueShips: overdueShips,
@@ -2806,7 +2957,7 @@ class Component extends DCLogic {
         this.setState({ actOpen: false });
       },
 
-      clientRows: clientRows, clientsSub: (admin ? 'Every client. ' : 'Your clients only. ') + clientRows.length + ' in total.',
+      clientRows: clientRows, clientsSub: (admin ? 'Every project. ' : 'Your projects only. ') + clientRows.length + ' in total.',
       j: j, openUpload: () => this.setState(Object.assign({ screen: 'orders', upQueueNow: true, upF: {}, upLines: null, uploadOpen: true, uploadDone: false, upLead: L.id, pdfLead: L.id, upErr: '', upRepeat: isClient(L), upDdOpen: false }, chartFrom(L.custom))),
       docOpen: s.docOpen, docType: s.docType, docNote: s.docNote, docAdmin: s.docAdmin,
       toggleDoc: () => this.setState({ docOpen: !s.docOpen, docFile: '', docNote: '', docAdmin: false }),
@@ -2823,8 +2974,8 @@ class Component extends DCLogic {
         this.updateLead(L.id, (l) => Object.assign({}, l, { docs: [nd].concat(l.docs), activity: [{ date: '25 Nov 2026', type: 'Document uploaded', by: me, note: nd.name + ' (' + file + ')' + (nd.note ? ': ' + nd.note : '') + (nd.adminOnly ? ' · admins only' : ''), next: '' }].concat(l.activity) }));
         this.setState({ docOpen: false, docFile: '', docNote: '', docAdmin: false });
       },
-      orderRows: orderRows, noOrderRows: orderRows.length === 0,
-      orderFilters: orderFilterList.map((f) => ({ label: f + ' (' + orderRowsAll.filter((o) => f === 'All' || o.stage === f || (f === 'Ready to dispatch' && o.stage === 'Waiting for bought-in')).length + ')', style: chip((s.orderFilter || 'All') === f), pick: () => this.setState({ orderFilter: f }) })),
+      orderRows: orderRows, noOrderRows: orderRows.length === 0, ordersSub: s.orderFilter === 'Delivered' ? 'Orders delivered to the customer.' : (s.orderFilter || 'All') === 'All' ? 'Open orders and delivered orders.' : 'Orders not yet dispatched.',
+      orderFilters: orderFilterList.map((f) => ({ label: f + ' (' + (f === 'Delivered' ? deliveredRows : f === 'All' ? orderRowsAll.concat(deliveredRows) : orderRowsAll).filter((o) => f === 'Delivered' || f === 'All' || o.stage === f || (f === 'Ready to dispatch' && o.stage === 'Waiting for bought-in')).length + ')', style: chip((s.orderFilter || 'All') === f), pick: () => this.setState({ orderFilter: f }) })),
       po: po, queueLen: s.queue.length,
       uploadOpen: s.uploadOpen, uploadDone: s.uploadDone, aiFields: aiFields, aiLines: aiLines,
       toggleUpload: () => this.setState(Object.assign({ upQueueNow: true, upF: {}, upLines: null, upSites: null, uploadOpen: !s.uploadOpen, uploadDone: false, upErr: '', pdfLead: 'L8', upRepeat: false, upDdOpen: false, upLead: activeLeads.some((l) => l.id === 'L8') ? 'L8' : '' }, chartFrom(activeLeads.some((l) => l.id === 'L8') ? (s.leads.find((l) => l.id === 'L8') || {}).custom : ''))),
@@ -2863,7 +3014,7 @@ class Component extends DCLogic {
         const qNow = s.upQueueNow !== false; o.ptl = qNow ? [{ stage: 'Added to queue', at: nowAt(), by: me }] : []; if (!qNow) { o.prod = 'Not in queue'; o.holdNote = 'Saved without adding to the production queue.'; }
         const repeat = isClient(upTarget);
         this.setState({ nextJob: jobNo, upSites: null, orders: s.orders.concat([o]), queue: qNow ? s.queue.concat([newId]) : s.queue, uploadOpen: false, uploadDone: true, upRepeat: false, lastUp: newId, chartOpen: true, uploadCount: s.uploadCount + 1, upErr: '', leadPoSel: newId,
-          uploadMsg: newId + (repeat ? ' saved for the client ' : ' saved under the lead ') + upTarget.name + (repeat ? ' (repeat order)' : '. The lead has moved from Leads to Clients') + (qNow ? '. A production queue entry was created at position ' + (s.queue.length + 1) + ' and its production sheets are ready to print from the PO page.' : '. Not in the production queue yet.'),
+          uploadMsg: newId + (repeat ? ' saved for the client ' : ' saved under the lead ') + upTarget.name + (repeat ? ' (repeat order)' : '. The lead has moved from Leads to Projects') + (qNow ? '. A production queue entry was created at position ' + (s.queue.length + 1) + ' and its production sheets are ready to print from the PO page.' : '. Not in the production queue yet.'),
           leads: s.leads.map((l) => (l.id === upTarget.id ? Object.assign({}, l, { stage: 'Won', pos: (l.pos || []).concat([newId]), follow: 'Closed', due: false,
             docs: [{ name: 'Customer PO ' + o.custPo, kind: 'Customer PO', type: 'PDF · ' + pdfFile, date: '25 Nov 2026', by: me, adminOnly: false }].concat(l.docs),
             activity: [{ date: '25 Nov 2026', type: 'PO received', by: me, note: 'Customer PO ' + o.custPo + ' uploaded as ' + newId + (repeat ? ' (repeat order).' : '. Lead became a client.'), next: '' }].concat(l.activity) }) : l)),
@@ -2888,7 +3039,7 @@ class Component extends DCLogic {
       },
       logReminder: () => this.setState({ orders: s.orders.map((o) => (o.id === P0.id ? Object.assign({}, o, { reminders: o.reminders.concat([{ date: '25 Nov 2026', via: 'Email (PDF uploaded)', note: 'Customer asked for an update on delivery.' }]) }) : o)) }),
 
-      queueRows: queueRows, pf: pf, board: board,
+      queueRows: queueRows, qChanged: qChanged, saveQueueOrder: saveQueueOrder, cancelQueueOrder: () => this.setState({ qDraft: null, qDrag: '' }), canDragQueue: admin && !qChanged, pf: pf, board: board,
       remLog: remLog, noRemLog: remLog.length === 0,
       remLogSub: remAll.length + ' in total across ' + new Set(remAll.map((r) => r.po)).size + ' orders.',
       remFilters: remPeople.map((n) => ({ label: n === 'All' ? 'All' : n + ' (' + remAll.filter((r) => r.by === n).length + ')', style: chip(s.remFilter === n), pick: () => this.setState({ remFilter: n }) })), log: s.log, lastApprover: s.lastApprover,
@@ -2904,7 +3055,7 @@ class Component extends DCLogic {
         { label: 'Out for delivery', count: String(shipCount('Out for delivery')), hint: 'Arriving today', f: 'Out for delivery' },
         { label: 'Overdue', count: String(shipCount('Overdue')), hint: 'Past expected date', f: 'Overdue', warn: true },
         { label: 'Delivered', count: String(shipCount('Delivered')), hint: 'With proof of delivery', f: 'Delivered' }
-      ].map((b) => ({ label: b.label, count: b.count, hint: b.hint, pick: () => this.setState({ shipFilter: b.f || 'All' }),
+      ].map((b) => ({ label: b.label, count: b.count, hint: b.hint, pick: () => { this.setState({ shipFilter: b.f || 'All' }); const go = () => { const el = typeof document !== 'undefined' && document.getElementById('disp-step3'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; if (typeof window !== 'undefined' && window.requestAnimationFrame) window.requestAnimationFrame(go); else go(); },
         numStyle: 'font-size: 28px; font-weight: 700; color: ' + (b.warn && b.count !== '0' ? '#B91C1C' : '#1B1E23'),
         style: 'font: inherit; text-align: left; cursor: pointer; color: #1B1E23; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; ' + ((s.shipFilter || 'All') === b.f ? 'background: #FDEEE6; border: 1px solid #C2410C' : 'background: #FFFFFF; border: 1px solid #E4E4DE') })),
       shipRows: shipRows, flow: flow,
