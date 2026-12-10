@@ -1,0 +1,81 @@
+{
+  "defaults": {
+    "aspect": "16:9",
+    "scale": 2,
+    "url": "http://127.0.0.1:8790/index.html",
+    "wait": 300
+  },
+  "shots": [
+    {
+      "name": "01-dashboard"
+    },
+    {
+      "name": "02-leads",
+      "actions": [
+        {
+          "click": "xpath=//button[starts-with(normalize-space(.),'Leads')]"
+        }
+      ]
+    },
+    {
+      "name": "03-lead-detail",
+      "actions": [
+        {
+          "click": "xpath=//button[starts-with(normalize-space(.),'Leads')]"
+        },
+        {
+          "click": "text=AGG Limited >> nth=0"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "name": "04-pos",
+      "actions": [
+        {
+          "click": "xpath=//button[starts-with(normalize-space(.),'Purchase orders')]"
+        }
+      ]
+    },
+    {
+      "name": "05-po-detail",
+      "actions": [
+        {
+          "click": "xpath=//button[starts-with(normalize-space(.),'Purchase orders')]"
+        },
+        {
+          "click": "text=PO-4460 >> nth=0"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "name": "06-queue",
+      "actions": [
+        {
+          "click": "xpath=//button[starts-with(normalize-space(.),'Production queue')]"
+        }
+      ]
+    },
+    {
+      "name": "07-dispatch",
+      "actions": [
+        {
+          "click": "xpath=//button[starts-with(normalize-space(.),'Dispatch and tracking')]"
+        }
+      ]
+    },
+    {
+      "name": "08-payments",
+      "actions": [
+        {
+          "click": "xpath=//button[starts-with(normalize-space(.),'Payments')]"
+        }
+      ]
+    }
+  ]
+}

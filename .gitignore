@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+node_modules/
+demo-video/renders/
+demo-video/voiceover/
+demo-video/screenshots/
+demo-video/assets/
+demo-video/sfx/
+demo-video/music/
+demo-video/.hyperframes/
+Resources /

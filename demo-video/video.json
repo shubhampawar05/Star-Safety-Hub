@@ -1,0 +1,2 @@
+{ "name": "demo-video", "aspect": "16:9", "fps": 30, "resolution": "landscape", "demo": true,
+  "capture": { "viewport": { "width": 1920, "height": 1080 }, "scale": 2, "elementScale": 3 } }

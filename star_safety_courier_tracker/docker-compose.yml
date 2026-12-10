@@ -1,0 +1,7 @@
+services:
+  courier-tracker:
+    build: .
+    container_name: star-safety-courier-tracker
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

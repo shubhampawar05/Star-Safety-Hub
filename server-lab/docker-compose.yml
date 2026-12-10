@@ -1,0 +1,74 @@
+# Server Lab: the same shape as the real office server, small enough to run on a Mac.
+#
+#   browser ──► web (Nginx + built React) ──► api (Node/Express) ──► db (PostgreSQL)
+#               the ONLY published port         internal only          internal only
+#
+# Run:   ./start.sh                  (builds, starts, prints the URLs to open)
+#   or:  docker compose up -d --build   (URLs then appear in: docker compose logs web)
+# Stop:  docker compose down          (keeps the database)
+# Wipe:  docker compose down -v       (DELETES the database volume)
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    networks: [backend]
+    # No "ports:" here on purpose. Nothing outside Docker can reach PostgreSQL.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend, frontend]
+    # No "ports:" here either. Only Nginx talks to the API.
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [frontend]
+    environment:
+      # Only used to print "open the app at ..." in the web container's logs.
+      HTTP_PORT: ${HTTP_PORT:-8080}
+      BIND_ADDR: ${BIND_ADDR:-127.0.0.1}
+      HOST_LAN_IP: ${HOST_LAN_IP:-}   # filled in by ./start.sh
+    ports:
+      # BIND_ADDR decides WHO can connect:
+      #   127.0.0.1 -> only this Mac
+      #   0.0.0.0   -> any device that can reach this Mac (office Wi-Fi, VPN)
+      - "${BIND_ADDR:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+
+networks:
+  frontend: {}
+  backend:
+    internal: true   # this network has no route to the outside at all
+
+volumes:
+  dbdata: {}
