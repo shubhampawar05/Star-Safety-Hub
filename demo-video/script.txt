@@ -1,0 +1,15 @@
+This is Star Safety Hub: one place for every order, from the first inquiry to the final payment.
+
+The dashboard shows what needs attention today: open leads, orders waiting for production, overdue shipments and late payments.
+
+Sales track every lead and its stage. Each lead keeps the requirement, the contacts, and every document, from sample sheet to quotation.
+
+When the customer's purchase order arrives, it becomes an order, with sizes, delivery sites, and a production sheet for the floor.
+
+The production queue shows every job by stage. The owner can drag orders up or down to change the sequence.
+
+Dispatch handles packing, transport and tracking, and flags shipments that are running late.
+
+Payments come in from Busy, and anything unpaid after forty-five days is marked in red.
+
+Star Safety Hub. Type it once, and every step fills in the next.

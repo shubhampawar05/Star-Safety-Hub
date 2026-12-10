@@ -1,0 +1,45 @@
+# Ubuntu firewall lab: put a real Ubuntu + ufw "server" in front of the running server-lab app.
+#
+#   office network 10.10.0.0/24            guest network 10.20.0.0/24
+#   office-laptop 10.10.0.20 ──┐        ┌── guest-phone 10.20.0.20
+#                              ▼        ▼
+#                   ubuntu-server (ufw)  10.10.0.10 / 10.20.0.10
+#                              │
+#                              ▼
+#                   server-lab app: web ─► api ─► db   (start it first: ../start.sh)
+#
+# Start: docker compose up -d --build      Stop: docker compose down
+# Steps: UBUNTU-FIREWALL.md
+
+services:
+  ubuntu-server:
+    build: .
+    hostname: ubuntu-server
+    cap_add: [NET_ADMIN]   # lets ufw change firewall rules inside this container
+    networks:
+      office: { ipv4_address: 10.10.0.10 }
+      guest:  { ipv4_address: 10.20.0.10 }
+      app: {}
+
+  office-laptop:
+    image: alpine:3.20
+    hostname: office-laptop
+    command: sleep infinity
+    networks:
+      office: { ipv4_address: 10.10.0.20 }
+
+  guest-phone:
+    image: alpine:3.20
+    hostname: guest-phone
+    command: sleep infinity
+    networks:
+      guest: { ipv4_address: 10.20.0.20 }
+
+networks:
+  office:
+    ipam: { config: [{ subnet: 10.10.0.0/24 }] }
+  guest:
+    ipam: { config: [{ subnet: 10.20.0.0/24 }] }
+  app:
+    external: true
+    name: server-lab_frontend   # the running app's network, so the server can reach "web"

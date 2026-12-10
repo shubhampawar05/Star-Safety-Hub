@@ -1,0 +1,42 @@
+[
+ {
+  "id": "intro",
+  "start": 0.0,
+  "dur": 7.17
+ },
+ {
+  "id": "dash",
+  "start": 7.17,
+  "dur": 9.27
+ },
+ {
+  "id": "leads",
+  "start": 16.44,
+  "dur": 10.1
+ },
+ {
+  "id": "pos",
+  "start": 26.54,
+  "dur": 8.88
+ },
+ {
+  "id": "queue",
+  "start": 35.42,
+  "dur": 8.01
+ },
+ {
+  "id": "dispatch",
+  "start": 43.43,
+  "dur": 6.62
+ },
+ {
+  "id": "pay",
+  "start": 50.05,
+  "dur": 7.11
+ },
+ {
+  "id": "outro",
+  "start": 57.16,
+  "dur": 5.32
+ }
+]

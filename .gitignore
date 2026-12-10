@@ -1,0 +1,18 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+node_modules/
+demo-video/renders/
+demo-video/voiceover/
+demo-video/screenshots/
+demo-video/assets/
+demo-video/sfx/
+demo-video/music/
+demo-video/.hyperframes/
+Resources /
+Star Safety Hub – Lead to Payment System.pdf
+Star Safety Hub – Lead to Payment System FinalOnepdf.pdf
+Star Safety Hub – PRD v2.docx
+star_safety_courier_tracker/
+INLIGHT Customise Software.html

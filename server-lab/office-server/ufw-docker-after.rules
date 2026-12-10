@@ -1,0 +1,15 @@
+
+# BEGIN ufw + Docker
+# Docker opens published ports in its own firewall chain, so plain ufw rules can't block them.
+# These lines send all NEW outside traffic to Docker containers through ufw's "route" rules.
+# Allow access with:  ufw route allow proto tcp from <subnet> to any port <container port>
+*filter
+:ufw-user-forward - [0:0]
+:DOCKER-USER - [0:0]
+-A DOCKER-USER -m conntrack --ctstate RELATED,ESTABLISHED -j RETURN
+-A DOCKER-USER -i docker0 -j RETURN
+-A DOCKER-USER -i br-+ -j RETURN
+-A DOCKER-USER -j ufw-user-forward
+-A DOCKER-USER -m conntrack --ctstate NEW -j DROP
+COMMIT
+# END ufw + Docker

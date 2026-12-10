@@ -1,0 +1,291 @@
+{
+ "01-dashboard": {
+  "kpis": {
+   "x": 264,
+   "y": 162,
+   "width": 1632,
+   "height": 119
+  },
+  "overdue": {
+   "x": 1384,
+   "y": 322,
+   "width": 491,
+   "height": 20
+  },
+  "_cards": [
+   [
+    "Production priority requests",
+    285,
+    322,
+    1632,
+    875
+   ],
+   [
+    "Follow-ups due",
+    834,
+    322,
+    1632,
+    875
+   ],
+   [
+    "Overdue shipments",
+    1384,
+    322,
+    1632,
+    875
+   ],
+   [
+    "Customer reminder log",
+    281,
+    623,
+    1632,
+    358
+   ]
+  ]
+ },
+ "03-lead-detail": {
+  "stages": {
+   "x": 369,
+   "y": 291,
+   "width": 85,
+   "height": 16
+  },
+  "activity": {
+   "x": 1131,
+   "y": 527,
+   "width": 101,
+   "height": 17
+  },
+  "contacts": {
+   "x": 285,
+   "y": 721,
+   "width": 55,
+   "height": 17
+  },
+  "contactLine": {
+   "x": 285,
+   "y": 744,
+   "width": 110,
+   "height": 16
+  },
+  "_cards": [
+   [
+    "Inquiry",
+    285,
+    365,
+    1632,
+    1434
+   ],
+   [
+    "Requirement",
+    285,
+    470,
+    1632,
+    1074
+   ],
+   [
+    "Customer approvals",
+    285,
+    858,
+    1632,
+    1074
+   ],
+   [
+    "Documents",
+    285,
+    1194,
+    1632,
+    1074
+   ],
+   [
+    "Activity",
+    1109,
+    476,
+    1632,
+    1074
+   ]
+  ]
+ },
+ "05-po-detail": {
+  "header": {
+   "x": 285,
+   "y": 158,
+   "width": 273,
+   "height": 29
+  },
+  "items": {
+   "x": 281,
+   "y": 656,
+   "width": 149,
+   "height": 17
+  },
+  "deliverTo": {
+   "x": 285,
+   "y": 363,
+   "width": 789,
+   "height": 15
+  },
+  "sites": {
+   "x": 285,
+   "y": 788,
+   "width": 1590,
+   "height": 20
+  },
+  "site1": {
+   "x": 285,
+   "y": 849,
+   "width": 149,
+   "height": 17
+  },
+  "site2": {
+   "x": 285,
+   "y": 923,
+   "width": 93,
+   "height": 17
+  },
+  "envelope": {
+   "x": 1086,
+   "y": 363,
+   "width": 789,
+   "height": 15
+  },
+  "_cards": [
+   [
+    "Items",
+    281,
+    578,
+    1632,
+    1411
+   ],
+   [
+    "Delivery sites",
+    285,
+    788,
+    1632,
+    1411
+   ],
+   [
+    "Production sheets",
+    285,
+    1034,
+    1632,
+    1411
+   ],
+   [
+    "Customer reminders",
+    285,
+    1194,
+    1632,
+    1411
+   ],
+   [
+    "PO history",
+    285,
+    1331,
+    1680,
+    1015
+   ]
+  ]
+ },
+ "06-queue": {
+  "floor": {
+   "x": 285,
+   "y": 179,
+   "width": 1590,
+   "height": 20
+  },
+  "row4": {
+   "x": 333,
+   "y": 779,
+   "width": 63,
+   "height": 17
+  },
+  "row3": {
+   "x": 333,
+   "y": 693,
+   "width": 63,
+   "height": 17
+  },
+  "_cards": [
+   [
+    "On the floor now",
+    285,
+    179,
+    1632,
+    1088
+   ],
+   [
+    "Requests waiting for approval",
+    285,
+    1001,
+    1632,
+    1088
+   ],
+   [
+    "Change log",
+    1109,
+    1001,
+    1632,
+    1088
+   ]
+  ]
+ },
+ "07-dispatch": {
+  "cards": {
+   "x": 281,
+   "y": 173,
+   "width": 103,
+   "height": 15
+  },
+  "late": {
+   "x": 1597,
+   "y": 816,
+   "width": 63,
+   "height": 15
+  },
+  "step1": {
+   "x": 285,
+   "y": 297,
+   "width": 1590,
+   "height": 20
+  },
+  "_cards": [
+   [
+    "Step 1 · Ready to pack",
+    285,
+    297,
+    1680,
+    1015
+   ],
+   [
+    "Step 2 · Packed, waiting for dispatch",
+    285,
+    541,
+    1680,
+    1015
+   ],
+   [
+    "Step 3 · Dispatched shipments",
+    264,
+    655,
+    1680,
+    1015
+   ]
+  ]
+ },
+ "08-payments": {
+  "over45": {
+   "x": 1759,
+   "y": 307,
+   "width": 77,
+   "height": 15
+  },
+  "table": {
+   "x": 972,
+   "y": 169,
+   "width": 110,
+   "height": 15
+  },
+  "_cards": []
+ }
+}

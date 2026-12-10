@@ -1,0 +1,48 @@
+# Office server simulation: a fresh Ubuntu machine on the office network.
+# You install Docker inside it and deploy server-lab there, like on the real server.
+#
+#   your phone / Mac ──► Mac 192.168.1.10:8090 ──┐
+#   office-laptop 10.10.0.20 ── office network ──┼──► office-server (Ubuntu 24.04)
+#   guest-phone   10.20.0.20 ── guest network  ──┘     10.10.0.10 / 10.20.0.10
+#                                                      └─ Docker ─► web ─► api ─► db
+#
+# Start: docker compose up -d --build     Log in: docker compose exec server bash
+# Wipe the whole "machine": docker compose down -v
+# Steps: OFFICE-SERVER.md
+
+services:
+  server:
+    build: .
+    container_name: office-server
+    hostname: office-server
+    privileged: true                  # needed to run Docker inside this "machine"
+    volumes:
+      - server-docker:/var/lib/docker # the server's disk for its own containers and database
+    ports:
+      - "0.0.0.0:8090:8080"           # Mac port 8090 = the server's port 8080 (your phone uses this)
+    networks:
+      office: { ipv4_address: 10.10.0.10 }
+      guest:  { ipv4_address: 10.20.0.10 }
+
+  office-laptop:
+    image: alpine:3.20
+    hostname: office-laptop
+    command: sleep infinity
+    networks:
+      office: { ipv4_address: 10.10.0.20 }
+
+  guest-phone:
+    image: alpine:3.20
+    hostname: guest-phone
+    command: sleep infinity
+    networks:
+      guest: { ipv4_address: 10.20.0.20 }
+
+networks:
+  office:
+    ipam: { config: [{ subnet: 10.10.0.0/24 }] }
+  guest:
+    ipam: { config: [{ subnet: 10.20.0.0/24 }] }
+
+volumes:
+  server-docker: {}
