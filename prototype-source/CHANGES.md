@@ -11,9 +11,9 @@ Tracks what we buy from other parties for a customer PO.
 - **Place order:** party, quantity, buying price, order date, tentative date, supplier PO file. Ordering less than needed keeps the rest in "To buy", so one item can be split between two parties.
 - **Mark received:** quantity, date, supplier bill number and copy. A part delivery stays open with the pending quantity. The PO is ready to pack only when everything has come in.
 - **Price tracking:** the last prices paid for the same item show while ordering, and each row says how much more or less it cost than last time.
-- **Alerts:** late items, and items that will come after the customer's delivery date, show in red on the page, the menu, the bell and "To do today". Items not ordered yet show there for the Admin.
+- **Alerts:** late items, and items that will come after the customer's delivery date, show in red on the page, the menu, the bell and "To do today". Items not ordered yet show there too; Sales gets these for their own customers.
 - **Mistakes:** an order can be changed or cancelled, and a wrong receipt removed, each with Undo for cancel and remove. Date changes are kept in the PO history.
-- **Who sees what:** everyone sees buying prices, price history and the new Documents folder "Supplier PO and bill". Only the Admin places or changes orders. Sales can mark items received.
+- **Who sees what:** everyone sees buying prices, price history and the new Documents folder "Supplier PO and bill". Everyone can place, change and cancel orders and mark items received. The PO history saves who placed an order, who received items and who moved a date. It does not yet save who changed a price or quantity, or who cancelled an order.
 
 Not in the PRD yet: tentative date, part deliveries, this page, and price history.
 
