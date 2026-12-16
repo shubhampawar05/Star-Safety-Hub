@@ -2,6 +2,16 @@
 
 On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
 
+## Tracking in the payment phase: 16 Dec 2026
+
+Once a parcel is dispatched, it is followed in Invoice to Payment, next to its payment.
+
+- **New page: Invoice to Payment > Tracking** (`#/tracking`). It holds the list of dispatched parcels that used to be the "Dispatched" tab of Dispatch. Each parcel also shows how much is still to be received, and "Open payment" opens its invoice. The old address `#/dispatch/sent` opens this page.
+- **Dispatch is now "Packing and dispatch"**, with only Ready to pack and Packed. After "Dispatch now" you land on that parcel in Tracking.
+- **Payments:** a new Delivery column shows Delivered, In transit or how many days late, with the date. Clicking an invoice shows the full tracking timeline. Deductions moved under Received to make room. Search also finds an LR number or transporter.
+- **Red count for late parcels** moved from PO to Invoice to Invoice to Payment.
+- **Sample data:** the parcels already on the way now have their invoices in Payments, so the totals there are higher than before.
+
 ## Buy-in items: 16 Dec 2026
 
 Tracks what we buy from other parties for a customer PO.

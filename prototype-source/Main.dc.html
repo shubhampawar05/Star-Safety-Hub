@@ -1089,42 +1089,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isDisp }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<sc-if value="{{ sf.open }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Log a follow-up · {{ sf.title }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Log a follow-up · {{ sf.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
-<p class="muted" style="margin: 0; font-size: 14px">{{ sf.info }}</p>
-<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ sf.save }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
-<div><label class="lbl" for="sf-how">How</label><select id="sf-how" class="field" value="{{ sf.how }}" onChange="{{ sf.set.how }}"><option>Called transporter</option><option>Emailed transporter</option><option>WhatsApp to transporter</option><option>Visited transporter office</option><option>Called customer</option></select></div>
-<div><label class="lbl" for="sf-who">Spoke to</label><input id="sf-who" class="field" type="text" value="{{ sf.who }}" onChange="{{ sf.set.who }}" placeholder="e.g. TCI Chennai branch, Mr. Kumar"></div>
-<div><label class="lbl" for="sf-exp">New expected delivery (if given)</label><input id="sf-exp" class="field" type="date" value="{{ sf.exp }}" onChange="{{ sf.set.exp }}"></div>
-</div>
-<div><label class="lbl" for="sf-note">What they said *</label><textarea id="sf-note" aria-invalid="{{ fi.sf_note }}" aria-describedby="sf-note-err" class="field" rows="3" value="{{ sf.note }}" onChange="{{ sf.set.note }}" placeholder="e.g. stuck at Chennai hub due to vehicle breakdown, delivery by 27 Nov"></textarea><sc-if value="{{ fe.sf_note }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="sf-note-err">{{ fe.sf_note }}</p></sc-if></div>
-<sc-if value="{{ sf.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ sf.err }}</p></sc-if>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">Save follow-up</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
-</form>
-</div></div>
-</sc-if>
-<sc-if value="{{ su.open }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Update status · {{ su.title }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Update status · {{ su.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
-<p class="muted" style="margin: 0; font-size: 14px">For transporters without online tracking, or to record delivery.</p>
-<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ su.save }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<div><label class="lbl" for="su-stage">New status</label><select id="su-stage" class="field" value="{{ su.stage }}" onChange="{{ su.set.stage }}"><option>In transit</option><option>Out for delivery</option><option>Delivered</option></select></div>
-<div><label class="lbl" for="su-place">Where</label><input id="su-place" class="field" type="text" value="{{ su.place }}" onChange="{{ su.set.place }}" placeholder="e.g. Nagpur hub"></div>
-<div><label class="lbl" for="su-date">Date</label><input id="su-date" class="field" type="date" value="{{ su.date }}" onChange="{{ su.set.date }}"></div>
-<div><label class="lbl" for="su-time">Time</label><input id="su-time" class="field" type="time" value="{{ su.time }}" onChange="{{ su.set.time }}"></div>
-</div>
-<sc-if value="{{ su.isDelivered }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-<div><label class="lbl" for="su-recv">Received by *</label><input id="su-recv" aria-invalid="{{ fi.su_recv }}" aria-describedby="su-recv-err" class="field" type="text" value="{{ su.recv }}" onChange="{{ su.set.recv }}" placeholder="Name and role at the customer"><sc-if value="{{ fe.su_recv }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="su-recv-err">{{ fe.su_recv }}</p></sc-if></div>
-<div><label class="lbl" for="su-pod">Proof of delivery (signed copy)</label><input id="su-pod" class="field" type="file" onChange="{{ su.setPod }}"></div>
-</div></sc-if>
-<div><label class="lbl" for="su-note">Note (optional)</label><input id="su-note" class="field" type="text" value="{{ su.note }}" onChange="{{ su.set.note }}"></div>
-<sc-if value="{{ su.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ su.err }}</p></sc-if>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">Save status</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
-</form>
-</div></div>
-</sc-if>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end"><div><h1 style="margin: 0; font-size: 24px">Dispatch and tracking</h1><p class="muted" style="margin: 4px 0 0">Pack, dispatch and track every shipment.</p></div><span class="muted" style="font-size: 13px">Tracking checked today, 09:00</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end"><div><h1 style="margin: 0; font-size: 24px">Packing and dispatch</h1><p class="muted" style="margin: 4px 0 0">Pack each order, then dispatch it. After that you follow it in Tracking.</p></div></div>
 <nav class="tabs noprint" aria-label="Dispatch steps"><sc-for list="{{ dispTabs }}" as="t" hint-placeholder-count="3"><button type="button" class="tab" aria-current="{{ t.current }}" onClick="{{ t.go }}"><span>{{ t.label }}</span><sc-if value="{{ t.hasN }}" hint-placeholder-val="{{ false }}"><span class="{{ t.nCls }}">{{ t.n }}</span></sc-if></button></sc-for></nav>
 <sc-if value="{{ dt.pack }}" hint-placeholder-val="{{ true }}">
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
@@ -1218,6 +1183,142 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ tk.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tk.pg.size }}" onChange="{{ tk.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </section>
 </sc-if>
+<sc-if value="{{ ds.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}"><section class="modal" role="dialog" aria-modal="true" aria-label="Dispatch" style="gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Dispatch {{ ds.title }}</h2><button class="btn btn-sm" onClick="{{ closeAll }}">Close</button></div>
+<p style="margin: 0; font-size: 14px; background: #FDEEE6; border-radius: 8px; padding: 8px 12px">Fill in the transporter details, then click Dispatch now.</p>
+<p class="muted" style="margin: 0; font-size: 13px">{{ ds.info }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<div><label class="lbl" for="ds-car">Transporter</label><select id="ds-car" class="field" value="{{ ds.f.carrier }}" onChange="{{ ds.set.carrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
+<div><label class="lbl" for="ds-station">Station</label><input id="ds-station" class="field" type="text" value="{{ ds.f.station }}" onChange="{{ ds.set.station }}" placeholder="Destination city"></div>
+<div><label class="lbl" for="ds-lr">GR / LR No. *</label><input id="ds-lr" aria-invalid="{{ fi.ds_lr }}" aria-describedby="ds-lr-err" class="field" type="text" value="{{ ds.f.lr }}" onChange="{{ ds.set.lr }}" placeholder="e.g. D2008579369"><sc-if value="{{ fe.ds_lr }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="ds-lr-err">{{ fe.ds_lr }}</p></sc-if></div>
+<div><label class="lbl" for="ds-grd">GR date</label><input id="ds-grd" class="field" type="date" value="{{ ds.f.grDate }}" onChange="{{ ds.set.grDate }}"></div>
+<div><label class="lbl" for="ds-exp">Expected delivery</label><input id="ds-exp" class="field" type="date" value="{{ ds.f.exp }}" onChange="{{ ds.set.exp }}"></div>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.grPaid }}" onChange="{{ ds.tick.grPaid }}">GR paid (untick for To-Pay)</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.cc }}" onChange="{{ ds.tick.cc }}">CC attach</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.door }}" onChange="{{ ds.tick.door }}">Door delivery</label></div>
+<div><label class="lbl" for="ds-note">Note for the transporter</label><input id="ds-note" class="field" type="text" value="{{ ds.f.note }}" onChange="{{ ds.set.note }}"></div>
+<p class="muted" style="margin: 0; font-size: 13px">After dispatch, the packing can't be edited.</p>
+<sc-if value="{{ ds.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ ds.err }}</p></sc-if>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ ds.save }}">Dispatch now</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
+</section></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBuyin }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div><h1 style="margin: 0; font-size: 24px">Buy-in items</h1><p class="muted" style="margin: 4px 0 0">Items we buy from other parties for customer orders.</p></div>
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search item, party or PO" placeholder="Search item, party or PO" value="{{ tb.q }}" onChange="{{ tb.setQ }}"></div><sc-for list="{{ by.filters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><select class="{{ by.partyCls }}" aria-label="Party" value="{{ by.party }}" onChange="{{ by.setParty }}"><option value="">All parties</option><sc-for list="{{ by.parties }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ tb.sortV }}" onChange="{{ tb.setSort }}"><sc-for list="{{ tb.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-buyin" class="card tcard">
+<div class="tw" style="min-width: 900px">
+<div class="th" style="{{ by.grid }}"><sc-for list="{{ tb.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
+<sc-if value="{{ by.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing here.</p></sc-if>
+<sc-if value="{{ tb.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tb.q }}". <button type="button" class="linkbtn" onClick="{{ tb.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ tb.rows }}" as="r" hint-placeholder-count="4">
+<div class="tr" style="{{ by.grid }}">
+<div class="c1" style="display: flex; flex-direction: column; gap: 2px"><strong>{{ r.item }}</strong><span style="font-size: 13px"><button class="linkbtn" onClick="{{ r.openPo }}">{{ r.po }}</button></span><span class="muted" style="font-size: 12px">{{ r.customer }}</span></div>
+<div class="c2" data-l="Party" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.party }}</span><span class="muted" style="font-size: 12px">{{ r.partySub }}</span></div>
+<div data-l="Quantity" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.qtyText }}</span><span style="font-size: 12px; color: #8A4B05">{{ r.qtySub }}</span></div>
+<div data-l="Buying price" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.rateText }}</span><span style="{{ r.rateStyle }}">{{ r.rateSub }}</span></div>
+<div data-l="Tentative date" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.tentText }}</span><span style="{{ r.whenStyle }}">{{ r.when }}</span></div>
+<span><span style="{{ r.pill }}">{{ r.status }}</span></span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-if value="{{ r.canPlace }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" aria-label="Place order: {{ r.ref }}" onClick="{{ r.place }}">Place order</button></sc-if><sc-if value="{{ r.canRecv }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" aria-label="Mark received: {{ r.ref }}" onClick="{{ r.recv }}">Mark received</button></sc-if><sc-if value="{{ r.hasMore }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" aria-label="Details: {{ r.ref }}" onClick="{{ r.details }}">Details</button></sc-if></div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ tb.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tb.pg.text }}</span>
+<sc-if value="{{ tb.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tb.pg.first }}" onClick="{{ tb.pg.prev }}">Previous</button><sc-for list="{{ tb.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tb.pg.last }}" onClick="{{ tb.pg.next }}">Next</button></nav></sc-if>
+<sc-if value="{{ tb.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tb.pg.size }}" onChange="{{ tb.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTrack }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ sf.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Log a follow-up · {{ sf.title }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Log a follow-up · {{ sf.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+<p class="muted" style="margin: 0; font-size: 14px">{{ sf.info }}</p>
+<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ sf.save }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div><label class="lbl" for="sf-how">How</label><select id="sf-how" class="field" value="{{ sf.how }}" onChange="{{ sf.set.how }}"><option>Called transporter</option><option>Emailed transporter</option><option>WhatsApp to transporter</option><option>Visited transporter office</option><option>Called customer</option></select></div>
+<div><label class="lbl" for="sf-who">Spoke to</label><input id="sf-who" class="field" type="text" value="{{ sf.who }}" onChange="{{ sf.set.who }}" placeholder="e.g. TCI Chennai branch, Mr. Kumar"></div>
+<div><label class="lbl" for="sf-exp">New expected delivery (if given)</label><input id="sf-exp" class="field" type="date" value="{{ sf.exp }}" onChange="{{ sf.set.exp }}"></div>
+</div>
+<div><label class="lbl" for="sf-note">What they said *</label><textarea id="sf-note" aria-invalid="{{ fi.sf_note }}" aria-describedby="sf-note-err" class="field" rows="3" value="{{ sf.note }}" onChange="{{ sf.set.note }}" placeholder="e.g. stuck at Chennai hub due to vehicle breakdown, delivery by 27 Nov"></textarea><sc-if value="{{ fe.sf_note }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="sf-note-err">{{ fe.sf_note }}</p></sc-if></div>
+<sc-if value="{{ sf.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ sf.err }}</p></sc-if>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">Save follow-up</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
+</form>
+</div></div>
+</sc-if>
+<sc-if value="{{ su.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Update status · {{ su.title }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Update status · {{ su.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+<p class="muted" style="margin: 0; font-size: 14px">For transporters without online tracking, or to record delivery.</p>
+<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ su.save }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<div><label class="lbl" for="su-stage">New status</label><select id="su-stage" class="field" value="{{ su.stage }}" onChange="{{ su.set.stage }}"><option>In transit</option><option>Out for delivery</option><option>Delivered</option></select></div>
+<div><label class="lbl" for="su-place">Where</label><input id="su-place" class="field" type="text" value="{{ su.place }}" onChange="{{ su.set.place }}" placeholder="e.g. Nagpur hub"></div>
+<div><label class="lbl" for="su-date">Date</label><input id="su-date" class="field" type="date" value="{{ su.date }}" onChange="{{ su.set.date }}"></div>
+<div><label class="lbl" for="su-time">Time</label><input id="su-time" class="field" type="time" value="{{ su.time }}" onChange="{{ su.set.time }}"></div>
+</div>
+<sc-if value="{{ su.isDelivered }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div><label class="lbl" for="su-recv">Received by *</label><input id="su-recv" aria-invalid="{{ fi.su_recv }}" aria-describedby="su-recv-err" class="field" type="text" value="{{ su.recv }}" onChange="{{ su.set.recv }}" placeholder="Name and role at the customer"><sc-if value="{{ fe.su_recv }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="su-recv-err">{{ fe.su_recv }}</p></sc-if></div>
+<div><label class="lbl" for="su-pod">Proof of delivery (signed copy)</label><input id="su-pod" class="field" type="file" onChange="{{ su.setPod }}"></div>
+</div></sc-if>
+<div><label class="lbl" for="su-note">Note (optional)</label><input id="su-note" class="field" type="text" value="{{ su.note }}" onChange="{{ su.set.note }}"></div>
+<sc-if value="{{ su.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ su.err }}</p></sc-if>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">Save status</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
+</form>
+</div></div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end"><div><h1 style="margin: 0; font-size: 24px">Tracking</h1><p class="muted" style="margin: 4px 0 0">Every dispatched parcel until it is delivered, with its payment.</p></div><span class="muted" style="font-size: 13px">Tracking checked today, 09:00</span></div>
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search shipments" placeholder="Search shipments" value="{{ ts.q }}" onChange="{{ ts.setQ }}"></div><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ ts.sortV }}" onChange="{{ ts.setSort }}"><sc-for list="{{ ts.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-ships" class="card tcard">
+<div class="tw" style="min-width: 900px">
+<div class="th" style="grid-template-columns: 134px minmax(110px, 1.2fr) minmax(142px, 1.2fr) 110px minmax(130px, 1.5fr) 114px 118px"><sc-for list="{{ ts.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
+<sc-if value="{{ noShipRows }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 14px 16px; font-size: 14px">No shipments with this status.</p></sc-if>
+<sc-if value="{{ ts.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ ts.q }}". <button type="button" class="linkbtn" onClick="{{ ts.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ ts.rows }}" as="s" hint-placeholder-count="5">
+<div id="{{ s.rowId }}" style="border-bottom: 1px solid #EFEFEA; scroll-margin-top: 16px">
+<div class="tr" style="grid-template-columns: 134px minmax(110px, 1.2fr) minmax(142px, 1.2fr) 110px minmax(130px, 1.5fr) 114px 118px; border-bottom: 0">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="overflow-wrap: anywhere">{{ s.inv }}</strong><span class="muted" style="font-size: 13px">{{ s.poShort }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span>{{ s.customer }}</span><span class="muted" style="font-size: 13px">to {{ s.dest }}</span></div>
+<div data-l="Transporter" style="display: flex; flex-direction: column; gap: 2px"><span>{{ s.carrier }}</span><span class="muted" style="font-size: 13px">{{ s.lr }}</span></div>
+<div data-l="Expected" style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>{{ s.exp }}</span><span style="{{ s.expStyle }}">{{ s.expText }}</span></div>
+<div class="c2" data-l="Last update" style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>{{ s.lastText }}</span><span class="muted" style="font-size: 12px">{{ s.lastMeta }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="{{ s.pillStyle }}">{{ s.statusText }}</span><span class="muted" style="font-size: 12px">{{ s.payText }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+<button class="btn btn-sm" aria-expanded="{{ s.expanded }}" onClick="{{ s.toggle }}">{{ s.toggleLabel }}</button>
+<sc-if value="{{ s.canAct }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ s.openUpdate }}">Update status</button></sc-if>
+</div>
+</div>
+<sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; align-content: start">
+<div style="grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ s.openFull }}">View all documents</button><sc-if value="{{ s.canAct }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ s.openFollow }}">Log follow-up</button></sc-if><sc-if value="{{ s.hasPay }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ s.openPay }}">Open payment</button></sc-if></div>
+<div><div class="lbl">Against PO</div><div>{{ s.po }}</div></div>
+<div><div class="lbl">Dispatched</div><div>{{ s.sentAt }}</div></div>
+<div><div class="lbl">Payment</div><div>{{ s.payFull }}</div></div>
+<div><div class="lbl">Invoice envelope: Kind Attention</div><div>{{ s.env }}</div></div>
+<div style="grid-column: 1 / -1"><div class="lbl">Packing (carton-wise)</div><div>{{ s.boxes }}</div></div>
+<div><div class="lbl">Delivery address</div><div style="white-space: pre-line">{{ s.addrText }}</div></div>
+<div><div class="lbl">Documents</div><div>{{ s.labelText }}</div></div>
+<sc-if value="{{ s.hasPack }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ s.prints }}" as="b" hint-placeholder-count="5"><button class="abtn" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div></sc-if>
+<sc-if value="{{ s.hasPod }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1"><div class="lbl">Proof of delivery</div><div>{{ s.podText }}</div></div></sc-if>
+</div>
+<div style="display: flex; flex-direction: column">
+<span class="lbl">Tracking timeline</span>
+<div aria-hidden="true" style="display: flex; gap: 2px; margin-bottom: 8px"><sc-for list="{{ s.bar }}" as="seg" hint-placeholder-count="5"><span style="{{ seg.style }}"></span></sc-for></div>
+<sc-for list="{{ s.tl }}" as="t" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid #EFEFEA; font-size: 13px"><span style="{{ t.dot }}"></span><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ t.stage }}</strong>{{ t.place }}</span><span class="muted">{{ t.at }} · {{ t.src }}</span><sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><span>{{ t.note }}</span></sc-if></div></div></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ ts.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ ts.pg.text }}</span>
+<sc-if value="{{ ts.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ ts.pg.first }}" onClick="{{ ts.pg.prev }}">Previous</button><sc-for list="{{ ts.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ ts.pg.last }}" onClick="{{ ts.pg.next }}">Next</button></nav></sc-if>
+<sc-if value="{{ ts.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ ts.pg.size }}" onChange="{{ ts.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
+</div>
 <sc-if value="{{ od.open }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}"><section class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Dispatched order details" style="gap: 18px">
 <div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 18px">{{ od.title }}</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ od.sub }}</p></div><div style="display: flex; gap: 8px; align-items: center"><span style="{{ od.pill }}">{{ od.status }}</span><button class="btn btn-sm" onClick="{{ od.close }}">Close</button></div></div>
@@ -1257,120 +1358,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 </section></div>
 </sc-if>
-<sc-if value="{{ ds.open }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><section class="modal" role="dialog" aria-modal="true" aria-label="Dispatch" style="gap: 14px">
-<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Dispatch {{ ds.title }}</h2><button class="btn btn-sm" onClick="{{ closeAll }}">Close</button></div>
-<p style="margin: 0; font-size: 14px; background: #FDEEE6; border-radius: 8px; padding: 8px 12px">Fill in the transporter details, then click Dispatch now.</p>
-<p class="muted" style="margin: 0; font-size: 13px">{{ ds.info }}</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
-<div><label class="lbl" for="ds-car">Transporter</label><select id="ds-car" class="field" value="{{ ds.f.carrier }}" onChange="{{ ds.set.carrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
-<div><label class="lbl" for="ds-station">Station</label><input id="ds-station" class="field" type="text" value="{{ ds.f.station }}" onChange="{{ ds.set.station }}" placeholder="Destination city"></div>
-<div><label class="lbl" for="ds-lr">GR / LR No. *</label><input id="ds-lr" aria-invalid="{{ fi.ds_lr }}" aria-describedby="ds-lr-err" class="field" type="text" value="{{ ds.f.lr }}" onChange="{{ ds.set.lr }}" placeholder="e.g. D2008579369"><sc-if value="{{ fe.ds_lr }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="ds-lr-err">{{ fe.ds_lr }}</p></sc-if></div>
-<div><label class="lbl" for="ds-grd">GR date</label><input id="ds-grd" class="field" type="date" value="{{ ds.f.grDate }}" onChange="{{ ds.set.grDate }}"></div>
-<div><label class="lbl" for="ds-exp">Expected delivery</label><input id="ds-exp" class="field" type="date" value="{{ ds.f.exp }}" onChange="{{ ds.set.exp }}"></div>
-</div>
-<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.grPaid }}" onChange="{{ ds.tick.grPaid }}">GR paid (untick for To-Pay)</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.cc }}" onChange="{{ ds.tick.cc }}">CC attach</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="{{ ds.f.door }}" onChange="{{ ds.tick.door }}">Door delivery</label></div>
-<div><label class="lbl" for="ds-note">Note for the transporter</label><input id="ds-note" class="field" type="text" value="{{ ds.f.note }}" onChange="{{ ds.set.note }}"></div>
-<p class="muted" style="margin: 0; font-size: 13px">After dispatch, the packing can't be edited.</p>
-<sc-if value="{{ ds.hasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ ds.err }}</p></sc-if>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ ds.save }}">Dispatch now</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
-</section></div>
-</sc-if>
-<sc-if value="{{ dt.sent }}" hint-placeholder-val="{{ false }}">
-<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search shipments" placeholder="Search shipments" value="{{ ts.q }}" onChange="{{ ts.setQ }}"></div><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ ts.sortV }}" onChange="{{ ts.setSort }}"><sc-for list="{{ ts.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
-<div id="tb-ships" class="card tcard">
-<div class="tw" style="min-width: 900px">
-<div class="th" style="grid-template-columns: 134px minmax(110px, 1.2fr) minmax(142px, 1.2fr) 110px minmax(130px, 1.5fr) 114px 118px"><sc-for list="{{ ts.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
-<sc-if value="{{ noShipRows }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 14px 16px; font-size: 14px">No shipments with this status.</p></sc-if>
-<sc-if value="{{ ts.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ ts.q }}". <button type="button" class="linkbtn" onClick="{{ ts.clearQ }}">Clear search</button></p></sc-if>
-<sc-for list="{{ ts.rows }}" as="s" hint-placeholder-count="5">
-<div id="{{ s.rowId }}" style="border-bottom: 1px solid #EFEFEA; scroll-margin-top: 16px">
-<div class="tr" style="grid-template-columns: 134px minmax(110px, 1.2fr) minmax(142px, 1.2fr) 110px minmax(130px, 1.5fr) 114px 118px; border-bottom: 0">
-<div style="display: flex; flex-direction: column; gap: 2px"><strong style="overflow-wrap: anywhere">{{ s.inv }}</strong><span class="muted" style="font-size: 13px">{{ s.poShort }}</span></div>
-<div style="display: flex; flex-direction: column; gap: 2px"><span>{{ s.customer }}</span><span class="muted" style="font-size: 13px">to {{ s.dest }}</span></div>
-<div data-l="Transporter" style="display: flex; flex-direction: column; gap: 2px"><span>{{ s.carrier }}</span><span class="muted" style="font-size: 13px">{{ s.lr }}</span></div>
-<div data-l="Expected" style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>{{ s.exp }}</span><span style="{{ s.expStyle }}">{{ s.expText }}</span></div>
-<div class="c2" data-l="Last update" style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>{{ s.lastText }}</span><span class="muted" style="font-size: 12px">{{ s.lastMeta }}</span></div>
-<span><span style="{{ s.pillStyle }}">{{ s.statusText }}</span></span>
-<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
-<button class="btn btn-sm" aria-expanded="{{ s.expanded }}" onClick="{{ s.toggle }}">{{ s.toggleLabel }}</button>
-<sc-if value="{{ s.canAct }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ s.openUpdate }}">Update status</button></sc-if>
-</div>
-</div>
-<sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 0 16px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; align-content: start">
-<div style="grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ s.openFull }}">View all documents</button><sc-if value="{{ s.canAct }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ s.openFollow }}">Log follow-up</button></sc-if></div>
-<div><div class="lbl">Against PO</div><div>{{ s.po }}</div></div>
-<div><div class="lbl">Dispatched</div><div>{{ s.sentAt }}</div></div>
-<div><div class="lbl">Invoice envelope: Kind Attention</div><div>{{ s.env }}</div></div>
-<div style="grid-column: 1 / -1"><div class="lbl">Packing (carton-wise)</div><div>{{ s.boxes }}</div></div>
-<div><div class="lbl">Delivery address</div><div style="white-space: pre-line">{{ s.addrText }}</div></div>
-<div><div class="lbl">Documents</div><div>{{ s.labelText }}</div></div>
-<sc-if value="{{ s.hasPack }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ s.prints }}" as="b" hint-placeholder-count="5"><button class="abtn" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div></sc-if>
-<sc-if value="{{ s.hasPod }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1"><div class="lbl">Proof of delivery</div><div>{{ s.podText }}</div></div></sc-if>
-</div>
-<div style="display: flex; flex-direction: column">
-<span class="lbl">Tracking timeline</span>
-<div aria-hidden="true" style="display: flex; gap: 2px; margin-bottom: 8px"><sc-for list="{{ s.bar }}" as="seg" hint-placeholder-count="5"><span style="{{ seg.style }}"></span></sc-for></div>
-<sc-for list="{{ s.tl }}" as="t" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid #EFEFEA; font-size: 13px"><span style="{{ t.dot }}"></span><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ t.stage }}</strong>{{ t.place }}</span><span class="muted">{{ t.at }} · {{ t.src }}</span><sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><span>{{ t.note }}</span></sc-if></div></div></sc-for>
-</div>
-</div>
-</sc-if>
-</div>
-</sc-for>
-</div>
-<sc-if value="{{ ts.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ ts.pg.text }}</span>
-<sc-if value="{{ ts.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ ts.pg.first }}" onClick="{{ ts.pg.prev }}">Previous</button><sc-for list="{{ ts.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ ts.pg.last }}" onClick="{{ ts.pg.next }}">Next</button></nav></sc-if>
-<sc-if value="{{ ts.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ ts.pg.size }}" onChange="{{ ts.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
-</div>
-</sc-if>
-</div>
-</sc-if>
-
-<sc-if value="{{ isBuyin }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Buy-in items</h1><p class="muted" style="margin: 4px 0 0">Items we buy from other parties for customer orders.</p></div>
-<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search item, party or PO" placeholder="Search item, party or PO" value="{{ tb.q }}" onChange="{{ tb.setQ }}"></div><sc-for list="{{ by.filters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><select class="{{ by.partyCls }}" aria-label="Party" value="{{ by.party }}" onChange="{{ by.setParty }}"><option value="">All parties</option><sc-for list="{{ by.parties }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ tb.sortV }}" onChange="{{ tb.setSort }}"><sc-for list="{{ tb.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
-<div id="tb-buyin" class="card tcard">
-<div class="tw" style="min-width: 900px">
-<div class="th" style="{{ by.grid }}"><sc-for list="{{ tb.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
-<sc-if value="{{ by.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing here.</p></sc-if>
-<sc-if value="{{ tb.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tb.q }}". <button type="button" class="linkbtn" onClick="{{ tb.clearQ }}">Clear search</button></p></sc-if>
-<sc-for list="{{ tb.rows }}" as="r" hint-placeholder-count="4">
-<div class="tr" style="{{ by.grid }}">
-<div class="c1" style="display: flex; flex-direction: column; gap: 2px"><strong>{{ r.item }}</strong><span style="font-size: 13px"><button class="linkbtn" onClick="{{ r.openPo }}">{{ r.po }}</button></span><span class="muted" style="font-size: 12px">{{ r.customer }}</span></div>
-<div class="c2" data-l="Party" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.party }}</span><span class="muted" style="font-size: 12px">{{ r.partySub }}</span></div>
-<div data-l="Quantity" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.qtyText }}</span><span style="font-size: 12px; color: #8A4B05">{{ r.qtySub }}</span></div>
-<div data-l="Buying price" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.rateText }}</span><span style="{{ r.rateStyle }}">{{ r.rateSub }}</span></div>
-<div data-l="Tentative date" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.tentText }}</span><span style="{{ r.whenStyle }}">{{ r.when }}</span></div>
-<span><span style="{{ r.pill }}">{{ r.status }}</span></span>
-<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-if value="{{ r.canPlace }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" aria-label="Place order: {{ r.ref }}" onClick="{{ r.place }}">Place order</button></sc-if><sc-if value="{{ r.canRecv }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" aria-label="Mark received: {{ r.ref }}" onClick="{{ r.recv }}">Mark received</button></sc-if><sc-if value="{{ r.hasMore }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" aria-label="Details: {{ r.ref }}" onClick="{{ r.details }}">Details</button></sc-if></div>
-</div>
-</sc-for>
-</div>
-<sc-if value="{{ tb.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tb.pg.text }}</span>
-<sc-if value="{{ tb.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tb.pg.first }}" onClick="{{ tb.pg.prev }}">Previous</button><sc-for list="{{ tb.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tb.pg.last }}" onClick="{{ tb.pg.next }}">Next</button></nav></sc-if>
-<sc-if value="{{ tb.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tb.pg.size }}" onChange="{{ tb.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
-</div>
 </div>
 </sc-if>
 
 <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Invoices from Busy. Click one to see its order and shipment.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Invoices from Busy. Click one to see its order and where the parcel is.</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{ pays.tiles }}" as="t" hint-placeholder-count="3"><div class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px"><span class="muted" style="font-size: 13px; font-weight: 600">{{ t.label }}</span><span style="{{ t.numStyle }}">{{ t.value }}</span><span class="muted" style="font-size: 12px">{{ t.hint }}</span></div></sc-for>
 </div>
 <div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search invoices" placeholder="Search invoices" value="{{ tp.q }}" onChange="{{ tp.setQ }}"></div><sc-for list="{{ pays.filters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ tp.sortV }}" onChange="{{ tp.setSort }}"><sc-for list="{{ tp.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
 <div id="tb-payments" class="card tcard">
 <div class="tw" style="min-width: 900px">
-<div class="th" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px"><sc-for list="{{ tp.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
+<div class="th" style="grid-template-columns: 130px minmax(120px, 1.5fr) 96px 112px 100px 64px minmax(128px, 1.3fr) 112px"><sc-for list="{{ tp.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
 <sc-if value="{{ pays.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">No invoices here.</p></sc-if>
 <sc-if value="{{ tp.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tp.q }}". <button type="button" class="linkbtn" onClick="{{ tp.clearQ }}">Clear search</button></p></sc-if>
 <sc-for list="{{ tp.rows }}" as="p" hint-placeholder-count="5">
-<div class="tr rowgo" onClick="{{ p.rowGo }}" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px">
-<div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ p.open }}">{{ p.inv }}</button><span class="muted" style="font-size: 13px">{{ p.date }}</span></div><span class="c2">{{ p.customer }}</span><span data-l="Amount">{{ p.amount }}</span><span data-l="Received">{{ p.received }}</span><span data-l="Deductions" class="muted" style="font-size: 13px">{{ p.ded }}</span><span data-l="Balance" style="font-weight: 600">{{ p.bal }}</span><span data-l="Days">{{ p.days }}</span><span><span style="{{ p.pillStyle }}">{{ p.status }}</span></span>
+<div class="tr rowgo" onClick="{{ p.rowGo }}" style="grid-template-columns: 130px minmax(120px, 1.5fr) 96px 112px 100px 64px minmax(128px, 1.3fr) 112px">
+<div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ p.open }}">{{ p.inv }}</button><span class="muted" style="font-size: 13px">{{ p.date }}</span></div><span class="c2">{{ p.customer }}</span><span data-l="Amount">{{ p.amount }}</span><div data-l="Received" style="display: flex; flex-direction: column; gap: 2px"><span>{{ p.received }}</span><span class="muted" style="font-size: 12px">{{ p.dedText }}</span></div><span data-l="Balance" style="font-weight: 600">{{ p.bal }}</span><span data-l="Days">{{ p.days }}</span><div data-l="Delivery" style="display: flex; flex-direction: column; gap: 2px"><span style="{{ p.dvStyle }}">{{ p.dvText }}</span><span class="muted" style="font-size: 12px">{{ p.dvSub }}</span></div><span><span style="{{ p.pillStyle }}">{{ p.status }}</span></span>
 </div>
 </sc-for>
 </div>
@@ -1382,7 +1387,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Invoice {{ pd.inv }}"><div class="modal-head"><div><h2 style="margin: 0; font-size: 18px">{{ pd.inv }}</h2><p class="muted" style="margin: 4px 0 0; font-size: 14px">{{ pd.customer }}</p></div><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 <div style="display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><strong style="font-size: 24px">{{ pd.bal }}</strong><span class="muted" style="font-size: 14px">still to receive</span><span style="{{ pd.pillStyle }}">{{ pd.status }}</span></div>
 <div><sc-for list="{{ pd.facts }}" as="r" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EFEFEA; font-size: 14px"><span class="muted">{{ r.k }}</span><span style="overflow-wrap: anywhere">{{ r.v }}</span></div></sc-for></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ pd.hasShip }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openShip }}">Track shipment</button></sc-if><sc-if value="{{ pd.hasLead }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openLead }}">Open project</button></sc-if></div>
+<sc-if value="{{ pd.hasShip }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column"><h3 style="margin: 0 0 8px; font-size: 14px">Tracking</h3>
+<div aria-hidden="true" style="display: flex; gap: 2px; margin-bottom: 8px"><sc-for list="{{ pd.bar }}" as="seg" hint-placeholder-count="5"><span style="{{ seg.style }}"></span></sc-for></div>
+<sc-for list="{{ pd.tl }}" as="t" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid #EFEFEA; font-size: 13px"><span style="{{ t.dot }}"></span><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ t.stage }}</strong>{{ t.place }}</span><span class="muted">{{ t.at }} · {{ t.src }}</span><sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><span>{{ t.note }}</span></sc-if></div></div></sc-for>
+</div></sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ pd.hasShip }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openShip }}">Open in Tracking</button></sc-if><sc-if value="{{ pd.hasLead }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openLead }}">Open project</button></sc-if></div>
 </div></div>
 </sc-if>
 </div>
@@ -1958,7 +1967,11 @@ class Component extends DCLogic {
         { inv: 'SSH/26-27/2296', date: '8 Oct 2026', customer: 'Harbor Ports Trust', amount: '₹4,80,000', received: '₹0', ded: '–', bal: '₹4,80,000', days: '48 days', status: 'Over 45 days', kind: 'red' },
         { inv: 'SSH/26-27/2299', date: '12 Oct 2026', customer: 'Eastern Fertilisers', amount: '₹2,70,000', received: '₹1,35,000', ded: '–', bal: '₹1,35,000', days: '44 days', status: 'Part paid', kind: 'amber' },
         { inv: 'SSH/26-27/2305', date: '18 Oct 2026', customer: 'Delta Chemicals', amount: '₹2,10,000', received: '₹1,95,000', ded: '₹15,000 late penalty', bal: '₹0', days: '–', status: 'Paid', kind: 'green' },
-        { inv: 'SSH/26-27/2318', date: '12 Nov 2026', customer: 'Harbor Ports Trust', amount: '₹1,20,000', received: '₹0', ded: '–', bal: '₹1,20,000', days: '9 days', status: 'Due 16 Dec', kind: 'blue' },
+        { inv: 'SSH/26-27/2311', date: '4 Nov 2026', customer: 'Ridge Mining', amount: '₹3,60,000', received: '₹0', ded: '–', bal: '₹3,60,000', days: '21 days', status: 'Not due yet', kind: 'blue' },
+        { inv: 'SSH/26-27/2318', date: '12 Nov 2026', customer: 'Harbor Ports Trust', amount: '₹1,20,000', received: '₹0', ded: '–', bal: '₹1,20,000', days: '13 days', status: 'Due 16 Dec', kind: 'blue' },
+        { inv: 'SSH/26-27/2322', date: '14 Nov 2026', customer: 'Delta Chemicals', amount: '₹2,10,000', received: '₹0', ded: '–', bal: '₹2,10,000', days: '11 days', status: 'Not due yet', kind: 'blue' },
+        { inv: 'SSH/26-27/2330', date: '19 Nov 2026', customer: 'Eastern Fertilisers', amount: '₹2,70,000', received: '₹0', ded: '–', bal: '₹2,70,000', days: '6 days', status: 'Not due yet', kind: 'blue' },
+        { inv: 'SSH/26-27/2334', date: '22 Nov 2026', customer: 'Kaveri Cables', amount: '₹84,000', received: '₹0', ded: '–', bal: '₹84,000', days: '3 days', status: 'Not due yet', kind: 'blue' },
         { inv: 'SSH/26-27/2400', date: '25 Nov 2026', customer: 'Arka Energy Pvt Ltd', amount: '₹7,316', received: '₹0', ded: '–', bal: '₹7,316', days: '0 days', status: 'Not due yet', kind: 'blue' }
       ]
     };
@@ -2183,17 +2196,18 @@ class Component extends DCLogic {
     const s = this.state; const sales = (role || s.role) === 'sales'; const p = String(window.location.hash || '').replace(/^#\/?/, '').split('/');
     if (p[0] === 'lead') { const l = s.leads.find((y) => y.id === p[1]); return l && (!sales || l.owner === 'Rohit') ? { screen: 'lead', leadId: l.id, leadTab: ['ship', 'req', 'act', 'docs'].indexOf(p[2]) >= 0 ? p[2] : 'ov' } : { screen: 'leads' }; }
     if (p[0] === 'po') return s.orders.some((o) => o.id === p[1]) ? { screen: 'po', poId: p[1] } : { screen: 'orders' };
-    if (p[0] === 'dispatch') return { screen: 'dispatch', dispTab: ['pack', 'packed', 'sent'].indexOf(p[1]) >= 0 ? p[1] : 'pack' };
+    if (p[0] === 'dispatch' && p[1] === 'sent') return { screen: 'tracking' }; // the old address of this list
+    if (p[0] === 'dispatch') return { screen: 'dispatch', dispTab: p[1] === 'packed' ? 'packed' : 'pack' };
     if (p[0] === 'documents') return { screen: 'documents', dcFolder: /^[a-zA-Z]+$/.test(p[1] || '') && !(sales && p[1] === 'cost') ? p[1] : '' };
     if (p[0] === 'employees') return { screen: sales ? 'dashboard' : 'employees' };
-    return ['dashboard', 'leads', 'clients', 'orders', 'production', 'buyin', 'payments', 'catalogue'].indexOf(p[0]) >= 0 ? { screen: p[0] } : null;
+    return ['dashboard', 'leads', 'clients', 'orders', 'production', 'buyin', 'tracking', 'payments', 'catalogue'].indexOf(p[0]) >= 0 ? { screen: p[0] } : null;
   }
 
   syncUrl() {
     const s = this.state; const h = this.urlOf(s);
     if (s.role !== this._role) { this._role = s.role; try { window.sessionStorage.setItem('ssh-role', s.role); } catch (err) { /* private mode */ } }
     const L = s.leads.find((l) => l.id === s.leadId);
-    const names = { dashboard: 'Dashboard', leads: 'Leads', clients: 'Projects', lead: L ? L.name : 'Lead', orders: 'Purchase orders', po: s.poId, production: 'Production queue', buyin: 'Buy-in items', dispatch: 'Dispatch and tracking', payments: 'Payments', documents: 'Documents', employees: 'Employees', catalogue: 'Products and fabrics' };
+    const names = { dashboard: 'Dashboard', leads: 'Leads', clients: 'Projects', lead: L ? L.name : 'Lead', orders: 'Purchase orders', po: s.poId, production: 'Production queue', buyin: 'Buy-in items', dispatch: 'Packing and dispatch', tracking: 'Tracking', payments: 'Payments', documents: 'Documents', employees: 'Employees', catalogue: 'Products and fabrics' };
     document.title = (names[s.screen] || 'Dashboard') + ' · Star Safety Hub';
     if (h !== this._route) {
       const page = (u) => u.split('/').slice(0, u.indexOf('#/dispatch') === 0 ? 2 : 3).join('/');
@@ -2708,8 +2722,8 @@ class Component extends DCLogic {
     const navBtn = (on) => 'font: inherit; font-size: 14px; text-align: left; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; ' + (on ? 'background: #FDEEE6; color: #9A3412; font-weight: 600' : 'background: transparent; color: #1B1E23');
     const roleBtn = (on) => 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 12px; border-radius: 8px; cursor: pointer; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF');
     const goTo = (screen, extra) => () => {
-      const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '' }, screen === 'lead' ? { leadTab: 'ov' } : {}, screen === 'dispatch' && extra && (extra.shipFilter || extra.openShip) ? { dispTab: 'sent' } : {}, extra || {});
-      const KEYS = { leads: ['leads'], clients: ['clients'], orders: ['orders'], production: ['queue'], dispatch: ['ships', 'ready', 'packed'], payments: ['payments'], documents: ['docs'], employees: ['emps'] }[screen] || [];
+      const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '' }, screen === 'lead' ? { leadTab: 'ov' } : {}, extra || {});
+      const KEYS = { leads: ['leads'], clients: ['clients'], orders: ['orders'], production: ['queue'], dispatch: ['ready', 'packed'], tracking: ['ships'], payments: ['payments'], documents: ['docs'], employees: ['emps'] }[screen] || [];
       const tb = Object.assign({}, this.state.tb);
       if (this.state.screen !== screen && ['lead', 'po'].indexOf(this.state.screen) < 0) KEYS.forEach((k) => { tb[k] = { size: (tb[k] || {}).size }; });
       if (x.openShip) { tb.ships = { size: (tb.ships || {}).size, find: x.openShip }; this._scrollTo = 'ship-' + x.openShip; }
@@ -2945,7 +2959,7 @@ class Component extends DCLogic {
       set: ['name', 'role', 'dept', 'phone', 'email'].reduce((m, k) => { m[k] = (e) => this.setState({ ctF: Object.assign({}, CF, { [k]: e.target.value }), ctErr: '' }); return m; }, {}) });
 
     // Employees (admin only)
-    const EMP_ACCESS = { Admin: 'Everything, and approves changes', Sales: 'Leads, projects, orders and payments for their own clients', Production: 'Production queue', Dispatch: 'Dispatch and tracking', Accounts: 'Payments' };
+    const EMP_ACCESS = { Admin: 'Everything, and approves changes', Sales: 'Leads, projects, orders and payments for their own clients', Production: 'Production queue', Dispatch: 'Packing, dispatch and tracking', Accounts: 'Tracking and payments' };
     const EF = s.empF || {};
     const empStatusKind = (st) => (st === 'Active' ? 'green' : st === 'Invite sent' ? 'amber' : 'neutral');
     const empRows = s.employees.map((e) => ({
@@ -3025,7 +3039,7 @@ class Component extends DCLogic {
         daysText: last.late || 'Delivered', daysStyle: 'color: #15803D; font-size: 13px', stage: 'Delivered', stageText: 'Delivered', pillStyle: pill('green'),
         itemsText: o.lines.map((x) => x.item + ' × ' + sumQty(x.qty).toLocaleString('en-IN') + (x.type === 'Buy-in' ? ' (buy-in)' : '')).join(', '),
         remText: o.reminders.length ? o.reminders.length + ' reminder' + (o.reminders.length > 1 ? 's' : '') : 'None', remStyle: 'color: #5D6470',
-        open: goTo('dispatch', { openShip: last.id, shipFilter: 'All' }), rowGo: rowGo(goTo('dispatch', { openShip: last.id, shipFilter: 'All' })),
+        open: goTo('tracking', { openShip: last.id, shipFilter: 'All' }), rowGo: rowGo(goTo('tracking', { openShip: last.id, shipFilter: 'All' })),
         hasClient: !!s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0), noClient: !s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0),
         openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) goTo('lead', { leadId: c.id, leadPoSel: o.id })(); }
       });
@@ -3319,13 +3333,21 @@ class Component extends DCLogic {
     const shipStatus = (x) => { if (x.state === 'delivered') return 'Delivered'; const ls = lastStage(x); if (x.state === 'overdue') return 'Overdue'; return ls && ls.stage === 'Out for delivery' ? 'Out for delivery' : 'In transit'; };
     const shipFilterList = ['All', 'Overdue', 'In transit', 'Out for delivery', 'Delivered'];
     const shipMatch = (x, f) => x.state !== 'packed' && (f === 'All' ? true : shipStatus(x) === f);
+    const payByInv = {}; s.payments.forEach((p) => { payByInv[p.inv] = p; });
+    // the progress bar and the timeline of one parcel, used in Tracking and in the invoice popup
+    const trackView = (x) => { const st = shipStatus(x); const ls = lastStage(x); const all = x.trk || []; const ci = ls ? TST.indexOf(ls.stage) : 0;
+      return {
+        bar: TST.map((t, k2) => ({ style: 'height: 6px; flex: 1; border-radius: 3px; background: ' + (k2 < ci || st === 'Delivered' ? '#15803D' : k2 === ci ? (st === 'Overdue' ? '#B91C1C' : '#C2410C') : '#E4E4DE') })),
+        tl: all.slice().reverse().map((e, k2) => ({ stage: e.stage, place: e.place ? ' · ' + e.place : '', at: e.at, src: e.src === 'auto' ? 'from transporter website' : e.src, note: e.note, hasNote: !!e.note,
+          dot: 'width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; background: ' + (e.stage === 'Follow-up' ? '#2563EB' : k2 === 0 ? (st === 'Overdue' ? '#B91C1C' : st === 'Delivered' ? '#15803D' : '#C2410C') : '#15803D') }))
+      }; };
     const shipRows = s.shipments.filter((x) => inScope(x.customer) && shipMatch(x, s.shipFilter || 'All')).map((x) => {
-      const st = shipStatus(x); const ls = lastStage(x); const all = x.trk || []; const last = all[all.length - 1];
+      const st = shipStatus(x); const all = x.trk || []; const last = all[all.length - 1];
       const sent = all.find((e) => e.stage === 'Dispatched'); const deliv = all.find((e) => e.stage === 'Delivered');
       const n = dayNo(x.exp) - dayNo('25 Nov 2026');
       const e0 = x.exp0 || x.exp;
       const expText = deliv ? (dayNo(deliv.at.split(',')[0]) <= dayNo(e0) ? 'Delivered on time' : 'Delivered ' + (dayNo(deliv.at.split(',')[0]) - dayNo(e0)) + ' days late') + (x.exp0 ? ' (first promised ' + x.exp0 + ')' : '') : n < 0 ? 'Late by ' + (-n) + ' day' + (n === -1 ? '' : 's') : n === 0 ? 'Due today' : n + ' day' + (n === 1 ? '' : 's') + ' left' + (x.exp0 ? ' · was ' + x.exp0 : '');
-      const ci = ls ? TST.indexOf(ls.stage) : 0;
+      const view = trackView(x); const pay = payByInv[x.inv];
       return Object.assign({}, x, {
         rowId: 'ship-' + x.id, poShort: String(x.po).split(' ')[0], sentAt: sent ? sent.at : x.sent, statusText: st === 'Overdue' ? x.late : st,
         pillStyle: pill(st === 'Delivered' ? 'green' : st === 'Overdue' ? 'red' : st === 'Out for delivery' ? 'amber' : 'blue'),
@@ -3345,9 +3367,7 @@ class Component extends DCLogic {
         labelsBtn: s.viewLabels === x.id ? 'Hide labels' : 'View printed labels',
         toggleLabels: () => this.setState({ viewLabels: s.viewLabels === x.id ? '' : x.id }),
         hasPod: !!deliv, podText: deliv ? (deliv.note || 'Delivered') + ' · ' + deliv.at : '',
-        bar: TST.map((t, k2) => ({ style: 'height: 6px; flex: 1; border-radius: 3px; background: ' + (k2 < ci || st === 'Delivered' ? '#15803D' : k2 === ci ? (st === 'Overdue' ? '#B91C1C' : '#C2410C') : '#E4E4DE') })),
-        tl: all.slice().reverse().map((e, k2) => ({ stage: e.stage, place: e.place ? ' · ' + e.place : '', at: e.at, src: e.src === 'auto' ? 'from transporter website' : e.src, note: e.note, hasNote: !!e.note,
-          dot: 'width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; background: ' + (e.stage === 'Follow-up' ? '#2563EB' : k2 === 0 ? (st === 'Overdue' ? '#B91C1C' : st === 'Delivered' ? '#15803D' : '#C2410C') : '#15803D') }))
+        bar: view.bar, tl: view.tl, payText: pay ? (pay.kind === 'green' ? 'Paid' : pay.bal + ' to receive') : 'Not in Busy yet', payFull: pay ? (pay.kind === 'green' ? 'Paid' : pay.bal + ' to receive · ' + pay.status) : 'Not in Busy yet', hasPay: !!pay, openPay: pay ? goTo('payments', { payInv: x.inv, payF: 'All' }) : () => {}
       });
     });
     const shipCount = (f) => s.shipments.filter((x) => inScope(x.customer) && shipMatch(x, f)).length;
@@ -3523,10 +3543,10 @@ class Component extends DCLogic {
         orders: closed ? s.orders.filter((o) => o.id !== O.id) : s.orders, closedOrders: closed ? s.closedOrders.concat([closed]) : s.closedOrders,
         payments: s.payments.concat([{ inv: x.inv, date: (x.pack || {}).invDate || '25 Nov 2026', customer: x.customer, amount: amount, received: '₹0', ded: '–', bal: amount, days: '0 days', status: 'Not due yet', kind: 'blue' }]),
         leads: CL ? s.leads.map((l) => (l.id === CL.id ? Object.assign({}, l, { activity: [{ date: '25 Nov 2026', type: 'Dispatched', by: me, note: x.po + ' · ' + x.inv + ' by ' + DF.carrier + ' GR ' + grNo + ' · ' + ((x.pack || {}).cartons || []).length + ' cartons to ' + shortAddr(x.addrObj || {}), next: '' }].concat(l.activity) }) : l)) : s.leads,
-        dispTab: 'sent'
+        screen: 'tracking', tb: Object.assign({}, s.tb, { ships: { size: ((s.tb || {}).ships || {}).size, find: x.id } })
       });
       this._scrollTo = 'ship-' + x.id;
-      this.say(x.po + ' dispatched.' + (left ? ' ' + left + ' other site' + (left > 1 ? 's are' : ' is') + ' still to be packed or dispatched.' : ''));
+      this.say(x.po + ' dispatched. It is now in Tracking.' + (left ? ' ' + left + ' other site' + (left > 1 ? 's are' : ' is') + ' still to be packed or dispatched.' : ''));
     };
     const ds = DSx ? { open: true, title: DSx.po + ' · ' + DSx.customer, info: 'Invoice ' + (DSx.inv || 'not entered') + ' · ' + ((DSx.pack || {}).cartons || []).length + ' cartons · to ' + shortAddr(DSx.addrObj || {}),
       f: DF, hasErr: !!s.dsErr, err: s.dsErr, save: saveDispatch, close: () => this.setState({ dsFor: '', dsErr: '' }),
@@ -3634,9 +3654,12 @@ class Component extends DCLogic {
     const payPass = (p, f) => (f === 'All' ? true : f === 'Over 45 days' ? p.kind === 'red' : f === 'Paid' ? p.kind === 'green' : p.kind !== 'green');
     const payAll = s.payments.filter((p) => inScope(p.customer));
     const openPay = (inv) => goTo('payments', { payInv: inv });
-    const payRows = payAll.filter((p) => payPass(p, s.payF)).map((p) => Object.assign({}, p, { date: p.date || '–', pillStyle: pill(p.kind), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }));
-    const tp = table('payments', payRows, [{ l: 'Invoice', g: (r) => r.inv }, { l: 'Customer', g: (r) => r.customer }, { l: 'Amount', t: 'num', g: (r) => numOf(r.amount) }, { l: 'Received', t: 'num', g: (r) => numOf(r.received) }, { l: 'Deductions', t: 'num', g: (r) => numOf(r.ded) }, { l: 'Balance', t: 'num', g: (r) => numOf(r.bal) }, { l: 'Days', t: 'num', g: (r) => numOf(r.days) }, { l: 'Status', g: (r) => r.status }],
-      { one: 'invoice', many: 'invoices', def: 'Sort: as in Busy', sig: [s.payF, s.mineOnly, s.role].join(), text: (r) => [r.inv, r.customer, r.date, r.status, r.amount] });
+    const shipByInv = {}; s.shipments.forEach((x) => { if (x.state !== 'packed') shipByInv[x.inv] = x; });
+    const delivOf = (inv) => { const x = shipByInv[inv]; if (!x) return { dvText: '–', dvSub: 'Before go-live', dvStyle: '', dvSort: '' }; const st = shipStatus(x); const e = (x.trk || []).find((y) => y.stage === 'Delivered');
+      return { dvText: st === 'Overdue' ? x.late : st, dvSub: st === 'Delivered' ? (e ? 'on ' + e.at.split(',')[0] : '') : 'Expected ' + x.exp, dvStyle: st === 'Overdue' ? 'color: #B91C1C; font-weight: 600' : st === 'Delivered' ? 'color: #15803D; font-weight: 600' : '', dvSort: ['Overdue', 'In transit', 'Out for delivery', 'Delivered'].indexOf(st) }; };
+    const payRows = payAll.filter((p) => payPass(p, s.payF)).map((p) => Object.assign({}, p, delivOf(p.inv), { dedText: p.ded === '–' ? '' : p.ded, date: p.date || '–', pillStyle: pill(p.kind), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }));
+    const tp = table('payments', payRows, [{ l: 'Invoice', g: (r) => r.inv }, { l: 'Customer', g: (r) => r.customer }, { l: 'Amount', t: 'num', g: (r) => numOf(r.amount) }, { l: 'Received', t: 'num', g: (r) => numOf(r.received) }, { l: 'Balance', t: 'num', g: (r) => numOf(r.bal) }, { l: 'Days', t: 'num', g: (r) => numOf(r.days) }, { l: 'Delivery', t: 'step', g: (r) => r.dvSort }, { l: 'Status', g: (r) => r.status }],
+      { one: 'invoice', many: 'invoices', def: 'Sort: as in Busy', sig: [s.payF, s.mineOnly, s.role].join(), text: (r) => [r.inv, r.customer, r.date, r.status, r.amount, r.dvText, (shipByInv[r.inv] || {}).lr, (shipByInv[r.inv] || {}).carrier] });
     const sumOf = (list, k) => list.reduce((t, p) => t + num0(String(p[k]).replace(/[^0-9]/g, '')), 0);
     const payPend = payAll.filter((p) => payPass(p, 'Pending')); const payLate = payAll.filter((p) => p.kind === 'red');
     const pays = { none: payRows.length === 0,
@@ -3644,10 +3667,10 @@ class Component extends DCLogic {
       filters: ['All', 'Pending', 'Over 45 days', 'Paid'].map((f) => ({ label: f + ' (' + payAll.filter((p) => payPass(p, f)).length + ')', on: s.payF === f ? 'true' : 'false', style: chip(s.payF === f), pick: () => this.setState({ payF: f }) })) };
     const PDx = s.payments.find((p) => p.inv === s.payInv);
     const pd = PDx ? (function () {
-      const sh = s.shipments.find((x) => x.inv === PDx.inv); const c = visibleLeads.find((l) => l.name === PDx.customer);
+      const sh = shipByInv[PDx.inv]; const view = sh ? trackView(sh) : { bar: [], tl: [] }; const c = visibleLeads.find((l) => l.name === PDx.customer);
       return { open: true, inv: PDx.inv, customer: PDx.customer, bal: PDx.bal, status: PDx.status, pillStyle: pill(PDx.kind),
         facts: [['Invoice date', PDx.date || '–'], ['Grand total', PDx.amount], ['Received', PDx.received], ['Deductions', PDx.ded === '–' ? 'None' : PDx.ded], ['Days since invoice', PDx.days === '–' ? 'Settled' : PDx.days], ['Order', sh ? sh.po : 'Before go-live, not in the system'], ['Shipment', sh ? sh.carrier + ' · ' + sh.lr + ' · ' + shipStatus(sh) : 'Before go-live, not in the system']].map((r) => ({ k: r[0], v: r[1] })),
-        hasShip: !!sh, openShip: sh ? goTo('dispatch', { openShip: sh.id, shipFilter: 'All' }) : () => {}, hasLead: !!c, openLead: c ? openLead(c) : () => {} };
+        hasShip: !!sh, bar: view.bar, tl: view.tl, openShip: sh ? goTo('tracking', { openShip: sh.id, shipFilter: 'All' }) : () => {}, hasLead: !!c, openLead: c ? openLead(c) : () => {} };
     })() : { open: false, facts: [] };
     // The dashboard counts everything for Admin, and only their own customers for Sales.
     const dPays = s.payments.filter((p) => isMine(p.customer)); const dOrders = orderRowsEvery.filter((o) => isMine(o.customer));
@@ -3680,7 +3703,7 @@ class Component extends DCLogic {
         if (jo.prod === 'Ready to pack') return jo.lines.every(isReady) ? out('Pack this order', by, 'Open Dispatch', goTo('dispatch', { dispTab: 'pack' })) : out('Wait for the buy-in items', by, 'Open ' + jo.id, goTo('po', { poId: jo.id }));
         return out(jo.prod === 'In production' ? 'Finish production' : 'Waiting for its turn in production', by, 'Open in queue', goTo('production', { prodFocus: jo.id, reqFor: '' }));
       }
-      if (sh && sh.state !== 'delivered') return out(sh.state === 'overdue' ? 'Chase the transporter, this shipment is late' : 'Track the shipment until it is delivered', sh.inv + ' · ' + sh.carrier + ' ' + sh.lr + ' · expected ' + sh.exp, 'Track shipment', goTo('dispatch', { openShip: sh.id, shipFilter: 'All' }), sh.state === 'overdue');
+      if (sh && sh.state !== 'delivered') return out(sh.state === 'overdue' ? 'Chase the transporter, this shipment is late' : 'Track the shipment until it is delivered', sh.inv + ' · ' + sh.carrier + ' ' + sh.lr + ' · expected ' + sh.exp, 'Track shipment', goTo('tracking', { openShip: sh.id, shipFilter: 'All' }), sh.state === 'overdue');
       if (pay && pay.kind !== 'green') return out('Collect the payment', pay.inv + ' · balance ' + pay.bal + ' · ' + pay.status, 'Open invoice', goTo('payments', { payInv: pay.inv, payF: 'All' }), pay.kind === 'red');
       return out('Nothing pending on ' + jo.id, pay ? 'Delivered and paid in full.' : 'Delivered.');
     })();
@@ -3694,7 +3717,7 @@ class Component extends DCLogic {
       admin ? { label: 'Requests to approve', value: String(pendingReqs.length), hint: 'Production priority changes', numStyle: num(pendingReqs.length > 0), go: goTo('production') }
         : { label: 'Quotes to close', value: String(quoted), hint: 'Quoted or in negotiation', numStyle: num(false), go: goTo('leads', { leadFilter: 'Open', leadStage: '', leadOwner: '' }) },
       { label: admin ? 'Orders not dispatched' : 'My orders in progress', value: String(dOrders.length), hint: 'Waiting, in production or packing', numStyle: num(false), go: goTo('orders', Object.assign({ orderFilter: 'All' }, own)) },
-      { label: 'Overdue shipments', value: String(dOver.length), hint: 'Past expected delivery', numStyle: num(dOver.length > 0), go: goTo('dispatch', Object.assign({ shipFilter: 'Overdue' }, own)) },
+      { label: 'Overdue shipments', value: String(dOver.length), hint: 'Past expected delivery', numStyle: num(dOver.length > 0), go: goTo('tracking', Object.assign({ shipFilter: 'Overdue' }, own)) },
       { label: 'Payments over 45 days', value: String(over45.length), hint: 'MSME payment rule', numStyle: num(over45.length > 0), go: goTo('payments', Object.assign({ payF: 'Over 45 days' }, own)) }
     ];
 
@@ -3708,7 +3731,7 @@ class Component extends DCLogic {
       const inStage = (st) => dOrders.filter((o) => o.stage === st || (st === 'Ready to pack' && o.stage === 'Waiting for buy-in')).length;
       const onWay = dClosed.length - dDelivered.length;
       const poList = ['Not in queue', 'Waiting', 'In production', 'Ready to pack'].map((st) => ({ label: st, n: inStage(st), go: goTo('orders', Object.assign({ orderFilter: st }, own)) }))
-        .concat([{ label: 'On the way', n: onWay, go: goTo('dispatch', Object.assign({ shipFilter: 'All' }, own)) }, { label: 'Delivered', n: dDelivered.length, go: goTo('orders', Object.assign({ orderFilter: 'Delivered' }, own)) }]);
+        .concat([{ label: 'On the way', n: onWay, go: goTo('tracking', Object.assign({ shipFilter: 'All' }, own)) }, { label: 'Delivered', n: dDelivered.length, go: goTo('orders', Object.assign({ orderFilter: 'Delivered' }, own)) }]);
       const amt = (v) => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
       const sum = (list, k) => list.reduce((a, p) => a + amt(p[k]), 0);
       const late = sum(over45, 'bal'); const bal = sum(dPays, 'bal');
@@ -3809,7 +3832,7 @@ class Component extends DCLogic {
         const take = (list) => list.slice(0, 5).forEach((r) => out.push(r));
         take(visibleLeads.filter((l) => hit([l.name, l.plant, l.id, l.product].concat(l.contacts.map((c) => c.name)))).map((l) => ({ kind: isClient(l) ? 'Project' : 'Lead', title: l.name, sub: l.plant + ' · ' + orderShort(l), go: openLead(l) })));
         take(orderRowsEvery.filter((o) => hit([o.id, o.custPo, o.customer])).map((o) => ({ kind: 'Purchase order', title: o.id + ' · ' + o.customer, sub: o.stageText + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id }) })));
-        take(s.shipments.filter((x) => hit([x.inv, x.po, x.lr, x.carrier, x.customer])).map((x) => ({ kind: 'Shipment', title: x.inv + ' · ' + x.customer, sub: x.state === 'packed' ? x.po + ' · packed, not dispatched' : x.po + ' · ' + x.carrier + ' ' + x.lr + ' · ' + shipStatus(x), go: x.state === 'packed' ? goTo('dispatch', { dispTab: 'packed' }) : goTo('dispatch', { openShip: x.id, shipFilter: 'All' }) })));
+        take(s.shipments.filter((x) => hit([x.inv, x.po, x.lr, x.carrier, x.customer])).map((x) => ({ kind: 'Shipment', title: x.inv + ' · ' + x.customer, sub: x.state === 'packed' ? x.po + ' · packed, not dispatched' : x.po + ' · ' + x.carrier + ' ' + x.lr + ' · ' + shipStatus(x), go: x.state === 'packed' ? goTo('dispatch', { dispTab: 'packed' }) : goTo('tracking', { openShip: x.id, shipFilter: 'All' }) })));
         take(s.payments.filter((p) => hit([p.inv, p.customer])).map((p) => ({ kind: 'Payment', title: p.inv + ' · ' + p.customer, sub: p.status + ' · balance ' + p.bal, go: goTo('payments', { payInv: p.inv, payF: 'All' }) })));
         out.push({ kind: 'Documents', title: 'Search documents for "' + String(s.gq).trim() + '"', sub: 'Opens the Documents page', go: goTo('documents', { dcFolder: '', dcView: '', dcF: { q: String(s.gq).trim() } }) });
       }
@@ -3832,7 +3855,7 @@ class Component extends DCLogic {
     s.orders.filter((o) => isMine(o.customer) && o.ldStart && dayN(o.ldStart) - dayN('25 Nov 2026') >= 0 && dayN(o.ldStart) - dayN('25 Nov 2026') <= 7).forEach((o) => nItems.push({ id: 'ld-' + o.id, kind: 'red', title: 'Late penalty starts ' + o.ldStart + ': ' + o.id, detail: o.customer + ' · ' + o.prod + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id, chartOpen: false }) }));
     remAll.filter((r) => isMine(r.customer) && dayN('25 Nov 2026') - dayN(r.date) <= 2).forEach((r) => nItems.push({ id: 'rem-' + r.po + '-' + r.n, kind: 'blue', title: 'Customer reminder on ' + r.po, detail: r.customer + ' · ' + r.via + ' · logged by ' + r.by, go: goTo('po', { poId: r.po, chartOpen: false }) }));
     s.orders.filter((o) => isMine(o.customer) && o.prod === 'Not in queue').forEach((o) => nItems.push({ id: 'nq-' + o.id, kind: 'amber', title: 'Not in production queue: ' + o.id, detail: o.customer + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id, chartOpen: false }) }));
-    dOver.forEach((x) => nItems.push({ id: 'sh-' + x.id, kind: 'red', title: 'Shipment overdue: ' + x.inv + ' · ' + x.customer, detail: x.carrier + ' ' + x.lr + ' · ' + x.late, go: goTo('dispatch', { shipFilter: 'Overdue' }) }));
+    dOver.forEach((x) => nItems.push({ id: 'sh-' + x.id, kind: 'red', title: 'Shipment overdue: ' + x.inv + ' · ' + x.customer, detail: x.carrier + ' ' + x.lr + ' · ' + x.late, go: goTo('tracking', { shipFilter: 'Overdue' }) }));
     lateBuys.forEach((r) => nItems.push({ id: 'bl-' + r.id, kind: 'red', title: (r.late ? 'Buy-in item late: ' : 'Buy-in item comes too late: ') + r.ref, detail: r.party + ' · ' + qn(r.left) + ' ' + r.unit + ' pending · tentative ' + r.tent, go: goTo('po', { poId: r.po, chartOpen: false }) }));
     toBuys.forEach((r) => nItems.push({ id: 'bt-' + r.id, kind: 'amber', title: 'Order to place: ' + r.ref, detail: r.qtyText + ' · customer needs it by ' + r.deliver, go: goTo('po', { poId: r.po, chartOpen: false }) }));
     over45.forEach((p) => nItems.push({ id: 'pay-' + p.inv, kind: 'red', title: 'Payment over 45 days: ' + p.inv, detail: p.customer + ' · balance ' + p.bal, go: goTo('payments', { payF: 'Over 45 days' }) }));
@@ -3841,7 +3864,7 @@ class Component extends DCLogic {
       const row = (kind, tag, title, detail, label, go, x) => Object.assign({ tag: tag, pill: pill(kind), title: title, detail: detail, label: label, go: go, hasGo: !!go, isReq: false, aria: label + ': ' + title }, x || {});
       const list = [];
       s.orders.filter((o) => isMine(o.customer) && o.ldStart && dayN(o.ldStart) - dayN('25 Nov 2026') >= 0 && dayN(o.ldStart) - dayN('25 Nov 2026') <= 7).forEach((o) => list.push(row('red', 'Penalty soon', o.id + ' · ' + o.customer, 'Penalty starts ' + o.ldStart + ' · ' + o.prod + ' · deliver by ' + o.deliver, 'Open PO', goTo('po', { poId: o.id, chartOpen: false }))));
-      dOver.forEach((x) => list.push(row('red', 'Shipment late', x.inv + ' · ' + x.customer, x.carrier + ' ' + x.lr + ' to ' + x.dest + ' · ' + x.late, 'Track', goTo('dispatch', { openShip: x.id, shipFilter: 'Overdue' }))));
+      dOver.forEach((x) => list.push(row('red', 'Shipment late', x.inv + ' · ' + x.customer, x.carrier + ' ' + x.lr + ' to ' + x.dest + ' · ' + x.late, 'Track', goTo('tracking', { openShip: x.id, shipFilter: 'Overdue' }))));
       lateBuys.forEach((r) => list.push(row('red', r.late ? 'Buy-in late' : 'Too late', r.item + ' · ' + r.po, r.party + ' · ' + qn(r.left) + ' of ' + r.qtyText + ' pending · tentative ' + r.tent + (r.late ? ', ' + r.when : ', customer needs it by ' + r.deliver), 'Open PO', goTo('po', { poId: r.po, chartOpen: false }))));
       over45.forEach((p) => list.push(row('red', 'Payment late', p.inv + ' · ' + p.customer, 'Balance ' + p.bal + ' · ' + p.days, 'Open invoice', goTo('payments', { payInv: p.inv }))));
       if (admin) pendingReqs.forEach((r) => list.push(row('amber', 'Approve', r.po + ' · ' + r.customer, 'Move to position ' + r.toPos + ' in production · asked by ' + r.by + ': ' + r.reason, '', null, { isReq: true, approve: r.approve, reject: r.reject })));
@@ -3915,8 +3938,8 @@ class Component extends DCLogic {
         const page = (key, label, n, kind, what) => ({ key: key, label: label, n: n || 0, kind: kind, what: what });
         const phases = [
           { label: 'Leads to PO', icon: I.leads, tone: 'ph-lead', pages: [page('leads', 'Leads', followLeads.length, 'amber', 'follow-ups due'), page('clients', 'Projects')] },
-          { label: 'PO to Invoice', icon: I.orders, tone: 'ph-po', pages: [page('orders', 'Purchase orders', nq, 'amber', 'not in production queue'), page('production', 'Production queue', pendingReqs.length, 'accent', 'requests to approve'), page('buyin', 'Buy-in items', lateBuys.length, 'red', 'late or too late'), page('dispatch', 'Dispatch and tracking', overdue.length, 'red', 'overdue shipments')] },
-          { label: 'Invoice to Payment', icon: I.payments, tone: 'ph-pay', pages: [page('payments', 'Payments', over45.length, 'red', 'payments over 45 days')] }
+          { label: 'PO to Invoice', icon: I.orders, tone: 'ph-po', pages: [page('orders', 'Purchase orders', nq, 'amber', 'not in production queue'), page('production', 'Production queue', pendingReqs.length, 'accent', 'requests to approve'), page('buyin', 'Buy-in items', lateBuys.length, 'red', 'late or too late'), page('dispatch', 'Packing and dispatch')] },
+          { label: 'Invoice to Payment', icon: I.payments, tone: 'ph-pay', pages: [page('tracking', 'Tracking', overdue.length, 'red', 'overdue shipments'), page('payments', 'Payments', over45.length, 'red', 'payments over 45 days')] }
         ];
         const open = (key) => goTo(key, key === 'production' ? { prodFocus: '' } : key === 'documents' ? { dcFolder: '', dcF: {}, dcView: '' } : {});
         const btn = (base, tone, label, on, key, icon) => ({ label: label, icon: icon || '', cls: base + (tone ? ' ' + tone : '') + (on ? ' on' : ''), current: on ? 'page' : 'false', go: open(key), hasBadge: false, badgeAria: '' });
@@ -3958,7 +3981,7 @@ class Component extends DCLogic {
       asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '', mineOnly: false, tb: {}, menuOpen: false }),
       nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue'), employees: navBtn(navKey === 'employees') },
       go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue'), employees: goTo('employees') },
-      isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isBuyin: sc === 'buyin', by: by, tb: tb, tpb: tpb, be: be, rc: rc, bd: bd, isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
+      isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isTrack: sc === 'tracking', isPay: sc === 'payments', isBuyin: sc === 'buyin', by: by, tb: tb, tpb: tpb, be: be, rc: rc, bd: bd, isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
       hasPending: pendingReqs.length > 0, pendingCount: pendingReqs.length, hasOverdue: overdue.length > 0, overdueCount: overdue.length,
       tiles: tiles, dash: dash, todo: todo, dashSub: admin ? 'What needs attention across the whole business.' : 'Your leads, and the orders of your customers.',
       mine: { show: !admin, on: s.mineOnly ? 'true' : 'false', style: chip(!!s.mineOnly), toggle: () => this.setState({ mineOnly: !s.mineOnly }) }, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
@@ -4128,8 +4151,8 @@ class Component extends DCLogic {
 
       shipFilters: shipFilterList.map((f) => ({ label: f + ' (' + shipCount(f) + ')', style: chip((s.shipFilter || 'All') === f), pick: () => this.setState({ shipFilter: f }) })),
       noShipRows: shipRows.length === 0, sf: sf, su: su,
-      dt: { pack: s.dispTab === 'pack', packed: s.dispTab === 'packed', sent: s.dispTab === 'sent' },
-      dispTabs: [['pack', 'Ready to pack', readyRows.length], ['packed', 'Packed', packedRows.length], ['sent', 'Dispatched', shipCount('All')], ['late', 'Overdue', shipCount('Overdue')]].filter((r) => r[0] !== 'late' || r[2] > 0).map((r) => tabOf(r[1], r[0] === 'late' ? s.dispTab === 'sent' && s.shipFilter === 'Overdue' : s.dispTab === r[0] && !(r[0] === 'sent' && s.shipFilter === 'Overdue'), r[2], () => this.setState(r[0] === 'late' ? { dispTab: 'sent', shipFilter: 'Overdue', openShip: '' } : { dispTab: r[0], shipFilter: 'All', openShip: '' }), r[0] === 'late')),
+      dt: { pack: s.dispTab === 'pack', packed: s.dispTab === 'packed' },
+      dispTabs: [['pack', 'Ready to pack', readyRows.length], ['packed', 'Packed', packedRows.length]].map((r) => tabOf(r[1], s.dispTab === r[0], r[2], () => this.setState({ dispTab: r[0] }))),
       shipRows: shipRows, flow: flow,
       readyRows: readyRows, noReady: readyRows.length === 0, od: od, pk: pk, savePack: savePack, packedRows: packedRows, noPacked: packedRows.length === 0, ds: ds,
       closePack: () => this.setState({ packFor: '', pkEdit: '', pkErr: '' }),
