@@ -1,3 +1,13 @@
+# Sidebar by phase: 16 Dec 2026
+
+From the requirements v4 (15 Dec 2026). `index.html` is still the old export. Download a new export from the preview canvas and replace it before merging.
+
+## Changes
+- Sidebar is now Dashboard, Leads to PO, PO to Invoice, Invoice to Payment and Employees (admin only). Each phase has its own colour: blue, purple and green.
+- The earlier pages are tabs at the top of each phase. Leads to PO: Leads, Projects. PO to Invoice: Purchase orders, Production queue, Dispatch and tracking. Invoice to Payment opens Payments directly.
+- The "Products and fabrics" page is no longer in the menu. Its product and fabric lists still fill the forms.
+- The count on a phase is the total of the counts on its tabs.
+
 # Orders, production queue, employees: 1 Dec 2026
 
 `index.html` is still the old export. Download a new export from the preview canvas and replace it before merging.

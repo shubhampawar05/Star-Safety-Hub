@@ -6,6 +6,12 @@
       "runtimeExecutable": "/Users/shubhamchopde/Desktop/Star-Safety-Hub/star_safety_courier_tracker/.venv/bin/streamlit",
       "runtimeArgs": ["run", "/Users/shubhamchopde/Desktop/Star-Safety-Hub/star_safety_courier_tracker/app.py", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"],
       "port": 8501
+    },
+    {
+      "name": "prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8123", "--bind", "127.0.0.1", "--directory", "prototype-source"],
+      "port": 8123
     }
   ]
 }
