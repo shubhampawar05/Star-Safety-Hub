@@ -2,6 +2,17 @@
 
 On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
 
+## Same look on every page: 16 Dec 2026
+
+- **Every table has the same footer.** It shows the count, and page buttons when there is more than one page. This now includes Products, Fabrics, and the shipments and payments inside a project.
+- **Long lists inside a page** (activity, uploaded files, customer reminders, PO history, priority requests, change log) show 10 at a time. Items of one PO and BOQ lines stay in full, because they are read as one document with a total.
+- **One name for one status.** "Ready to dispatch", "Ready for packing" and "Ready to pack" are now all "Ready to pack". "In queue" is now "Waiting".
+- **One colour for one status** on every page: Not in queue amber, Waiting grey, In production, Packed and Dispatched blue, Ready to pack, Delivered and Paid green.
+- **Documents** uses the same filter bar as the other lists.
+- **Products and fabrics** has search, sorting and phone cards, and no longer gets cut off on the right.
+- Table rows line up the same way everywhere, invoice numbers stay on one line, and add buttons all start with "+".
+- Fixed: the screen could scroll away to blank on Products and fabrics.
+
 ## Long lists: 16 Dec 2026
 
 Every list now works with 200 or more rows.
