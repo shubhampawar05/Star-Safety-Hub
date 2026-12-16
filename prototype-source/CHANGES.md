@@ -13,7 +13,7 @@ Tracks what we buy from other parties for a customer PO.
 - **Price tracking:** the last prices paid for the same item show while ordering, and each row says how much more or less it cost than last time.
 - **Alerts:** late items, and items that will come after the customer's delivery date, show in red on the page, the menu, the bell and "To do today". Items not ordered yet show there for the Admin.
 - **Mistakes:** an order can be changed or cancelled, and a wrong receipt removed, each with Undo for cancel and remove. Date changes are kept in the PO history.
-- **Who sees what:** buying prices, price history, and the new Documents folder "Supplier PO and bill" are for the Admin only. Only the Admin places or changes orders. Sales can see the status and mark items received.
+- **Who sees what:** everyone sees buying prices, price history and the new Documents folder "Supplier PO and bill". Only the Admin places or changes orders. Sales can mark items received.
 
 Not in the PRD yet: tentative date, part deliveries, this page, and price history.
 
