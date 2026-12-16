@@ -84,10 +84,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tab .tn{font-size:12px;font-weight:700;min-width:20px;padding:2px 6px;border-radius:999px;background:#FFFFFF;box-sizing:border-box;text-align:center;color:#1B1E23}
 .tab[aria-current="page"] .tn{background:#EFEFEA}.tab .tn.warn{background:#FBEAEA;color:#B91C1C}
 .nextup{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center;border-left:4px solid #C2410C}
+.tilegrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:1279px){.tilegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.todo{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid #EFEFEA}
 .menubtn,.sideshade{display:none}
 @media (max-width: 767px){
 .menubtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:8px;border:1px solid #D6D6CF;background:#FFFFFF;color:#1B1E23;cursor:pointer;padding:0}
 .hide-s{display:none !important}
+.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.todo{grid-template-columns:minmax(0,1fr)}
 .tab{min-height:44px}
 .gs{order:3;flex:1 1 100%}
 .fsel{min-height:44px;font-size:16px}
@@ -197,17 +202,26 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div>
 <h1 style="margin: 0; font-size: 24px">Today, 25 Nov 2026</h1>
-<p class="muted" style="margin: 4px 0 0">Everything that needs attention, in one place.</p>
+<p class="muted" style="margin: 4px 0 0">{{ dashSub }}</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div class="tilegrid">
 <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="5">
-<button class="card" style="text-align: left; cursor: pointer; font: inherit; color: #1B1E23; display: flex; flex-direction: column; gap: 6px" onClick="{{ t.go }}">
+<button class="card" style="padding: 16px; text-align: left; cursor: pointer; font: inherit; color: #1B1E23; display: flex; flex-direction: column; gap: 6px" onClick="{{ t.go }}">
 <span class="muted" style="font-size: 13px; font-weight: 600">{{ t.label }}</span>
 <span style="{{ t.numStyle }}">{{ t.value }}</span>
 <span class="muted" style="font-size: 12px">{{ t.hint }}</span>
 </button>
 </sc-for>
 </div>
+<section class="card" aria-labelledby="todo-h" style="padding: 0">
+<div style="padding: 16px 16px 12px; display: flex; gap: 12px; justify-content: space-between; align-items: baseline"><h2 id="todo-h" style="margin: 0; font-size: 16px">To do today</h2><span class="muted" style="font-size: 13px">{{ todo.count }}</span></div>
+<sc-if value="{{ todo.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 0 16px 16px; font-size: 14px">Nothing due. All follow-ups, shipments and payments are on time.</p></sc-if>
+<sc-for list="{{ todo.rows }}" as="r" hint-placeholder-count="5">
+<div class="todo"><span class="tag"><span style="{{ r.pill }}">{{ r.tag }}</span></span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><strong style="font-size: 14px">{{ r.title }}</strong><span class="muted" style="font-size: 13px">{{ r.detail }}</span></div>
+<div style="display: flex; gap: 8px"><sc-if value="{{ r.isReq }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ r.approve }}">Approve</button><button class="btn btn-sm" onClick="{{ r.reject }}">Reject</button></sc-if><sc-if value="{{ r.hasGo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" aria-label="{{ r.aria }}" onClick="{{ r.go }}">{{ r.label }}</button></sc-if></div></div>
+</sc-for>
+<sc-if value="{{ todo.more }}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 16px; border-top: 1px solid #EFEFEA"><button type="button" class="linkbtn" style="font-size: 14px; min-height: 32px" onClick="{{ todo.toggle }}">{{ todo.moreLabel }}</button></div></sc-if>
+</section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch">
 <section class="card" style="display: flex; flex-direction: column; gap: 12px">
 <div><div class="phead"><h2><span class="pdot" aria-hidden="true" style="background: {{ dash.lead.color }}"></span>{{ dash.lead.title }}</h2><button class="linkbtn" style="font-size: 13px" aria-label="Open Leads" onClick="{{ dash.lead.go }}">Open</button></div>
@@ -224,57 +238,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </section>
 <section class="card" style="display: flex; flex-direction: column; gap: 12px">
-<div><div class="phead"><h2><span class="pdot" aria-hidden="true" style="background: #15803D"></span>Invoice to Payment</h2><button class="linkbtn" style="font-size: 13px" aria-label="Open Payments" onClick="{{ go.payments }}">Open</button></div>
+<div><div class="phead"><h2><span class="pdot" aria-hidden="true" style="background: #15803D"></span>Invoice to Payment</h2><button class="linkbtn" style="font-size: 13px" aria-label="Open Payments" onClick="{{ dash.pay.go }}">Open</button></div>
 <p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ dash.pay.sub }}</p></div>
 <div style="position: relative; width: 140px; height: 140px; margin: 0 auto">
 <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc0.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc0.dash }}" stroke-dashoffset="{{ dash.pay.arc0.off }}" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc1.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc1.dash }}" stroke-dashoffset="{{ dash.pay.arc1.off }}" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc2.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc2.dash }}" stroke-dashoffset="{{ dash.pay.arc2.off }}" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc3.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc3.dash }}" stroke-dashoffset="{{ dash.pay.arc3.off }}" transform="rotate(-90 70 70)"></circle></svg>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><strong style="font-size: 14px">{{ dash.pay.total }}</strong><span class="muted" style="font-size: 12px">invoiced</span></div>
 </div>
 <div><sc-for list="{{ dash.pay.rows }}" as="b" hint-placeholder-count="4"><div class="lrow"><span class="pdot" aria-hidden="true" style="background: {{ b.color }}"></span><span class="muted">{{ b.label }}</span><strong class="n">{{ b.amt }}</strong></div></sc-for></div>
-</section>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch">
-<section class="card">
-<h2 style="margin: 0 0 4px; font-size: 16px">Production priority requests</h2>
-<p class="muted" style="margin: 0 0 8px; font-size: 13px">Admin approves these.</p>
-<sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}"><p class="muted" style="font-size: 14px">No requests waiting.</p></sc-if>
-<sc-for list="{{ pendingReqs }}" as="r" hint-placeholder-count="1">
-<div style="border-top: 1px solid #EFEFEA; padding: 12px 0; display: flex; flex-direction: column; gap: 6px">
-<div style="font-weight: 600">{{ r.po }} · {{ r.customer }}</div>
-<div class="muted" style="font-size: 13px">Move to position {{ r.toPos }} · asked by {{ r.by }}</div>
-<div style="font-size: 13px">Reason: {{ r.reason }}</div>
-<sc-if value="{{ r.canApprove }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" onClick="{{ r.approve }}">Approve</button><button class="btn btn-sm" onClick="{{ r.reject }}">Reject</button></div></sc-if>
-<sc-if value="{{ r.waiting }}" hint-placeholder-val="{{ false }}"><span style="{{ r.waitPill }}">Waiting for admin</span></sc-if>
-</div>
-</sc-for>
-</section>
-<section class="card">
-<h2 style="margin: 0 0 4px; font-size: 16px">Follow-ups due</h2>
-<p class="muted" style="margin: 0 0 8px; font-size: 13px">Due today or earlier.</p>
-<sc-if value="{{ noFollow }}" hint-placeholder-val="{{ false }}"><p class="muted" style="font-size: 14px">Nothing due.</p></sc-if>
-<sc-for list="{{ followLeads }}" as="l" hint-placeholder-count="2">
-<div style="border-top: 1px solid #EFEFEA; padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<button class="linkbtn" onClick="{{ l.open }}">{{ l.name }}</button>
-<span class="muted" style="font-size: 13px">{{ l.owner }} · due {{ l.follow }}</span>
-</div>
-<span style="{{ l.pillStyle }}">{{ l.stage }}</span>
-</div>
-</sc-for>
-</section>
-<section class="card">
-<h2 style="margin: 0 0 4px; font-size: 16px">Overdue shipments</h2>
-<p class="muted" style="margin: 0 0 8px; font-size: 13px">Past the expected date.</p>
-<sc-for list="{{ overdueShips }}" as="s" hint-placeholder-count="2">
-<div style="border-top: 1px solid #EFEFEA; padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-weight: 600">{{ s.inv }} · {{ s.customer }}</span>
-<span class="muted" style="font-size: 13px">{{ s.carrier }} {{ s.lr }} · to {{ s.dest }}</span>
-</div>
-<span style="{{ s.pillStyle }}">{{ s.late }}</span>
-</div>
-</sc-for>
-<button class="btn btn-sm" style="margin-top: 8px" onClick="{{ go.dispatch }}">Open dispatch and tracking</button>
 </section>
 </div>
 <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
@@ -307,7 +277,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><h1 style="margin: 0; font-size: 24px">Projects</h1><p class="muted" style="margin: 4px 0 0">{{ clientsSub }}</p></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div class="tw" style="min-width: 960px">
-<div class="th" style="grid-template-columns: minmax(200px, 2fr) 140px 90px 120px 120px minmax(150px, 1.3fr) 90px"><span>Client / plant</span><span>Industry</span><span>Orders</span><span>Order value</span><span>Outstanding</span><span>Latest order</span><span>Handler</span></div>
+<div class="th" style="grid-template-columns: minmax(200px, 2fr) 140px 90px 120px 120px minmax(150px, 1.3fr) 90px"><span>Customer / plant</span><span>Industry</span><span>Orders</span><span>Order value</span><span>Outstanding</span><span>Latest order</span><span>Handler</span></div>
 <sc-for list="{{ clientRows }}" as="c" hint-placeholder-count="6">
 <div class="tr rowgo" onClick="{{ c.rowGo }}" style="grid-template-columns: minmax(200px, 2fr) 140px 90px 120px 120px minmax(150px, 1.3fr) 90px">
 <div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ c.open }}">{{ c.name }}</button><span class="muted" style="font-size: 13px">{{ c.plant }}</span></div>
@@ -469,6 +439,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <sc-if value="{{ lead.canUploadPo }}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{ openUpload }}">{{ lead.poBtn }}</button></sc-if>
+<sc-if value="{{ nx.needLog }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ openAct }}">Log activity</button></sc-if>
 <sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{ toggleLost }}">Mark as Lost</button></sc-if>
 </div>
 </section>
@@ -753,7 +724,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
-<div><h1 style="margin: 0; font-size: 24px">Orders (POs)</h1><p class="muted" style="margin: 4px 0 0">{{ ordersSub }}</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Purchase orders</h1><p class="muted" style="margin: 4px 0 0">{{ ordersSub }}</p></div>
 <button class="btn btn-primary" onClick="{{ toggleUpload }}">+ New order (upload PO)</button>
 </div>
 <sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Open the PO to print production sheets</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the client</button></div></section></sc-if>
@@ -836,7 +807,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 </div></div>
 </sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ orderFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ orderFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div class="tw" style="min-width: 960px">
 <div class="th" style="grid-template-columns: 100px minmax(180px, 1.6fr) 130px minmax(200px, 2fr) 170px 110px"><span>PO</span><span>Customer</span><span>Deliver by</span><span>Items</span><span>Status</span><span>Reminders</span></div>
@@ -858,7 +829,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isPo }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div class="noprint"><button class="btn btn-sm" onClick="{{ go.orders }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>All orders</button></div>
+<div class="noprint"><button class="btn btn-sm" onClick="{{ go.orders }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>All purchase orders</button></div>
 <section class="card noprint" style="display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -866,7 +837,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <span class="muted" style="font-size: 14px">Customer PO {{ po.custPoText }} · {{ po.plant }} · Handled by {{ po.handler }}</span>
 </div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-<sc-if value="{{ po.hasLead }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ po.openLead }}">Open client</button></sc-if>
+<sc-if value="{{ po.hasLead }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ po.openLead }}">Open project</button></sc-if>
 <sc-if value="{{ po.notQueued }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ po.addToQueue }}">Add to production queue</button></sc-if>
 <sc-if value="{{ po.prodWaiting }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ go.production }}">Go to Production queue · {{ po.posShort }}</button></sc-if>
 <sc-if value="{{ po.prodStarted }}" hint-placeholder-val="{{ false }}"><span role="status" style="{{ po.prodChip }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ po.prodChipText }}</span></sc-if>
@@ -983,7 +954,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="c2" style="display: flex; flex-direction: column; gap: 6px"><span><span style="{{ q.stagePill }}">{{ q.stage }}</span></span><div aria-hidden="true" style="display: flex; gap: 2px"><sc-for list="{{ q.bar }}" as="seg" hint-placeholder-count="7"><span style="{{ seg.style }}"></span></sc-for></div><span class="muted" style="font-size: 12px">{{ q.stageSince }}</span></div>
 <div data-l="Deliver by" style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>{{ q.deliver }}</span><span style="{{ q.daysStyle }}">{{ q.daysText }}</span></div>
 <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
-<sc-if value="{{ q.canStart }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ q.start }}">Start production</button></sc-if>
+<sc-if value="{{ q.canStart }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ q.start }}">Start fabric cutting</button></sc-if>
 <sc-if value="{{ q.canNext }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ q.next }}">{{ q.nextLabel }}</button></sc-if>
 <sc-if value="{{ q.canRequest }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ q.openReq }}">Request priority</button></sc-if>
 <sc-if value="{{ q.hasReq }}" hint-placeholder-val="{{ false }}"><span style="{{ q.reqPill }}">Request pending</span></sc-if>
@@ -1203,7 +1174,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section></div>
 </sc-if>
 <sc-if value="{{ dt.sent }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div class="tw" style="min-width: 900px">
 <div class="th" style="grid-template-columns: 112px minmax(120px, 1.2fr) minmax(130px, 1.2fr) 124px minmax(150px, 1.5fr) 112px 128px"><span>Invoice / PO</span><span>Customer / to</span><span>Transporter / LR</span><span>Expected</span><span>Last update</span><span>Status</span><span>Action</span></div>
@@ -1256,7 +1227,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
 <sc-for list="{{ pays.tiles }}" as="t" hint-placeholder-count="3"><div class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px"><span class="muted" style="font-size: 13px; font-weight: 600">{{ t.label }}</span><span style="{{ t.numStyle }}">{{ t.value }}</span><span class="muted" style="font-size: 12px">{{ t.hint }}</span></div></sc-for>
 </div>
-<div class="fbar"><sc-for list="{{ pays.filters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
+<div class="fbar"><sc-for list="{{ pays.filters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div class="tw" style="min-width: 900px">
 <div class="th" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px"><span>Invoice</span><span>Customer</span><span>Grand total</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Days</span><span>Status</span></div>
@@ -1591,7 +1562,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      screen: 'dashboard', leadTab: 'ov', dispTab: 'pack', leadStage: '', leadOwner: '', leadSort: 'new', payF: 'All', payInv: '', gq: '', gOpen: false, gi: 0, role: 'admin', leadId: 'L9', poId: 'PO-4436', leadFilter: 'All', shipFilter: 'All',
+      screen: 'dashboard', leadTab: 'ov', dispTab: 'pack', leadStage: '', leadOwner: '', leadSort: 'new', mineOnly: false, todoAll: false, payF: 'All', payInv: '', gq: '', gOpen: false, gi: 0, role: 'admin', leadId: 'L9', poId: 'PO-4436', leadFilter: 'All', shipFilter: 'All',
       newLeadOpen: false, nlCompany: '', nlProduct: 'Reflective Safety Jacket', nlProducts: [], nlOther: '', nlQty: '', nlSource: 'Referral',
       lostOpen: false, lostReason: 'Price too high', aiOpen: false,
       actType: 'Meeting', actNote: '', actNext: '',
@@ -1804,12 +1775,12 @@ class Component extends DCLogic {
       nlF: {}, nlLines: [], nlErr: ''
     });
     const PTL = {
-      'PO-4402': [{ stage: 'Added to queue', at: '2 Nov 2026, 11:05', by: 'Neha' }, { stage: 'Cutting', at: '20 Nov 2026, 09:30', by: 'Owner' }, { stage: 'Stitching', at: '22 Nov 2026, 10:15', by: 'Owner' }, { stage: 'Logo printing / embroidery', at: '24 Nov 2026, 15:40', by: 'Owner' }],
+      'PO-4402': [{ stage: 'Added to queue', at: '2 Nov 2026, 11:05', by: 'Neha' }, { stage: 'Fabric cutting', at: '20 Nov 2026, 09:30', by: 'Owner' }, { stage: 'Logo printing', at: '22 Nov 2026, 10:15', by: 'Owner' }, { stage: 'Production starts', at: '24 Nov 2026, 15:40', by: 'Owner' }],
       'PO-4419': [{ stage: 'Added to queue', at: '8 Nov 2026, 12:20', by: 'Rohit' }],
       'PO-4436': [{ stage: 'Added to queue', at: '14 Nov 2026, 16:45', by: 'Neha' }],
       'PO-4450': [{ stage: 'Added to queue', at: '19 Nov 2026, 10:10', by: 'Amit' }],
       'PO-4471': [{ stage: 'Added to queue', at: '24 Nov 2026, 17:30', by: 'Rohit' }],
-      'PO-4425': [{ stage: 'Added to queue', at: '6 Nov 2026, 11:00', by: 'Rohit' }, { stage: 'Cutting', at: '12 Nov 2026, 09:00', by: 'Owner' }, { stage: 'Stitching', at: '14 Nov 2026, 10:30', by: 'Owner' }, { stage: 'Logo printing / embroidery', at: '17 Nov 2026, 14:00', by: 'Owner' }, { stage: 'Reflective tape', at: '19 Nov 2026, 11:15', by: 'Owner' }, { stage: 'Quality check', at: '21 Nov 2026, 16:00', by: 'Owner' }, { stage: 'Ready for packing', at: '22 Nov 2026, 12:30', by: 'Owner' }]
+      'PO-4425': [{ stage: 'Added to queue', at: '6 Nov 2026, 11:00', by: 'Rohit' }, { stage: 'Fabric cutting', at: '12 Nov 2026, 09:00', by: 'Owner' }, { stage: 'Logo printing', at: '14 Nov 2026, 10:30', by: 'Owner' }, { stage: 'Production starts', at: '17 Nov 2026, 14:00', by: 'Owner' }, { stage: 'Thread cutting', at: '19 Nov 2026, 11:15', by: 'Owner' }, { stage: 'Individual / 25 piece packing', at: '21 Nov 2026, 16:00', by: 'Owner' }, { stage: 'Ready for packing', at: '22 Nov 2026, 12:30', by: 'Owner' }]
     };
     this.state.orders = this.state.orders.map((o) => Object.assign({}, o, { ptl: o.ptl || PTL[o.id] || [] }));
     const A = (stage, at, src, place, note) => ({ stage: stage, at: at, src: src, place: place || '', note: note || '' });
@@ -2499,7 +2470,8 @@ class Component extends DCLogic {
     const daysLeft = (t) => { const n = dayNo(t) - dayNo('25 Nov 2026'); if (isNaN(n)) return { text: '', style: '' }; return n < 0 ? { text: 'Late by ' + (-n) + ' day' + (n === -1 ? '' : 's'), style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : n === 0 ? { text: 'Due today', style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : { text: n + ' day' + (n === 1 ? '' : 's') + ' left', style: 'font-size: 13px; ' + (n <= 7 ? 'color: #B45309; font-weight: 600' : 'color: #5D6470') }; };
     const sumQty = (q) => String(q).split('/').reduce((t, x) => t + (Number(String(x).replace(/[^0-9]/g, '')) || 0), 0);
     const breakdownOf = (ln) => { const sz = String(ln.size).split(' / '); const qt = String(ln.qty).split(' / '); return sz.length === qt.length && sz.length > 1 ? sz.map((z, i) => z + ': ' + qt[i]).join(' · ') : (ln.size === 'Free size' ? 'Free size' : 'Size ' + ln.size) + ': ' + ln.qty; };
-    const PSTAGES = ['Added to queue', 'Cutting', 'Stitching', 'Logo printing / embroidery', 'Reflective tape', 'Quality check', 'Ready for packing'];
+    const PSTAGES = ['Added to queue', 'Fabric cutting', 'Logo printing', 'Production starts', 'Thread cutting', 'Individual / 25 piece packing', 'Ready for packing'];
+    const NEXT_LABEL = { 'Logo printing': 'Move to logo printing', 'Production starts': 'Start production', 'Thread cutting': 'Move to thread cutting', 'Individual / 25 piece packing': 'Move to piece packing', 'Ready for packing': 'Mark ready for packing' };
     const pad2 = (n) => (n < 10 ? '0' : '') + n;
     const nowAt = () => { const d = new Date(); return '25 Nov 2026, ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
     const atMs = (t) => { const m = String(t).match(/(\d{1,2}) ([A-Z][a-z]{2}) (\d{4}), (\d{1,2}):(\d{2})/); if (!m) return NaN; return new Date(Number(m[3]), MON.indexOf(m[2]), Number(m[1]), Number(m[4]), Number(m[5])).getTime(); };
@@ -2543,18 +2515,18 @@ class Component extends DCLogic {
       const lp = lastPo(l);
       if (!lp) return l.stage;
       const sh = shipFor(lp); const pay = sh && payFor(sh.inv);
-      if (pay && pay.kind === 'green') return 'Client · Paid';
-      if (sh && sh.state === 'delivered') return 'Client · Delivered';
-      if (sh) return 'Client · Dispatched';
-      if (s.shipments.some((x) => x.orderId === lp && x.state === 'packed')) return 'Client · Packed';
+      if (pay && pay.kind === 'green') return 'Paid';
+      if (sh && sh.state === 'delivered') return 'Delivered';
+      if (sh) return 'Dispatched';
+      if (s.shipments.some((x) => x.orderId === lp && x.state === 'packed')) return 'Packed';
       const o = openById[lp];
-      return 'Client · ' + (o && o.prod === 'Not in queue' ? 'Not in queue' : o && o.prod === 'In production' ? 'In production' : o && o.prod === 'Ready for packing' ? 'Ready to dispatch' : 'In queue');
+      return '' + (o && o.prod === 'Not in queue' ? 'Not in queue' : o && o.prod === 'In production' ? 'In production' : o && o.prod === 'Ready for packing' ? 'Ready to dispatch' : 'In queue');
     };
     const leadRows = filtered.map((l) => Object.assign({}, l, { stageLabel: orderShort(l), pillStyle: pill(stageKind[l.stage]), open: openLead(l), rowGo: rowGo(openLead(l)), followStyle: l.due ? 'color: #B91C1C; font-weight: 600' : 'color: #1B1E23' }));
     const followLeads = visibleLeads.filter((l) => l.due && isOpenStage(l.stage)).map((l) => Object.assign({}, l, { pillStyle: pill(stageKind[l.stage]), open: openLead(l) }));
 
     const L = s.leads.find((l) => l.id === s.leadId) || s.leads[0];
-    const stages = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation', 'PO received → Client'];
+    const stages = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation', 'PO received'];
     const idx = L.stage === 'Lost' ? -1 : stages.indexOf(L.stage);
     const steps = stages.map((st, i) => ({
       label: st,
@@ -2723,7 +2695,7 @@ class Component extends DCLogic {
       const dl = daysLeft(o.deliver); const stg = stageOf(o); const pos0 = posOf(o.id);
       return Object.assign({}, o, {
         daysText: dl.text, daysStyle: dl.style, stage: stg,
-        stageText: stg === 'Waiting' ? 'Waiting · #' + pos0 + ' in queue' : stg === 'In production' && curStage(o) ? 'In production · ' + curStage(o).stage.replace('Logo printing / embroidery', 'logo').toLowerCase() : stg,
+        stageText: stg === 'Waiting' ? 'Waiting · #' + pos0 + ' in queue' : stg === 'In production' && curStage(o) ? (curStage(o).stage === 'Production starts' ? 'In production' : 'In production · ' + curStage(o).stage.replace('Individual / 25 piece packing', 'piece packing').toLowerCase()) : stg,
         itemsText: o.lines.map((x) => x.item + ' × ' + sumQty(x.qty).toLocaleString('en-IN') + (x.type === 'Buy-in' ? ' (buy-in)' : '')).join(', '),
         inQueue: posOf(o.id) > 0, notInQueue: !(posOf(o.id) > 0), queueAria: 'See ' + o.id + ' in the production queue', goProd: goTo('production', { prodFocus: o.id, reqFor: '' }),
         pos: posOf(o.id), posText: posOf(o.id) ? '#' + posOf(o.id) : 'Made items done', pillStyle: pill(prodKind(o.prod)),
@@ -2737,7 +2709,7 @@ class Component extends DCLogic {
     });
     const orderRowsAll = orderRowsEvery.filter((o) => inScope(o.customer));
     const shipsOfOrder = (o) => s.shipments.filter((x) => x.orderId === o.id || (x.po || '').split(' ')[0] === o.id);
-    const deliveredRows = s.closedOrders.filter((o) => { const sh = shipsOfOrder(o); return sh.length > 0 && sh.every((x) => x.state === 'delivered'); }).map((o) => {
+    const deliveredEvery = s.closedOrders.filter((o) => { const sh = shipsOfOrder(o); return sh.length > 0 && sh.every((x) => x.state === 'delivered'); }).map((o) => {
       const sh = shipsOfOrder(o); const last = sh[sh.length - 1];
       return Object.assign({}, o, {
         daysText: last.late || 'Delivered', daysStyle: 'color: #15803D; font-size: 13px', stage: 'Delivered', stageText: 'Delivered', pillStyle: pill('green'),
@@ -2748,6 +2720,7 @@ class Component extends DCLogic {
         openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) goTo('lead', { leadId: c.id, leadPoSel: o.id })(); }
       });
     });
+    const deliveredRows = deliveredEvery.filter((o) => inScope(o.customer));
     const orderRows = s.orderFilter === 'Delivered' ? deliveredRows : (s.orderFilter || 'All') === 'All' ? orderRowsAll.concat(deliveredRows) : orderRowsAll.filter((o) => (s.orderFilter || 'All') === 'All' || o.stage === s.orderFilter || (s.orderFilter === 'Ready to dispatch' && o.stage === 'Waiting for bought-in'));
 
     const P0 = ordersById[s.poId] || s.orders[0];
@@ -2874,12 +2847,12 @@ class Component extends DCLogic {
         remStyle: 'font-size: 13px; ' + (rc ? 'color: #B91C1C; font-weight: 600' : 'color: #5D6470'),
         canRequest: o.prod === 'Waiting' && !hasReq && i > 0,
         canStart: o.prod === 'Waiting' && i === 0 && !someInProd,
-        start: () => this.setState({ orders: s.orders.map((x) => (x.id === id ? stampOrder(x, 'Cutting', { prod: 'In production', lines: x.lines.map((y) => (y.type === 'Make' ? Object.assign({}, y, { status: 'In production' }) : y)) }) : x)), log: [{ text: id + ' started production (cutting)', detail: 'Updated by ' + me + ' · 25 Nov 2026' }].concat(s.log) }),
-        canNext: o.prod === 'In production', nextLabel: PSTAGES[ci + 1] === 'Ready for packing' ? 'Mark ready for packing' : 'Move to ' + (PSTAGES[ci + 1] || '').replace('Logo printing / embroidery', 'logo / embroidery').toLowerCase(), next: advance,
+        start: () => this.setState({ orders: s.orders.map((x) => (x.id === id ? stampOrder(x, 'Fabric cutting', { prod: 'In production', lines: x.lines.map((y) => (y.type === 'Make' ? Object.assign({}, y, { status: 'In production' }) : y)) }) : x)), log: [{ text: id + ' started fabric cutting', detail: 'Updated by ' + me + ' · 25 Nov 2026' }].concat(s.log) }),
+        canNext: o.prod === 'In production', nextLabel: NEXT_LABEL[PSTAGES[ci + 1]] || '', next: advance,
         canFinish: false, finish: advance,
         tl: tlEntries, tlOpen: s.openTl === id, tlExpanded: s.openTl === id ? 'true' : 'false', tlLabel: s.openTl === id ? 'Hide timeline' : 'Timeline',
         toggleTl: () => this.setState({ openTl: s.openTl === id ? '' : id }),
-        hasNextUp: o.prod !== 'Ready for packing', nextUp: o.prod === 'Waiting' ? 'Cutting (production start)' : (PSTAGES[ci + 1] || ''),
+        hasNextUp: o.prod !== 'Ready for packing', nextUp: o.prod === 'Waiting' ? 'Fabric cutting' : (PSTAGES[ci + 1] || ''),
         hasReq: hasReq, reqPill: pill('amber'),
         reqOpen: s.reqFor === id,
         reasonVal: s.reqReason,
@@ -2901,7 +2874,7 @@ class Component extends DCLogic {
         dragEnd: () => this.setState({ qDrag: '' })
       };
     });
-    const boardCols = [{ k: 'nq', label: 'Not in queue' }, { k: 'w', label: 'Waiting' }].concat(PSTAGES.slice(1, 6).map((st) => ({ k: st, label: st.replace('Logo printing / embroidery', 'Logo / embroidery') }))).concat([{ k: 'r', label: 'Ready for packing' }]);
+    const boardCols = [{ k: 'nq', label: 'Not in queue' }, { k: 'w', label: 'Waiting' }].concat(PSTAGES.slice(1, 6).map((st) => ({ k: st, label: st }))).concat([{ k: 'r', label: 'Ready for packing' }]);
     const board = boardCols.map((c) => {
       const os = s.orders.filter((o) => (c.k === 'nq' ? o.prod === 'Not in queue' : c.k === 'w' ? o.prod === 'Waiting' : c.k === 'r' ? o.prod === 'Ready for packing' : o.prod === 'In production' && curStage(o) && curStage(o).stage === c.k));
       const live = c.k !== 'nq' && c.k !== 'w' && c.k !== 'r';
@@ -2930,7 +2903,7 @@ class Component extends DCLogic {
     const shipStatus = (x) => { if (x.state === 'delivered') return 'Delivered'; const ls = lastStage(x); if (x.state === 'overdue') return 'Overdue'; return ls && ls.stage === 'Out for delivery' ? 'Out for delivery' : 'In transit'; };
     const shipFilterList = ['All', 'Overdue', 'In transit', 'Out for delivery', 'Delivered'];
     const shipMatch = (x, f) => x.state !== 'packed' && (f === 'All' ? true : shipStatus(x) === f);
-    const shipRows = s.shipments.filter((x) => shipMatch(x, s.shipFilter || 'All')).map((x) => {
+    const shipRows = s.shipments.filter((x) => inScope(x.customer) && shipMatch(x, s.shipFilter || 'All')).map((x) => {
       const st = shipStatus(x); const ls = lastStage(x); const all = x.trk || []; const last = all[all.length - 1];
       const sent = all.find((e) => e.stage === 'Dispatched'); const deliv = all.find((e) => e.stage === 'Delivered');
       const n = dayNo(x.exp) - dayNo('25 Nov 2026');
@@ -2961,7 +2934,7 @@ class Component extends DCLogic {
           dot: 'width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; background: ' + (e.stage === 'Follow-up' ? '#2563EB' : k2 === 0 ? (st === 'Overdue' ? '#B91C1C' : st === 'Delivered' ? '#15803D' : '#C2410C') : '#15803D') }))
       });
     });
-    const shipCount = (f) => s.shipments.filter((x) => shipMatch(x, f)).length;
+    const shipCount = (f) => s.shipments.filter((x) => inScope(x.customer) && shipMatch(x, f)).length;
     const SF = s.sfF || {}; const SFx = s.shipments.find((x) => x.id === s.sfFor);
     const sf = SFx ? { open: true, title: SFx.inv + ' · ' + SFx.carrier + ' ' + SFx.lr, info: SFx.customer + ', ' + SFx.dest + ' · expected ' + SFx.exp + ' · ' + shipStatus(SFx),
       how: SF.how, who: SF.who, exp: SF.exp, note: SF.note, hasErr: !!s.sfErr, err: s.sfErr,
@@ -2981,7 +2954,6 @@ class Component extends DCLogic {
         const dpAll = s.delivPhotos || {}; const dpNew = SU.pod ? Object.assign({}, dpAll, { [SUx.id]: (dpAll[SUx.id] || []).concat([{ name: SU.pod, url: SU.podUrl || '', isImg: !!SU.podImg }]) }) : dpAll;
         this.setState({ delivPhotos: dpNew, suFor: '', shipments: s.shipments.map((y) => (y.id === SUx.id ? Object.assign({}, y, SU.stage === 'Delivered' ? { state: 'delivered', late: 'Delivered ' + at.split(' ').slice(0, 2).join(' ').replace(',', '') } : {}, { trk: (y.trk || []).concat([{ stage: SU.stage, at: at, src: 'by ' + me, place: (SU.place || '').trim(), note: note }]) }) : y)) }); this.say(SUx.inv + ' updated: ' + SU.stage + '.'); } } : { open: false };
     const overdue = s.shipments.filter((x) => x.state === 'overdue');
-    const overdueShips = overdue.map((x) => Object.assign({}, x, { pillStyle: pill('red') }));
     const isReady = (x) => ['Ready', 'Received'].indexOf(x.status) >= 0;
     const splitBoxes = (o) => {
       const out = [];
@@ -3230,7 +3202,7 @@ class Component extends DCLogic {
     const clientList = visibleLeads.filter(isClient);
     const clientRows = clientList.map((c) => {
       const st = clientStats(c);
-      const lbl = orderShort(c).replace('Client · ', '');
+      const lbl = orderShort(c);
       return { name: c.name, plant: c.plant, industry: c.industry, owner: c.owner, orders: st.ords.length + (st.openOrders ? ' (' + st.openOrders + ' open)' : ''),
         value: inr(st.value), out: inr(st.out), outStyle: st.over45 ? 'color: #B91C1C; font-weight: 600' : 'color: #1B1E23',
         latest: (c.pos[c.pos.length - 1]) + ' · ' + lbl, pillStyle: pill(lbl === 'Paid' ? 'green' : lbl === 'In queue' ? 'neutral' : 'blue'),
@@ -3252,7 +3224,11 @@ class Component extends DCLogic {
         facts: [['Invoice date', PDx.date || '–'], ['Grand total', PDx.amount], ['Received', PDx.received], ['Deductions', PDx.ded === '–' ? 'None' : PDx.ded], ['Days since invoice', PDx.days === '–' ? 'Settled' : PDx.days], ['Order', sh ? sh.po : 'Before go-live, not in the system'], ['Shipment', sh ? sh.carrier + ' · ' + sh.lr + ' · ' + shipStatus(sh) : 'Before go-live, not in the system']].map((r) => ({ k: r[0], v: r[1] })),
         hasShip: !!sh, openShip: sh ? goTo('dispatch', { openShip: sh.id, shipFilter: 'All' }) : () => {}, hasLead: !!c, openLead: c ? openLead(c) : () => {} };
     })() : { open: false, facts: [] };
-    const over45 = s.payments.filter((p) => p.kind === 'red');
+    // The dashboard counts everything for Admin, and only their own customers for Sales.
+    const dPays = s.payments.filter((p) => isMine(p.customer)); const dOrders = orderRowsEvery.filter((o) => isMine(o.customer));
+    const dClosed = s.closedOrders.filter((o) => isMine(o.customer)); const dDelivered = deliveredEvery.filter((o) => isMine(o.customer));
+    const own = admin ? {} : { mineOnly: true };
+    const over45 = dPays.filter((p) => p.kind === 'red'); const dOver = overdue.filter((x) => isMine(x.customer));
 
     const openCount = visibleLeads.filter((l) => isOpenStage(l.stage)).length;
     // Lead and project page: what to do next, and the tabs.
@@ -3284,12 +3260,15 @@ class Component extends DCLogic {
       return out('Nothing pending on ' + jo.id, pay ? 'Delivered and paid in full.' : 'Delivered.');
     })();
     const tabOf = (label, on, n, go, warn) => ({ label: label, current: on ? 'page' : 'false', go: go, hasN: n !== undefined, n: String(n), nCls: 'tn' + (warn ? ' warn' : '') });
+    const quoted = visibleLeads.filter((l) => l.stage === 'Quoted' || l.stage === 'Negotiation').length;
     const tiles = [
-      { label: 'Open leads', value: String(openCount), hint: followLeads.length + ' follow-ups due', numStyle: num(false), go: goTo('leads', { leadFilter: 'Open', leadStage: '', leadOwner: '' }) },
-      { label: 'Orders not dispatched', value: String(s.orders.length), hint: 'In the production queue', numStyle: num(false), go: goTo('orders') },
-      { label: 'Requests to approve', value: String(pendingReqs.length), hint: 'Production priority changes', numStyle: num(pendingReqs.length > 0), go: goTo('production') },
-      { label: 'Overdue shipments', value: String(overdue.length), hint: 'Past expected delivery', numStyle: num(overdue.length > 0), go: goTo('dispatch', { shipFilter: 'Overdue' }) },
-      { label: 'Payments over 45 days', value: String(over45.length), hint: 'MSME payment rule', numStyle: num(over45.length > 0), go: goTo('payments', { payF: 'Over 45 days' }) }
+      { label: admin ? 'Open leads' : 'My open leads', value: String(openCount), hint: 'Not yet won or lost', numStyle: num(false), go: goTo('leads', { leadFilter: 'Open', leadStage: '', leadOwner: '' }) },
+      { label: 'Follow-ups due', value: String(followLeads.length), hint: 'Today or earlier', numStyle: num(followLeads.length > 0), go: goTo('leads', { leadFilter: 'Follow-up due', leadStage: '', leadOwner: '' }) },
+      admin ? { label: 'Requests to approve', value: String(pendingReqs.length), hint: 'Production priority changes', numStyle: num(pendingReqs.length > 0), go: goTo('production') }
+        : { label: 'Quotes to close', value: String(quoted), hint: 'Quoted or in negotiation', numStyle: num(false), go: goTo('leads', { leadFilter: 'Open', leadStage: '', leadOwner: '' }) },
+      { label: admin ? 'Orders not dispatched' : 'My orders in progress', value: String(dOrders.length), hint: 'Waiting, in production or packing', numStyle: num(false), go: goTo('orders', Object.assign({ orderFilter: 'All' }, own)) },
+      { label: 'Overdue shipments', value: String(dOver.length), hint: 'Past expected delivery', numStyle: num(dOver.length > 0), go: goTo('dispatch', Object.assign({ shipFilter: 'Overdue' }, own)) },
+      { label: 'Payments over 45 days', value: String(over45.length), hint: 'MSME payment rule', numStyle: num(over45.length > 0), go: goTo('payments', Object.assign({ payF: 'Over 45 days' }, own)) }
     ];
 
     // Dashboard charts: one per phase, counted from the same lists the pages use.
@@ -3299,22 +3278,22 @@ class Component extends DCLogic {
       const byStage = (st) => visibleLeads.filter((l) => l.stage === st).length;
       const leadList = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation'].map((st) => ({ label: st, n: byStage(st), go: goTo('leads', { leadFilter: 'All', leadStage: st, leadOwner: '' }) }))
         .concat([{ label: 'Won', n: byStage('Won'), go: goTo('clients') }, { label: 'Lost', n: byStage('Lost'), color: '#8A8F98', go: goTo('leads', { leadFilter: 'Lost', leadStage: '', leadOwner: '' }) }]);
-      const inStage = (st) => orderRowsAll.filter((o) => o.stage === st || (st === 'Ready to dispatch' && o.stage === 'Waiting for bought-in')).length;
-      const onWay = s.closedOrders.length - deliveredRows.length;
-      const poList = ['Not in queue', 'Waiting', 'In production', 'Ready to dispatch'].map((st) => ({ label: st, n: inStage(st), go: goTo('orders', { orderFilter: st }) }))
-        .concat([{ label: 'On the way', n: onWay, go: goTo('dispatch', { shipFilter: 'All' }) }, { label: 'Delivered', n: deliveredRows.length, go: goTo('orders', { orderFilter: 'Delivered' }) }]);
+      const inStage = (st) => dOrders.filter((o) => o.stage === st || (st === 'Ready to dispatch' && o.stage === 'Waiting for bought-in')).length;
+      const onWay = dClosed.length - dDelivered.length;
+      const poList = ['Not in queue', 'Waiting', 'In production', 'Ready to dispatch'].map((st) => ({ label: st, n: inStage(st), go: goTo('orders', Object.assign({ orderFilter: st }, own)) }))
+        .concat([{ label: 'On the way', n: onWay, go: goTo('dispatch', Object.assign({ shipFilter: 'All' }, own)) }, { label: 'Delivered', n: dDelivered.length, go: goTo('orders', Object.assign({ orderFilter: 'Delivered' }, own)) }]);
       const amt = (v) => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
       const sum = (list, k) => list.reduce((a, p) => a + amt(p[k]), 0);
-      const late = sum(over45, 'bal'); const bal = sum(s.payments, 'bal');
-      const parts = [{ label: 'Received', v: sum(s.payments, 'received'), color: '#15803D' }, { label: 'Pending, within 45 days', v: bal - late, color: '#EDA100' }, { label: 'Pending over 45 days', v: late, color: '#B91C1C' }, { label: 'Deducted (TDS, penalty)', v: sum(s.payments, 'ded'), color: '#8A8F98' }];
+      const late = sum(over45, 'bal'); const bal = sum(dPays, 'bal');
+      const parts = [{ label: 'Received', v: sum(dPays, 'received'), color: '#15803D' }, { label: 'Pending, within 45 days', v: bal - late, color: '#EDA100' }, { label: 'Pending over 45 days', v: late, color: '#B91C1C' }, { label: 'Deducted (TDS, penalty)', v: sum(dPays, 'ded'), color: '#8A8F98' }];
       const total = parts.reduce((a, x) => a + x.v, 0); const C = 2 * Math.PI * 56; let at = 0;
-      const pay = { total: inr(total), sub: inr(bal) + ' still to receive from ' + s.payments.filter((p) => amt(p.bal) > 0).length + ' invoices',
+      const pay = { total: inr(total), sub: inr(bal) + ' still to receive from ' + dPays.filter((p) => amt(p.bal) > 0).length + ' invoices',
         rows: parts.map((x) => ({ label: x.label, color: x.color, amt: inr(x.v) })) };
       parts.forEach((x, i) => { const len = total ? x.v / total * C : 0; pay['arc' + i] = { color: x.color, dash: Math.max(len - 2, 0) + ' ' + C, off: String(-at) }; at += len; });
       return {
         lead: { title: 'Leads to PO', color: '#1D4ED8', chart: 'Leads by stage', go: goTo('leads', { leadFilter: 'All', leadStage: '', leadOwner: '' }), sub: openCount + ' open leads, by stage', rows: rows(leadList, '#1D4ED8') },
-        po: { title: 'PO to Invoice', color: '#6D28D9', chart: 'Purchase orders by status', go: goTo('orders', { orderFilter: 'All' }), sub: s.orders.length + ' orders still to dispatch, by status', rows: rows(poList, '#6D28D9') },
-        pay: pay
+        po: { title: 'PO to Invoice', color: '#6D28D9', chart: 'Purchase orders by status', go: goTo('orders', Object.assign({ orderFilter: 'All' }, own)), sub: dOrders.length + ' orders still to dispatch, by status', rows: rows(poList, '#6D28D9') },
+        pay: Object.assign(pay, { go: goTo('payments', Object.assign({ payF: 'All' }, own)) })
       };
     })();
 
@@ -3423,11 +3402,24 @@ class Component extends DCLogic {
     followLeads.forEach((l) => nItems.push({ id: 'f-' + l.id, kind: 'amber', title: 'Follow-up due: ' + l.name, detail: l.owner + ' · due ' + l.follow, go: openLead(l) }));
     s.requests.filter((r) => r.status === 'Pending' && (admin || r.by === me)).forEach((r) => nItems.push({ id: 'r-' + r.id, kind: 'amber', title: (admin ? 'Approve priority request: ' : 'Your request is waiting: ') + r.po, detail: 'From ' + r.by + ': ' + r.reason, go: goTo('production') }));
     const dayN = (t) => { const q = String(t).split(' '); return Math.round(new Date(Number(q[2]), MON.indexOf(q[1]), Number(q[0])).getTime() / 86400000); };
-    s.orders.filter((o) => o.ldStart && dayN(o.ldStart) - dayN('25 Nov 2026') >= 0 && dayN(o.ldStart) - dayN('25 Nov 2026') <= 7).forEach((o) => nItems.push({ id: 'ld-' + o.id, kind: 'red', title: 'Late penalty starts ' + o.ldStart + ': ' + o.id, detail: o.customer + ' · ' + o.prod + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id, chartOpen: false }) }));
-    remAll.filter((r) => dayN('25 Nov 2026') - dayN(r.date) <= 2).forEach((r) => nItems.push({ id: 'rem-' + r.po + '-' + r.n, kind: 'blue', title: 'Customer reminder on ' + r.po, detail: r.customer + ' · ' + r.via + ' · logged by ' + r.by, go: goTo('po', { poId: r.po, chartOpen: false }) }));
-    s.orders.filter((o) => o.prod === 'Not in queue').forEach((o) => nItems.push({ id: 'nq-' + o.id, kind: 'amber', title: 'Not in production queue: ' + o.id, detail: o.customer + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id, chartOpen: false }) }));
-    overdue.forEach((x) => nItems.push({ id: 'sh-' + x.id, kind: 'red', title: 'Shipment overdue: ' + x.inv + ' · ' + x.customer, detail: x.carrier + ' ' + x.lr + ' · ' + x.late, go: goTo('dispatch', { shipFilter: 'Overdue' }) }));
-    s.payments.filter((p) => p.kind === 'red').forEach((p) => nItems.push({ id: 'pay-' + p.inv, kind: 'red', title: 'Payment over 45 days: ' + p.inv, detail: p.customer + ' · balance ' + p.bal, go: goTo('payments', { payF: 'Over 45 days' }) }));
+    s.orders.filter((o) => isMine(o.customer) && o.ldStart && dayN(o.ldStart) - dayN('25 Nov 2026') >= 0 && dayN(o.ldStart) - dayN('25 Nov 2026') <= 7).forEach((o) => nItems.push({ id: 'ld-' + o.id, kind: 'red', title: 'Late penalty starts ' + o.ldStart + ': ' + o.id, detail: o.customer + ' · ' + o.prod + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id, chartOpen: false }) }));
+    remAll.filter((r) => isMine(r.customer) && dayN('25 Nov 2026') - dayN(r.date) <= 2).forEach((r) => nItems.push({ id: 'rem-' + r.po + '-' + r.n, kind: 'blue', title: 'Customer reminder on ' + r.po, detail: r.customer + ' · ' + r.via + ' · logged by ' + r.by, go: goTo('po', { poId: r.po, chartOpen: false }) }));
+    s.orders.filter((o) => isMine(o.customer) && o.prod === 'Not in queue').forEach((o) => nItems.push({ id: 'nq-' + o.id, kind: 'amber', title: 'Not in production queue: ' + o.id, detail: o.customer + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id, chartOpen: false }) }));
+    dOver.forEach((x) => nItems.push({ id: 'sh-' + x.id, kind: 'red', title: 'Shipment overdue: ' + x.inv + ' · ' + x.customer, detail: x.carrier + ' ' + x.lr + ' · ' + x.late, go: goTo('dispatch', { shipFilter: 'Overdue' }) }));
+    over45.forEach((p) => nItems.push({ id: 'pay-' + p.inv, kind: 'red', title: 'Payment over 45 days: ' + p.inv, detail: p.customer + ' · balance ' + p.bal, go: goTo('payments', { payF: 'Over 45 days' }) }));
+    // To do today: late things first, then approvals, follow-ups and orders still to plan.
+    const todo = (() => {
+      const row = (kind, tag, title, detail, label, go, x) => Object.assign({ tag: tag, pill: pill(kind), title: title, detail: detail, label: label, go: go, hasGo: !!go, isReq: false, aria: label + ': ' + title }, x || {});
+      const list = [];
+      s.orders.filter((o) => isMine(o.customer) && o.ldStart && dayN(o.ldStart) - dayN('25 Nov 2026') >= 0 && dayN(o.ldStart) - dayN('25 Nov 2026') <= 7).forEach((o) => list.push(row('red', 'Penalty soon', o.id + ' · ' + o.customer, 'Penalty starts ' + o.ldStart + ' · ' + o.prod + ' · deliver by ' + o.deliver, 'Open PO', goTo('po', { poId: o.id, chartOpen: false }))));
+      dOver.forEach((x) => list.push(row('red', 'Shipment late', x.inv + ' · ' + x.customer, x.carrier + ' ' + x.lr + ' to ' + x.dest + ' · ' + x.late, 'Track', goTo('dispatch', { openShip: x.id, shipFilter: 'Overdue' }))));
+      over45.forEach((p) => list.push(row('red', 'Payment late', p.inv + ' · ' + p.customer, 'Balance ' + p.bal + ' · ' + p.days, 'Open invoice', goTo('payments', { payInv: p.inv }))));
+      if (admin) pendingReqs.forEach((r) => list.push(row('amber', 'Approve', r.po + ' · ' + r.customer, 'Move to position ' + r.toPos + ' in production · asked by ' + r.by + ': ' + r.reason, '', null, { isReq: true, approve: r.approve, reject: r.reject })));
+      followLeads.forEach((l) => list.push(row('amber', 'Follow-up', l.name, l.stage + ' · due ' + (l.follow === 'Today' ? 'today' : l.follow) + (admin ? ' · ' + l.owner : ''), 'Open lead', l.open)));
+      s.orders.filter((o) => isMine(o.customer) && o.prod === 'Not in queue').forEach((o) => list.push(row('blue', 'Not in queue', o.id + ' · ' + o.customer, 'Add it to the production queue · deliver by ' + o.deliver, 'Open PO', goTo('po', { poId: o.id, chartOpen: false }))));
+      const max = 6; const more = list.length > max;
+      return { rows: s.todoAll || !more ? list : list.slice(0, max), none: list.length === 0, count: list.length + (list.length === 1 ? ' thing' : ' things') + ' to do', more: more, moreLabel: s.todoAll ? 'Show fewer' : 'Show all ' + list.length, toggle: () => this.setState({ todoAll: !s.todoAll }) };
+    })();
     const NC = { red: '#DC2626', amber: '#D97706', blue: '#2563EB' };
     const unreadN = nItems.filter((n) => s.notifRead.indexOf(n.id) < 0).length;
     const notif = { unread: String(unreadN), hasUnread: unreadN > 0, none: nItems.length === 0, expanded: s.notifOpen ? 'true' : 'false',
@@ -3514,13 +3506,13 @@ class Component extends DCLogic {
       },
       roleAdminStyle: roleBtn(admin), roleSalesStyle: roleBtn(!admin),
       asAdmin: () => this.setState({ role: 'admin' }),
-      asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '' }),
+      asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '', mineOnly: false, todoAll: false, menuOpen: false }),
       nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue'), employees: navBtn(navKey === 'employees') },
       go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue'), employees: goTo('employees') },
       isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
       hasPending: pendingReqs.length > 0, pendingCount: pendingReqs.length, hasOverdue: overdue.length > 0, overdueCount: overdue.length,
-      tiles: tiles, dash: dash, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
-      followLeads: followLeads, noFollow: followLeads.length === 0, overdueShips: overdueShips,
+      tiles: tiles, dash: dash, todo: todo, dashSub: admin ? 'What needs attention across the whole business.' : 'Your leads, and the orders of your customers.',
+      mine: { show: !admin, on: s.mineOnly ? 'true' : 'false', style: chip(!!s.mineOnly), toggle: () => this.setState({ mineOnly: !s.mineOnly }) }, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
 
       leadsSub: (admin ? 'All leads, every salesperson. ' : 'Your leads only. ') + leadsOnly.length + ' in total.',
       leadFilters: ['All', 'Open', 'Follow-up due', 'Lost'].map((f) => ({ label: f + ' (' + leadBase.filter((l) => leadPass(l, f)).length + ')', on: s.leadFilter === f ? 'true' : 'false', style: chip(s.leadFilter === f), pick: () => this.setState({ leadFilter: f }) })), lf: lf, gs: gs, pays: pays, pd: pd,
@@ -3569,7 +3561,7 @@ class Component extends DCLogic {
       lead: Object.assign({}, L, { itemRows: (L.items || []).map((it, i) => ({ n: i + 1, product: it.product || 'Not set', std: stdOf(it.product || ''), sizes: it.sizes || 'Not set', custom: it.custom || 'Not set', qty: it.qty || 'Not set', price: it.price && it.price !== 'Not set' ? (String(it.price).charAt(0) === '₹' ? it.price : '₹' + it.price) + ' per piece' : 'Not set' })), isClient: isClient(L), notClient: !isClient(L), back: goTo(isClient(L) ? 'clients' : 'leads'), backLabel: isClient(L) ? 'All projects' : 'All leads', activityTitle: isClient(L) ? 'Full history, from the first contact' : 'Activity',
         firstContact: L.activity.length ? L.activity[L.activity.length - 1].date : '–', clientSince: cl.since,
         canUploadPo: isClient(L) || isOpenStage(L.stage), poBtn: isClient(L) ? 'Upload repeat PO' : 'Upload PO for this lead', stageLabel: orderShort(L), std: (function (p) { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; })(L.product), pillStyle: pill(stageKind[L.stage]), isOpen: leadOpen, isWon: L.stage === 'Won', isLost: L.stage === 'Lost' }),
-      nx: nx, lt: lt, leadTabs: leadTabs,
+      nx: Object.assign({ needLog: nx.label !== 'Log activity' && (LC || leadOpen) }, nx), lt: lt, leadTabs: leadTabs,
       steps: steps, approvals: approvals, docs: docs, noDocs: docs.length === 0, activity: activity,
       lostOpen: s.lostOpen, lostReason: s.lostReason,
       toggleLost: () => this.setState({ lostOpen: !s.lostOpen }),
