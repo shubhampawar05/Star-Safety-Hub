@@ -70,10 +70,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:10px 12px 10px 16px;border-radius:10px;background:#1B1E23;color:#FFFFFF;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast button{font:inherit;font-weight:600;min-height:32px;padding:0 10px;border-radius:6px;border:1px solid #5D6470;background:transparent;color:#FFFFFF;cursor:pointer;white-space:nowrap}
 .toast button:hover{background:#3F444C}.toast button:focus-visible{outline-color:#FFFFFF}
+.gs{position:relative;flex:0 1 420px;min-width:200px}
+.gs .field{position:relative;z-index:41}
+.gs-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:41;background:#FFFFFF;border:1px solid #E4E4DE;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:6px;max-height:min(480px,70vh);overflow-y:auto}
+.gs-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.gs-row:hover{background:#F4F4F0}.gs-row.on{background:#E8EEFC}
+.fbar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+.fsel{font:inherit;font-size:13px;min-height:36px;padding:0 8px;border-radius:8px;border:1px solid #C9C9C1;background:#FFFFFF;color:#1B1E23;max-width:100%}
+.fset{border-color:#1B1E23;font-weight:600}
 .menubtn,.sideshade{display:none}
 @media (max-width: 767px){
 .menubtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:8px;border:1px solid #D6D6CF;background:#FFFFFF;color:#1B1E23;cursor:pointer;padding:0}
 .hide-s{display:none !important}
+.gs{order:3;flex:1 1 100%}
+.fsel{min-height:44px;font-size:16px}
 .top{padding:10px 16px !important}
 .mainc{padding:16px !important;flex:1 1 100% !important}
 .side{display:none !important}
@@ -120,13 +130,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="shell" style="min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden">
 
 <header class="top" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 24px; background: #FFFFFF; color: #1B1E23; border-bottom: 1px solid #E4E4DE">
-<div style="display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0">
+<div style="display: flex; align-items: center; gap: 12px; flex: 0 1 auto; min-width: 0">
 <button type="button" class="menubtn" aria-label="Menu" aria-expanded="{{ menuExpanded }}" onClick="{{ toggleMenu }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
 <svg class="hide-s" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" style="flex: none"><rect width="36" height="36" rx="8" fill="#C2410C"></rect><path d="M8 13h20M8 23h20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
 <div>
 <div style="font-weight: 700; font-size: 16px">Star Safety Hub</div>
 <div class="muted hide-s" style="font-size: 12px">Lead to Payment · prototype with sample data</div>
 </div>
+</div>
+<div class="gs" role="search">
+<input id="gs" class="field" type="search" autocomplete="off" role="combobox" aria-label="Search customers, POs, invoices and LR numbers" aria-expanded="{{ gs.expanded }}" aria-controls="gs-list" aria-activedescendant="{{ gs.active }}" placeholder="Search customer, PO, invoice or LR" value="{{ gs.q }}" onChange="{{ gs.set }}" onFocus="{{ gs.focus }}" onKeyDown="{{ gs.key }}">
+<sc-if value="{{ gs.open }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close search" tabindex="-1" onClick="{{ gs.close }}" style="position: fixed; inset: 0; z-index: 39; background: transparent; border: 0; padding: 0; cursor: default"></button>
+<div class="gs-pop"><div id="gs-list" role="listbox" aria-label="Search results">
+<sc-for list="{{ gs.rows }}" as="r" hint-placeholder-count="3"><div role="option" id="{{ r.id }}" aria-selected="{{ r.on }}" class="{{ r.cls }}" onClick="{{ r.go }}"><span style="min-width: 0"><strong>{{ r.title }}</strong><span class="muted" style="display: block; font-size: 13px">{{ r.sub }}</span></span><span class="muted" style="font-size: 12px; flex: none">{{ r.kind }}</span></div></sc-for>
+</div>
+<sc-if value="{{ gs.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 10px 12px; font-size: 14px">Nothing found. Try part of the name or the last digits of the number.</p></sc-if>
+</div>
+</sc-if>
 </div>
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end">
 <div>
@@ -350,12 +371,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </form>
 </div></div>
 </sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{ leadFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
+<div class="fbar">
+<sc-for list="{{ leadFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
+<select class="{{ lf.stageCls }}" aria-label="Stage" value="{{ lf.stage }}" onChange="{{ lf.setStage }}"><option value="">All stages</option><sc-for list="{{ lf.stages }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select>
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><select class="{{ lf.ownerCls }}" aria-label="Salesperson" value="{{ lf.owner }}" onChange="{{ lf.setOwner }}"><option value="">All salespeople</option><option>Rohit</option><option>Neha</option><option>Amit</option></select></sc-if>
+<select class="fsel" aria-label="Sort by" value="{{ lf.sort }}" onChange="{{ lf.setSort }}"><option value="new">Newest first</option><option value="follow">Next follow-up first</option><option value="name">Company, A to Z</option><option value="qty">Biggest quantity first</option></select>
+<sc-if value="{{ lf.filtered }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ lf.clear }}">Clear filters</button></sc-if>
 </div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div class="tw" style="min-width: 900px">
 <div class="th" style="grid-template-columns: minmax(200px, 2fr) minmax(160px, 1.6fr) 110px 100px 140px 90px 120px"><span>Company / plant</span><span>Product</span><span>Qty / year</span><span>Target price</span><span>Stage</span><span>Owner</span><span>Next follow-up</span></div>
+<sc-if value="{{ lf.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">No leads match these filters. Change or clear them.</p></sc-if>
 <sc-for list="{{ leadRows }}" as="l" hint-placeholder-count="6">
 <div class="tr rowgo" onClick="{{ l.rowGo }}" style="grid-template-columns: minmax(200px, 2fr) minmax(160px, 1.6fr) 110px 100px 140px 90px 120px">
 <div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ l.open }}">{{ l.name }}</button><span class="muted" style="font-size: 13px">{{ l.plant }}</span></div>
@@ -1139,17 +1165,29 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Invoices from Busy. Red means unpaid after 45 days.</p></div>
+<div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Invoices from Busy. Click one to see its order and shipment.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<sc-for list="{{ pays.tiles }}" as="t" hint-placeholder-count="3"><div class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px"><span class="muted" style="font-size: 13px; font-weight: 600">{{ t.label }}</span><span style="{{ t.numStyle }}">{{ t.value }}</span><span class="muted" style="font-size: 12px">{{ t.hint }}</span></div></sc-for>
+</div>
+<div class="fbar"><sc-for list="{{ pays.filters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
 <div class="card" style="padding: 0; overflow-x: auto">
 <div class="tw" style="min-width: 900px">
 <div class="th" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px"><span>Invoice</span><span>Customer</span><span>Grand total</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Days</span><span>Status</span></div>
+<sc-if value="{{ pays.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">No invoices here.</p></sc-if>
 <sc-for list="{{ payRows }}" as="p" hint-placeholder-count="5">
-<div class="tr" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px">
-<div class="c1" style="display: flex; flex-direction: column; gap: 2px"><strong>{{ p.inv }}</strong><span class="muted" style="font-size: 13px">{{ p.date }}</span></div><span class="c2">{{ p.customer }}</span><span data-l="Grand total">{{ p.amount }}</span><span data-l="Received">{{ p.received }}</span><span data-l="Deductions" class="muted" style="font-size: 13px">{{ p.ded }}</span><span data-l="Balance" style="font-weight: 600">{{ p.bal }}</span><span data-l="Days">{{ p.days }}</span><span><span style="{{ p.pillStyle }}">{{ p.status }}</span></span>
+<div class="tr rowgo" onClick="{{ p.rowGo }}" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px">
+<div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ p.open }}">{{ p.inv }}</button><span class="muted" style="font-size: 13px">{{ p.date }}</span></div><span class="c2">{{ p.customer }}</span><span data-l="Grand total">{{ p.amount }}</span><span data-l="Received">{{ p.received }}</span><span data-l="Deductions" class="muted" style="font-size: 13px">{{ p.ded }}</span><span data-l="Balance" style="font-weight: 600">{{ p.bal }}</span><span data-l="Days">{{ p.days }}</span><span><span style="{{ p.pillStyle }}">{{ p.status }}</span></span>
 </div>
 </sc-for>
 </div>
 </div>
+<sc-if value="{{ pd.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Invoice {{ pd.inv }}"><div class="modal-head"><div><h2 style="margin: 0; font-size: 18px">{{ pd.inv }}</h2><p class="muted" style="margin: 4px 0 0; font-size: 14px">{{ pd.customer }}</p></div><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+<div style="display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><strong style="font-size: 24px">{{ pd.bal }}</strong><span class="muted" style="font-size: 14px">still to receive</span><span style="{{ pd.pillStyle }}">{{ pd.status }}</span></div>
+<div><sc-for list="{{ pd.facts }}" as="r" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EFEFEA; font-size: 14px"><span class="muted">{{ r.k }}</span><span style="overflow-wrap: anywhere">{{ r.v }}</span></div></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ pd.hasShip }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openShip }}">Track shipment</button></sc-if><sc-if value="{{ pd.hasLead }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openLead }}">Open project</button></sc-if></div>
+</div></div>
+</sc-if>
 </div>
 </sc-if>
 
@@ -1466,7 +1504,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      screen: 'dashboard', role: 'admin', leadId: 'L9', poId: 'PO-4436', leadFilter: 'All', shipFilter: 'All',
+      screen: 'dashboard', leadTab: 'ov', dispTab: 'pack', leadStage: '', leadOwner: '', leadSort: 'new', payF: 'All', payInv: '', gq: '', gOpen: false, gi: 0, role: 'admin', leadId: 'L9', poId: 'PO-4436', leadFilter: 'All', shipFilter: 'All',
       newLeadOpen: false, nlCompany: '', nlProduct: 'Reflective Safety Jacket', nlProducts: [], nlOther: '', nlQty: '', nlSource: 'Referral',
       lostOpen: false, lostReason: 'Price too high', aiOpen: false,
       actType: 'Meeting', actNote: '', actNext: '',
@@ -1841,6 +1879,18 @@ class Component extends DCLogic {
     this._onInput = (e) => { const t = e.target; if (!t || !t.closest) return; if (t.closest('.modal') && t.type !== 'search') this._dirty = true; if (t.id && (this.state.fe || {})[t.id]) this.setState({ fe: Object.assign({}, this.state.fe, { [t.id]: '' }) }); };
     this._onClick = (e) => { const b = e.target && e.target.closest ? e.target.closest('button, a, label') : null; if (b && !b.closest('.modal-bg, .pv-wrap, #ask-bg')) this._lastFocus = b; };
     document.addEventListener('click', this._onClick, true); document.addEventListener('keydown', this._onKey); document.addEventListener('input', this._onInput);
+    this._scroll = {};
+    this._onScroll = () => { const mc = document.querySelector('.mainc'); if (this._route) this._scroll[this._route] = Math.max(mc ? mc.scrollTop : 0, window.scrollY || 0); };
+    this._onPop = () => {
+      if (this.topPopup()) { this.setUrl(this._route, true); this.requestClose(); return; }
+      const st = this.readUrl(); if (!st) return;
+      this._popping = true; this.setState(Object.assign({ payInv: '', gOpen: false, notifOpen: false, menuOpen: false }, st));
+    };
+    window.addEventListener('scroll', this._onScroll, true); window.addEventListener('popstate', this._onPop);
+    let role = ''; try { role = window.sessionStorage.getItem('ssh-role') || ''; } catch (err) { role = ''; }
+    const st = this.readUrl(role || this.state.role);
+    this._route = this.urlOf(Object.assign({}, this.state, st || {})); this.setUrl(this._route, false);
+    this.setState(Object.assign(role === 'sales' ? { role: 'sales' } : {}, st || {}));
     this.afterChange();
   }
 
@@ -1849,17 +1899,53 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (typeof document === 'undefined') return;
     document.removeEventListener('click', this._onClick, true); document.removeEventListener('keydown', this._onKey); document.removeEventListener('input', this._onInput);
+    window.removeEventListener('scroll', this._onScroll, true); window.removeEventListener('popstate', this._onPop);
     clearTimeout(this._toastT);
+  }
+
+  // ---- page address: each page has its own link, so Back, Forward and refresh work ----
+  urlOf(s) {
+    const x = s.screen;
+    return '#/' + (x === 'lead' ? 'lead/' + s.leadId + (s.leadTab && s.leadTab !== 'ov' ? '/' + s.leadTab : '') : x === 'po' ? 'po/' + s.poId : x === 'dispatch' ? 'dispatch/' + (s.dispTab || 'pack') : x === 'documents' && s.dcFolder ? 'documents/' + s.dcFolder : x);
+  }
+
+  setUrl(h, push) { try { window.history[push ? 'pushState' : 'replaceState'](null, '', h); } catch (err) { /* a preview frame may not allow it */ } }
+
+  readUrl(role) {
+    const s = this.state; const sales = (role || s.role) === 'sales'; const p = String(window.location.hash || '').replace(/^#\/?/, '').split('/');
+    if (p[0] === 'lead') { const l = s.leads.find((y) => y.id === p[1]); return l && (!sales || l.owner === 'Rohit') ? { screen: 'lead', leadId: l.id, leadTab: ['ship', 'req', 'act', 'docs'].indexOf(p[2]) >= 0 ? p[2] : 'ov' } : { screen: 'leads' }; }
+    if (p[0] === 'po') return s.orders.some((o) => o.id === p[1]) ? { screen: 'po', poId: p[1] } : { screen: 'orders' };
+    if (p[0] === 'dispatch') return { screen: 'dispatch', dispTab: ['pack', 'packed', 'sent'].indexOf(p[1]) >= 0 ? p[1] : 'pack' };
+    if (p[0] === 'documents') return { screen: 'documents', dcFolder: /^[a-zA-Z]+$/.test(p[1] || '') && !(sales && p[1] === 'cost') ? p[1] : '' };
+    if (p[0] === 'employees') return { screen: sales ? 'dashboard' : 'employees' };
+    return ['dashboard', 'leads', 'clients', 'orders', 'production', 'payments', 'catalogue'].indexOf(p[0]) >= 0 ? { screen: p[0] } : null;
+  }
+
+  syncUrl() {
+    const s = this.state; const h = this.urlOf(s);
+    if (s.role !== this._role) { this._role = s.role; try { window.sessionStorage.setItem('ssh-role', s.role); } catch (err) { /* private mode */ } }
+    const L = s.leads.find((l) => l.id === s.leadId);
+    const names = { dashboard: 'Dashboard', leads: 'Leads', clients: 'Projects', lead: L ? L.name : 'Lead', orders: 'Purchase orders', po: s.poId, production: 'Production queue', dispatch: 'Dispatch and tracking', payments: 'Payments', documents: 'Documents', employees: 'Employees', catalogue: 'Products and fabrics' };
+    document.title = (names[s.screen] || 'Dashboard') + ' · Star Safety Hub';
+    if (h !== this._route) {
+      const page = (u) => u.split('/').slice(0, u.indexOf('#/dispatch') === 0 ? 2 : 3).join('/');
+      const samePage = page(h) === page(this._route); const back = this._popping; const top = back ? this._scroll[h] || 0 : 0;
+      this._route = h; if (!back) this.setUrl(h, true);
+      if (back || !samePage) { const mc = document.querySelector('.mainc'); if (mc) mc.scrollTop = top; window.scrollTo(0, top); }
+    }
+    this._popping = false;
+    if (this._scrollTo) { const el = document.getElementById(this._scrollTo); this._scrollTo = ''; if (el) el.scrollIntoView({ block: 'start' }); }
   }
 
   topPopup() { const a = document.getElementById('ask-bg'); if (a) return a; const l = document.querySelectorAll('.pv-wrap, .modal-bg'); return l.length ? (document.querySelector('.pv-wrap') || l[l.length - 1]) : null; }
 
   onKey(e) {
     const pop = this.topPopup();
+    if (e.key === '/' && !pop && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) { const g = document.getElementById('gs'); if (g) { e.preventDefault(); g.focus(); } return; }
     if (e.key === 'Escape') {
       if (this.state.askOpen) this.setState({ askOpen: false });
       else if (pop) this.requestClose();
-      else if (this.state.notifOpen || this.state.menuOpen) this.setState({ notifOpen: false, menuOpen: false });
+      else if (this.state.notifOpen || this.state.menuOpen || this.state.gOpen) this.setState({ notifOpen: false, menuOpen: false, gOpen: false });
       return;
     }
     if (e.key === 'Tab' && pop) {
@@ -1875,6 +1961,7 @@ class Component extends DCLogic {
   // Moves the keyboard into a popup when it opens and back to the button when it closes.
   afterChange() {
     if (typeof document === 'undefined') return;
+    this.syncUrl();
     const pop = this.topPopup();
     if (pop !== this._pop) {
       const asking = pop && pop.id === 'ask-bg'; const wasAsking = this._pop && this._pop.id === 'ask-bg';
@@ -1895,7 +1982,7 @@ class Component extends DCLogic {
 
   closePopups() {
     this._dirty = false;
-    this.setState({ askOpen: false, fe: {}, empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', pkErr: '', dsFor: '', dsErr: '', odFor: '', sfFor: '', suFor: '' });
+    this.setState({ askOpen: false, fe: {}, empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', pkErr: '', dsFor: '', dsErr: '', odFor: '', sfFor: '', suFor: '', payInv: '' });
   }
 
   // Short message at the bottom of the screen after something is saved.
@@ -2285,7 +2372,11 @@ class Component extends DCLogic {
     const chip = (on) => 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF');
     const navBtn = (on) => 'font: inherit; font-size: 14px; text-align: left; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; ' + (on ? 'background: #FDEEE6; color: #9A3412; font-weight: 600' : 'background: transparent; color: #1B1E23');
     const roleBtn = (on) => 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 12px; border-radius: 8px; cursor: pointer; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF');
-    const goTo = (screen, extra) => () => { this.setState(Object.assign({ screen: screen, menuOpen: false }, extra || {})); if (typeof document !== 'undefined') { const mc = document.querySelector('.mainc'); if (mc) mc.scrollTop = 0; if (typeof window !== 'undefined') window.scrollTo(0, 0); } };
+    const goTo = (screen, extra) => () => {
+      const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '' }, screen === 'lead' ? { leadTab: 'ov' } : {}, screen === 'dispatch' && extra && (extra.shipFilter || extra.openShip) ? { dispTab: 'sent' } : {}, extra || {});
+      if (screen === 'dispatch' && x.openShip) this._scrollTo = 'ship-' + x.openShip;
+      this.setState(x);
+    };
     const sc = s.screen;
     const curLead = s.leads.find((l) => l.id === s.leadId);
     const navKey = sc === 'lead' ? (curLead && curLead.pos && curLead.pos.length ? 'clients' : 'leads') : sc === 'po' ? 'orders' : sc;
@@ -2335,12 +2426,24 @@ class Component extends DCLogic {
       this.setState({ nlProducts: cur.some((x) => x.toLowerCase() === v.toLowerCase()) ? cur : cur.concat([v]), nlOther: '' });
     };
     const visibleLeads = s.leads.filter((l) => admin || l.owner === 'Rohit');
+    const isMine = (customer) => admin || visibleLeads.some((l) => l.name === customer);
+    const inScope = (customer) => admin || !s.mineOnly || isMine(customer);
     const isOpenStage = (st) => st !== 'Won' && st !== 'Lost';
     const openLead = (l) => goTo('lead', { leadId: l.id, leadPoSel: '' });
     const rowGo = (fn) => (e) => { if (e && e.target && e.target.closest && e.target.closest('button, a')) return; if (typeof window !== 'undefined' && String(window.getSelection && window.getSelection())) return; fn(); };
     const isClient = (l) => !!(l.pos && l.pos.length);
     const leadsOnly = visibleLeads.filter((l) => !isClient(l));
-    const filtered = leadsOnly.filter((l) => (s.leadFilter === 'All' ? true : s.leadFilter === 'Open' ? isOpenStage(l.stage) : l.stage === s.leadFilter));
+    const followNo = (l) => (l.follow === 'Today' ? dayNo('25 Nov 2026') : dayNo(l.follow)) || 99999999;
+    const leadPass = (l, f) => (f === 'All' ? true : f === 'Open' ? isOpenStage(l.stage) : f === 'Follow-up due' ? l.due && isOpenStage(l.stage) : l.stage === f);
+    const leadBase = leadsOnly.filter((l) => (!s.leadStage || l.stage === s.leadStage) && (!s.leadOwner || !admin || l.owner === s.leadOwner));
+    const filtered = leadBase.filter((l) => leadPass(l, s.leadFilter));
+    if (s.leadSort === 'follow') filtered.sort((a, b) => followNo(a) - followNo(b));
+    if (s.leadSort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+    if (s.leadSort === 'qty') filtered.sort((a, b) => Number(digits(b.qty)) - Number(digits(a.qty)));
+    const setKey = (k) => (e) => this.setState({ [k]: e.target.value });
+    const lf = { stage: s.leadStage, owner: s.leadOwner, sort: s.leadSort, setStage: setKey('leadStage'), setOwner: setKey('leadOwner'), setSort: setKey('leadSort'),
+      stages: ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation', 'Lost'].map((v) => ({ v: v })), stageCls: 'fsel' + (s.leadStage ? ' fset' : ''), ownerCls: 'fsel' + (s.leadOwner ? ' fset' : ''),
+      none: filtered.length === 0, filtered: s.leadFilter !== 'All' || !!s.leadStage || (admin && !!s.leadOwner), clear: () => this.setState({ leadFilter: 'All', leadStage: '', leadOwner: '' }) };
     const closedById = {};
     s.closedOrders.forEach((o) => { closedById[o.id] = o; });
     const openById = {};
@@ -2525,7 +2628,7 @@ class Component extends DCLogic {
     const makeText = (o) => o.lines.filter((x) => x.type === 'Make').map((x) => (x.job ? 'Job ' + x.job + ': ' : '') + x.item + ' ' + sumQty(x.qty).toLocaleString('en-IN') + ' pcs').join(', ');
     const stageOf = (o) => (o.prod === 'Not in queue' ? 'Not in queue' : o.prod === 'In production' ? 'In production' : o.prod === 'Ready for packing' ? (o.lines.every((x) => ['Ready', 'Received'].indexOf(x.status) >= 0) ? 'Ready to dispatch' : 'Waiting for bought-in') : 'Waiting');
     const orderFilterList = ['All', 'Not in queue', 'Waiting', 'In production', 'Ready to dispatch', 'Delivered'];
-    const orderRowsAll = s.orders.map((o) => {
+    const orderRowsEvery = s.orders.map((o) => {
       const mk = o.lines.filter((x) => x.type === 'Make').length;
       const bi = o.lines.length - mk;
       const rc = o.reminders.length;
@@ -2534,16 +2637,17 @@ class Component extends DCLogic {
         daysText: dl.text, daysStyle: dl.style, stage: stg,
         stageText: stg === 'Waiting' ? 'Waiting · #' + pos0 + ' in queue' : stg === 'In production' && curStage(o) ? 'In production · ' + curStage(o).stage.replace('Logo printing / embroidery', 'logo').toLowerCase() : stg,
         itemsText: o.lines.map((x) => x.item + ' × ' + sumQty(x.qty).toLocaleString('en-IN') + (x.type === 'Buy-in' ? ' (buy-in)' : '')).join(', '),
-        inQueue: posOf(o.id) > 0, notInQueue: !(posOf(o.id) > 0), queueAria: 'See ' + o.id + ' in the production queue', goProd: () => this.setState({ screen: 'production', prodFocus: o.id, reqFor: '' }),
+        inQueue: posOf(o.id) > 0, notInQueue: !(posOf(o.id) > 0), queueAria: 'See ' + o.id + ' in the production queue', goProd: goTo('production', { prodFocus: o.id, reqFor: '' }),
         pos: posOf(o.id), posText: posOf(o.id) ? '#' + posOf(o.id) : 'Made items done', pillStyle: pill(prodKind(o.prod)),
         linesText: mk + ' made' + (bi ? ' · ' + bi + ' bought in' : ''),
         remText: rc ? rc + ' reminder' + (rc > 1 ? 's' : '') : 'None',
         remStyle: rc ? 'color: #B91C1C; font-weight: 600' : 'color: #5D6470',
         open: goTo('po', { poId: o.id, chartOpen: false, remOpen: false }), rowGo: rowGo(goTo('po', { poId: o.id, chartOpen: false, remOpen: false })),
         hasClient: !!s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0), noClient: !s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0),
-        openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) this.setState({ screen: 'lead', leadId: c.id, leadPoSel: o.id }); }
+        openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) goTo('lead', { leadId: c.id, leadPoSel: o.id })(); }
       });
     });
+    const orderRowsAll = orderRowsEvery.filter((o) => inScope(o.customer));
     const shipsOfOrder = (o) => s.shipments.filter((x) => x.orderId === o.id || (x.po || '').split(' ')[0] === o.id);
     const deliveredRows = s.closedOrders.filter((o) => { const sh = shipsOfOrder(o); return sh.length > 0 && sh.every((x) => x.state === 'delivered'); }).map((o) => {
       const sh = shipsOfOrder(o); const last = sh[sh.length - 1];
@@ -2553,7 +2657,7 @@ class Component extends DCLogic {
         remText: o.reminders.length ? o.reminders.length + ' reminder' + (o.reminders.length > 1 ? 's' : '') : 'None', remStyle: 'color: #5D6470',
         open: goTo('dispatch', { openShip: last.id, shipFilter: 'All' }), rowGo: rowGo(goTo('dispatch', { openShip: last.id, shipFilter: 'All' })),
         hasClient: !!s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0), noClient: !s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0),
-        openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) this.setState({ screen: 'lead', leadId: c.id, leadPoSel: o.id }); }
+        openClient: () => { const c = s.leads.find((l) => (l.pos || []).indexOf(o.id) >= 0); if (c) goTo('lead', { leadId: c.id, leadPoSel: o.id })(); }
       });
     });
     const orderRows = s.orderFilter === 'Delivered' ? deliveredRows : (s.orderFilter || 'All') === 'All' ? orderRowsAll.concat(deliveredRows) : orderRowsAll.filter((o) => (s.orderFilter || 'All') === 'All' || o.stage === s.orderFilter || (s.orderFilter === 'Ready to dispatch' && o.stage === 'Waiting for bought-in'));
@@ -2573,7 +2677,7 @@ class Component extends DCLogic {
     const chTotal = chRows.reduce((t, r) => t + (Number(String(r.qty).replace(/[^0-9]/g, '')) || 0), 0);
     const po = Object.assign({}, P0, {
       prodBtn: posOf(P0.id) > 0 ? 'See in production queue' : P0.prod === 'Ready for packing' ? 'See in dispatch' : 'See in production queue',
-      goProd: () => this.setState(posOf(P0.id) > 0 ? { screen: 'production', prodFocus: P0.id, reqFor: '' } : { screen: 'dispatch', prodFocus: '' }),
+      goProd: posOf(P0.id) > 0 ? goTo('production', { prodFocus: P0.id, reqFor: '' }) : goTo('dispatch', { dispTab: 'pack' }),
       custPoText: P0.custPo || 'not recorded', handler: poLead ? poLead.owner : 'Not set', termsText: P0.terms || '30 days after delivery',
       notQueued: P0.prod === 'Not in queue', holdText: P0.holdNote || '',
       addToQueue: () => this.setState({ queue: s.queue.concat([P0.id]), orders: s.orders.map((o) => (o.id === P0.id ? Object.assign({}, o, { ptl: (o.ptl || []).concat([{ stage: 'Added to queue', at: nowAt(), by: me }]), prod: 'Waiting', lines: o.lines.map((y) => (y.type === 'Make' ? Object.assign({}, y, { status: 'Waiting' }) : y)) }) : o)),
@@ -3041,16 +3145,31 @@ class Component extends DCLogic {
         latest: (c.pos[c.pos.length - 1]) + ' · ' + lbl, pillStyle: pill(lbl === 'Paid' ? 'green' : lbl === 'In queue' ? 'neutral' : 'blue'),
         open: goTo('lead', { leadId: c.id, leadPoSel: '' }), rowGo: rowGo(goTo('lead', { leadId: c.id, leadPoSel: '' })) };
     });
-    const payRows = s.payments.map((p) => Object.assign({}, p, { date: p.date || '–', pillStyle: pill(p.kind) }));
+    const payPass = (p, f) => (f === 'All' ? true : f === 'Over 45 days' ? p.kind === 'red' : f === 'Paid' ? p.kind === 'green' : p.kind !== 'green');
+    const payAll = s.payments.filter((p) => inScope(p.customer));
+    const openPay = (inv) => goTo('payments', { payInv: inv });
+    const payRows = payAll.filter((p) => payPass(p, s.payF)).map((p) => Object.assign({}, p, { date: p.date || '–', pillStyle: pill(p.kind), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }));
+    const sumOf = (list, k) => list.reduce((t, p) => t + num0(String(p[k]).replace(/[^0-9]/g, '')), 0);
+    const payPend = payAll.filter((p) => payPass(p, 'Pending')); const payLate = payAll.filter((p) => p.kind === 'red');
+    const pays = { none: payRows.length === 0,
+      tiles: [{ label: 'Still to receive', value: inr(sumOf(payPend, 'bal')), hint: payPend.length + ' invoice' + (payPend.length === 1 ? '' : 's'), numStyle: num(false) }, { label: 'Over 45 days', value: inr(sumOf(payLate, 'bal')), hint: payLate.length + ' invoice' + (payLate.length === 1 ? '' : 's') + ', MSME payment rule', numStyle: num(payLate.length > 0) }, { label: 'Received', value: inr(sumOf(payAll, 'received')), hint: 'After TDS and penalty', numStyle: num(false) }],
+      filters: ['All', 'Pending', 'Over 45 days', 'Paid'].map((f) => ({ label: f + ' (' + payAll.filter((p) => payPass(p, f)).length + ')', on: s.payF === f ? 'true' : 'false', style: chip(s.payF === f), pick: () => this.setState({ payF: f }) })) };
+    const PDx = s.payments.find((p) => p.inv === s.payInv);
+    const pd = PDx ? (function () {
+      const sh = s.shipments.find((x) => x.inv === PDx.inv); const c = visibleLeads.find((l) => l.name === PDx.customer);
+      return { open: true, inv: PDx.inv, customer: PDx.customer, bal: PDx.bal, status: PDx.status, pillStyle: pill(PDx.kind),
+        facts: [['Invoice date', PDx.date || '–'], ['Grand total', PDx.amount], ['Received', PDx.received], ['Deductions', PDx.ded === '–' ? 'None' : PDx.ded], ['Days since invoice', PDx.days === '–' ? 'Settled' : PDx.days], ['Order', sh ? sh.po : 'Before go-live, not in the system'], ['Shipment', sh ? sh.carrier + ' · ' + sh.lr + ' · ' + shipStatus(sh) : 'Before go-live, not in the system']].map((r) => ({ k: r[0], v: r[1] })),
+        hasShip: !!sh, openShip: sh ? goTo('dispatch', { openShip: sh.id, shipFilter: 'All' }) : () => {}, hasLead: !!c, openLead: c ? openLead(c) : () => {} };
+    })() : { open: false, facts: [] };
     const over45 = s.payments.filter((p) => p.kind === 'red');
 
     const openCount = visibleLeads.filter((l) => isOpenStage(l.stage)).length;
     const tiles = [
-      { label: 'Open leads', value: String(openCount), hint: followLeads.length + ' follow-ups due', numStyle: num(false), go: goTo('leads', { leadFilter: 'Open' }) },
+      { label: 'Open leads', value: String(openCount), hint: followLeads.length + ' follow-ups due', numStyle: num(false), go: goTo('leads', { leadFilter: 'Open', leadStage: '', leadOwner: '' }) },
       { label: 'Orders not dispatched', value: String(s.orders.length), hint: 'In the production queue', numStyle: num(false), go: goTo('orders') },
       { label: 'Requests to approve', value: String(pendingReqs.length), hint: 'Production priority changes', numStyle: num(pendingReqs.length > 0), go: goTo('production') },
       { label: 'Overdue shipments', value: String(overdue.length), hint: 'Past expected delivery', numStyle: num(overdue.length > 0), go: goTo('dispatch', { shipFilter: 'Overdue' }) },
-      { label: 'Payments over 45 days', value: String(over45.length), hint: 'MSME payment rule', numStyle: num(over45.length > 0), go: goTo('payments') }
+      { label: 'Payments over 45 days', value: String(over45.length), hint: 'MSME payment rule', numStyle: num(over45.length > 0), go: goTo('payments', { payF: 'Over 45 days' }) }
     ];
 
     // Dashboard charts: one per phase, counted from the same lists the pages use.
@@ -3058,8 +3177,8 @@ class Component extends DCLogic {
       const rows = (list, color) => { const max = Math.max.apply(null, list.map((x) => x.n).concat([1]));
         return list.map((x) => ({ label: x.label, n: String(x.n), aria: x.label + ': ' + x.n, go: x.go, bar: 'height: 14px; border-radius: 0 4px 4px 0; background: ' + (x.color || color) + '; width: calc((100% - 30px) * ' + (x.n / max) + ')' })); };
       const byStage = (st) => visibleLeads.filter((l) => l.stage === st).length;
-      const leadList = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation'].map((st) => ({ label: st, n: byStage(st), go: goTo('leads', { leadFilter: st }) }))
-        .concat([{ label: 'Won', n: byStage('Won'), go: goTo('clients') }, { label: 'Lost', n: byStage('Lost'), color: '#8A8F98', go: goTo('leads', { leadFilter: 'Lost' }) }]);
+      const leadList = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation'].map((st) => ({ label: st, n: byStage(st), go: goTo('leads', { leadFilter: 'All', leadStage: st, leadOwner: '' }) }))
+        .concat([{ label: 'Won', n: byStage('Won'), go: goTo('clients') }, { label: 'Lost', n: byStage('Lost'), color: '#8A8F98', go: goTo('leads', { leadFilter: 'Lost', leadStage: '', leadOwner: '' }) }]);
       const inStage = (st) => orderRowsAll.filter((o) => o.stage === st || (st === 'Ready to dispatch' && o.stage === 'Waiting for bought-in')).length;
       const onWay = s.closedOrders.length - deliveredRows.length;
       const poList = ['Not in queue', 'Waiting', 'In production', 'Ready to dispatch'].map((st) => ({ label: st, n: inStage(st), go: goTo('orders', { orderFilter: st }) }))
@@ -3073,7 +3192,7 @@ class Component extends DCLogic {
         rows: parts.map((x) => ({ label: x.label, color: x.color, amt: inr(x.v) })) };
       parts.forEach((x, i) => { const len = total ? x.v / total * C : 0; pay['arc' + i] = { color: x.color, dash: Math.max(len - 2, 0) + ' ' + C, off: String(-at) }; at += len; });
       return {
-        lead: { title: 'Leads to PO', color: '#1D4ED8', chart: 'Leads by stage', go: goTo('leads', { leadFilter: 'All' }), sub: openCount + ' open leads, by stage', rows: rows(leadList, '#1D4ED8') },
+        lead: { title: 'Leads to PO', color: '#1D4ED8', chart: 'Leads by stage', go: goTo('leads', { leadFilter: 'All', leadStage: '', leadOwner: '' }), sub: openCount + ' open leads, by stage', rows: rows(leadList, '#1D4ED8') },
         po: { title: 'PO to Invoice', color: '#6D28D9', chart: 'Purchase orders by status', go: goTo('orders', { orderFilter: 'All' }), sub: s.orders.length + ' orders still to dispatch, by status', rows: rows(poList, '#6D28D9') },
         pay: pay
       };
@@ -3156,6 +3275,29 @@ class Component extends DCLogic {
       { item: 'Safety gloves', size: '9', qty: '600', type: 'Buy-in', typePill: pill('blue') }
     ];
 
+    const gWords = String(s.gq || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const gs = (() => {
+      const q = gWords.join(' '); const hit = (list) => { const t = list.filter(Boolean).join(' ').toLowerCase(); return gWords.every((w) => t.indexOf(w) >= 0); };
+      const open = s.gOpen && q.length >= 2; const out = [];
+      if (open) {
+        const take = (list) => list.slice(0, 5).forEach((r) => out.push(r));
+        take(visibleLeads.filter((l) => hit([l.name, l.plant, l.id, l.product].concat(l.contacts.map((c) => c.name)))).map((l) => ({ kind: isClient(l) ? 'Project' : 'Lead', title: l.name, sub: l.plant + ' · ' + orderShort(l), go: openLead(l) })));
+        take(orderRowsEvery.filter((o) => hit([o.id, o.custPo, o.customer])).map((o) => ({ kind: 'Purchase order', title: o.id + ' · ' + o.customer, sub: o.stageText + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id }) })));
+        take(s.shipments.filter((x) => hit([x.inv, x.po, x.lr, x.carrier, x.customer])).map((x) => ({ kind: 'Shipment', title: x.inv + ' · ' + x.customer, sub: x.state === 'packed' ? x.po + ' · packed, not dispatched' : x.po + ' · ' + x.carrier + ' ' + x.lr + ' · ' + shipStatus(x), go: x.state === 'packed' ? goTo('dispatch', { dispTab: 'packed' }) : goTo('dispatch', { openShip: x.id, shipFilter: 'All' }) })));
+        take(s.payments.filter((p) => hit([p.inv, p.customer])).map((p) => ({ kind: 'Payment', title: p.inv + ' · ' + p.customer, sub: p.status + ' · balance ' + p.bal, go: goTo('payments', { payInv: p.inv, payF: 'All' }) })));
+        out.push({ kind: 'Documents', title: 'Search documents for "' + String(s.gq).trim() + '"', sub: 'Opens the Documents page', go: goTo('documents', { dcFolder: '', dcView: '', dcF: { q: String(s.gq).trim() } }) });
+      }
+      const at = Math.min(s.gi || 0, Math.max(out.length - 1, 0));
+      const run = (r) => { r.go(); this.setState({ gq: '', gOpen: false, gi: 0 }); const el = document.getElementById('gs'); if (el) el.blur(); };
+      return { q: s.gq, open: open, expanded: open ? 'true' : 'false', active: open ? 'gs-r' + at : '', none: open && out.length === 1,
+        rows: out.map((r, i) => ({ id: 'gs-r' + i, kind: r.kind, title: r.title, sub: r.sub, on: i === at ? 'true' : 'false', cls: 'gs-row' + (i === at ? ' on' : ''), go: () => run(r) })),
+        set: (e) => this.setState({ gq: e.target.value, gOpen: true, gi: 0 }), focus: () => this.setState({ gOpen: true, notifOpen: false }), close: () => this.setState({ gOpen: false }),
+        key: (e) => {
+          if (!open) return;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = (at + (e.key === 'ArrowDown' ? 1 : out.length - 1)) % out.length; this.setState({ gi: n }); const el = document.getElementById('gs-r' + n); if (el) el.scrollIntoView({ block: 'nearest' }); }
+          else if (e.key === 'Enter') { e.preventDefault(); run(out[at]); }
+        } };
+    })();
     const NOW = dval('25 Nov 2026');
     const nItems = [];
     followLeads.forEach((l) => nItems.push({ id: 'f-' + l.id, kind: 'amber', title: 'Follow-up due: ' + l.name, detail: l.owner + ' · due ' + l.follow, go: openLead(l) }));
@@ -3165,7 +3307,7 @@ class Component extends DCLogic {
     remAll.filter((r) => dayN('25 Nov 2026') - dayN(r.date) <= 2).forEach((r) => nItems.push({ id: 'rem-' + r.po + '-' + r.n, kind: 'blue', title: 'Customer reminder on ' + r.po, detail: r.customer + ' · ' + r.via + ' · logged by ' + r.by, go: goTo('po', { poId: r.po, chartOpen: false }) }));
     s.orders.filter((o) => o.prod === 'Not in queue').forEach((o) => nItems.push({ id: 'nq-' + o.id, kind: 'amber', title: 'Not in production queue: ' + o.id, detail: o.customer + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id, chartOpen: false }) }));
     overdue.forEach((x) => nItems.push({ id: 'sh-' + x.id, kind: 'red', title: 'Shipment overdue: ' + x.inv + ' · ' + x.customer, detail: x.carrier + ' ' + x.lr + ' · ' + x.late, go: goTo('dispatch', { shipFilter: 'Overdue' }) }));
-    s.payments.filter((p) => p.kind === 'red').forEach((p) => nItems.push({ id: 'pay-' + p.inv, kind: 'red', title: 'Payment over 45 days: ' + p.inv, detail: p.customer + ' · balance ' + p.bal, go: goTo('payments') }));
+    s.payments.filter((p) => p.kind === 'red').forEach((p) => nItems.push({ id: 'pay-' + p.inv, kind: 'red', title: 'Payment over 45 days: ' + p.inv, detail: p.customer + ' · balance ' + p.bal, go: goTo('payments', { payF: 'Over 45 days' }) }));
     const NC = { red: '#DC2626', amber: '#D97706', blue: '#2563EB' };
     const unreadN = nItems.filter((n) => s.notifRead.indexOf(n.id) < 0).length;
     const notif = { unread: String(unreadN), hasUnread: unreadN > 0, none: nItems.length === 0, expanded: s.notifOpen ? 'true' : 'false',
@@ -3259,7 +3401,7 @@ class Component extends DCLogic {
       followLeads: followLeads, noFollow: followLeads.length === 0, overdueShips: overdueShips,
 
       leadsSub: (admin ? 'All leads, every salesperson. ' : 'Your leads only. ') + leadsOnly.length + ' in total.',
-      leadFilters: ['All', 'Open', 'Lost'].concat(['All', 'Open', 'Lost'].indexOf(s.leadFilter) < 0 ? [s.leadFilter] : []).map((f) => ({ label: f, style: chip(s.leadFilter === f), pick: () => this.setState({ leadFilter: f }) })),
+      leadFilters: ['All', 'Open', 'Follow-up due', 'Lost'].map((f) => ({ label: f + ' (' + leadBase.filter((l) => leadPass(l, f)).length + ')', on: s.leadFilter === f ? 'true' : 'false', style: chip(s.leadFilter === f), pick: () => this.setState({ leadFilter: f }) })), lf: lf, gs: gs, pays: pays, pd: pd,
       leadRows: leadRows,
       newLeadOpen: s.newLeadOpen, toggleNewLead: () => this.setState({ newLeadOpen: true, nlErr: '', nlLines: [nlBlank()], nlF: { inqBy: 'Mail', inqDate: '2026-11-25', file: '', boq: null, company: '', plant: '', industry: 'Oil and gas', source: 'Referral', cname: '', crole: '', cdept: 'Purchase', phone: '', email: '', owner: 'Rohit' } }),
       nlCompany: s.nlCompany, nlProduct: s.nlProduct, nlQty: s.nlQty, nlSource: s.nlSource,
@@ -3297,7 +3439,7 @@ class Component extends DCLogic {
           contacts: [{ name: NF.cname.trim(), role: (NF.crole || '').trim() || 'Not set', dept: NF.cdept || 'Purchase', phone: NF.phone.trim(), email: (NF.email || '').trim() }],
           purchase: { status: 'Pending', note: '' }, safety: { status: 'Pending', note: '' },
           activity: [{ date: '25 Nov 2026', type: 'Lead created', by: me, withWho: [NF.cname.trim() + ' (' + ((NF.crole || '').trim() || 'contact') + ', ' + (NF.cdept || 'Purchase') + ')'], note: 'Source: ' + (NF.source || 'Referral') + '. ' + items.length + ' product' + (items.length > 1 ? 's' : '') + (lines.length ? ' needed.' : ' to be decided.'), next: '' }], docs: NF.file ? [{ name: NF.file, type: NF.boq ? 'Excel · BOQ' : 'Inquiry', date: '25 Nov 2026', by: me, adminOnly: false }] : [] };
-        this.setState({ leads: [nl2].concat(s.leads), newLeadOpen: false, leadFilter: 'All' });
+        this.setState({ leads: [nl2].concat(s.leads), newLeadOpen: false, leadFilter: 'All', leadStage: '', leadOwner: '' });
         this.say('Lead saved: ' + nl2.name + '.', 'Open lead', openLead(nl2));
       },
 
@@ -3359,7 +3501,7 @@ class Component extends DCLogic {
       upQueueNow: s.upQueueNow !== false, setUpQueueNow: (e) => this.setState({ upQueueNow: !!e.target.checked }),
       up: up, pdfFile: pdfFile, upLeadOpts: upLeadOpts, upScope: admin ? 'all' : 'your', upHasMatch: !!upTarget, upMatchText: upMatchText, upMatchStyle: upMatchStyle,
       upHasErr: !!s.upErr, upErr: s.upErr, uploadMsg: s.uploadMsg, upSaveLabel: upTarget ? 'Save PO under ' + upTarget.name : 'Save PO',
-      openUpLead: () => { const t = s.leads.find((l) => l.id === s.upLead); if (t) this.setState({ screen: 'lead', leadId: t.id, leadPoSel: '' }); },
+      openUpLead: () => { const t = s.leads.find((l) => l.id === s.upLead); if (t) goTo('lead', { leadId: t.id, leadPoSel: '' })(); },
       saveUpload: () => {
         if (!upTarget) { this.setState({ upErr: 'Choose the lead this PO belongs to first.' }); return; }
         const goodLines = UL.filter((x) => (x.item || '').trim() && lineTotal(x) > 0);
@@ -3398,7 +3540,7 @@ class Component extends DCLogic {
         setColour: (e) => this.setState({ chColour: e.target.value }), setLogo: (e) => this.setState({ chLogo: e.target.value }),
         setTape: (e) => this.setState({ chTape: e.target.value }), setZip: (e) => this.setState({ chZip: e.target.value }), setNotes: (e) => this.setState({ chNotes: e.target.value }) },
       chartOpen: s.chartOpen, toggleChart: () => this.setState({ chartOpen: !s.chartOpen }),
-      openChart: () => this.setState({ screen: 'po', poId: s.lastUp, chartOpen: true }),
+      openChart: goTo('po', { poId: s.lastUp, chartOpen: true }),
       remOpen: s.remOpen, remVia: s.remVia, remNote: s.remNote,
       toggleRem: () => this.setState({ remOpen: !s.remOpen, remNote: '', remFile: '' }),
       setRemVia: (e) => this.setState({ remVia: e.target.value }), setRemNote: (e) => this.setState({ remNote: e.target.value }),
