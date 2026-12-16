@@ -6,6 +6,8 @@ From the requirements v4 (15 Dec 2026). `index.html` is still the old export. Do
 - Sidebar is now Dashboard, Leads to PO, PO to Invoice, Invoice to Payment and Employees (admin only). Each phase has its own colour: blue, purple and green.
 - The earlier pages are tabs at the top of each phase. Leads to PO: Leads, Projects. PO to Invoice: Purchase orders, Production queue, Dispatch and tracking. Invoice to Payment opens Payments directly.
 - The "Products and fabrics" page is no longer in the menu. Its product and fabric lists still fill the forms.
+- Documents: new sidebar page with 14 folders: the 12 from the requirements (Lead requirement, Sample sheet, Company catalogue, Purchase order, Production chart, Invoice, Costing sheet, Sample, Forwarding, Cover, Packing, Others) plus Technical data sheet (TDS) and Quotation. A folder lists its documents newest first, with search, customer, linked PO, lead, type and date filters, and sorting by date or document number. The first page can search all folders. Documents saved on a lead, PO or shipment appear by themselves. Costing sheets are for the Admin only, and Sales sees lead documents only for their own leads.
+- Sample data: three older sample sheets (0225 to 0227) and six company documents added.
 - Dashboard: one chart per phase under the top cards. Leads by stage (bars), purchase orders by status (bars), and invoiced money split into received, pending, pending over 45 days and deducted (ring). Clicking a bar opens that list, filtered. The charts follow the sample data as it changes.
 - The count on a phase is the total of the counts on its tabs.
 

@@ -30,6 +30,10 @@ a{color:#C2410C}a:hover{color:#9A3412}
 .ptab.on{font-weight:600}
 .ptab.ph-lead.on{color:#1D4ED8;border-bottom-color:#1D4ED8}
 .ptab.ph-po.on{color:#6D28D9;border-bottom-color:#6D28D9}
+.fold{font:inherit;text-align:left;cursor:pointer;color:#1B1E23;display:flex;gap:12px;align-items:flex-start}
+.fold:hover{border-color:#C2410C}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.dcols{grid-template-columns:150px minmax(190px,1.7fr) minmax(160px,1.3fr) 100px 110px 70px 80px}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .phead h2{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
 .pdot{width:10px;height:10px;border-radius:3px;flex:none}
@@ -1118,6 +1122,58 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-if>
 
+<sc-if value="{{ isDocs }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ dc.inFolder }}" hint-placeholder-val="{{ false }}"><div><button class="btn btn-sm" onClick="{{ dc.back }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>All folders</button></div></sc-if>
+<div><h1 style="margin: 0; font-size: 24px">{{ dc.title }}</h1><p class="muted" style="margin: 4px 0 0">{{ dc.sub }}</p></div>
+<sc-if value="{{ dc.atHome }}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 480px"><label class="lbl" for="dc-all">Search all folders</label><input id="dc-all" class="field" type="search" value="{{ dc.f.q }}" onChange="{{ dc.set.q }}" placeholder="Document number, PO or customer"></div>
+</sc-if>
+<sc-if value="{{ dc.showFolders }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px">
+<sc-for list="{{ dc.folders }}" as="f" hint-placeholder-count="12"><button type="button" class="card fold" style="padding: 16px" onClick="{{ f.open }}"><svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><path d="M2.5 5.5a1 1 0 0 1 1-1h4l1.8 2h7.2a1 1 0 0 1 1 1v7.500a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" fill="#FDEEE6" stroke="#C2410C" stroke-width="1.3" stroke-linejoin="round"></path></svg><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><strong style="font-size: 15px">{{ f.name }}</strong><span class="muted" style="font-size: 13px">{{ f.hint }}</span><span style="font-size: 13px; font-weight: 600">{{ f.count }}</span></span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ dc.inFolder }}" hint-placeholder-val="{{ false }}">
+<section class="card" aria-label="Filters" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div class="fgrid">
+<div><label class="lbl" for="dc-q">Search</label><input id="dc-q" class="field" type="search" value="{{ dc.f.q }}" onChange="{{ dc.set.q }}" placeholder="Number or name"></div>
+<div><label class="lbl" for="dc-cust">Customer</label><select id="dc-cust" class="field" value="{{ dc.f.cust }}" onChange="{{ dc.set.cust }}"><sc-for list="{{ dc.opts.cust }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div><label class="lbl" for="dc-po">Linked PO</label><select id="dc-po" class="field" value="{{ dc.f.po }}" onChange="{{ dc.set.po }}"><sc-for list="{{ dc.opts.po }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div><label class="lbl" for="dc-lead">Lead</label><select id="dc-lead" class="field" value="{{ dc.f.lead }}" onChange="{{ dc.set.lead }}"><sc-for list="{{ dc.opts.lead }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<sc-if value="{{ dc.hasTypes }}" hint-placeholder-val="{{ false }}"><div><label class="lbl" for="dc-type">Type</label><select id="dc-type" class="field" value="{{ dc.f.type }}" onChange="{{ dc.set.type }}"><sc-for list="{{ dc.opts.type }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div></sc-if>
+<div><label class="lbl" for="dc-from">From date</label><input id="dc-from" class="field" type="date" value="{{ dc.f.from }}" onChange="{{ dc.set.from }}"></div>
+<div><label class="lbl" for="dc-to">To date</label><input id="dc-to" class="field" type="date" value="{{ dc.f.to }}" onChange="{{ dc.set.to }}"></div>
+<div><label class="lbl" for="dc-sort">Sort by</label><select id="dc-sort" class="field" value="{{ dc.f.sort }}" onChange="{{ dc.set.sort }}"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="noUp">Document number, low to high</option><option value="noDown">Document number, high to low</option></select></div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 32px"><span role="status" class="muted" style="font-size: 13px">{{ dc.countText }}</span><sc-if value="{{ dc.filtered }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ dc.clear }}">Clear filters</button></sc-if></div>
+</section>
+</sc-if>
+<sc-if value="{{ dc.showList }}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding: 0; overflow-x: auto">
+<div style="min-width: 960px">
+<div class="th dcols"><span>Document no.</span><span>Document</span><span>Customer / lead</span><span>Linked PO</span><span>Date</span><span>By</span><span></span></div>
+<sc-if value="{{ dc.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">{{ dc.noneText }}</p></sc-if>
+<sc-for list="{{ dc.rows }}" as="d" hint-placeholder-count="6">
+<div class="tr dcols"><strong style="overflow-wrap: anywhere">{{ d.noText }}</strong>
+<div style="display: flex; flex-direction: column; gap: 2px"><span>{{ d.name }}</span><span class="muted" style="font-size: 12px">{{ d.sub }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span>{{ d.custText }}</span><span class="muted" style="font-size: 12px">{{ d.leadText }}</span></div>
+<span>{{ d.poText }}</span><span>{{ d.dateText }}</span><span class="muted" style="font-size: 13px">{{ d.by }}</span>
+<button class="btn btn-sm" style="justify-self: start" aria-label="{{ d.aria }}" onClick="{{ d.view }}">View</button></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ dc.v.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}" onKeyDown="{{ modalKey }}"><div class="modal" role="dialog" aria-modal="true" aria-label="{{ dc.v.title }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">{{ dc.v.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+<p class="muted" style="margin: 0; font-size: 14px">{{ dc.v.note }}</p>
+<div><sc-for list="{{ dc.v.facts }}" as="r" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EFEFEA; font-size: 14px"><span class="muted">{{ r.k }}</span><span style="overflow-wrap: anywhere">{{ r.v }}</span></div></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ dc.v.hasFile }}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary" href="{{ dc.v.href }}" download="{{ dc.v.fileName }}" style="text-decoration: none">Download</a></sc-if><sc-if value="{{ dc.v.hasLead }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ dc.v.openLead }}">Open lead</button></sc-if><sc-if value="{{ dc.v.hasPo }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ dc.v.openPo }}">Open PO</button></sc-if></div>
+</div></div>
+</sc-if>
+</div>
+</sc-if>
+
 <sc-if value="{{ isEmp }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
@@ -1629,7 +1685,20 @@ class Component extends DCLogic {
     this.state.closedOrders = this.state.closedOrders.map(withJobs);
     this.state.orders = this.state.orders.map(withJobs);
     this.state.nextJob = 1016;
+    const oldSample = (id, no, leadId, by, savedOn, date, party, style, fabric, tape, spec) => ({ id: id, kind: 'sample', leadId: leadId, by: by, savedOn: savedOn, head: { no: no, date: date, party: party, code: '', fabric: fabric, tape: tape }, items: [{ style: style, spec: spec, qty: { L: '1' } }] });
+    Object.assign(this.state, { dcFolder: '', dcF: {}, dcView: '',
+      companyDocs: [
+        { name: 'Company profile', type: 'Profile', file: 'PDF', date: '1 Apr 2026' },
+        { name: 'Safety products brochure', type: 'Catalogue', file: 'PDF', date: '1 Apr 2026' },
+        { name: 'Hi-Vis (Premium) price list', type: 'Price list', file: 'PDF', date: '1 Oct 2026' },
+        { name: 'Fabric data sheets', type: 'Fabric data', file: 'PDF', date: '1 Apr 2026' },
+        { name: 'ISO certificate', type: 'Certificate', file: 'PDF', date: '1 Apr 2026' },
+        { name: 'GST certificate', type: 'Certificate', file: 'PDF', date: '1 Apr 2026' }
+      ] });
     Object.assign(this.state, { ed: null, edErr: '', pv: null, papers: [
+      oldSample('P01', '0225', 'L10', 'Neha', '8 Sep 2026', '2026-09-08', 'Ridge Mining', 'Jacket', 'POLYLIGHT Air - 130 GSM', '3M-2925 (2V+2H)', { closure: 'Zipper Closure', lower: '2 Nos. Lower Pocket', logo: 'Screen-print logo' }),
+      oldSample('P02', '0226', 'L14', 'Rohit', '15 Sep 2026', '2026-09-15', 'Kaveri Cables', 'Vest', 'Rehman Net - 130 GSM', '3M-2925 (2V+1H)', { closure: 'Velcro Closure', binding: 'Same', logo: 'Screen-print logo' }),
+      oldSample('P03', '0227', 'L13', 'Amit', '22 Sep 2026', '2026-09-22', 'Eastern Fertilisers', 'Jacket', 'POLYLIGHT Air - 130 GSM', 'IL-WM', { closure: 'Zipper Closure', upper: 'ID Pocket', logo: 'Screen-print logo' }),
       { id: 'P1', kind: 'sample', leadId: 'L17', by: 'Rohit', savedOn: '3 Oct 2026',
         head: { no: '0228', date: '2026-10-03', party: 'ABC Limited', code: '0000000000', fabric: 'QUIPPO (Blue) – VARDHMAN 200', tape: 'IL-WM' },
         items: [{ style: 'Jacket', spec: { chest: '2 Nos. Normal Pockets with Flap & Velcro', closure: '6 Nos. Steel Buttons', cuff: 'Normal', addons: 'Indian Collar, Hanger Loop', logo: '--------', bottom: 'Belt Type' }, qty: { L: '1' } },
@@ -1983,6 +2052,98 @@ class Component extends DCLogic {
     };
   }
 
+  // Documents page: every document in the prototype, sorted into folders.
+  // Nothing is stored twice: the list is read from leads, saved papers, orders, shipments and payments.
+  documentVals(c) {
+    const s = this.state;
+    const FOLDERS = [['lead', 'Lead requirement', 'What each customer asked for, inquiry mails, BOQ'], ['sampleSheet', 'Sample sheet', 'Sample specifications'], ['catalogue', 'Company catalogue', 'Profile, brochures, certificates'], ['po', 'Purchase order', 'POs from customers'],
+      ['prod', 'Production chart', 'One sheet for each job'], ['invoice', 'Invoice', 'Invoices made in Busy'], ['cost', 'Costing sheet', 'Admin only'], ['tds', 'Technical data sheet (TDS)', 'Fabric, tape and size details for customers'], ['quote', 'Quotation', 'Prices sent to customers'], ['sample', 'Sample', 'Samples sent, photos and test reports'],
+      ['fwd', 'Forwarding', 'Forwarding notes, LR copies'], ['cover', 'Cover', 'Packing covers and envelopes'], ['pack', 'Packing', 'Packing lists and parcel labels'], ['other', 'Others', 'Artwork, proof of delivery and the rest']].filter((f) => c.admin || f[0] !== 'cost');
+    const iso = (t) => { const q = String(t || '').split(',')[0].split(' '); const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(q[1]); return q.length < 3 || m < 0 ? '' : q[2] + '-' + String(m + 1).padStart(2, '0') + '-' + q[0].padStart(2, '0'); };
+    const all = [];
+    const add = (folder, d) => all.push(Object.assign({ id: folder + all.length, folder: folder, no: '', cust: '', po: '', lead: null, date: '', by: '', facts: [], note: '', file: '' }, d));
+    const orders = s.orders.concat(s.closedOrders);
+    const poId = (t) => String(t || '').split(' ')[0];
+    const leadOf = (id) => s.leads.find((l) => (l.pos || []).indexOf(id) >= 0) || null;
+    const print = (pv) => () => this.setState({ pv: pv });
+    const NOCOPY = 'Sent before the system started, so there is no copy to print. These details are saved.';
+
+    c.leads.forEach((l) => {
+      const first = l.activity[l.activity.length - 1] || {};
+      add('lead', { no: l.id, name: 'Requirement: ' + l.product, type: 'Requirement', cust: l.name, lead: l, date: l.inquiryDate || first.date, by: l.owner, note: 'The requirement saved on the lead.',
+        facts: [['Products', l.product], ['Sizes', l.sizes], ['Customisation', l.custom], ['Quantity a year', l.qty], ['Target price', l.price], ['Came in by', l.inquiryBy || l.source], ['Stage', l.stage]] });
+      l.activity.filter((a) => a.type === 'Sample sent').forEach((a) => add('sample', { name: 'Sample sent: ' + l.product, type: 'Sample sent', cust: l.name, lead: l, date: a.date, by: a.by, note: 'Recorded in the activity log of the lead.', facts: [['What was sent', a.note]] }));
+      l.docs.filter((d) => c.admin || !d.adminOnly).forEach((d) => {
+        const n = d.name + ' ' + (d.kind || '') + ' ' + d.type;
+        const no = (d.name.match(/[A-Z0-9]+(?:\/[A-Za-z0-9-]+)+|\d{6,}/) || [''])[0];
+        // the PO and the invoice are already listed from the order and the payment
+        if (/customer po/i.test(n) && orders.some((o) => o.custPo && d.name.indexOf(o.custPo) >= 0)) return;
+        if (/^invoice/i.test(d.name) && s.shipments.some((x) => d.name.indexOf(x.inv) >= 0)) return;
+        const k = /cost/i.test(n) ? ['cost', 'Costing sheet'] : /inquiry|rfq|boq/i.test(n) ? ['lead', 'Inquiry'] : /customer po/i.test(n) ? ['po', 'Customer PO'] : /^invoice/i.test(d.name) ? ['invoice', 'Invoice'] : /\bLR\b/.test(n) ? ['fwd', 'LR copy'] : /test report/i.test(n) ? ['sample', 'Test report'] : /sample/i.test(n) ? ['sample', 'Sample photo'] : /quot/i.test(n) ? ['quote', 'Quotation'] : /technical/i.test(n) ? ['tds', 'Technical data sheet']
+          : ['other', /logo|artwork/i.test(n) ? 'Artwork' : /delivery/i.test(n) ? 'Proof of delivery' : /meeting/i.test(n) ? 'Meeting notes' : /email/i.test(n) ? 'Email' : 'Other'];
+        add(k[0], { no: no, name: d.name, type: k[1], cust: l.name, lead: l, date: d.date, by: d.by, file: d.type, note: d.note || 'Uploaded on the lead.', facts: [['File', d.type]] });
+      });
+    });
+    s.papers.forEach((p) => { const l = c.leads.find((x) => x.id === p.leadId); if (!l) return;
+      const nm = { sample: 'Sample sheet', tds: 'Technical data sheet', quote: 'Quotation' }[p.kind];
+      add({ sample: 'sampleSheet', tds: 'tds', quote: 'quote' }[p.kind], { no: p.head.no, name: p.kind === 'tds' ? nm + ': ' + p.head.title : p.kind === 'sample' ? nm + ': ' + p.items.map((x) => x.style).join(' and ') : nm, type: nm, cust: l.name, lead: l, date: this.fmt(p.head.date) || p.savedOn, by: p.by, print: print({ kind: p.kind, id: p.id }) }); });
+    s.companyDocs.forEach((d) => add('catalogue', { name: d.name, type: d.type, date: d.date, by: 'Owner', file: d.file, note: 'Company document, can be sent with any lead or quotation.', facts: [['File', d.file]] }));
+    orders.forEach((o) => { const l = leadOf(o.id); const by = l ? l.owner : '';
+      add('po', { no: o.custPo && !/mail/i.test(o.custPo) ? o.custPo : o.id, name: 'Purchase order ' + o.id, type: 'Customer PO', cust: o.customer, po: o.id, lead: l, date: o.date, by: by, note: 'Purchase order received from the customer.',
+        facts: [['Customer PO no.', o.custPo || 'Not recorded'], ['Plant', o.plant], ['Deliver by', o.deliver], ['Late penalty', o.ld || 'None'], ['Items', o.lines.map((x) => x.item + ' (' + x.qty + ')').join(', ')]] });
+      o.lines.forEach((ln, li) => { if (ln.type === 'Make' && ln.job) add('prod', { no: 'Job ' + ln.job, name: ln.item, type: 'Production sheet', cust: o.customer, po: o.id, lead: l, date: ln.jobDate || o.date, by: by, print: print({ kind: 'prod', po: o.id, li: li }) }); }); });
+    const invs = s.payments.map((p) => ({ inv: p.inv, pay: p, ship: s.shipments.find((x) => x.inv === p.inv) })).concat(s.shipments.filter((x) => x.inv && !s.payments.some((p) => p.inv === x.inv)).map((x) => ({ inv: x.inv, pay: null, ship: x })));
+    invs.forEach((v) => { const id = v.ship ? poId(v.ship.po) : ''; const x = v.ship || {}; const p = v.pay;
+      add('invoice', { no: v.inv, name: 'Tax invoice', type: 'Invoice', cust: p ? p.customer : x.customer, po: id, lead: leadOf(id), date: p && p.date ? p.date : (x.pack || {}).invDate || x.sent, by: 'Busy', note: 'Made in Busy. The system keeps its number and payment details.',
+        facts: p ? [['Grand total', p.amount], ['Received', p.received], ['Deductions', p.ded], ['Balance', p.bal], ['Status', p.status]] : [['Payment', 'Not imported from Busy yet']] }); });
+    s.shipments.forEach((x) => { const id = poId(x.po); const pk = x.pack; const num = String(x.inv).split('/').pop(); const went = x.state !== 'packed';
+      const base = { cust: x.customer, po: id, lead: leadOf(id), date: went ? x.sent : (pk || {}).invDate, by: 'Owner', note: NOCOPY, facts: [['Invoice', x.inv], ['Transporter', went ? x.carrier + ' · ' + x.lr : 'Not dispatched yet'], ['Going to', x.dest], ['Cartons', x.boxes]] };
+      const put = (folder, no, name, kind) => add(folder, Object.assign({}, base, { no: no, name: name, type: name, print: pk ? print({ kind: kind, ship: x.id }) : null }));
+      if (went) put('fwd', x.lr, 'Forwarding note', 'fwd');
+      put('pack', 'PL/SSH/26-27/' + num, 'Packing list', 'pl');
+      if (pk) { put('pack', x.inv, 'Parcel labels', 'label'); put('cover', x.inv, 'Envelope', 'env');
+        (pk.docs || []).forEach((d) => add('pack', Object.assign({}, base, { name: d, type: 'Uploaded while packing', file: 'File', note: 'Uploaded while packing.' }))); } });
+    const COV = this.fabCovers(); Object.keys(COV).forEach((f) => add('cover', { name: 'Packing cover: ' + f, type: 'Packing cover', by: 'Owner', file: 'Excel', note: 'Cover format for this fabric. It is not linked to one customer.', facts: [['Fabric', f], ['File', COV[f]]] }));
+
+    // ---- filters ----
+    const F = Object.assign({ q: '', cust: '', po: '', lead: '', type: '', from: '', to: '', sort: 'new' }, s.dcF);
+    const folder = FOLDERS.find((f) => f[0] === s.dcFolder);
+    const inFolder = folder ? all.filter((d) => d.folder === folder[0]) : all;
+    const q = F.q.trim().toLowerCase();
+    const hit = (d) => (!q || [d.no, d.name, d.type, d.cust, d.po, d.lead ? d.lead.id : ''].join(' ').toLowerCase().indexOf(q) >= 0) && (!F.cust || d.cust === F.cust) && (!F.po || d.po === F.po) && (!F.lead || (d.lead && d.lead.id === F.lead)) && (!F.type || d.type === F.type)
+      && (!F.from || (iso(d.date) && iso(d.date) >= F.from)) && (!F.to || (iso(d.date) && iso(d.date) <= F.to));
+    const byNo = (a, b) => String(a.no).localeCompare(String(b.no), 'en', { numeric: true });
+    const blankLast = (a, b, k) => (a[k] ? 0 : 1) - (b[k] ? 0 : 1);
+    const cmp = F.sort === 'noUp' ? (a, b) => blankLast(a, b, 'no') || byNo(a, b) : F.sort === 'noDown' ? (a, b) => blankLast(a, b, 'no') || byNo(b, a)
+      : (a, b) => blankLast(a, b, 'date') || (F.sort === 'old' ? 1 : -1) * (iso(a.date).localeCompare(iso(b.date)) || byNo(a, b));
+    const found = inFolder.filter(hit).sort(cmp);
+    const uniq = (k) => inFolder.map(k).filter((v, i, a) => v && a.indexOf(v) === i).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const opts = (first, list, text) => [{ v: '', t: first }].concat(list.map((v) => ({ v: v, t: text ? text(v) : v })));
+    const leadText = (l) => l.id + ' · ' + l.name;
+    const types = uniq((d) => d.type);
+    const filtered = ['q', 'cust', 'po', 'lead', 'type', 'from', 'to'].some((k) => F[k]);
+    const fname = (k) => (FOLDERS.find((f) => f[0] === k) || [])[1];
+    const docs = (n) => n + ' document' + (n === 1 ? '' : 's');
+    const V = all.find((d) => d.id === s.dcView);
+    const openOrder = V && V.po && s.orders.some((o) => o.id === V.po);
+    const facts = V ? [['Document no.', V.no], ['Customer', V.cust], ['Lead', V.lead ? leadText(V.lead) : ''], ['Linked PO', V.po], ['Date', V.date], ['By', V.by]].concat(V.facts).filter((r) => r[1]).map((r) => ({ k: r[0], v: r[1] })) : [];
+    return {
+      inFolder: !!folder, atHome: !folder, showFolders: !folder && !q, showList: !!folder || !!q,
+      title: folder ? folder[1] : 'Documents', sub: folder ? folder[2] + '.' : 'Every document, sorted into folders. Documents saved on a lead or PO appear here by themselves.',
+      folders: FOLDERS.map((f) => ({ name: f[1], hint: f[2], count: docs(all.filter((d) => d.folder === f[0]).length), open: c.goTo('documents', { dcFolder: f[0], dcF: {}, dcView: '' }) })),
+      back: c.goTo('documents', { dcFolder: '', dcF: {}, dcView: '' }), clear: () => this.setState({ dcF: { sort: F.sort } }),
+      f: F, set: Object.keys(F).reduce((m, k) => { m[k] = (e) => { const v = e.target.value; this.setState((st) => ({ dcF: Object.assign({}, st.dcF, { [k]: v }) })); }; return m; }, {}),
+      opts: { cust: opts('All customers', uniq((d) => d.cust)), po: opts('All POs', uniq((d) => d.po)), lead: opts('All leads', uniq((d) => (d.lead ? d.lead.id : '')), (id) => leadText(s.leads.find((l) => l.id === id))), type: opts('All types', types) },
+      hasTypes: types.length > 1, filtered: filtered, countText: filtered ? 'Showing ' + found.length + ' of ' + docs(inFolder.length) : docs(inFolder.length),
+      none: found.length === 0, noneText: filtered ? 'No documents match. Change or clear the search and filters.' : 'No documents in this folder yet.',
+      rows: found.map((d) => ({ noText: d.no || '–', name: d.name, sub: folder ? (types.length > 1 && d.name.indexOf(d.type) < 0 ? d.type : '') : fname(d.folder), custText: d.cust || '–', leadText: d.lead ? 'Lead ' + d.lead.id : '', poText: d.po || '–', dateText: d.date || '–', by: d.by || '–', aria: 'View ' + d.name + (d.no ? ' ' + d.no : ''), view: d.print || (() => this.setState({ dcView: d.id })) })),
+      v: V ? { open: true, title: V.name, note: V.note, facts: facts, hasFile: !!V.file, fileName: V.name.replace(/[^A-Za-z0-9 ._-]+/g, '') + ' (sample).txt',
+        href: 'data:text/plain;charset=utf-8,' + encodeURIComponent('Sample file from the prototype\n\n' + V.name + '\n' + facts.map((r) => r.k + ': ' + r.v).join('\n') + '\n\nIn the real system this downloads the actual file.'),
+        hasLead: !!V.lead && c.leads.indexOf(V.lead) >= 0, openLead: V.lead ? c.goTo('lead', { leadId: V.lead.id, leadPoSel: '', dcView: '', lostOpen: false, aiOpen: false }) : () => {},
+        hasPo: !!openOrder, openPo: c.goTo('po', { poId: V.po, chartOpen: false, remOpen: false, dcView: '' }) } : { open: false, facts: [] }
+    };
+  }
+
   fabCovers() {
     if (this.state.fabCovers) return this.state.fabCovers;
     const out = {}; this.refData().FABRICS.filter((f) => f.fr).forEach((f) => { out[f.name] = 'Packing Cover.xlsx (sheet ' + f.name + ')'; });
@@ -2036,7 +2197,7 @@ class Component extends DCLogic {
     const minusDays = (txt, n) => { const p = String(txt).split(' '); const d = new Date(Number(p[2]), MON.indexOf(p[1]), Number(p[0])); if (isNaN(d)) return txt; d.setDate(d.getDate() - n); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
     const stdOf = (p) => { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; };
     const digits = (t) => String(t || '').replace(/[^0-9]/g, '');
-    const closeAll = () => this.setState({ empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', dsFor: '', odFor: '', sfFor: '', suFor: '' });
+    const closeAll = () => this.setState({ empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', dsFor: '', odFor: '', sfFor: '', suFor: '' });
     const dayNo = (t) => { const q = String(t).split(' '); const d = new Date(Number(q[2]), MON.indexOf(q[1]), Number(q[0])); return isNaN(d) ? NaN : Math.round(d.getTime() / 86400000); };
     const daysLeft = (t) => { const n = dayNo(t) - dayNo('25 Nov 2026'); if (isNaN(n)) return { text: '', style: '' }; return n < 0 ? { text: 'Late by ' + (-n) + ' day' + (n === -1 ? '' : 's'), style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : n === 0 ? { text: 'Due today', style: 'font-size: 13px; color: #B91C1C; font-weight: 600' } : { text: n + ' day' + (n === 1 ? '' : 's') + ' left', style: 'font-size: 13px; ' + (n <= 7 ? 'color: #B45309; font-weight: 600' : 'color: #5D6470') }; };
     const sumQty = (q) => String(q).split('/').reduce((t, x) => t + (Number(String(x).replace(/[^0-9]/g, '')) || 0), 0);
@@ -2910,6 +3071,7 @@ class Component extends DCLogic {
     const D = this.docVals({ me: me, L: L, pill: pill });
     return Object.assign(D, {
       me: me, isAdmin: admin,
+      isDocs: sc === 'documents', dc: sc === 'documents' ? this.documentVals({ admin: admin, leads: visibleLeads, goTo: goTo }) : { f: {}, set: {}, opts: {}, v: { open: false } },
       ...(function () {
         const badge = (n, kind) => ({ hasBadge: n > 0, badge: String(n), badgeStyle: 'min-width: 22px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; ' + (kind === 'red' ? 'background: #B91C1C; color: #FFFFFF' : kind === 'amber' ? 'background: #FBF1DF; color: #8A4B05' : 'background: #C2410C; color: #FFFFFF') });
         const I = {
@@ -2917,6 +3079,7 @@ class Component extends DCLogic {
           leads: 'M8 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 17a5.5 5.5 0 0 1 11 0M15.5 7v6M12.5 10h6',
           orders: 'M5 2.5h7l3 3v12H5zM12 2.5v3h3M7.5 9h5M7.5 12h5M7.5 15h3',
           payments: 'M2.5 5h15v10h-15zM2.5 8.5h15M5.5 12.5h3',
+          documents: 'M2.5 5.5a1 1 0 0 1 1-1h4l1.8 2h7.2a1 1 0 0 1 1 1V15a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z',
           employees: 'M7.5 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 17c0-3 2.4-5 5.5-5s5.5 2 5.5 5M13.5 3.2a3 3 0 0 1 0 5.6M15 12.3c1.8.6 3 2.4 3 4.7'
         };
         const nq = s.orders.filter((o) => o.prod === 'Not in queue').length;
@@ -2927,7 +3090,7 @@ class Component extends DCLogic {
           { label: 'PO to Invoice', icon: I.orders, tone: 'ph-po', pages: [page('orders', 'Purchase orders', nq, 'amber', 'not in production queue'), page('production', 'Production queue', pendingReqs.length, 'accent', 'requests to approve'), page('dispatch', 'Dispatch and tracking', overdue.length, 'red', 'overdue shipments')] },
           { label: 'Invoice to Payment', icon: I.payments, tone: 'ph-pay', pages: [page('payments', 'Payments', over45.length, 'red', 'payments over 45 days')] }
         ];
-        const open = (key) => goTo(key, key === 'production' ? { prodFocus: '' } : {});
+        const open = (key) => goTo(key, key === 'production' ? { prodFocus: '' } : key === 'documents' ? { dcFolder: '', dcF: {}, dcView: '' } : {});
         const btn = (base, tone, label, on, key, icon) => ({ label: label, icon: icon || '', cls: base + (tone ? ' ' + tone : '') + (on ? ' on' : ''), current: on ? 'page' : 'false', go: open(key), hasBadge: false, badgeAria: '' });
         const phaseItem = (p) => {
           const due = p.pages.filter((g) => g.n > 0);
@@ -2936,7 +3099,7 @@ class Component extends DCLogic {
         };
         const cur = phases.find((p) => p.pages.some((g) => g.key === navKey));
         return {
-          navItems: [btn('navi', '', 'Dashboard', navKey === 'dashboard', 'dashboard', I.dashboard)].concat(phases.map(phaseItem), admin ? [btn('navi', '', 'Employees', navKey === 'employees', 'employees', I.employees)] : []),
+          navItems: [btn('navi', '', 'Dashboard', navKey === 'dashboard', 'dashboard', I.dashboard)].concat(phases.map(phaseItem), [btn('navi', '', 'Documents', navKey === 'documents', 'documents', I.documents)], admin ? [btn('navi', '', 'Employees', navKey === 'employees', 'employees', I.employees)] : []),
           hasPhaseTabs: !!cur && cur.pages.length > 1, phaseTabsAria: cur ? cur.label + ' pages' : '',
           phaseTabs: cur ? cur.pages.map((g) => Object.assign(btn('ptab', cur.tone, g.label, g.key === navKey, g.key), badge(g.n, g.kind), { badgeAria: g.n + ' ' + (g.what || '') })) : []
         };
