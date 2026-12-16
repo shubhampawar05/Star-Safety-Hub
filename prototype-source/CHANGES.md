@@ -1,3 +1,82 @@
+# UI/UX improvements: 16 Dec 2026
+
+On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
+
+## Tracking in the payment phase: 16 Dec 2026
+
+Once a parcel is dispatched, it is followed in Invoice to Payment, next to its payment.
+
+- **New page: Invoice to Payment > Tracking** (`#/tracking`). It holds the list of dispatched parcels that used to be the "Dispatched" tab of Dispatch. Each parcel also shows how much is still to be received, and "Open payment" opens its invoice. The old address `#/dispatch/sent` opens this page.
+- **Dispatch is now "Packing and dispatch"**, with only Ready to pack and Packed. After "Dispatch now" you land on that parcel in Tracking.
+- **Payments:** a new Delivery column shows Delivered, In transit or how many days late, with the date. Clicking an invoice shows the full tracking timeline. Deductions moved under Received to make room. Search also finds an LR number or transporter.
+- **Red count for late parcels** moved from PO to Invoice to Invoice to Payment.
+- **Sample data:** the parcels already on the way now have their invoices in Payments, so the totals there are higher than before.
+
+## Buy-in items: 16 Dec 2026
+
+Tracks what we buy from other parties for a customer PO.
+
+- **New page: PO to Invoice > Buy-in items** (`#/buyin`). Every bought item of every PO, with party, quantity, buying price, tentative date and status. Filters: To buy, On order, Late, Received, and by party.
+- **On each PO:** a "Buy-in items" section with the same columns, only for that PO. It replaces the old "Mark ordered" and "Mark received" buttons.
+- **Place order:** party, quantity, buying price, order date, tentative date, supplier PO file. Ordering less than needed keeps the rest in "To buy", so one item can be split between two parties.
+- **Mark received:** quantity, date, supplier bill number and copy. A part delivery stays open with the pending quantity. The PO is ready to pack only when everything has come in.
+- **Price tracking:** the last prices paid for the same item show while ordering, and each row says how much more or less it cost than last time.
+- **Alerts:** late items, and items that will come after the customer's delivery date, show in red on the page, the menu, the bell and "To do today". Items not ordered yet show there too; Sales gets these for their own customers.
+- **Mistakes:** an order can be changed or cancelled, and a wrong receipt removed, each with Undo for cancel and remove. Date changes are kept in the PO history.
+- **Who sees what:** everyone sees buying prices, price history and the new Documents folder "Supplier PO and bill". Everyone can place, change and cancel orders and mark items received. The PO history saves who placed, changed, received or cancelled an order and who removed a receipt, with the old and new price, quantity, party and dates. The Details popup lists the changes to that order.
+
+Not in the PRD yet: tentative date, part deliveries, this page, and price history.
+
+## Same look on every page: 16 Dec 2026
+
+- **Every table has the same footer.** It shows the count, and page buttons when there is more than one page. This now includes Products, Fabrics, and the shipments and payments inside a project.
+- **Long lists inside a page** (activity, uploaded files, customer reminders, PO history, priority requests, change log) show 10 at a time. Items of one PO and BOQ lines stay in full, because they are read as one document with a total.
+- **One name for one status.** "Ready to dispatch", "Ready for packing" and "Ready to pack" are now all "Ready to pack". "In queue" is now "Waiting".
+- **One colour for one status** on every page: Not in queue amber, Waiting grey, In production, Packed and Dispatched blue, Ready to pack, Delivered and Paid green.
+- **Documents** uses the same filter bar as the other lists.
+- **Products and fabrics** has search, sorting and phone cards, and no longer gets cut off on the right.
+- Table rows line up the same way everywhere, invoice numbers stay on one line, and add buttons all start with "+".
+- Fixed: the screen could scroll away to blank on Products and fabrics.
+
+## Long lists: 16 Dec 2026
+
+Every list now works with 200 or more rows.
+
+- **Pages.** Lists show 25 rows at a time with Previous, Next and page numbers below ("26–50 of 209 leads"). You can choose 25, 50 or 100 rows. Short lists show no page buttons. To do, reminders and packing show 6 to 10 at a time.
+- **Sort.** Click a column name to sort, click again to reverse, and once more to go back to normal. On a phone or tablet, use the Sort box.
+- **Search in the list.** Leads, Projects, Purchase orders, Production queue, Dispatch, Payments and Employees each have a search box.
+- **Column names stay on top** while you scroll (screens 1280 px and wider).
+- **Coming back** from a lead or PO returns to the same page, sort and place in the list.
+- **Production queue.** Type a new number in the # box and press Enter to move a waiting order anywhere, or drag it. Orders in production keep the first places. The change log now says what moved ("PO-5003 from #8 to #2").
+- **On the floor now** shows 4 orders for each stage, then "+17 more". Print sequence still prints every order.
+- **Opening one order or shipment** from another page goes to the right page of the list.
+- **Try it:** the "Try with 200+ rows" button at the bottom of the menu adds made-up rows. "Back to the small sample" removes them.
+
+For the real system: search, sort and pages should run on the server, so only one page of rows is loaded at a time.
+
+## Fixed
+- Tables fit a 1366 px laptop, so the Status column on Payments and the buttons on Production and Dispatch are no longer cut off. On tablets and phones each row becomes a small card.
+- Phones: the page now fits the screen, with a menu button and larger touch targets.
+- Forms mark every wrong field at once, with a message under each, and jump to the first one.
+- Closing a form with typed text asks "Close without saving?" first. Esc closes any popup and Tab stays inside it.
+- A short message appears after saving. A new lead has "Open lead"; marking a lead as lost has "Undo".
+
+## Easier to find
+- One search box in the header for customer, contact, PO, invoice and LR number. Press / to jump to it.
+- Leads: stage and salesperson filters, "Follow-up due", and sorting. Payments: totals, filters (Pending, Over 45 days, Paid) and a details popup for each invoice.
+- Every page has its own link, so Back, Forward and refresh stay in the right place.
+
+## Shorter pages
+- Dispatch has tabs: Ready to pack, Packed, Dispatched, Overdue.
+- Lead and project pages show the next step at the top, then tabs: Overview, Activity, Documents. Projects also have Shipments and payments, and Requirement. Leads with a BOQ also have Requirement.
+- New lead asks for the basics first. The rest is under "More details", and industry and department now start as "Not set".
+
+## Dashboard and names
+- "To do today" lists late items, approvals, follow-ups and orders not in the queue, above the charts.
+- Sales has its own dashboard, with only their leads and customers. Their notifications are limited the same way. Orders, Dispatch and Payments have an "Only my customers" filter for Sales.
+- One name for each thing: Purchase orders, Projects, Star Safety Hub.
+- Production stages now follow requirements v4: Fabric cutting, Logo printing, Production starts, Thread cutting, Individual / 25 piece packing. The stages in the sample orders were renamed to match.
+
 # Sidebar by phase: 16 Dec 2026
 
 From the requirements v4 (15 Dec 2026). `index.html` includes these changes.
