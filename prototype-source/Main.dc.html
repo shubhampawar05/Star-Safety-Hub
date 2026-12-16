@@ -16,7 +16,7 @@ a{color:#C2410C}a:hover{color:#9A3412}
 .card{background:#FFFFFF;border:1px solid #E4E4DE;border-radius:12px;padding:20px;box-sizing:border-box}
 .btn{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D6D6CF;background:#FFFFFF;color:#1B1E23;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .btn:hover{background:#F1F1EC}
-@media (min-width: 768px){.shell{height:100vh;overflow:hidden}.appbody{flex-wrap:nowrap !important;min-height:0}.side{flex:0 0 240px !important;height:100%}.mainc{height:100%;overflow-y:auto;box-sizing:border-box}}
+@media (min-width: 1024px){.shell{height:100vh;overflow:hidden}.appbody{flex-wrap:nowrap !important;min-height:0}.side{flex:0 0 240px !important;height:100%}.mainc{height:100%;overflow-y:auto;box-sizing:border-box}}
 @media print{.shell{height:auto !important;overflow:visible !important}.mainc{height:auto !important;overflow:visible !important}}
 .navi{font:inherit;font-size:14px;text-align:left;min-height:40px;padding:0 12px;border-radius:8px;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;background:transparent;color:#3F444C;width:100%}
 .navi:hover{background:#F4F4F0;color:#1B1E23}
@@ -88,13 +88,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @media (max-width:1279px){.tilegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .todo{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid #EFEFEA}
 .menubtn,.sideshade{display:none}
-@media (max-width: 767px){
+@media (max-width: 767px){.gs{order:3;flex:1 1 100%}.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.todo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 1199px){
+.tw{min-width:0 !important}.tw>.th{display:none}
+.tw .tr{grid-template-columns:1fr 1fr !important;gap:10px 12px}
+.tw .tr>.c1{grid-column:1/-1}
+.tw .tr>.c2{grid-column:1/-1}
+.tw [data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:#5D6470;margin-bottom:2px}
+}
+@media (min-width: 600px) and (max-width: 1199px){.tw .tr{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
+@media (max-width: 1023px){
 .menubtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:8px;border:1px solid #D6D6CF;background:#FFFFFF;color:#1B1E23;cursor:pointer;padding:0}
 .hide-s{display:none !important}
-.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.todo{grid-template-columns:minmax(0,1fr)}
+
 .tab{min-height:44px}
-.gs{order:3;flex:1 1 100%}
+
 .fsel{min-height:44px;font-size:16px}
 .top{padding:10px 16px !important}
 .mainc{padding:16px !important;flex:1 1 100% !important}
@@ -105,11 +113,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .field{font-size:16px;min-height:44px}
 .modal-bg{padding:12px}.modal{padding:16px}
 .ptabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}.ptab{flex:none}
-.tw{min-width:0 !important}.tw>.th{display:none}
-.tw .tr{grid-template-columns:1fr 1fr !important;gap:10px 12px}
-.tw .tr>.c1{grid-column:1/-1}
-.tw .tr>.c2{grid-column:1/-1}
-.tw [data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:#5D6470;margin-bottom:2px}
 .toast{bottom:12px;width:calc(100vw - 24px);justify-content:space-between}
 }
 .sec{font-size:13px;font-weight:700;color:#1B1E23;margin:4px 0 0;text-transform:uppercase;letter-spacing:.04em}
@@ -253,16 +256,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><h2 style="margin: 0; font-size: 16px">Customer reminder log</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Newest first. {{ remLogSub }}</p></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ remFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
 </div>
-<div style="min-width: 900px">
+<div class="tw" style="min-width: 900px">
 <div class="th" style="grid-template-columns: 110px 90px minmax(170px, 1.5fr) 150px minmax(200px, 2fr) 120px"><span>Date</span><span>Logged by</span><span>PO / customer</span><span>How</span><span>What the customer said</span><span>Order status</span></div>
 <sc-if value="{{ noRemLog }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 12px 16px; font-size: 14px">No reminders logged.</p></sc-if>
 <sc-for list="{{ remLog }}" as="r" hint-placeholder-count="4">
 <div class="tr" style="grid-template-columns: 110px 90px minmax(170px, 1.5fr) 150px minmax(200px, 2fr) 120px">
-<span>{{ r.date }}</span>
-<strong>{{ r.by }}</strong>
+<span data-l="Date">{{ r.date }}</span>
+<strong data-l="Logged by">{{ r.by }}</strong>
 <div style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ r.open }}">{{ r.po }}</button><span class="muted" style="font-size: 13px">{{ r.customer }} · reminder {{ r.n }} of {{ r.total }}</span></div>
-<span style="font-size: 13px">{{ r.via }}</span>
-<span style="font-size: 13px">{{ r.note }}</span>
+<span data-l="How" style="font-size: 13px">{{ r.via }}</span>
+<span class="c2" style="font-size: 13px">{{ r.note }}</span>
 <span><span style="{{ r.pillStyle }}">{{ r.status }}</span></span>
 </div>
 </sc-for>
@@ -493,9 +496,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
-<div style="overflow-x: auto"><div style="min-width: 640px">
+<div style="overflow-x: auto"><div class="tw" style="min-width: 640px">
 <div class="th" style="grid-template-columns: minmax(170px, 2fr) 120px 150px 100px 120px"><span>Item</span><span>Sizes</span><span>Quantity</span><span>Type</span><span>Status</span></div>
-<sc-for list="{{ j.lines }}" as="ln" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: minmax(170px, 2fr) 120px 150px 100px 120px"><span>{{ ln.item }}</span><span>{{ ln.size }}</span><span>{{ ln.qty }}</span><span><span style="{{ ln.typePill }}">{{ ln.type }}</span></span><span><span style="{{ ln.statusPill }}">{{ ln.status }}</span></span></div></sc-for>
+<sc-for list="{{ j.lines }}" as="ln" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: minmax(170px, 2fr) 120px 150px 100px 120px"><strong class="c1" style="font-weight: 600">{{ ln.item }}</strong><span data-l="Sizes">{{ ln.size }}</span><span data-l="Quantity">{{ ln.qty }}</span><span><span style="{{ ln.typePill }}">{{ ln.type }}</span></span><span><span style="{{ ln.statusPill }}">{{ ln.status }}</span></span></div></sc-for>
 </div></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
 <sc-for list="{{ j.facts }}" as="f" hint-placeholder-count="7"><div><div class="lbl" style="margin-bottom: 2px">{{ f.k }}</div><div style="font-size: 14px">{{ f.v }}</div></div></sc-for>
@@ -590,18 +593,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ lt.ship }}" hint-placeholder-val="{{ false }}">
 <section class="card" style="padding: 0; overflow-x: auto">
 <h2 style="margin: 0; font-size: 16px; padding: 16px 16px 8px">All shipments</h2>
-<div style="min-width: 680px">
+<div class="tw" style="min-width: 680px">
 <div class="th" style="grid-template-columns: 136px minmax(150px, 1.6fr) minmax(140px, 1.4fr) 100px 140px"><span>Invoice</span><span>Transporter</span><span>Sent to</span><span>Sent</span><span>Status</span></div>
 <sc-if value="{{ cl.noShips }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 12px 16px; font-size: 14px">No shipments yet.</p></sc-if>
-<sc-for list="{{ cl.ships }}" as="x" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: 136px minmax(150px, 1.6fr) minmax(140px, 1.4fr) 100px 140px"><strong>{{ x.inv }}</strong><span style="font-size: 13px">{{ x.carrier }} · {{ x.lr }}</span><span style="font-size: 13px">{{ x.addrShort }}</span><span>{{ x.sent }}</span><span><span style="{{ x.pillStyle }}">{{ x.late }}</span></span></div></sc-for>
+<sc-for list="{{ cl.ships }}" as="x" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: 136px minmax(150px, 1.6fr) minmax(140px, 1.4fr) 100px 140px"><strong class="c1">{{ x.inv }}</strong><span data-l="Transporter" style="font-size: 13px">{{ x.carrier }} · {{ x.lr }}</span><span data-l="Sent to" style="font-size: 13px">{{ x.addrShort }}</span><span data-l="Sent">{{ x.sent }}</span><span><span style="{{ x.pillStyle }}">{{ x.late }}</span></span></div></sc-for>
 </div>
 </section>
 <section class="card" style="padding: 0; overflow-x: auto">
 <h2 style="margin: 0; font-size: 16px; padding: 16px 16px 8px">All payments (from Busy)</h2>
-<div style="min-width: 560px">
+<div class="tw" style="min-width: 560px">
 <div class="th" style="grid-template-columns: 136px 110px 110px minmax(100px, 1fr) 110px 120px"><span>Invoice</span><span>Amount</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Status</span></div>
 <sc-if value="{{ cl.noPays }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 12px 16px; font-size: 14px">No invoices yet.</p></sc-if>
-<sc-for list="{{ cl.pays }}" as="x" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: 136px 110px 110px minmax(100px, 1fr) 110px 120px"><strong>{{ x.inv }}</strong><span>{{ x.amount }}</span><span>{{ x.received }}</span><span class="muted" style="font-size: 13px">{{ x.ded }}</span><span style="font-weight: 600">{{ x.bal }}</span><span><span style="{{ x.pillStyle }}">{{ x.status }}</span></span></div></sc-for>
+<sc-for list="{{ cl.pays }}" as="x" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: 136px 110px 110px minmax(100px, 1fr) 110px 120px"><strong class="c1">{{ x.inv }}</strong><span data-l="Amount">{{ x.amount }}</span><span data-l="Received">{{ x.received }}</span><span data-l="Deductions" class="muted" style="font-size: 13px">{{ x.ded }}</span><span data-l="Balance" style="font-weight: 600">{{ x.bal }}</span><span><span style="{{ x.pillStyle }}">{{ x.status }}</span></span></div></sc-for>
 </div>
 </section>
 <section class="card" style="display: flex; flex-direction: column; gap: 10px">
@@ -727,7 +730,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><h1 style="margin: 0; font-size: 24px">Purchase orders</h1><p class="muted" style="margin: 4px 0 0">{{ ordersSub }}</p></div>
 <button class="btn btn-primary" onClick="{{ toggleUpload }}">+ New order (upload PO)</button>
 </div>
-<sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Open the PO to print production sheets</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the client</button></div></section></sc-if>
+<sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Open the PO to print production sheets</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the project</button></div></section></sc-if>
 <sc-if value="{{ uploadOpen }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Upload a customer PO"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Upload a customer PO</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 
@@ -746,7 +749,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ upNoOpts }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 10px; font-size: 14px">No open leads.</p></sc-if>
 </div>
 </sc-if>
-<p class="muted" style="margin: 6px 0 0; font-size: 12px">Open leads only. For a repeat order, use Upload repeat PO on the client.</p>
+<p class="muted" style="margin: 6px 0 0; font-size: 12px">Open leads only. For a repeat order, use Upload repeat PO on the project.</p>
 </div>
 </sc-if>
 <sc-if value="{{ upHasMatch }}" hint-placeholder-val="{{ true }}"><div style="{{ upMatchStyle }}">{{ upMatchText }}</div></sc-if>
@@ -864,9 +867,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 <section class="card noprint" style="padding: 0; overflow-x: auto">
 <div style="padding: 16px 16px 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline"><h2 style="margin: 0; font-size: 16px">Items</h2><span class="muted" style="font-size: 13px">{{ po.itemsSummary }}</span></div>
-<div style="min-width: 900px">
+<div class="tw" style="min-width: 900px">
 <div class="th" style="grid-template-columns: minmax(180px, 2fr) 100px minmax(200px, 2fr) 100px 130px 150px"><span>Item</span><span>Type</span><span>Size-wise quantity</span><span>Total</span><span>Status</span><span></span></div>
-<sc-for list="{{ po.lines }}" as="ln" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: minmax(180px, 2fr) 100px minmax(200px, 2fr) 100px 130px 150px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ ln.item }}</strong><span class="muted" style="font-size: 12px">{{ ln.note }}</span></div><span><span style="{{ ln.typePill }}">{{ ln.type }}</span></span><span style="font-size: 13px">{{ ln.breakdown }}</span><strong>{{ ln.total }}</strong><span><span style="{{ ln.statusPill }}">{{ ln.status }}</span></span><span><sc-if value="{{ ln.canAdvance }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ ln.advance }}">Mark {{ ln.nextStatus }}</button></sc-if></span></div></sc-for>
+<sc-for list="{{ po.lines }}" as="ln" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: minmax(180px, 2fr) 100px minmax(200px, 2fr) 100px 130px 150px"><div class="c1" style="display: flex; flex-direction: column; gap: 2px"><strong>{{ ln.item }}</strong><span class="muted" style="font-size: 12px">{{ ln.note }}</span></div><span><span style="{{ ln.typePill }}">{{ ln.type }}</span></span><span class="c2" data-l="Size-wise quantity" style="font-size: 13px">{{ ln.breakdown }}</span><strong data-l="Total">{{ ln.total }}</strong><span><span style="{{ ln.statusPill }}">{{ ln.status }}</span></span><span><sc-if value="{{ ln.canAdvance }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ ln.advance }}">Mark {{ ln.nextStatus }}</button></sc-if></span></div></sc-for>
 <div class="tr" style="grid-template-columns: minmax(180px, 2fr) 100px minmax(200px, 2fr) 100px 130px 150px; border-bottom: 0; font-weight: 700"><span>Total</span><span></span><span></span><span>{{ po.totalPcs }}</span><span></span><span></span></div>
 </div>
 </section>
@@ -2847,7 +2850,7 @@ class Component extends DCLogic {
         remStyle: 'font-size: 13px; ' + (rc ? 'color: #B91C1C; font-weight: 600' : 'color: #5D6470'),
         canRequest: o.prod === 'Waiting' && !hasReq && i > 0,
         canStart: o.prod === 'Waiting' && i === 0 && !someInProd,
-        start: () => this.setState({ orders: s.orders.map((x) => (x.id === id ? stampOrder(x, 'Fabric cutting', { prod: 'In production', lines: x.lines.map((y) => (y.type === 'Make' ? Object.assign({}, y, { status: 'In production' }) : y)) }) : x)), log: [{ text: id + ' started fabric cutting', detail: 'Updated by ' + me + ' · 25 Nov 2026' }].concat(s.log) }),
+        start: () => this.setState({ orders: s.orders.map((x) => (x.id === id ? stampOrder(x, 'Fabric cutting', { prod: 'In production', lines: x.lines.map((y) => (y.type === 'Make' ? Object.assign({}, y, { status: 'In production' }) : y)) }) : x)), log: [{ text: id + ' started fabric cutting', detail: 'Updated by ' + me + ' · 25 Nov 2026' }].concat(s.log) }, () => this.say(id + ' started fabric cutting.')),
         canNext: o.prod === 'In production', nextLabel: NEXT_LABEL[PSTAGES[ci + 1]] || '', next: advance,
         canFinish: false, finish: advance,
         tl: tlEntries, tlOpen: s.openTl === id, tlExpanded: s.openTl === id ? 'true' : 'false', tlLabel: s.openTl === id ? 'Hide timeline' : 'Timeline',

@@ -1,3 +1,30 @@
+# UI/UX improvements: 16 Dec 2026
+
+On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
+
+## Fixed
+- Tables fit a 1366 px laptop, so the Status column on Payments and the buttons on Production and Dispatch are no longer cut off. On tablets and phones each row becomes a small card.
+- Phones: the page now fits the screen, with a menu button and larger touch targets.
+- Forms mark every wrong field at once, with a message under each, and jump to the first one.
+- Closing a form with typed text asks "Close without saving?" first. Esc closes any popup and Tab stays inside it.
+- A short message appears after saving. A new lead has "Open lead"; marking a lead as lost has "Undo".
+
+## Easier to find
+- One search box in the header for customer, contact, PO, invoice and LR number. Press / to jump to it.
+- Leads: stage and salesperson filters, "Follow-up due", and sorting. Payments: totals, filters (Pending, Over 45 days, Paid) and a details popup for each invoice.
+- Every page has its own link, so Back, Forward and refresh stay in the right place.
+
+## Shorter pages
+- Dispatch has tabs: Ready to pack, Packed, Dispatched, Overdue.
+- Lead and project pages show the next step at the top, then tabs: Overview, Activity, Documents. Projects also have Shipments and payments, and Requirement. Leads with a BOQ also have Requirement.
+- New lead asks for the basics first. The rest is under "More details", and industry and department now start as "Not set".
+
+## Dashboard and names
+- "To do today" lists late items, approvals, follow-ups and orders not in the queue, above the charts.
+- Sales has its own dashboard, with only their leads and customers. Their notifications are limited the same way. Orders, Dispatch and Payments have an "Only my customers" filter for Sales.
+- One name for each thing: Purchase orders, Projects, Star Safety Hub.
+- Production stages now follow requirements v4: Fabric cutting, Logo printing, Production starts, Thread cutting, Individual / 25 piece packing. The stages in the sample orders were renamed to match.
+
 # Sidebar by phase: 16 Dec 2026
 
 From the requirements v4 (15 Dec 2026). `index.html` includes these changes.
