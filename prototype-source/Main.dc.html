@@ -30,6 +30,14 @@ a{color:#C2410C}a:hover{color:#9A3412}
 .ptab.on{font-weight:600}
 .ptab.ph-lead.on{color:#1D4ED8;border-bottom-color:#1D4ED8}
 .ptab.ph-po.on{color:#6D28D9;border-bottom-color:#6D28D9}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.phead h2{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.pdot{width:10px;height:10px;border-radius:3px;flex:none}
+.brow{font:inherit;font-size:13px;color:#1B1E23;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;width:100%;min-height:28px;padding:0 6px;border:0;border-radius:6px;background:transparent;text-align:left;cursor:pointer}
+.brow:hover{background:#F4F4F0}
+.btrack{display:flex;align-items:center;gap:8px}
+.lrow{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:13px;min-height:28px}
+.lrow .n{font-variant-numeric:tabular-nums;text-align:right}
 .btn-primary{background:#C2410C;border-color:#C2410C;color:#FFFFFF}
 .btn-primary:hover{background:#9A3412}
 .btn-sm{min-height:32px;padding:0 12px;font-size:13px}
@@ -136,6 +144,31 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <span class="muted" style="font-size: 12px">{{ t.hint }}</span>
 </button>
 </sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch">
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><div class="phead"><h2><span class="pdot" aria-hidden="true" style="background: {{ dash.lead.color }}"></span>{{ dash.lead.title }}</h2><button class="linkbtn" style="font-size: 13px" aria-label="Open Leads" onClick="{{ dash.lead.go }}">Open</button></div>
+<p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ dash.lead.sub }}</p></div>
+<div role="group" aria-label="{{ dash.lead.chart }}">
+<sc-for list="{{ dash.lead.rows }}" as="b" hint-placeholder-count="7"><button type="button" class="brow" aria-label="{{ b.aria }}" onClick="{{ b.go }}"><span class="muted">{{ b.label }}</span><span class="btrack"><span style="{{ b.bar }}"></span><strong>{{ b.n }}</strong></span></button></sc-for>
+</div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><div class="phead"><h2><span class="pdot" aria-hidden="true" style="background: {{ dash.po.color }}"></span>{{ dash.po.title }}</h2><button class="linkbtn" style="font-size: 13px" aria-label="Open Purchase orders" onClick="{{ dash.po.go }}">Open</button></div>
+<p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ dash.po.sub }}</p></div>
+<div role="group" aria-label="{{ dash.po.chart }}">
+<sc-for list="{{ dash.po.rows }}" as="b" hint-placeholder-count="7"><button type="button" class="brow" aria-label="{{ b.aria }}" onClick="{{ b.go }}"><span class="muted">{{ b.label }}</span><span class="btrack"><span style="{{ b.bar }}"></span><strong>{{ b.n }}</strong></span></button></sc-for>
+</div>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div><div class="phead"><h2><span class="pdot" aria-hidden="true" style="background: #15803D"></span>Invoice to Payment</h2><button class="linkbtn" style="font-size: 13px" aria-label="Open Payments" onClick="{{ go.payments }}">Open</button></div>
+<p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ dash.pay.sub }}</p></div>
+<div style="position: relative; width: 140px; height: 140px; margin: 0 auto">
+<svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc0.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc0.dash }}" stroke-dashoffset="{{ dash.pay.arc0.off }}" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc1.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc1.dash }}" stroke-dashoffset="{{ dash.pay.arc1.off }}" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc2.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc2.dash }}" stroke-dashoffset="{{ dash.pay.arc2.off }}" transform="rotate(-90 70 70)"></circle><circle cx="70" cy="70" r="56" fill="none" stroke="{{ dash.pay.arc3.color }}" stroke-width="18" stroke-dasharray="{{ dash.pay.arc3.dash }}" stroke-dashoffset="{{ dash.pay.arc3.off }}" transform="rotate(-90 70 70)"></circle></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><strong style="font-size: 14px">{{ dash.pay.total }}</strong><span class="muted" style="font-size: 12px">invoiced</span></div>
+</div>
+<div><sc-for list="{{ dash.pay.rows }}" as="b" hint-placeholder-count="4"><div class="lrow"><span class="pdot" aria-hidden="true" style="background: {{ b.color }}"></span><span class="muted">{{ b.label }}</span><strong class="n">{{ b.amt }}</strong></div></sc-for></div>
+</section>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch">
 <section class="card">
@@ -2736,6 +2769,32 @@ class Component extends DCLogic {
       { label: 'Payments over 45 days', value: String(over45.length), hint: 'MSME payment rule', numStyle: num(over45.length > 0), go: goTo('payments') }
     ];
 
+    // Dashboard charts: one per phase, counted from the same lists the pages use.
+    const dash = (function () {
+      const rows = (list, color) => { const max = Math.max.apply(null, list.map((x) => x.n).concat([1]));
+        return list.map((x) => ({ label: x.label, n: String(x.n), aria: x.label + ': ' + x.n, go: x.go, bar: 'height: 14px; border-radius: 0 4px 4px 0; background: ' + (x.color || color) + '; width: calc((100% - 30px) * ' + (x.n / max) + ')' })); };
+      const byStage = (st) => visibleLeads.filter((l) => l.stage === st).length;
+      const leadList = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation'].map((st) => ({ label: st, n: byStage(st), go: goTo('leads', { leadFilter: st }) }))
+        .concat([{ label: 'Won', n: byStage('Won'), go: goTo('clients') }, { label: 'Lost', n: byStage('Lost'), color: '#8A8F98', go: goTo('leads', { leadFilter: 'Lost' }) }]);
+      const inStage = (st) => orderRowsAll.filter((o) => o.stage === st || (st === 'Ready to dispatch' && o.stage === 'Waiting for bought-in')).length;
+      const onWay = s.closedOrders.length - deliveredRows.length;
+      const poList = ['Not in queue', 'Waiting', 'In production', 'Ready to dispatch'].map((st) => ({ label: st, n: inStage(st), go: goTo('orders', { orderFilter: st }) }))
+        .concat([{ label: 'On the way', n: onWay, go: goTo('dispatch', { shipFilter: 'All' }) }, { label: 'Delivered', n: deliveredRows.length, go: goTo('orders', { orderFilter: 'Delivered' }) }]);
+      const amt = (v) => Number(String(v).replace(/[^0-9.]/g, '')) || 0;
+      const sum = (list, k) => list.reduce((a, p) => a + amt(p[k]), 0);
+      const late = sum(over45, 'bal'); const bal = sum(s.payments, 'bal');
+      const parts = [{ label: 'Received', v: sum(s.payments, 'received'), color: '#15803D' }, { label: 'Pending, within 45 days', v: bal - late, color: '#EDA100' }, { label: 'Pending over 45 days', v: late, color: '#B91C1C' }, { label: 'Deducted (TDS, penalty)', v: sum(s.payments, 'ded'), color: '#8A8F98' }];
+      const total = parts.reduce((a, x) => a + x.v, 0); const C = 2 * Math.PI * 56; let at = 0;
+      const pay = { total: inr(total), sub: inr(bal) + ' still to receive from ' + s.payments.filter((p) => amt(p.bal) > 0).length + ' invoices',
+        rows: parts.map((x) => ({ label: x.label, color: x.color, amt: inr(x.v) })) };
+      parts.forEach((x, i) => { const len = total ? x.v / total * C : 0; pay['arc' + i] = { color: x.color, dash: Math.max(len - 2, 0) + ' ' + C, off: String(-at) }; at += len; });
+      return {
+        lead: { title: 'Leads to PO', color: '#1D4ED8', chart: 'Leads by stage', go: goTo('leads', { leadFilter: 'All' }), sub: openCount + ' open leads, by stage', rows: rows(leadList, '#1D4ED8') },
+        po: { title: 'PO to Invoice', color: '#6D28D9', chart: 'Purchase orders by status', go: goTo('orders', { orderFilter: 'All' }), sub: s.orders.length + ' orders still to dispatch, by status', rows: rows(poList, '#6D28D9') },
+        pay: pay
+      };
+    })();
+
     const PDF = s.leads.find((l) => l.id === s.pdfLead) || s.leads.find((l) => l.id === 'L8');
     const pdfIsWC = PDF.id === 'L8';
     const pdfFile = pdfIsWC ? 'WC-PO-1187.pdf' : PDF.name.split(' ')[0] + '-PO.pdf';
@@ -2905,11 +2964,11 @@ class Component extends DCLogic {
       go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue'), employees: goTo('employees') },
       isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
       hasPending: pendingReqs.length > 0, pendingCount: pendingReqs.length, hasOverdue: overdue.length > 0, overdueCount: overdue.length,
-      tiles: tiles, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
+      tiles: tiles, dash: dash, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
       followLeads: followLeads, noFollow: followLeads.length === 0, overdueShips: overdueShips,
 
       leadsSub: (admin ? 'All leads, every salesperson. ' : 'Your leads only. ') + leadsOnly.length + ' in total.',
-      leadFilters: ['All', 'Open', 'Lost'].map((f) => ({ label: f, style: chip(s.leadFilter === f), pick: () => this.setState({ leadFilter: f }) })),
+      leadFilters: ['All', 'Open', 'Lost'].concat(['All', 'Open', 'Lost'].indexOf(s.leadFilter) < 0 ? [s.leadFilter] : []).map((f) => ({ label: f, style: chip(s.leadFilter === f), pick: () => this.setState({ leadFilter: f }) })),
       leadRows: leadRows,
       newLeadOpen: s.newLeadOpen, toggleNewLead: () => this.setState({ newLeadOpen: true, nlErr: '', nlLines: [nlBlank()], nlF: { inqBy: 'Mail', inqDate: '2026-11-25', file: '', boq: null, company: '', plant: '', industry: 'Oil and gas', source: 'Referral', cname: '', crole: '', cdept: 'Purchase', phone: '', email: '', owner: 'Rohit' } }),
       nlCompany: s.nlCompany, nlProduct: s.nlProduct, nlQty: s.nlQty, nlSource: s.nlSource,

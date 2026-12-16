@@ -6,6 +6,7 @@ From the requirements v4 (15 Dec 2026). `index.html` is still the old export. Do
 - Sidebar is now Dashboard, Leads to PO, PO to Invoice, Invoice to Payment and Employees (admin only). Each phase has its own colour: blue, purple and green.
 - The earlier pages are tabs at the top of each phase. Leads to PO: Leads, Projects. PO to Invoice: Purchase orders, Production queue, Dispatch and tracking. Invoice to Payment opens Payments directly.
 - The "Products and fabrics" page is no longer in the menu. Its product and fabric lists still fill the forms.
+- Dashboard: one chart per phase under the top cards. Leads by stage (bars), purchase orders by status (bars), and invoiced money split into received, pending, pending over 45 days and deducted (ring). Clicking a bar opens that list, filtered. The charts follow the sample data as it changes.
 - The count on a phase is the total of the counts on its tabs.
 
 # Orders, production queue, employees: 1 Dec 2026
