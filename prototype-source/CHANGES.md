@@ -2,6 +2,21 @@
 
 On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
 
+## Buy-in items: 16 Dec 2026
+
+Tracks what we buy from other parties for a customer PO.
+
+- **New page: PO to Invoice > Buy-in items** (`#/buyin`). Every bought item of every PO, with party, quantity, buying price, tentative date and status. Filters: To buy, On order, Late, Received, and by party.
+- **On each PO:** a "Buy-in items" section with the same columns, only for that PO. It replaces the old "Mark ordered" and "Mark received" buttons.
+- **Place order:** party, quantity, buying price, order date, tentative date, supplier PO file. Ordering less than needed keeps the rest in "To buy", so one item can be split between two parties.
+- **Mark received:** quantity, date, supplier bill number and copy. A part delivery stays open with the pending quantity. The PO is ready to pack only when everything has come in.
+- **Price tracking:** the last prices paid for the same item show while ordering, and each row says how much more or less it cost than last time.
+- **Alerts:** late items, and items that will come after the customer's delivery date, show in red on the page, the menu, the bell and "To do today". Items not ordered yet show there for the Admin.
+- **Mistakes:** an order can be changed or cancelled, and a wrong receipt removed, each with Undo for cancel and remove. Date changes are kept in the PO history.
+- **Who sees what:** buying prices, price history, and the new Documents folder "Supplier PO and bill" are for the Admin only. Only the Admin places or changes orders. Sales can see the status and mark items received.
+
+Not in the PRD yet: tentative date, part deliveries, this page, and price history.
+
 ## Same look on every page: 16 Dec 2026
 
 - **Every table has the same footer.** It shows the count, and page buttons when there is more than one page. This now includes Products, Fabrics, and the shipments and payments inside a project.
