@@ -1,6 +1,6 @@
 # Sidebar by phase: 16 Dec 2026
 
-From the requirements v4 (15 Dec 2026). `index.html` is still the old export. Download a new export from the preview canvas and replace it before merging.
+From the requirements v4 (15 Dec 2026). `index.html` includes these changes.
 
 ## Changes
 - Sidebar is now Dashboard, Leads to PO, PO to Invoice, Invoice to Payment and Employees (admin only). Each phase has its own colour: blue, purple and green.
