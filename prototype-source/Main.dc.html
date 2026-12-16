@@ -87,21 +87,35 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tilegrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 @media (max-width:1279px){.tilegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .todo{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid #EFEFEA}
+.tcard{padding:0 !important;overflow-x:auto;scroll-margin-top:12px}
+.thb{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;text-align:left;background:none;border:0;padding:4px 0;margin:-4px 0;cursor:pointer}
+.thb .ar{margin-left:4px;white-space:nowrap}
+.thb:hover,.thb.on{color:#1B1E23}.thb .ar{color:#B4B4AC;font-size:11px}.thb:hover .ar,.thb.on .ar{color:#C2410C}
+@media (min-width: 1280px){.tcard{overflow:clip}.tcard .tw>.th{position:sticky;top:-24px;z-index:3;background:#FFFFFF;border-radius:12px 12px 0 0}.only-cards{display:none !important}}
+.tsearch{flex:0 1 260px;min-width:180px}.tsearch .field{min-height:36px;font-size:14px}
+.pager{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;font-size:13px;color:#5D6470}
+.pager nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pgb{font:inherit;font-size:13px;font-weight:600;min-width:34px;min-height:34px;padding:0 8px;border-radius:8px;border:1px solid transparent;background:transparent;color:#1B1E23;cursor:pointer}
+.pgb:hover{background:#F1F1EC}.pgb[aria-current="page"]{background:#1B1E23;color:#FFFFFF}.pgb:disabled{color:#A3A39B;cursor:default;background:transparent}
+.pgb.step{border-color:#D6D6CF;padding:0 12px}
+.posin{font:inherit;font-size:14px;font-weight:600;width:48px;min-height:32px;box-sizing:border-box;text-align:center;border:1px solid #D6D6CF;border-radius:6px;background:#FFFFFF;color:#1B1E23}
+.savebar{position:sticky;bottom:12px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.16)}
 .menubtn,.sideshade{display:none}
 @media (max-width: 767px){.gs{order:3;flex:1 1 100%}.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.todo{grid-template-columns:minmax(0,1fr)}}
-@media (max-width: 1199px){
+@media (max-width: 1279px){
 .tw{min-width:0 !important}.tw>.th{display:none}
 .tw .tr{grid-template-columns:1fr 1fr !important;gap:10px 12px}
 .tw .tr>.c1{grid-column:1/-1}
 .tw .tr>.c2{grid-column:1/-1}
 .tw [data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:#5D6470;margin-bottom:2px}
 }
-@media (min-width: 600px) and (max-width: 1199px){.tw .tr{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
+@media (min-width: 600px) and (max-width: 1279px){.tw .tr{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
 @media (max-width: 1023px){
 .menubtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:8px;border:1px solid #D6D6CF;background:#FFFFFF;color:#1B1E23;cursor:pointer;padding:0}
 .hide-s{display:none !important}
 
 .tab{min-height:44px}
+.pgb,.posin{min-height:44px;min-width:44px}.tsearch{flex:1 1 100%}.tsearch .field{min-height:44px;font-size:16px}
 
 .fsel{min-height:44px;font-size:16px}
 .top{padding:10px 16px !important}
@@ -173,6 +187,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 10px"><strong style="font-size: 15px">Notifications</strong><button type="button" class="linkbtn" style="font-size: 13px" onClick="{{ markAllRead }}">Mark all as read</button></div>
 <sc-if value="{{ notif.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 8px; font-size: 14px">Nothing needs attention.</p></sc-if>
 <sc-for list="{{ notif.items }}" as="n" hint-placeholder-count="5"><button type="button" style="{{ n.style }}" onClick="{{ n.go }}"><span style="{{ n.dot }}"></span><span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><strong style="font-size: 13px">{{ n.title }}</strong><span class="muted" style="font-size: 12px">{{ n.detail }}</span></span></button></sc-for>
+<sc-if value="{{ notif.hasMore }}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" style="font-size: 13px; padding: 8px" onClick="{{ notif.all }}">{{ notif.moreText }}</button></sc-if>
 <p class="muted" style="margin: 6px 8px 4px; font-size: 12px">In-app alerts only for now.</p>
 </div>
 </sc-if>
@@ -192,6 +207,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </div>
 <div style="flex: none; border-top: 1px solid #E4E4DE; padding: 12px 20px; background: #FFFFFF">
+<button type="button" class="btn btn-sm" style="justify-content: center; margin-bottom: 12px; width: 100%" aria-pressed="{{ bigOn }}" onClick="{{ toggleBig }}">{{ bigLabel }}</button>
 <div style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #1B1E23; color: #FFFFFF; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none">{{ userCard.initials }}</span><span style="display: flex; flex-direction: column"><strong style="font-size: 14px">{{ userCard.name }}</strong><span class="muted" style="font-size: 12px">{{ userCard.role }}</span></span></div>
 </div>
 </nav>
@@ -216,14 +232,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </button>
 </sc-for>
 </div>
-<section class="card" aria-labelledby="todo-h" style="padding: 0">
+<section id="tb-todo" class="card" aria-labelledby="todo-h" style="padding: 0; scroll-margin-top: 12px">
 <div style="padding: 16px 16px 12px; display: flex; gap: 12px; justify-content: space-between; align-items: baseline"><h2 id="todo-h" style="margin: 0; font-size: 16px">To do today</h2><span class="muted" style="font-size: 13px">{{ todo.count }}</span></div>
 <sc-if value="{{ todo.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 0 16px 16px; font-size: 14px">Nothing due. All follow-ups, shipments and payments are on time.</p></sc-if>
-<sc-for list="{{ todo.rows }}" as="r" hint-placeholder-count="5">
+<sc-for list="{{ todo.t.rows }}" as="r" hint-placeholder-count="5">
 <div class="todo"><span class="tag"><span style="{{ r.pill }}">{{ r.tag }}</span></span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><strong style="font-size: 14px">{{ r.title }}</strong><span class="muted" style="font-size: 13px">{{ r.detail }}</span></div>
 <div style="display: flex; gap: 8px"><sc-if value="{{ r.isReq }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ r.approve }}">Approve</button><button class="btn btn-sm" onClick="{{ r.reject }}">Reject</button></sc-if><sc-if value="{{ r.hasGo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" aria-label="{{ r.aria }}" onClick="{{ r.go }}">{{ r.label }}</button></sc-if></div></div>
 </sc-for>
-<sc-if value="{{ todo.more }}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 16px; border-top: 1px solid #EFEFEA"><button type="button" class="linkbtn" style="font-size: 14px; min-height: 32px" onClick="{{ todo.toggle }}">{{ todo.moreLabel }}</button></div></sc-if>
+<div style="border-top: 1px solid #EFEFEA"><sc-if value="{{ todo.t.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ todo.t.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ todo.t.pg.first }}" onClick="{{ todo.t.pg.prev }}">Previous</button><sc-for list="{{ todo.t.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ todo.t.pg.last }}" onClick="{{ todo.t.pg.next }}">Next</button></nav>
+<sc-if value="{{ todo.t.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ todo.t.pg.size }}" onChange="{{ todo.t.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
+</div>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch">
 <section class="card" style="display: flex; flex-direction: column; gap: 12px">
@@ -251,15 +270,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 </div>
 <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
-<section class="card" style="padding: 0; overflow-x: auto">
+<section id="tb-rem" class="card tcard">
 <div style="padding: 16px 16px 8px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
 <div><h2 style="margin: 0; font-size: 16px">Customer reminder log</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Newest first. {{ remLogSub }}</p></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ remFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div>
 </div>
 <div class="tw" style="min-width: 900px">
-<div class="th" style="grid-template-columns: 110px 90px minmax(170px, 1.5fr) 150px minmax(200px, 2fr) 120px"><span>Date</span><span>Logged by</span><span>PO / customer</span><span>How</span><span>What the customer said</span><span>Order status</span></div>
+<div class="th" style="grid-template-columns: 110px 90px minmax(170px, 1.5fr) 150px minmax(200px, 2fr) 120px"><sc-for list="{{ tr.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
 <sc-if value="{{ noRemLog }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 12px 16px; font-size: 14px">No reminders logged.</p></sc-if>
-<sc-for list="{{ remLog }}" as="r" hint-placeholder-count="4">
+<sc-if value="{{ tr.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tr.q }}". <button type="button" class="linkbtn" onClick="{{ tr.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ tr.rows }}" as="r" hint-placeholder-count="4">
 <div class="tr" style="grid-template-columns: 110px 90px minmax(170px, 1.5fr) 150px minmax(200px, 2fr) 120px">
 <span data-l="Date">{{ r.date }}</span>
 <strong data-l="Logged by">{{ r.by }}</strong>
@@ -270,6 +290,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ tr.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tr.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tr.pg.first }}" onClick="{{ tr.pg.prev }}">Previous</button><sc-for list="{{ tr.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tr.pg.last }}" onClick="{{ tr.pg.next }}">Next</button></nav>
+<sc-if value="{{ tr.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tr.pg.size }}" onChange="{{ tr.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </section>
 </sc-if>
 </div>
@@ -278,11 +301,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div><h1 style="margin: 0; font-size: 24px">Projects</h1><p class="muted" style="margin: 4px 0 0">{{ clientsSub }}</p></div>
-<div class="card" style="padding: 0; overflow-x: auto">
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search projects" placeholder="Search projects" value="{{ tc.q }}" onChange="{{ tc.setQ }}"></div><select class="fsel only-cards" aria-label="Sort by" value="{{ tc.sortV }}" onChange="{{ tc.setSort }}"><sc-for list="{{ tc.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-clients" class="card tcard">
 <div class="tw" style="min-width: 960px">
-<div class="th" style="grid-template-columns: minmax(200px, 2fr) 140px 90px 120px 120px minmax(150px, 1.3fr) 90px"><span>Customer / plant</span><span>Industry</span><span>Orders</span><span>Order value</span><span>Outstanding</span><span>Latest order</span><span>Handler</span></div>
-<sc-for list="{{ clientRows }}" as="c" hint-placeholder-count="6">
-<div class="tr rowgo" onClick="{{ c.rowGo }}" style="grid-template-columns: minmax(200px, 2fr) 140px 90px 120px 120px minmax(150px, 1.3fr) 90px">
+<div class="th" style="grid-template-columns: minmax(160px, 1.6fr) 120px 80px 110px 110px minmax(205px, 1.3fr) 76px"><sc-for list="{{ tc.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
+<sc-if value="{{ tc.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tc.q }}". <button type="button" class="linkbtn" onClick="{{ tc.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ tc.rows }}" as="c" hint-placeholder-count="6">
+<div class="tr rowgo" onClick="{{ c.rowGo }}" style="grid-template-columns: minmax(160px, 1.6fr) 120px 80px 110px 110px minmax(205px, 1.3fr) 76px">
 <div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ c.open }}">{{ c.name }}</button><span class="muted" style="font-size: 13px">{{ c.plant }}</span></div>
 <span class="muted" style="font-size: 13px">{{ c.industry }}</span>
 <span data-l="Orders">{{ c.orders }}</span>
@@ -293,6 +318,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ tc.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tc.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tc.pg.first }}" onClick="{{ tc.pg.prev }}">Previous</button><sc-for list="{{ tc.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tc.pg.last }}" onClick="{{ tc.pg.next }}">Next</button></nav>
+<sc-if value="{{ tc.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tc.pg.size }}" onChange="{{ tc.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
 </div>
 </sc-if>
@@ -350,19 +378,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </form>
 </div></div>
 </sc-if>
-<div class="fbar">
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search these leads" placeholder="Search these leads" value="{{ tl.q }}" onChange="{{ tl.setQ }}"></div>
 <sc-for list="{{ leadFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
 <select class="{{ lf.stageCls }}" aria-label="Stage" value="{{ lf.stage }}" onChange="{{ lf.setStage }}"><option value="">All stages</option><sc-for list="{{ lf.stages }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select>
 <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><select class="{{ lf.ownerCls }}" aria-label="Salesperson" value="{{ lf.owner }}" onChange="{{ lf.setOwner }}"><option value="">All salespeople</option><option>Rohit</option><option>Neha</option><option>Amit</option></select></sc-if>
-<select class="fsel" aria-label="Sort by" value="{{ lf.sort }}" onChange="{{ lf.setSort }}"><option value="new">Newest first</option><option value="follow">Next follow-up first</option><option value="name">Company, A to Z</option><option value="qty">Biggest quantity first</option></select>
+<select class="fsel only-cards" aria-label="Sort by" value="{{ tl.sortV }}" onChange="{{ tl.setSort }}"><sc-for list="{{ tl.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select>
 <sc-if value="{{ lf.filtered }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ lf.clear }}">Clear filters</button></sc-if>
 </div>
-<div class="card" style="padding: 0; overflow-x: auto">
+<div id="tb-leads" class="card tcard">
 <div class="tw" style="min-width: 900px">
-<div class="th" style="grid-template-columns: minmax(200px, 2fr) minmax(160px, 1.6fr) 110px 100px 140px 90px 120px"><span>Company / plant</span><span>Product</span><span>Qty / year</span><span>Target price</span><span>Stage</span><span>Owner</span><span>Next follow-up</span></div>
+<div class="th" style="grid-template-columns: minmax(170px, 2fr) minmax(140px, 1.6fr) 100px 95px 130px 80px 110px"><sc-for list="{{ tl.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
 <sc-if value="{{ lf.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">No leads match these filters. Change or clear them.</p></sc-if>
-<sc-for list="{{ leadRows }}" as="l" hint-placeholder-count="6">
-<div class="tr rowgo" onClick="{{ l.rowGo }}" style="grid-template-columns: minmax(200px, 2fr) minmax(160px, 1.6fr) 110px 100px 140px 90px 120px">
+<sc-if value="{{ tl.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tl.q }}". <button type="button" class="linkbtn" onClick="{{ tl.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ tl.rows }}" as="l" hint-placeholder-count="6">
+<div class="tr rowgo" onClick="{{ l.rowGo }}" style="grid-template-columns: minmax(170px, 2fr) minmax(140px, 1.6fr) 100px 95px 130px 80px 110px">
 <div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ l.open }}">{{ l.name }}</button><span class="muted" style="font-size: 13px">{{ l.plant }}</span></div>
 <span class="c2">{{ l.product }}</span>
 <span data-l="Quantity a year">{{ l.qty }}</span>
@@ -373,6 +402,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ tl.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tl.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tl.pg.first }}" onClick="{{ tl.pg.prev }}">Previous</button><sc-for list="{{ tl.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tl.pg.last }}" onClick="{{ tl.pg.next }}">Next</button></nav>
+<sc-if value="{{ tl.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tl.pg.size }}" onChange="{{ tl.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
 </div>
 </sc-if>
@@ -810,12 +842,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 </div></div>
 </sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ orderFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if></div>
-<div class="card" style="padding: 0; overflow-x: auto">
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search orders" placeholder="Search orders" value="{{ to.q }}" onChange="{{ to.setQ }}"></div><sc-for list="{{ orderFilters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ to.sortV }}" onChange="{{ to.setSort }}"><sc-for list="{{ to.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-orders" class="card tcard">
 <div class="tw" style="min-width: 960px">
-<div class="th" style="grid-template-columns: 100px minmax(180px, 1.6fr) 130px minmax(200px, 2fr) 170px 110px"><span>PO</span><span>Customer</span><span>Deliver by</span><span>Items</span><span>Status</span><span>Reminders</span></div>
+<div class="th" style="grid-template-columns: 100px minmax(180px, 1.6fr) 130px minmax(200px, 2fr) 170px 110px"><sc-for list="{{ to.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
 <sc-if value="{{ noOrderRows }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 14px 16px; font-size: 14px">No orders with this status.</p></sc-if>
-<sc-for list="{{ orderRows }}" as="o" hint-placeholder-count="5">
+<sc-if value="{{ to.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ to.q }}". <button type="button" class="linkbtn" onClick="{{ to.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ to.rows }}" as="o" hint-placeholder-count="5">
 <div class="tr rowgo" onClick="{{ o.rowGo }}" style="grid-template-columns: 100px minmax(180px, 1.6fr) 130px minmax(200px, 2fr) 170px 110px">
 <button class="linkbtn" onClick="{{ o.open }}">{{ o.id }}</button>
 <div style="display: flex; flex-direction: column; gap: 2px"><sc-if value="{{ o.hasClient }}" hint-placeholder-val="{{ true }}"><button class="linkbtn" onClick="{{ o.openClient }}">{{ o.customer }}</button></sc-if><sc-if value="{{ o.noClient }}" hint-placeholder-val="{{ false }}"><span>{{ o.customer }}</span></sc-if><span class="muted" style="font-size: 13px">{{ o.plant }} · PO date {{ o.date }}</span></div>
@@ -826,6 +859,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ to.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ to.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ to.pg.first }}" onClick="{{ to.pg.prev }}">Previous</button><sc-for list="{{ to.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ to.pg.last }}" onClick="{{ to.pg.next }}">Next</button></nav>
+<sc-if value="{{ to.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ to.pg.size }}" onChange="{{ to.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
 </div>
 </sc-if>
@@ -842,7 +878,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
 <sc-if value="{{ po.hasLead }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ po.openLead }}">Open project</button></sc-if>
 <sc-if value="{{ po.notQueued }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ po.addToQueue }}">Add to production queue</button></sc-if>
-<sc-if value="{{ po.prodWaiting }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ go.production }}">Go to Production queue · {{ po.posShort }}</button></sc-if>
+<sc-if value="{{ po.prodWaiting }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ po.goProd }}">Go to Production queue · {{ po.posShort }}</button></sc-if>
 <sc-if value="{{ po.prodStarted }}" hint-placeholder-val="{{ false }}"><span role="status" style="{{ po.prodChip }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ po.prodChipText }}</span></sc-if>
 <sc-if value="{{ po.prodDone }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ go.dispatch }}">Go to Dispatch</button></sc-if>
 </div>
@@ -939,18 +975,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <section class="card" style="display: flex; flex-direction: column; gap: 10px">
 <div><h2 style="margin: 0; font-size: 16px">On the floor now</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Which order is at which stage.</p></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px">
-<sc-for list="{{ board }}" as="col" hint-placeholder-count="8"><div style="{{ col.style }}"><span style="font-size: 11px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em">{{ col.label }}</span><strong style="font-size: 22px">{{ col.count }}</strong><sc-for list="{{ col.items }}" as="it" hint-placeholder-count="1"><button class="linkbtn" style="font-size: 13px" onClick="{{ it.open }}">{{ it.text }}</button></sc-for></div></sc-for>
+<sc-for list="{{ board }}" as="col" hint-placeholder-count="8"><div style="{{ col.style }}"><span style="font-size: 11px; font-weight: 700; color: #5D6470; text-transform: uppercase; letter-spacing: .04em">{{ col.label }}</span><strong style="font-size: 22px">{{ col.count }}</strong><sc-for list="{{ col.items }}" as="it" hint-placeholder-count="1"><button class="linkbtn" style="font-size: 13px" onClick="{{ it.open }}">{{ it.text }}</button></sc-for><sc-if value="{{ col.more }}" hint-placeholder-val="{{ false }}"><button class="linkbtn" style="font-size: 13px; color: #5D6470" onClick="{{ col.moreGo }}">{{ col.more }}</button></sc-if></div></sc-for>
 </div>
 </section>
-<sc-if value="{{ canDragQueue }}" hint-placeholder-val="{{ true }}"><p class="muted" style="margin: 0; font-size: 13px">Drag a waiting order up or down to change the sequence, then click Save order. Orders already in production stay where they are.</p></sc-if>
-<sc-if value="{{ qChanged }}" hint-placeholder-val="{{ false }}"><div role="status" class="card" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-color: #F3C9A8; background: #FFF4EC"><span style="font-size: 14px; font-weight: 600">Sequence changed. Save it to update the floor.</span><div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" onClick="{{ saveQueueOrder }}">Save order</button><button class="btn btn-sm" onClick="{{ cancelQueueOrder }}">Cancel</button></div></div></sc-if>
-<div class="card" style="padding: 0; overflow-x: auto">
+<sc-if value="{{ canDragQueue }}" hint-placeholder-val="{{ true }}"><p class="muted" style="margin: 0; font-size: 13px">To move a waiting order, drag it or type its new position and press Enter. Then click Save order.</p></sc-if>
+
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Find an order in the queue" placeholder="Find an order in the queue" value="{{ tq.q }}" onChange="{{ tq.setQ }}"></div></div>
+<div id="tb-queue" class="card tcard">
 <div class="tw" style="min-width: 900px">
-<div class="th" style="grid-template-columns: 36px minmax(140px, 1.3fr) minmax(140px, 1.5fr) 130px minmax(160px, 1.4fr) 104px 176px"><span>#</span><span>PO / customer</span><span>What to make</span><span>In queue since</span><span>Stage now</span><span>Deliver by</span><span>Action</span></div>
-<sc-for list="{{ queueRows }}" as="q" hint-placeholder-count="5">
-<div style="{{ q.rowStyle }}" draggable="{{ q.draggable }}" onDragStart="{{ q.dragStart }}" onDragEnter="{{ q.dragEnter }}" onDragOver="{{ q.dragOver }}" onDragEnd="{{ q.dragEnd }}">
-<div class="tr" style="grid-template-columns: 36px minmax(140px, 1.3fr) minmax(140px, 1.5fr) 130px minmax(160px, 1.4fr) 104px 176px; border-bottom: 0; align-items: start">
-<span style="display: flex; align-items: center; gap: 4px"><sc-if value="{{ q.canDrag }}" hint-placeholder-val="{{ true }}"><svg role="img" aria-label="{{ q.dragAria }}" width="12" height="16" viewBox="0 0 12 16" style="color: #9A9A92; flex: none"><circle cx="3" cy="3" r="1.4" fill="currentColor"></circle><circle cx="9" cy="3" r="1.4" fill="currentColor"></circle><circle cx="3" cy="8" r="1.4" fill="currentColor"></circle><circle cx="9" cy="8" r="1.4" fill="currentColor"></circle><circle cx="3" cy="13" r="1.4" fill="currentColor"></circle><circle cx="9" cy="13" r="1.4" fill="currentColor"></circle></svg></sc-if><strong>{{ q.pos }}</strong></span>
+<div class="th" style="grid-template-columns: 78px minmax(120px, 1.2fr) minmax(120px, 1.4fr) 116px minmax(150px, 1.3fr) 92px 178px"><span>#</span><span>PO / customer</span><span>What to make</span><span>In queue since</span><span>Stage now</span><span>Deliver by</span><span>Action</span></div>
+<sc-if value="{{ tq.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tq.q }}". <button type="button" class="linkbtn" onClick="{{ tq.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ tq.rows }}" as="q" hint-placeholder-count="5">
+<div id="{{ q.rowId }}" style="{{ q.rowStyle }}" draggable="{{ q.draggable }}" onDragStart="{{ q.dragStart }}" onDragEnter="{{ q.dragEnter }}" onDragOver="{{ q.dragOver }}" onDragEnd="{{ q.dragEnd }}">
+<div class="tr" style="grid-template-columns: 78px minmax(120px, 1.2fr) minmax(120px, 1.4fr) 116px minmax(150px, 1.3fr) 92px 178px; border-bottom: 0; align-items: start">
+<span style="display: flex; align-items: center; gap: 4px"><sc-if value="{{ q.canDrag }}" hint-placeholder-val="{{ true }}"><svg role="img" aria-label="{{ q.dragAria }}" width="12" height="16" viewBox="0 0 12 16" style="color: #9A9A92; flex: none"><circle cx="3" cy="3" r="1.4" fill="currentColor"></circle><circle cx="9" cy="3" r="1.4" fill="currentColor"></circle><circle cx="3" cy="8" r="1.4" fill="currentColor"></circle><circle cx="9" cy="8" r="1.4" fill="currentColor"></circle><circle cx="3" cy="13" r="1.4" fill="currentColor"></circle><circle cx="9" cy="13" r="1.4" fill="currentColor"></circle></svg></sc-if><sc-if value="{{ q.canDrag }}" hint-placeholder-val="{{ true }}"><input class="posin" type="text" inputmode="numeric" aria-label="{{ q.posAria }}" value="{{ q.posV }}" onChange="{{ q.posSet }}" onKeyDown="{{ q.posKey }}" onBlur="{{ q.posDone }}"></sc-if><sc-if value="{{ q.fixed }}" hint-placeholder-val="{{ false }}"><strong>{{ q.pos }}</strong></sc-if></span>
 <div style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ q.open }}">{{ q.id }}</button><span>{{ q.customer }}</span><span style="{{ q.remStyle }}">{{ q.remText }}</span></div>
 <span class="muted c2" style="font-size: 13px">{{ q.make }}</span>
 <div data-l="In queue since" style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>{{ q.since }}</span><span class="muted">{{ q.waitText }}</span></div>
@@ -974,8 +1012,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ tq.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tq.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tq.pg.first }}" onClick="{{ tq.pg.prev }}">Previous</button><sc-for list="{{ tq.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tq.pg.last }}" onClick="{{ tq.pg.next }}">Next</button></nav>
+<sc-if value="{{ tq.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tq.pg.size }}" onChange="{{ tq.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: start">
+<sc-if value="{{ qChanged }}" hint-placeholder-val="{{ false }}"><div role="status" class="card savebar" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-color: #F3C9A8; background: #FFF4EC"><span style="font-size: 14px; font-weight: 600">Sequence changed. Save it to update the floor.</span><div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" onClick="{{ saveQueueOrder }}">Save order</button><button class="btn btn-sm" onClick="{{ cancelQueueOrder }}">Cancel</button></div></div></sc-if><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: start">
 <section class="card">
 <h2 style="margin: 0 0 8px; font-size: 16px">Requests waiting for approval</h2>
 <sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}"><p class="muted" style="font-size: 14px">No requests waiting.</p></sc-if>
@@ -1040,13 +1081,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
 <h2 id="disp-step1" style="margin: 0; font-size: 16px">Ready to pack</h2>
 <p class="muted" style="margin: 0 0 8px; font-size: 13px">Click <strong>Pack</strong> on an order to start.</p>
+<sc-if value="{{ td.big }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 8px"><div class="tsearch"><input class="field" type="search" aria-label="Search these orders" placeholder="Search these orders" value="{{ td.q }}" onChange="{{ td.setQ }}"></div></div></sc-if>
 <sc-if value="{{ noReady }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing waiting. Mark an order ready in the Production queue.</p></sc-if>
-<sc-for list="{{ readyRows }}" as="r" hint-placeholder-count="2">
+<sc-if value="{{ td.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ td.q }}". <button type="button" class="linkbtn" onClick="{{ td.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ td.rows }}" as="r" hint-placeholder-count="2">
 <div style="border-top: 1px solid #EFEFEA; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 4px"><span><button class="linkbtn" onClick="{{ r.open }}">{{ r.id }}</button> · {{ r.customer }}, {{ r.plant }}</span><span class="muted" style="font-size: 13px">{{ r.linesText }} · deliver by {{ r.deliver }}</span></div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="{{ r.pill }}">{{ r.statusText }}</span><sc-if value="{{ r.ready }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ r.start }}">Pack</button></sc-if></div>
 </div>
 </sc-for>
+<sc-if value="{{ td.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ td.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ td.pg.first }}" onClick="{{ td.pg.prev }}">Previous</button><sc-for list="{{ td.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ td.pg.last }}" onClick="{{ td.pg.next }}">Next</button></nav>
+<sc-if value="{{ td.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ td.pg.size }}" onChange="{{ td.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </section>
 </sc-if>
 <sc-if value="{{ pk.open }}" hint-placeholder-val="{{ false }}">
@@ -1099,8 +1145,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <section class="card" style="display: flex; flex-direction: column; gap: 4px">
 <h2 id="disp-step2" style="margin: 0; font-size: 16px">Packed, waiting for dispatch</h2>
 <p class="muted" style="margin: 0 0 8px; font-size: 13px">Check and print. Click <strong>Dispatch</strong> when the goods leave.</p>
+<sc-if value="{{ tk.big }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 8px"><div class="tsearch"><input class="field" type="search" aria-label="Search these orders" placeholder="Search these orders" value="{{ tk.q }}" onChange="{{ tk.setQ }}"></div></div></sc-if>
 <sc-if value="{{ noPacked }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">Nothing packed yet. Pack an order from the Ready to pack tab.</p></sc-if>
-<sc-for list="{{ packedRows }}" as="pr" hint-placeholder-count="1">
+<sc-if value="{{ tk.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tk.q }}". <button type="button" class="linkbtn" onClick="{{ tk.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ tk.rows }}" as="pr" hint-placeholder-count="1">
 <div style="border-top: 1px solid #EFEFEA; padding: 14px 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start">
 <div style="display: flex; flex-direction: column; gap: 4px"><strong>{{ pr.title }}</strong><span class="muted" style="font-size: 13px">{{ pr.meta }}</span><span class="muted" style="font-size: 13px">To: {{ pr.addr }}</span></div>
@@ -1116,6 +1164,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ pr.prints }}" as="b" hint-placeholder-count="3"><button class="abtn" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div>
 </div>
 </sc-for>
+<sc-if value="{{ tk.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tk.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tk.pg.first }}" onClick="{{ tk.pg.prev }}">Previous</button><sc-for list="{{ tk.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tk.pg.last }}" onClick="{{ tk.pg.next }}">Next</button></nav>
+<sc-if value="{{ tk.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tk.pg.size }}" onChange="{{ tk.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </section>
 </sc-if>
 <sc-if value="{{ od.open }}" hint-placeholder-val="{{ false }}">
@@ -1177,12 +1228,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section></div>
 </sc-if>
 <sc-if value="{{ dt.sent }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if></div>
-<div class="card" style="padding: 0; overflow-x: auto">
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search shipments" placeholder="Search shipments" value="{{ ts.q }}" onChange="{{ ts.setQ }}"></div><sc-for list="{{ shipFilters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ ts.sortV }}" onChange="{{ ts.setSort }}"><sc-for list="{{ ts.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-ships" class="card tcard">
 <div class="tw" style="min-width: 900px">
-<div class="th" style="grid-template-columns: 112px minmax(120px, 1.2fr) minmax(130px, 1.2fr) 124px minmax(150px, 1.5fr) 112px 128px"><span>Invoice / PO</span><span>Customer / to</span><span>Transporter / LR</span><span>Expected</span><span>Last update</span><span>Status</span><span>Action</span></div>
+<div class="th" style="grid-template-columns: 112px minmax(120px, 1.2fr) minmax(130px, 1.2fr) 124px minmax(150px, 1.5fr) 112px 128px"><sc-for list="{{ ts.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
 <sc-if value="{{ noShipRows }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 14px 16px; font-size: 14px">No shipments with this status.</p></sc-if>
-<sc-for list="{{ shipRows }}" as="s" hint-placeholder-count="5">
+<sc-if value="{{ ts.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ ts.q }}". <button type="button" class="linkbtn" onClick="{{ ts.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ ts.rows }}" as="s" hint-placeholder-count="5">
 <div id="{{ s.rowId }}" style="border-bottom: 1px solid #EFEFEA; scroll-margin-top: 16px">
 <div class="tr" style="grid-template-columns: 112px minmax(120px, 1.2fr) minmax(130px, 1.2fr) 124px minmax(150px, 1.5fr) 112px 128px; border-bottom: 0; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 2px"><strong style="overflow-wrap: anywhere">{{ s.inv }}</strong><span class="muted" style="font-size: 13px">{{ s.poShort }}</span></div>
@@ -1219,6 +1271,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ ts.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ ts.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ ts.pg.first }}" onClick="{{ ts.pg.prev }}">Previous</button><sc-for list="{{ ts.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ ts.pg.last }}" onClick="{{ ts.pg.next }}">Next</button></nav>
+<sc-if value="{{ ts.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ ts.pg.size }}" onChange="{{ ts.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
 </sc-if>
 </div>
@@ -1227,20 +1282,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div><h1 style="margin: 0; font-size: 24px">Payments</h1><p class="muted" style="margin: 4px 0 0">Invoices from Busy. Click one to see its order and shipment.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{ pays.tiles }}" as="t" hint-placeholder-count="3"><div class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px"><span class="muted" style="font-size: 13px; font-weight: 600">{{ t.label }}</span><span style="{{ t.numStyle }}">{{ t.value }}</span><span class="muted" style="font-size: 12px">{{ t.hint }}</span></div></sc-for>
 </div>
-<div class="fbar"><sc-for list="{{ pays.filters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if></div>
-<div class="card" style="padding: 0; overflow-x: auto">
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search invoices" placeholder="Search invoices" value="{{ tp.q }}" onChange="{{ tp.setQ }}"></div><sc-for list="{{ pays.filters }}" as="f" hint-placeholder-count="4"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ tp.sortV }}" onChange="{{ tp.setSort }}"><sc-for list="{{ tp.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-payments" class="card tcard">
 <div class="tw" style="min-width: 900px">
-<div class="th" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px"><span>Invoice</span><span>Customer</span><span>Grand total</span><span>Received</span><span>Deductions</span><span>Balance</span><span>Days</span><span>Status</span></div>
+<div class="th" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px"><sc-for list="{{ tp.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
 <sc-if value="{{ pays.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">No invoices here.</p></sc-if>
-<sc-for list="{{ payRows }}" as="p" hint-placeholder-count="5">
+<sc-if value="{{ tp.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tp.q }}". <button type="button" class="linkbtn" onClick="{{ tp.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ tp.rows }}" as="p" hint-placeholder-count="5">
 <div class="tr rowgo" onClick="{{ p.rowGo }}" style="grid-template-columns: 130px minmax(130px, 1.6fr) 100px 100px minmax(110px, 1.2fr) 100px 64px 116px">
 <div class="c1" style="display: flex; flex-direction: column; gap: 2px"><button class="linkbtn" onClick="{{ p.open }}">{{ p.inv }}</button><span class="muted" style="font-size: 13px">{{ p.date }}</span></div><span class="c2">{{ p.customer }}</span><span data-l="Grand total">{{ p.amount }}</span><span data-l="Received">{{ p.received }}</span><span data-l="Deductions" class="muted" style="font-size: 13px">{{ p.ded }}</span><span data-l="Balance" style="font-weight: 600">{{ p.bal }}</span><span data-l="Days">{{ p.days }}</span><span><span style="{{ p.pillStyle }}">{{ p.status }}</span></span>
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ tp.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tp.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tp.pg.first }}" onClick="{{ tp.pg.prev }}">Previous</button><sc-for list="{{ tp.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tp.pg.last }}" onClick="{{ tp.pg.next }}">Next</button></nav>
+<sc-if value="{{ tp.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tp.pg.size }}" onChange="{{ tp.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
 <sc-if value="{{ pd.open }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Invoice {{ pd.inv }}"><div class="modal-head"><div><h2 style="margin: 0; font-size: 18px">{{ pd.inv }}</h2><p class="muted" style="margin: 4px 0 0; font-size: 14px">{{ pd.customer }}</p></div><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
@@ -1274,17 +1333,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ dc.hasTypes }}" hint-placeholder-val="{{ false }}"><div><label class="lbl" for="dc-type">Type</label><select id="dc-type" class="field" value="{{ dc.f.type }}" onChange="{{ dc.set.type }}"><sc-for list="{{ dc.opts.type }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div></sc-if>
 <div><label class="lbl" for="dc-from">From date</label><input id="dc-from" class="field" type="date" value="{{ dc.f.from }}" onChange="{{ dc.set.from }}"></div>
 <div><label class="lbl" for="dc-to">To date</label><input id="dc-to" class="field" type="date" value="{{ dc.f.to }}" onChange="{{ dc.set.to }}"></div>
-<div><label class="lbl" for="dc-sort">Sort by</label><select id="dc-sort" class="field" value="{{ dc.f.sort }}" onChange="{{ dc.set.sort }}"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="noUp">Document number, low to high</option><option value="noDown">Document number, high to low</option></select></div>
 </div>
 <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 32px"><span role="status" class="muted" style="font-size: 13px">{{ dc.countText }}</span><sc-if value="{{ dc.filtered }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ dc.clear }}">Clear filters</button></sc-if></div>
 </section>
 </sc-if>
 <sc-if value="{{ dc.showList }}" hint-placeholder-val="{{ false }}">
-<div class="card" style="padding: 0; overflow-x: auto">
+<div class="only-cards"><select class="fsel only-cards" aria-label="Sort by" value="{{ dc.t.sortV }}" onChange="{{ dc.t.setSort }}"><sc-for list="{{ dc.t.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-docs" class="card tcard">
 <div class="tw" style="min-width: 960px">
-<div class="th dcols"><span>Document no.</span><span>Document</span><span>Customer / lead</span><span>Linked PO</span><span>Date</span><span>By</span><span></span></div>
+<div class="th dcols"><sc-for list="{{ dc.t.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
 <sc-if value="{{ dc.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">{{ dc.noneText }}</p></sc-if>
-<sc-for list="{{ dc.rows }}" as="d" hint-placeholder-count="6">
+<sc-if value="{{ dc.t.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ dc.t.q }}". <button type="button" class="linkbtn" onClick="{{ dc.t.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ dc.t.rows }}" as="d" hint-placeholder-count="6">
 <div class="tr dcols"><strong style="overflow-wrap: anywhere">{{ d.noText }}</strong>
 <div style="display: flex; flex-direction: column; gap: 2px"><span>{{ d.name }}</span><span class="muted" style="font-size: 12px">{{ d.sub }}</span></div>
 <div style="display: flex; flex-direction: column; gap: 2px"><span>{{ d.custText }}</span><span class="muted" style="font-size: 12px">{{ d.leadText }}</span></div>
@@ -1292,6 +1352,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <button class="btn btn-sm" style="justify-self: start" aria-label="{{ d.aria }}" onClick="{{ d.view }}">View</button></div>
 </sc-for>
 </div>
+<sc-if value="{{ dc.t.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ dc.t.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ dc.t.pg.first }}" onClick="{{ dc.t.pg.prev }}">Previous</button><sc-for list="{{ dc.t.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ dc.t.pg.last }}" onClick="{{ dc.t.pg.next }}">Next</button></nav>
+<sc-if value="{{ dc.t.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ dc.t.pg.size }}" onChange="{{ dc.t.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{ dc.v.open }}" hint-placeholder-val="{{ false }}">
@@ -1311,11 +1374,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <button class="btn btn-primary" onClick="{{ openEmp }}">+ Add employee</button>
 </div>
 <sc-if value="{{ hasEmpMsg }}" hint-placeholder-val="{{ false }}"><div role="status" class="card" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-color: #B7DFC3; background: #F0FAF3"><span style="font-size: 14px; font-weight: 600; color: #15803D">{{ empMsg }}</span><button type="button" class="xbtn" aria-label="Dismiss" onClick="{{ closeEmpMsg }}">×</button></div></sc-if>
-<div class="card" style="padding: 0; overflow-x: auto">
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search employees" placeholder="Search employees" value="{{ te.q }}" onChange="{{ te.setQ }}"></div><select class="fsel only-cards" aria-label="Sort by" value="{{ te.sortV }}" onChange="{{ te.setSort }}"><sc-for list="{{ te.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div id="tb-emps" class="card tcard">
 <div class="tw" style="min-width: 980px">
-<div class="th" style="grid-template-columns: minmax(200px, 1.6fr) minmax(170px, 1.3fr) 130px minmax(200px, 1.5fr) 150px 150px"><span>Name / designation</span><span>Access</span><span>Phone</span><span>Email</span><span>Status</span><span>Action</span></div>
-<sc-for list="{{ empRows }}" as="e" hint-placeholder-count="6">
-<div class="tr" style="grid-template-columns: minmax(200px, 1.6fr) minmax(170px, 1.3fr) 130px minmax(200px, 1.5fr) 150px 150px; align-items: start">
+<div class="th" style="grid-template-columns: minmax(140px, 1.4fr) minmax(130px, 1.3fr) 100px minmax(180px, 1.4fr) 180px 130px"><sc-for list="{{ te.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
+<sc-if value="{{ te.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ te.q }}". <button type="button" class="linkbtn" onClick="{{ te.clearQ }}">Clear search</button></p></sc-if>
+<sc-for list="{{ te.rows }}" as="e" hint-placeholder-count="6">
+<div class="tr" style="grid-template-columns: minmax(140px, 1.4fr) minmax(130px, 1.3fr) 100px minmax(180px, 1.4fr) 180px 130px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ e.name }}</strong><span class="muted" style="font-size: 13px">{{ e.desig }}</span><span class="muted" style="font-size: 12px">{{ e.joined }}</span></div>
 <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ e.access }}</span><span class="muted" style="font-size: 12px">{{ e.accessText }}</span></div>
 <span style="font-size: 13px">{{ e.phone }}</span>
@@ -1325,6 +1390,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ te.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ te.pg.text }}</span>
+<nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ te.pg.first }}" onClick="{{ te.pg.prev }}">Previous</button><sc-for list="{{ te.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ te.pg.last }}" onClick="{{ te.pg.next }}">Next</button></nav>
+<sc-if value="{{ te.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ te.pg.size }}" onChange="{{ te.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 </div>
 </div>
 <sc-if value="{{ em.open }}" hint-placeholder-val="{{ false }}">
@@ -1565,7 +1633,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      screen: 'dashboard', leadTab: 'ov', dispTab: 'pack', leadStage: '', leadOwner: '', leadSort: 'new', mineOnly: false, todoAll: false, payF: 'All', payInv: '', gq: '', gOpen: false, gi: 0, role: 'admin', leadId: 'L9', poId: 'PO-4436', leadFilter: 'All', shipFilter: 'All',
+      screen: 'dashboard', leadTab: 'ov', dispTab: 'pack', leadStage: '', leadOwner: '', mineOnly: false, tb: {}, qMoved: [], qPos: null, big: false, payF: 'All', payInv: '', gq: '', gOpen: false, gi: 0, role: 'admin', leadId: 'L9', poId: 'PO-4436', leadFilter: 'All', shipFilter: 'All',
       newLeadOpen: false, nlCompany: '', nlProduct: 'Reflective Safety Jacket', nlProducts: [], nlOther: '', nlQty: '', nlSource: 'Referral',
       lostOpen: false, lostReason: 'Price too high', aiOpen: false,
       actType: 'Meeting', actNote: '', actNext: '',
@@ -1948,6 +2016,7 @@ class Component extends DCLogic {
       this._popping = true; this.setState(Object.assign({ payInv: '', gOpen: false, notifOpen: false, menuOpen: false }, st));
     };
     window.addEventListener('scroll', this._onScroll, true); window.addEventListener('popstate', this._onPop);
+    try { if (window.sessionStorage.getItem('ssh-big')) { const b = this.bigRows(); Object.assign(this.state, b); this.setState(b); } } catch (err) { /* private mode */ }
     let role = ''; try { role = window.sessionStorage.getItem('ssh-role') || ''; } catch (err) { role = ''; }
     const st = this.readUrl(role || this.state.role);
     this._route = this.urlOf(Object.assign({}, this.state, st || {})); this.setUrl(this._route, false);
@@ -1995,7 +2064,7 @@ class Component extends DCLogic {
       if (back || !samePage) { const mc = document.querySelector('.mainc'); if (mc) mc.scrollTop = top; window.scrollTo(0, top); }
     }
     this._popping = false;
-    if (this._scrollTo) { const el = document.getElementById(this._scrollTo); this._scrollTo = ''; if (el) el.scrollIntoView({ block: 'start' }); }
+    if (this._scrollTo) { const el = document.getElementById(this._scrollTo); this._scrollTo = ''; if (el && !(el.id.indexOf('tb-') === 0 && el.getBoundingClientRect().top >= 0)) el.scrollIntoView({ block: el.id.indexOf('tb-') === 0 ? 'start' : 'center' }); }
   }
 
   topPopup() { const a = document.getElementById('ask-bg'); if (a) return a; const l = document.querySelectorAll('.pv-wrap, .modal-bg'); return l.length ? (document.querySelector('.pv-wrap') || l[l.length - 1]) : null; }
@@ -2044,6 +2113,55 @@ class Component extends DCLogic {
   closePopups() {
     this._dirty = false;
     this.setState({ askOpen: false, fe: {}, empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', pkErr: '', dsFor: '', dsErr: '', odFor: '', sfFor: '', suFor: '', payInv: '' });
+  }
+
+  // Demo only: adds 200+ made-up rows to every list so long tables can be tried. Rows carry x: true so they can be taken out again.
+  setBig(on) {
+    try { window.sessionStorage.setItem('ssh-big', on ? '1' : ''); } catch (err) { /* private mode */ }
+    const gone = this.state.leads.some((l) => l.x && l.id === this.state.leadId) || this.state.orders.some((o) => o.x && o.id === this.state.poId);
+    this.setState(Object.assign(on ? this.bigRows() : this.smallRows(), { menuOpen: false, qDraft: null, qMoved: [], tb: {} }, !on && gone ? { leadId: 'L9', poId: 'PO-4436', screen: 'dashboard' } : {}));
+    this.say(on ? '200+ sample rows added to every list.' : 'Back to the small sample.');
+  }
+
+  smallRows() {
+    const s = this.state; const keep = (list) => list.filter((r) => !r.x); const ids = s.orders.filter((o) => o.x).map((o) => o.id);
+    return { big: false, leads: keep(s.leads), orders: keep(s.orders), closedOrders: keep(s.closedOrders), shipments: s.shipments.filter((r) => !r.x && ids.indexOf(r.orderId) < 0), payments: keep(s.payments), employees: keep(s.employees), queue: s.queue.filter((id) => ids.indexOf(id) < 0), requests: s.requests.filter((r) => ids.indexOf(r.po) < 0) };
+  }
+
+  bigRows() {
+    const s = Object.assign({}, this.state, this.smallRows()); const R = this.refData(); const N = 200;
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const day = (n) => { const t = new Date(2026, 10, 25 + n); return t.getDate() + ' ' + M[t.getMonth()] + ' ' + t.getFullYear(); };
+    const rs = (n) => '₹' + n.toLocaleString('en-IN'); const at = (list, i) => list[i % list.length];
+    const A1 = ['Aravali', 'Narmada', 'Godavari', 'Vindhya', 'Konark', 'Malabar', 'Deccan', 'Shivalik', 'Sabarmati', 'Nilgiri', 'Chambal', 'Satpura', 'Konkan', 'Mewar', 'Tungabhadra', 'Coromandel', 'Saurashtra', 'Magadh', 'Kalinga', 'Awadh'];
+    const A2 = ['Himgiri', 'Yamuna', 'Krishna', 'Pennar', 'Teesta', 'Betwa', 'Sutlej', 'Rewa', 'Marudhar', 'Bundel', 'Doab', 'Terai', 'Rann', 'Palar', 'Periyar', 'Damodar', 'Gomti', 'Luni', 'Beas', 'Kosi'];
+    const B = ['Steel', 'Cement', 'Infra', 'Power', 'Chemicals', 'Logistics', 'Mining', 'Ports', 'Textiles', 'Auto Parts']; const IND = ['Manufacturing', 'Manufacturing', 'Construction', 'Power', 'Chemicals', 'Logistics', 'Mining', 'Ports', 'Manufacturing', 'Manufacturing'];
+    const CITY = ['Pune', 'Jaipur', 'Surat', 'Nagpur', 'Indore', 'Chennai', 'Kota', 'Raipur', 'Vizag', 'Ludhiana', 'Hosur']; const OWN = ['Rohit', 'Neha', 'Amit']; const PRO = ['Reflective Safety Jacket', 'Hi-Vis Reflective Vest', 'FR Coverall', 'FR Jacket', 'LED Reflective Safety Jacket']; const RATE = [236, 95, 1150, 1600, 250];
+    const ST = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation', 'Lost']; const PEOPLE = ['R. Nair', 'S. Gupta', 'M. Iyer', 'A. Khan', 'P. Joshi', 'D. Rao', 'K. Singh']; const CAR = ['TCI', 'DTDC', 'Gati'];
+    const out = { leads: [], orders: [], closedOrders: [], shipments: [], payments: [], employees: [], queue: [] };
+    const lead = (id, i, names, x) => { const b = at(B, i); const name = names[Math.floor(i / 10)] + ' ' + b; const p = i % 5; const qty = (500 + (i * 370) % 12000).toLocaleString('en-IN'); const price = rs(RATE[p] + (i % 9) * 5);
+      return Object.assign({ x: true, id: id, name: name, plant: at(CITY, i * 3) + ' plant', industry: at(IND, i), product: PRO[p], sizes: 'M, L, XL', custom: 'Screen-print logo', qty: qty, price: price, owner: at(OWN, i), source: at(['Referral', 'Phone call', 'Email', 'Website form'], i), lostReason: '', due: false, addresses: [], docs: [],
+        items: [{ product: PRO[p], sizes: 'M, L, XL', custom: 'Screen-print logo', qty: qty, price: price }], contacts: [{ name: at(PEOPLE, i), role: 'Purchase manager', dept: 'Purchase', phone: '+91 98' + String(10000000 + i * 7919 + (x.pos ? 5000000 : 0)).slice(0, 3) + ' ' + String(10000 + i * 37), email: 'purchase' + i + (x.pos ? 'c' : '') + '@example.com' }] }, x); };
+    for (let i = 0; i < N; i += 1) {
+      const st = at(ST, i * 3 + Math.floor(i / 8)); const f = (i * 7) % 24 - 3; const open = st !== 'Lost';
+      out.leads.push(lead('L' + (1001 + i), i, A2, { stage: st, follow: open ? day(f) : 'Closed', due: open && f <= 0, lostReason: open ? '' : 'Price too high', purchase: { status: i % 8 > 4 ? 'Approved' : 'Pending', note: '' }, safety: { status: i % 8 > 4 ? 'Approved' : 'Pending', note: '' }, activity: [{ date: day(-5 - (i % 40)), type: 'Call', by: at(OWN, i), note: 'Sample lead for trying long lists.', next: '' }] }));
+      // one delivered or moving order and one open order for each project
+      const oldPo = 'PO-' + (3001 + i); const newPo = 'PO-' + (5001 + i); const C = lead('L' + (2001 + i), i, A1, { pos: [oldPo, newPo], stage: 'Won', follow: 'Closed', purchase: { status: 'Approved', note: 'Approved.' }, safety: { status: 'Approved', note: 'Approved.' }, activity: [{ date: day(-20 - (i % 60)), type: 'PO received', by: at(OWN, i), note: 'PO uploaded as ' + newPo + '.', next: '' }] });
+      out.leads.push(C);
+      const n = 200 + (i * 130) % 3000; const val = n * RATE[i % 5]; const line = (status) => ({ item: C.product, size: 'M / L / XL', qty: Math.round(n * 0.3) + ' / ' + Math.round(n * 0.4) + ' / ' + (n - Math.round(n * 0.3) - Math.round(n * 0.4)), type: 'Make', status: status, job: String(2000 + i), jobDate: day(-20), code: '', uom: 'Pcs.', spec: R.specFor(C.product, '') });
+      const prod = i % 10 === 3 ? 'Not in queue' : i % 12 === 5 ? 'Ready for packing' : 'Waiting'; const added = day(-18 + Math.floor(i / 14)); const by = 3 + Math.floor(i / 4) + (i % 5);
+      out.orders.push({ x: true, id: newPo, custPo: 'PUR/2026/' + (7001 + i), customer: C.name, plant: C.plant, date: added, deliver: day(by), ldStart: day(by + 1), ld: '0.5% per week, max 5%', ldOn: true, value: rs(val), prod: prod, prodDone: prod === 'Ready for packing' ? day(-1) : '', lines: [line(prod === 'Ready for packing' ? 'Ready' : 'Waiting')],
+        ptl: prod === 'Not in queue' ? [] : [{ stage: 'Added to queue', at: added + ', 11:00', by: at(OWN, i) }].concat(prod === 'Ready for packing' ? [{ stage: 'Ready for packing', at: day(-1) + ', 16:00', by: 'Owner' }] : []), reminders: i % 9 === 0 ? [{ date: day(-1 - (i % 12)), via: 'Phone call', note: 'Asked for the dispatch date.', by: at(OWN, i) }] : [] });
+      if (prod === 'Waiting') out.queue.push(newPo);
+      const ago = 4 + (i * 11) % 70; const state = ago > 14 ? 'delivered' : i % 4 === 0 ? 'overdue' : 'transit'; const inv = 'SSH/26-27/' + (1001 + i); const exp = state === 'overdue' ? -2 : state === 'transit' ? 3 : 6 - ago;
+      out.closedOrders.push({ x: true, id: oldPo, custPo: 'PUR/2026/' + (4001 + i), customer: C.name, plant: C.plant, date: day(-ago - 40), deliver: day(-ago + 8), ldStart: '', ld: 'No late-delivery penalty', ldOn: false, value: rs(val), prod: 'Dispatched', prodDone: day(-ago - 3), packed: day(-ago - 1), boxes: '4 boxes', lines: [line('Dispatched')], reminders: [] });
+      out.shipments.push({ x: true, id: 'X' + i, inv: inv, customer: C.name, dest: C.plant.replace(' plant', ''), carrier: at(CAR, i), lr: 'LR ' + (180000000 + i * 317), sent: day(-ago), exp: day(exp), state: state, late: state === 'overdue' ? '2 days late' : state === 'transit' ? 'On time' : 'Delivered ' + day(5 - ago).replace(' 2026', ''), po: oldPo, boxes: '4 boxes', env: 'Purchase Manager, ' + C.name, follow: '',
+        trk: [{ stage: 'Dispatched', at: day(-ago) + ', 10:00', src: 'by Owner', place: 'Faridabad', note: '' }, { stage: state === 'delivered' ? 'Delivered' : 'In transit', at: day(state === 'delivered' ? 5 - ago : -1) + ', 09:00', src: 'auto', place: C.plant.replace(' plant', ''), note: '' }] });
+      const paid = ago > 20 && i % 6 !== 0; const late = !paid && ago > 45; const tds = Math.round(val / 1000);
+      out.payments.push({ x: true, inv: inv, date: day(-ago), customer: C.name, amount: rs(val), received: paid ? rs(val - tds) : '₹0', ded: paid ? rs(tds) + ' TDS' : '–', bal: paid ? '₹0' : rs(val), days: paid ? '–' : ago + ' days', status: paid ? 'Paid' : late ? 'Over 45 days' : 'Not due yet', kind: paid ? 'green' : late ? 'red' : 'blue' });
+      if (i < 40) out.employees.push({ x: true, id: 'EX' + i, name: at(PEOPLE, i) + ' ' + (i + 1), desig: at(['Sales executive', 'Floor supervisor', 'Dispatch executive', 'Accounts executive'], i), access: at(['Sales', 'Production', 'Dispatch', 'Accounts'], i), phone: '98' + String(20000000 + i * 7919), email: 'staff' + (i + 1) + '@example.com', joined: day(-100 - i * 9), status: i % 11 ? 'Active' : 'Not invited' });
+    }
+    return Object.keys(out).reduce((m, k) => Object.assign(m, { [k]: s[k].concat(out[k]) }), { big: true });
   }
 
   // Short message at the bottom of the screen after something is saved.
@@ -2436,7 +2554,12 @@ class Component extends DCLogic {
     const roleBtn = (on) => 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 12px; border-radius: 8px; cursor: pointer; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF');
     const goTo = (screen, extra) => () => {
       const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '' }, screen === 'lead' ? { leadTab: 'ov' } : {}, screen === 'dispatch' && extra && (extra.shipFilter || extra.openShip) ? { dispTab: 'sent' } : {}, extra || {});
-      if (screen === 'dispatch' && x.openShip) this._scrollTo = 'ship-' + x.openShip;
+      const KEYS = { leads: ['leads'], clients: ['clients'], orders: ['orders'], production: ['queue'], dispatch: ['ships', 'ready', 'packed'], payments: ['payments'], documents: ['docs'], employees: ['emps'] }[screen] || [];
+      const tb = Object.assign({}, this.state.tb);
+      if (this.state.screen !== screen && ['lead', 'po'].indexOf(this.state.screen) < 0) KEYS.forEach((k) => { tb[k] = { size: (tb[k] || {}).size }; });
+      if (x.openShip) { tb.ships = { size: (tb.ships || {}).size, find: x.openShip }; this._scrollTo = 'ship-' + x.openShip; }
+      if (screen === 'production' && x.prodFocus) { tb.queue = { size: (tb.queue || {}).size, find: x.prodFocus }; this._scrollTo = 'q-' + x.prodFocus; }
+      x.tb = tb;
       this.setState(x);
     };
     const sc = s.screen;
@@ -2494,17 +2617,40 @@ class Component extends DCLogic {
     const isOpenStage = (st) => st !== 'Won' && st !== 'Lost';
     const openLead = (l) => goTo('lead', { leadId: l.id, leadPoSel: '' });
     const rowGo = (fn) => (e) => { if (e && e.target && e.target.closest && e.target.closest('button, a')) return; if (typeof window !== 'undefined' && String(window.getSelection && window.getSelection())) return; fn(); };
+    // One table tool for every list: search, sort by a column, and one page of rows at a time.
+    const dateNo = (t) => { if (t === 'Today') return 20261125; const p = String(t || '').split(',')[0].split(' '); const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(p[1]); return p.length < 3 || m < 0 ? '' : Number(p[2]) * 10000 + (m + 1) * 100 + Number(p[0]); };
+    const numOf = (t) => { const m = String(t === undefined ? '' : t).replace(/,/g, '').match(/[0-9]+(\.[0-9]+)?/); return m ? Number(m[0]) : ''; };
+    const table = (key, list, cols, o) => {
+      const t = (s.tb || {})[key] || {}; const sig = String(o.sig || '');
+      const upd = (p) => this.setState((st) => ({ tb: Object.assign({}, st.tb, { [key]: Object.assign({}, (st.tb || {})[key], { page: 0, find: '' }, p) }) }));
+      const words = String(t.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let rows = words.length ? list.filter((r) => { const x = o.text(r).filter(Boolean).join(' ').toLowerCase(); return words.every((w) => x.indexOf(w) >= 0); }) : list.slice();
+      const col = cols.find((c) => c.l === t.sort && c.g);
+      if (col) { const dir = t.down ? -1 : 1; const val = new Map(rows.map((r) => [r, col.g(r)])); const blank = (v) => v === '' || v === '–' || v === undefined || v === null;
+        rows.sort((a, b) => { const x = val.get(a); const y = val.get(b); if (blank(x) || blank(y)) return (blank(x) ? 1 : 0) - (blank(y) ? 1 : 0); return dir * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'en', { numeric: true })); }); }
+      const size = t.size || o.size || 25; const total = rows.length; const pages = Math.max(1, Math.ceil(total / size));
+      const at = t.find ? rows.findIndex((r) => r.id === t.find) : -1;
+      const page = at >= 0 ? Math.floor(at / size) : Math.min(t.sig === sig ? t.page || 0 : 0, pages - 1);
+      const show = (n) => () => { this._scrollTo = 'tb-' + key; upd({ page: n, sig: sig }); };
+      const nums = []; for (let n = 0; n < pages; n += 1) if (n === 0 || n === pages - 1 || Math.abs(n - page) <= 1 || (page < 3 && n < 4) || (page > pages - 4 && n > pages - 5)) nums.push(n);
+      const list2 = []; nums.forEach((n, i) => { if (i && n - nums[i - 1] > 1) list2.push({ n: '…', gap: true, cur: 'false', aria: 'More pages', go: () => {} }); list2.push({ n: String(n + 1), gap: false, cur: n === page ? 'page' : 'false', aria: 'Page ' + (n + 1), go: show(n) }); });
+      const WAY = { num: ['low to high', 'high to low'], date: ['oldest first', 'newest first'], text: ['A to Z', 'Z to A'], step: ['first step first', 'last step first'] };
+      const first = (c) => c.t === 'num'; // numbers start with the biggest
+      const noun = (n) => n + ' ' + (n === 1 ? o.one : o.many);
+      return { all: rows, rows: rows.slice(page * size, page * size + size), q: t.q || '', setQ: (e) => upd({ q: e.target.value }), clearQ: () => upd({ q: '' }), noHit: words.length > 0 && total === 0, big: list.length > 10 || !!t.q,
+        head: cols.map((c) => { const on = !!col && col === c; const w = WAY[c.t || 'text']; return { label: c.l, can: !!c.g, no: !c.g, cls: 'thb' + (on ? ' on' : ''), arrow: on ? (t.down ? '↓' : '↑') : '↕', aria: 'Sort by ' + c.l + (on ? ', now ' + w[t.down ? 1 : 0] : ''),
+          go: () => upd(!on ? { sort: c.l, down: first(c) } : !!t.down === first(c) ? { down: !t.down } : { sort: '', down: false }) }; }),
+        sortV: col ? (t.down ? 'd|' : 'u|') + col.l : '', setSort: (e) => { const v = e.target.value; upd({ sort: v.slice(2), down: v.charAt(0) === 'd' }); },
+        sorts: [{ v: '', t: o.def || 'Sort: newest first' }].concat(cols.filter((c) => c.g).reduce((m, c) => { const w = WAY[c.t || 'text']; return m.concat([{ v: 'u|' + c.l, t: c.l + ', ' + w[0] }, { v: 'd|' + c.l, t: c.l + ', ' + w[1] }]); }, [])),
+        pg: { show: total > Math.min(size, 25), text: total ? (page * size + 1) + '–' + Math.min(total, (page + 1) * size) + ' of ' + noun(total) : '', first: page === 0, last: page >= pages - 1, prev: show(page - 1), next: show(page + 1), pages: list2, sizes: !o.size, size: String(size), setSize: (e) => upd({ size: Number(e.target.value) }) } };
+    };
     const isClient = (l) => !!(l.pos && l.pos.length);
     const leadsOnly = visibleLeads.filter((l) => !isClient(l));
-    const followNo = (l) => (l.follow === 'Today' ? dayNo('25 Nov 2026') : dayNo(l.follow)) || 99999999;
     const leadPass = (l, f) => (f === 'All' ? true : f === 'Open' ? isOpenStage(l.stage) : f === 'Follow-up due' ? l.due && isOpenStage(l.stage) : l.stage === f);
     const leadBase = leadsOnly.filter((l) => (!s.leadStage || l.stage === s.leadStage) && (!s.leadOwner || !admin || l.owner === s.leadOwner));
     const filtered = leadBase.filter((l) => leadPass(l, s.leadFilter));
-    if (s.leadSort === 'follow') filtered.sort((a, b) => followNo(a) - followNo(b));
-    if (s.leadSort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
-    if (s.leadSort === 'qty') filtered.sort((a, b) => Number(digits(b.qty)) - Number(digits(a.qty)));
     const setKey = (k) => (e) => this.setState({ [k]: e.target.value });
-    const lf = { stage: s.leadStage, owner: s.leadOwner, sort: s.leadSort, setStage: setKey('leadStage'), setOwner: setKey('leadOwner'), setSort: setKey('leadSort'),
+    const lf = { stage: s.leadStage, owner: s.leadOwner, setStage: setKey('leadStage'), setOwner: setKey('leadOwner'),
       stages: ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation', 'Lost'].map((v) => ({ v: v })), stageCls: 'fsel' + (s.leadStage ? ' fset' : ''), ownerCls: 'fsel' + (s.leadOwner ? ' fset' : ''),
       none: filtered.length === 0, filtered: s.leadFilter !== 'All' || !!s.leadStage || (admin && !!s.leadOwner), clear: () => this.setState({ leadFilter: 'All', leadStage: '', leadOwner: '' }) };
     const closedById = {};
@@ -2525,7 +2671,10 @@ class Component extends DCLogic {
       const o = openById[lp];
       return '' + (o && o.prod === 'Not in queue' ? 'Not in queue' : o && o.prod === 'In production' ? 'In production' : o && o.prod === 'Ready for packing' ? 'Ready to dispatch' : 'In queue');
     };
+    const stages0 = ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation', 'Won', 'Lost'];
     const leadRows = filtered.map((l) => Object.assign({}, l, { stageLabel: orderShort(l), pillStyle: pill(stageKind[l.stage]), open: openLead(l), rowGo: rowGo(openLead(l)), followStyle: l.due ? 'color: #B91C1C; font-weight: 600' : 'color: #1B1E23' }));
+    const tl = table('leads', leadRows, [{ l: 'Company / plant', g: (r) => r.name }, { l: 'Product', g: (r) => r.product }, { l: 'Qty / year', t: 'num', g: (r) => numOf(r.qty) }, { l: 'Target price', t: 'num', g: (r) => numOf(r.price) }, { l: 'Stage', t: 'step', g: (r) => stages0.indexOf(r.stage) }, { l: 'Owner', g: (r) => r.owner }, { l: 'Next follow-up', t: 'date', g: (r) => dateNo(r.follow) }],
+      { one: 'lead', many: 'leads', sig: [s.leadFilter, s.leadStage, s.leadOwner, s.role].join(), text: (r) => [r.name, r.plant, r.product, r.id, r.owner, r.stage].concat(r.contacts.map((c) => c.name + ' ' + (c.phone || ''))) });
     const followLeads = visibleLeads.filter((l) => l.due && isOpenStage(l.stage)).map((l) => Object.assign({}, l, { pillStyle: pill(stageKind[l.stage]), open: openLead(l) }));
 
     const L = s.leads.find((l) => l.id === s.leadId) || s.leads[0];
@@ -2651,6 +2800,7 @@ class Component extends DCLogic {
       invite: () => this.setState({ empInvite: e.id, empMsg: '' }),
       edit: () => this.setState({ empF: { id: e.id, name: e.name, desig: e.desig, access: e.access, phone: e.phone, email: e.email, joined: e.joined || '', sendNow: false }, empErr: '', empMsg: '' })
     }));
+    const te = table('emps', empRows, [{ l: 'Name / designation', g: (r) => r.name }, { l: 'Access', g: (r) => r.access }, { l: 'Phone' }, { l: 'Email', g: (r) => r.email }, { l: 'Status', g: (r) => r.statusText }, { l: 'Action' }], { one: 'employee', many: 'employees', def: 'Sort: as added', text: (r) => [r.name, r.desig, r.access, r.phone, r.email, r.statusText] });
     const EI = s.employees.find((e) => e.id === s.empInvite);
     const sendInvite = (id) => {
       const e = s.employees.find((x) => x.id === id); if (!e) return;
@@ -2725,6 +2875,8 @@ class Component extends DCLogic {
     });
     const deliveredRows = deliveredEvery.filter((o) => inScope(o.customer));
     const orderRows = s.orderFilter === 'Delivered' ? deliveredRows : (s.orderFilter || 'All') === 'All' ? orderRowsAll.concat(deliveredRows) : orderRowsAll.filter((o) => (s.orderFilter || 'All') === 'All' || o.stage === s.orderFilter || (s.orderFilter === 'Ready to dispatch' && o.stage === 'Waiting for bought-in'));
+    const to = table('orders', orderRows, [{ l: 'PO', g: (r) => r.id }, { l: 'Customer', g: (r) => r.customer }, { l: 'Deliver by', t: 'date', g: (r) => dateNo(r.deliver) }, { l: 'Items' }, { l: 'Status', g: (r) => r.stageText }, { l: 'Reminders', t: 'num', g: (r) => r.reminders.length }],
+      { one: 'order', many: 'orders', def: 'Sort: open orders first', sig: [s.orderFilter, s.mineOnly, s.role].join(), text: (r) => [r.id, r.custPo, r.customer, r.plant, r.itemsText, r.stageText] });
 
     const P0 = ordersById[s.poId] || s.orders[0];
     const readyLines = P0.lines.filter((x) => x.status === 'Received' || x.status === 'Ready').length;
@@ -2802,12 +2954,21 @@ class Component extends DCLogic {
     const saveQueueOrder = () => {
       if (!qChanged) { this.setState({ qDraft: null, qDrag: '' }); return; }
       const at = nowAt();
-      const moved = s.qDraft.filter((id, k) => s.queue.indexOf(id) !== k);
+      const moved = (s.qMoved || []).filter((id) => s.qDraft.indexOf(id) !== s.queue.indexOf(id));
       this.setState({
-        queue: s.qDraft, qDraft: null, qDrag: '', lastApprover: me + ', 25 Nov 2026',
+        queue: s.qDraft, qDraft: null, qMoved: [], qDrag: '', lastApprover: me + ', 25 Nov 2026',
         orders: s.orders.map((x) => (moved.indexOf(x.id) >= 0 ? Object.assign({}, x, { ptl: (x.ptl || []).concat([{ stage: 'Moved from #' + (s.queue.indexOf(x.id) + 1) + ' to #' + (s.qDraft.indexOf(x.id) + 1), at: at, by: me, note: 'queue order changed' }]) }) : x)),
-        log: [{ text: 'Production queue order changed', detail: 'New order: ' + s.qDraft.map((id, k) => (k + 1) + '. ' + id).join(', ') + ' · Saved by ' + me + ' · 25 Nov 2026' }].concat(s.log)
+        log: [{ text: 'Production queue order changed', detail: moved.slice(0, 5).map((id) => id + ' from #' + (s.queue.indexOf(id) + 1) + ' to #' + (s.qDraft.indexOf(id) + 1)).join(', ') + (moved.length > 5 ? ' and ' + (moved.length - 5) + ' more' : '') + ' · Saved by ' + me + ' · 25 Nov 2026' }].concat(s.log)
       }); this.say('New production order saved.');
+    };
+    // Typing a number in the # column moves that order there. Orders in production keep the first places.
+    const movePos = (id) => {
+      const P = this.state.qPos; if (!P || P.id !== id) return;
+      const arr = (this.state.qDraft || this.state.queue).slice(); const from = arr.indexOf(id); const low = arr.filter((y) => ordersById[y].prod !== 'Waiting').length;
+      const n = parseInt(P.v, 10); if (!n || n === from + 1) { this.setState({ qPos: null }); return; }
+      const to = Math.min(Math.max(n - 1, low), arr.length - 1); arr.splice(from, 1); arr.splice(to, 0, id); this._scrollTo = 'q-' + id;
+      this.setState((st) => ({ qPos: null, qDraft: arr, qMoved: (st.qMoved || []).filter((y) => y !== id).concat([id]), tb: Object.assign({}, st.tb, { queue: Object.assign({}, (st.tb || {}).queue, { find: id }) }) }));
+      this.say(id + ' moved to position ' + (to + 1) + '. Click Save order to keep it.');
     };
     const queueRows = qList.map((id, i) => {
       const o = ordersById[id];
@@ -2863,9 +3024,11 @@ class Component extends DCLogic {
         openReq: () => this.setState({ reqFor: id, reqReason: '' }),
         closeReq: () => this.setState({ reqFor: '' }),
         open: goTo('po', { poId: id, chartOpen: false, remOpen: false }),
+        rowId: 'q-' + id, fixed: !canDrag, posAria: 'Position of ' + id + ' in the queue', posV: s.qPos && s.qPos.id === id ? s.qPos.v : String(i + 1),
+        posSet: (e) => this.setState({ qPos: { id: id, v: e.target.value } }), posKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); movePos(id); } }, posDone: () => movePos(id),
         canDrag: canDrag, draggable: canDrag ? 'true' : 'false', dragAria: 'Drag to move ' + id + ' in the queue',
-        rowStyle: 'border-bottom: 1px solid #EFEFEA; ' + (canDrag ? 'cursor: grab; ' : '') + (s.qDrag === id ? 'background: #FFF4EC; opacity: .7' : s.qDraft && s.queue.indexOf(id) !== i ? 'background: #FFFBF5' : ''),
-        dragStart: (e) => { if (!canDrag) return; if (e && e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } this.setState({ qDrag: id, qDraft: s.qDraft || s.queue.slice() }); },
+        rowStyle: 'scroll-margin-top: 60px; border-bottom: 1px solid #EFEFEA; ' + (canDrag ? 'cursor: grab; ' : '') + (s.qDrag === id ? 'background: #FFF4EC; opacity: .7' : s.qDraft && (s.qMoved || []).indexOf(id) >= 0 ? 'background: #FFF4EC' : s.prodFocus === id ? 'background: #FFFBF5' : ''),
+        dragStart: (e) => { if (!canDrag) return; if (e && e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } this.setState({ qDrag: id, qDraft: s.qDraft || s.queue.slice(), qMoved: (s.qMoved || []).filter((y) => y !== id).concat([id]) }); },
         dragEnter: () => {
           const cur = this.state.qDraft || this.state.queue; const dg = this.state.qDrag;
           if (!dg || dg === id || o.prod !== 'Waiting') return;
@@ -2877,11 +3040,12 @@ class Component extends DCLogic {
         dragEnd: () => this.setState({ qDrag: '' })
       };
     });
+    const tq = table('queue', queueRows, [], { one: 'order', many: 'orders', text: (r) => [r.id, r.customer, r.make, r.stage] });
     const boardCols = [{ k: 'nq', label: 'Not in queue' }, { k: 'w', label: 'Waiting' }].concat(PSTAGES.slice(1, 6).map((st) => ({ k: st, label: st }))).concat([{ k: 'r', label: 'Ready for packing' }]);
     const board = boardCols.map((c) => {
       const os = s.orders.filter((o) => (c.k === 'nq' ? o.prod === 'Not in queue' : c.k === 'w' ? o.prod === 'Waiting' : c.k === 'r' ? o.prod === 'Ready for packing' : o.prod === 'In production' && curStage(o) && curStage(o).stage === c.k));
       const live = c.k !== 'nq' && c.k !== 'w' && c.k !== 'r';
-      return { label: c.label, count: String(os.length), items: os.map((o) => ({ text: o.id + ' · ' + o.customer.split(' ')[0], open: goTo('po', { poId: o.id, chartOpen: false }) })),
+      return { label: c.label, count: String(os.length), more: os.length > 4 ? '+' + (os.length - 4) + ' more' : '', moreGo: c.k === 'w' ? () => { const el = document.getElementById('tb-queue'); if (el) el.scrollIntoView({ block: 'start' }); } : c.k === 'r' ? goTo('dispatch', { dispTab: 'pack' }) : goTo('orders', { orderFilter: c.k === 'nq' ? 'Not in queue' : 'In production' }), items: os.slice(0, 4).map((o) => ({ text: o.id + ' · ' + o.customer.split(' ')[0], open: goTo('po', { poId: o.id, chartOpen: false }) })),
         style: 'border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; min-height: 92px; box-sizing: border-box; ' + (live && os.length ? 'background: #FDEEE6; border: 1px solid #E9B99B' : 'background: #FFFFFF; border: 1px solid #E4E4DE') };
     });
     const PFi = s.queue.indexOf(s.prodFocus);
@@ -2889,7 +3053,7 @@ class Component extends DCLogic {
     const pf = PFo ? {
       show: true, id: PFo.id,
       title: PFo.id + ' · ' + PFo.customer + ' is #' + (PFi + 1) + ' of ' + s.queue.length,
-      line1: PFo.prod === 'In production' ? 'In production now. Deliver by ' + PFo.deliver + '.' : (PFi === 0 ? 'Next to start.' : PFi + ' order' + (PFi > 1 ? 's' : '') + ' ahead of it: ' + s.queue.slice(0, PFi).join(', ') + '.') + ' Deliver by ' + PFo.deliver + '.',
+      line1: PFo.prod === 'In production' ? 'In production now. Deliver by ' + PFo.deliver + '.' : (PFi === 0 ? 'Next to start.' : PFi + ' order' + (PFi > 1 ? 's' : '') + ' ahead of it: ' + s.queue.slice(0, Math.min(PFi, 5)).join(', ') + (PFi > 5 ? ' and ' + (PFi - 5) + ' more' : '') + '.') + ' Deliver by ' + PFo.deliver + '.',
       line2: PFo.reminders.length ? PFo.reminders.length + ' customer reminder' + (PFo.reminders.length > 1 ? 's' : '') + '. If it cannot wait, use Request priority on its row (highlighted below).' : 'Its row is highlighted below.',
       back: goTo('po', { poId: PFo.id, chartOpen: false, remOpen: false }), clear: () => this.setState({ prodFocus: '' })
     } : { show: false };
@@ -3128,6 +3292,10 @@ class Component extends DCLogic {
         coversText: (pkx.covers || []).filter((c) => c.fabric).map((c) => c.item + ': ' + c.fabric).join(' · ') || 'None',
         prints: ['pl', 'label', 'env'].map((kx) => ({ label: { pl: 'Packing list', label: 'Parcel labels', env: 'Envelope' }[kx], go: () => this.setState({ pv: { kind: kx, ship: x.id } }) })), edit: () => openEditPack(x), dispatch: () => openDispatch(x) };
     });
+    const td = table('ready', readyRows, [], { size: 10, one: 'order', many: 'orders', text: (r) => [r.id, r.customer, r.plant, r.linesText] });
+    const tk = table('packed', packedRows, [], { size: 10, one: 'order', many: 'orders', text: (r) => [r.title, r.meta, r.addr] });
+    const ts = table('ships', shipRows, [{ l: 'Invoice / PO', g: (r) => r.inv }, { l: 'Customer / to', g: (r) => r.customer }, { l: 'Transporter / LR', g: (r) => r.carrier }, { l: 'Expected', t: 'date', g: (r) => dateNo(r.exp) }, { l: 'Last update' }, { l: 'Status', g: (r) => r.statusText }, { l: 'Action' }],
+      { one: 'shipment', many: 'shipments', def: 'Sort: as dispatched', sig: [s.shipFilter, s.mineOnly, s.role].join(), text: (r) => [r.inv, r.po, r.customer, r.dest, r.carrier, r.lr, r.statusText] });
     const remAll = [];
     s.orders.concat(s.closedOrders).forEach((o) => o.reminders.forEach((r, i) => remAll.push({ po: o.id, customer: o.customer, n: i + 1, total: o.reminders.length, date: r.date, via: r.via, note: r.note, by: r.by || 'Not recorded', prod: o.prod })));
     const dval = (t) => { const p = String(t).split(' '); return Number(p[2]) * 10000 + MON.indexOf(p[1]) * 100 + Number(p[0]); };
@@ -3136,6 +3304,7 @@ class Component extends DCLogic {
     const remLog = remAll.filter((r) => s.remFilter === 'All' || r.by === s.remFilter).map((r) => Object.assign({}, r, {
       status: r.prod === 'Waiting' ? 'Waiting · #' + (s.queue.indexOf(r.po) + 1) : r.prod, pillStyle: pill(r.prod === 'In production' ? 'blue' : r.prod === 'Waiting' ? 'amber' : 'green'),
       open: goTo('po', { poId: r.po, chartOpen: false, remOpen: false }) }));
+    const tr = table('rem', remLog, [{ l: 'Date', t: 'date', g: (r) => dateNo(r.date) }, { l: 'Logged by', g: (r) => r.by }, { l: 'PO / customer', g: (r) => r.customer }, { l: 'How', g: (r) => r.via }, { l: 'What the customer said' }, { l: 'Order status', g: (r) => r.status }], { size: 10, one: 'reminder', many: 'reminders', sig: s.remFilter, text: (r) => [r.po, r.customer, r.note] });
     const num = (warn) => 'font-size: 28px; font-weight: 700; color: ' + (warn ? '#B91C1C' : '#1B1E23');
     const num0 = (v) => Number(String(v).replace(/[^0-9]/g, '')) || 0;
     const inr = (n) => '₹' + n.toLocaleString('en-IN');
@@ -3211,10 +3380,14 @@ class Component extends DCLogic {
         latest: (c.pos[c.pos.length - 1]) + ' · ' + lbl, pillStyle: pill(lbl === 'Paid' ? 'green' : lbl === 'In queue' ? 'neutral' : 'blue'),
         open: goTo('lead', { leadId: c.id, leadPoSel: '' }), rowGo: rowGo(goTo('lead', { leadId: c.id, leadPoSel: '' })) };
     });
+    const tc = table('clients', clientRows, [{ l: 'Customer / plant', g: (r) => r.name }, { l: 'Industry', g: (r) => r.industry }, { l: 'Orders', t: 'num', g: (r) => numOf(r.orders) }, { l: 'Order value', t: 'num', g: (r) => numOf(r.value) }, { l: 'Outstanding', t: 'num', g: (r) => numOf(r.out) }, { l: 'Latest order', g: (r) => r.latest }, { l: 'Handler', g: (r) => r.owner }],
+      { one: 'project', many: 'projects', sig: s.role, text: (r) => [r.name, r.plant, r.industry, r.latest, r.owner] });
     const payPass = (p, f) => (f === 'All' ? true : f === 'Over 45 days' ? p.kind === 'red' : f === 'Paid' ? p.kind === 'green' : p.kind !== 'green');
     const payAll = s.payments.filter((p) => inScope(p.customer));
     const openPay = (inv) => goTo('payments', { payInv: inv });
     const payRows = payAll.filter((p) => payPass(p, s.payF)).map((p) => Object.assign({}, p, { date: p.date || '–', pillStyle: pill(p.kind), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }));
+    const tp = table('payments', payRows, [{ l: 'Invoice', g: (r) => r.inv }, { l: 'Customer', g: (r) => r.customer }, { l: 'Grand total', t: 'num', g: (r) => numOf(r.amount) }, { l: 'Received', t: 'num', g: (r) => numOf(r.received) }, { l: 'Deductions', t: 'num', g: (r) => numOf(r.ded) }, { l: 'Balance', t: 'num', g: (r) => numOf(r.bal) }, { l: 'Days', t: 'num', g: (r) => numOf(r.days) }, { l: 'Status', g: (r) => r.status }],
+      { one: 'invoice', many: 'invoices', def: 'Sort: as in Busy', sig: [s.payF, s.mineOnly, s.role].join(), text: (r) => [r.inv, r.customer, r.date, r.status, r.amount] });
     const sumOf = (list, k) => list.reduce((t, p) => t + num0(String(p[k]).replace(/[^0-9]/g, '')), 0);
     const payPend = payAll.filter((p) => payPass(p, 'Pending')); const payLate = payAll.filter((p) => p.kind === 'red');
     const pays = { none: payRows.length === 0,
@@ -3262,6 +3435,8 @@ class Component extends DCLogic {
       if (pay && pay.kind !== 'green') return out('Collect the payment', pay.inv + ' · balance ' + pay.bal + ' · ' + pay.status, 'Open invoice', goTo('payments', { payInv: pay.inv, payF: 'All' }), pay.kind === 'red');
       return out('Nothing pending on ' + jo.id, pay ? 'Delivered and paid in full.' : 'Delivered.');
     })();
+    const withDocTable = (v) => Object.assign(v, { t: table('docs', v.rows, [{ l: 'Document no.', g: (r) => r.noText }, { l: 'Document', g: (r) => r.name }, { l: 'Customer / lead', g: (r) => r.custText }, { l: 'Linked PO', g: (r) => r.poText }, { l: 'Date', t: 'date', g: (r) => dateNo(r.dateText) }, { l: 'By', g: (r) => r.by }, { l: '' }],
+      { one: 'document', many: 'documents', sig: s.dcFolder + JSON.stringify(s.dcF || {}), text: (r) => [r.name] }) });
     const tabOf = (label, on, n, go, warn) => ({ label: label, current: on ? 'page' : 'false', go: go, hasN: n !== undefined, n: String(n), nCls: 'tn' + (warn ? ' warn' : '') });
     const quoted = visibleLeads.filter((l) => l.stage === 'Quoted' || l.stage === 'Negotiation').length;
     const tiles = [
@@ -3420,14 +3595,14 @@ class Component extends DCLogic {
       if (admin) pendingReqs.forEach((r) => list.push(row('amber', 'Approve', r.po + ' · ' + r.customer, 'Move to position ' + r.toPos + ' in production · asked by ' + r.by + ': ' + r.reason, '', null, { isReq: true, approve: r.approve, reject: r.reject })));
       followLeads.forEach((l) => list.push(row('amber', 'Follow-up', l.name, l.stage + ' · due ' + (l.follow === 'Today' ? 'today' : l.follow) + (admin ? ' · ' + l.owner : ''), 'Open lead', l.open)));
       s.orders.filter((o) => isMine(o.customer) && o.prod === 'Not in queue').forEach((o) => list.push(row('blue', 'Not in queue', o.id + ' · ' + o.customer, 'Add it to the production queue · deliver by ' + o.deliver, 'Open PO', goTo('po', { poId: o.id, chartOpen: false }))));
-      const max = 6; const more = list.length > max;
-      return { rows: s.todoAll || !more ? list : list.slice(0, max), none: list.length === 0, count: list.length + (list.length === 1 ? ' thing' : ' things') + ' to do', more: more, moreLabel: s.todoAll ? 'Show fewer' : 'Show all ' + list.length, toggle: () => this.setState({ todoAll: !s.todoAll }) };
+      return { t: table('todo', list, [], { size: 6, one: 'thing to do', many: 'things to do', sig: s.role, text: (r) => [r.title] }), none: list.length === 0, count: list.length + (list.length === 1 ? ' thing' : ' things') + ' to do' };
     })();
     const NC = { red: '#DC2626', amber: '#D97706', blue: '#2563EB' };
     const unreadN = nItems.filter((n) => s.notifRead.indexOf(n.id) < 0).length;
     const notif = { unread: String(unreadN), hasUnread: unreadN > 0, none: nItems.length === 0, expanded: s.notifOpen ? 'true' : 'false',
       aria: 'Notifications, ' + unreadN + ' unread',
-      items: nItems.map((n) => { const un = s.notifRead.indexOf(n.id) < 0; return Object.assign({}, n, {
+      hasMore: nItems.length > 15, moreText: 'See all ' + nItems.length + ' on the Dashboard', all: () => { goTo('dashboard')(); this.setState({ notifOpen: false }); },
+      items: nItems.slice(0, 15).map((n) => { const un = s.notifRead.indexOf(n.id) < 0; return Object.assign({}, n, {
         go: () => { n.go(); this.setState({ notifOpen: false, notifRead: s.notifRead.concat([n.id]) }); },
         dot: 'width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 5px; background: ' + (un ? NC[n.kind] : '#C9C9C1'),
         style: 'font: inherit; width: 100%; display: flex; gap: 10px; align-items: flex-start; padding: 8px; border: 0; border-radius: 8px; cursor: pointer; color: #1B1E23; ' + (un ? 'background: #FDF6F2' : 'background: transparent') }); }) };
@@ -3452,8 +3627,9 @@ class Component extends DCLogic {
         set: ['product', 'sizes', 'custom', 'qty', 'price', 'type'].reduce((m, k) => { m[k] = (e) => this.setState({ nlLines: s.nlLines.map((x, j) => (j === i ? Object.assign({}, x, { [k]: e.target.value }) : x)), nlErr: '' }); return m; }, {}) })) });
     const D = this.docVals({ me: me, L: L, pill: pill });
     return Object.assign(D, {
-      me: me, isAdmin: admin,
-      isDocs: sc === 'documents', dc: sc === 'documents' ? this.documentVals({ admin: admin, leads: visibleLeads, goTo: goTo }) : { f: {}, set: {}, opts: {}, v: { open: false } },
+      me: me, isAdmin: admin, tl: tl, tc: tc, to: to, tq: tq, td: td, tk: tk, ts: ts, tp: tp, te: te, tr: tr,
+      bigOn: s.big ? 'true' : 'false', bigLabel: s.big ? 'Back to the small sample' : 'Try with 200+ rows', toggleBig: () => this.setBig(!s.big),
+      isDocs: sc === 'documents', dc: sc === 'documents' ? withDocTable(this.documentVals({ admin: admin, leads: visibleLeads, goTo: goTo })) : { f: {}, set: {}, opts: {}, v: { open: false } },
       ...(function () {
         const badge = (n, kind) => ({ hasBadge: n > 0, badge: String(n), badgeStyle: 'min-width: 22px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; ' + (kind === 'red' ? 'background: #B91C1C; color: #FFFFFF' : kind === 'amber' ? 'background: #FBF1DF; color: #8A4B05' : 'background: #C2410C; color: #FFFFFF') });
         const I = {
@@ -3509,7 +3685,7 @@ class Component extends DCLogic {
       },
       roleAdminStyle: roleBtn(admin), roleSalesStyle: roleBtn(!admin),
       asAdmin: () => this.setState({ role: 'admin' }),
-      asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '', mineOnly: false, todoAll: false, menuOpen: false }),
+      asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '', mineOnly: false, tb: {}, menuOpen: false }),
       nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue'), employees: navBtn(navKey === 'employees') },
       go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue'), employees: goTo('employees') },
       isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isPay: sc === 'payments', isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
@@ -3673,7 +3849,7 @@ class Component extends DCLogic {
       },
       logReminder: () => this.setState({ orders: s.orders.map((o) => (o.id === P0.id ? Object.assign({}, o, { reminders: o.reminders.concat([{ date: '25 Nov 2026', via: 'Email (PDF uploaded)', note: 'Customer asked for an update on delivery.' }]) }) : o)) }),
 
-      queueRows: queueRows, qChanged: qChanged, saveQueueOrder: saveQueueOrder, cancelQueueOrder: () => this.setState({ qDraft: null, qDrag: '' }), canDragQueue: admin && !qChanged, pf: pf, board: board,
+      queueRows: queueRows, qChanged: qChanged, saveQueueOrder: saveQueueOrder, cancelQueueOrder: () => this.setState({ qDraft: null, qDrag: '', qMoved: [], qPos: null }), canDragQueue: admin, pf: pf, board: board,
       remLog: remLog, noRemLog: remLog.length === 0,
       remLogSub: remAll.length + ' in total across ' + new Set(remAll.map((r) => r.po)).size + ' orders.',
       remFilters: remPeople.map((n) => ({ label: n === 'All' ? 'All' : n + ' (' + remAll.filter((r) => r.by === n).length + ')', style: chip(s.remFilter === n), pick: () => this.setState({ remFilter: n }) })), log: s.log, lastApprover: s.lastApprover,

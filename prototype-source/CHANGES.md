@@ -2,6 +2,22 @@
 
 On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
 
+## Long lists: 16 Dec 2026
+
+Every list now works with 200 or more rows.
+
+- **Pages.** Lists show 25 rows at a time with Previous, Next and page numbers below ("26–50 of 209 leads"). You can choose 25, 50 or 100 rows. Short lists show no page buttons. To do, reminders and packing show 6 to 10 at a time.
+- **Sort.** Click a column name to sort, click again to reverse, and once more to go back to normal. On a phone or tablet, use the Sort box.
+- **Search in the list.** Leads, Projects, Purchase orders, Production queue, Dispatch, Payments and Employees each have a search box.
+- **Column names stay on top** while you scroll (screens 1280 px and wider).
+- **Coming back** from a lead or PO returns to the same page, sort and place in the list.
+- **Production queue.** Type a new number in the # box and press Enter to move a waiting order anywhere, or drag it. Orders in production keep the first places. The change log now says what moved ("PO-5003 from #8 to #2").
+- **On the floor now** shows 4 orders for each stage, then "+17 more". Print sequence still prints every order.
+- **Opening one order or shipment** from another page goes to the right page of the list.
+- **Try it:** the "Try with 200+ rows" button at the bottom of the menu adds made-up rows. "Back to the small sample" removes them.
+
+For the real system: search, sort and pages should run on the server, so only one page of rows is loaded at a time.
+
 ## Fixed
 - Tables fit a 1366 px laptop, so the Status column on Payments and the buttons on Production and Dispatch are no longer cut off. On tablets and phones each row becomes a small card.
 - Phones: the page now fits the screen, with a menu button and larger touch targets.
