@@ -55,7 +55,12 @@ a{color:#C2410C}a:hover{color:#9A3412}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
 .modal-bg{position:fixed;inset:0;background:rgba(27,30,35,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow-y:auto;box-sizing:border-box}
 .modal{background:#FFFFFF;border-radius:12px;width:100%;max-width:640px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
-.modal-lg{max-width:880px}
+.modal-lg{max-width:880px}.modal-xl{max-width:1120px}
+.dz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.dz-pic{position:sticky;top:0;background:#FFFFFF}.dz-pic img{display:block;width:100%;height:auto;border:1px solid #E4E4DE;border-radius:10px;background:#FFFFFF}
+.dz-cap{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:12px;font-weight:600;color:#5D6470;padding:6px 0}
+.dz-rows{font-size:13px}.dz-rows>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid #EFEFEA}
+@media (max-width: 767px){.dz{grid-template-columns:minmax(0,1fr);gap:12px}.dz-pic{top:-12px;z-index:2}.dz-pic img{max-height:34vh;object-fit:contain}.dz-rows{display:none}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .xbtn{font:inherit;font-size:22px;line-height:1;width:40px;height:40px;border-radius:8px;border:1px solid #D6D6CF;background:#FFFFFF;cursor:pointer;color:#1B1E23}
 .xbtn:hover{background:#F1F1EC}
@@ -619,6 +624,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ e.hasOutcome }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px"><span class="muted">Outcome:</span> {{ e.outcome }}</span></sc-if>
 <sc-if value="{{ e.hasNextStep }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px"><span class="muted">Next step:</span> {{ e.nextStep }}</span></sc-if>
 <sc-if value="{{ e.hasNext }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">Next follow-up: {{ e.next }}</span></sc-if>
+ <sc-if value="{{ e.hasPic }}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{ e.pic }}" alt="Vest design, front and back" style="width: 210px; max-width: 100%; height: auto; margin-top: 4px; border: 1px solid #E4E4DE; border-radius: 8px; background: #FFFFFF"></sc-if>
 </div><sc-if value="{{ e.canView }}" hint-placeholder-val="{{ false }}"><button class="abtn" aria-label="{{ e.viewAria }}" onClick="{{ e.view }}">View</button></sc-if></div></sc-for>
 <sc-if value="{{ st.isAppr }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{ approvals }}" as="a" hint-placeholder-count="2">
@@ -653,8 +659,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 <section id="tb-ldocs1" class="card" style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Documents</h2><button class="btn btn-sm" onClick="{{ toggleDoc }}">+ Upload document</button></div>
-<p class="muted" style="margin: 0; font-size: 13px">Sample sheet, TDS and quotation, filled in from this lead.</p>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ mkSample }}">Create sample sheet</button><button class="btn btn-sm" onClick="{{ mkTds }}">Create TDS</button><button class="btn btn-sm" onClick="{{ mkQuote }}">Create quotation</button></div>
+<p class="muted" style="margin: 0; font-size: 13px">Made here and filled in from this lead.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ canDesign }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ mkDesign }}">Design vest</button></sc-if><button class="btn btn-sm" onClick="{{ mkSample }}">Create sample sheet</button><button class="btn btn-sm" onClick="{{ mkTds }}">Create TDS</button><button class="btn btn-sm" onClick="{{ mkQuote }}">Create quotation</button></div>
 <sc-for list="{{ leadPapers }}" as="pp" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ pp.title }}</strong><span class="muted" style="font-size: 13px">{{ pp.meta }}</span></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ pp.print }}">View and print</button><button class="abtn" onClick="{{ pp.edit }}">Edit</button></div></div></sc-for>
 <p class="sec" style="margin-top: 8px">Uploaded files</p>
 <sc-if value="{{ noDocs }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">No documents yet.</p></sc-if>
@@ -766,8 +772,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ lt.docs }}" hint-placeholder-val="{{ false }}">
 <section id="tb-ldocs" class="card" style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Documents</h2><button class="btn btn-sm" onClick="{{ toggleDoc }}">+ Upload document</button></div>
-<p class="muted" style="margin: 0; font-size: 13px">Sample sheet, TDS and quotation, filled in from this lead.</p>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ mkSample }}">Create sample sheet</button><button class="btn btn-sm" onClick="{{ mkTds }}">Create TDS</button><button class="btn btn-sm btn-primary" onClick="{{ mkQuote }}">Create quotation</button></div>
+<p class="muted" style="margin: 0; font-size: 13px">Made here and filled in from this lead.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ canDesign }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ mkDesign }}">Design vest</button></sc-if><button class="btn btn-sm" onClick="{{ mkSample }}">Create sample sheet</button><button class="btn btn-sm" onClick="{{ mkTds }}">Create TDS</button><button class="btn btn-sm btn-primary" onClick="{{ mkQuote }}">Create quotation</button></div>
 <sc-for list="{{ leadPapers }}" as="pp" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ pp.title }}</strong><span class="muted" style="font-size: 13px">{{ pp.meta }}</span></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ pp.print }}">View and print</button><button class="abtn" onClick="{{ pp.edit }}">Edit</button></div></div></sc-for>
 <p class="sec" style="margin-top: 8px">Uploaded files</p>
 <sc-if value="{{ noDocs }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">No documents yet.</p></sc-if>
@@ -1644,6 +1650,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </sc-if>
 </div>
 
+<sc-if value="{{ dz.open }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal modal-xl" role="dialog" aria-modal="true" aria-label="{{ dz.title }}">
+<div class="modal-head"><h2 style="margin: 0; font-size: 18px">{{ dz.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+<div class="dz">
+<div class="dz-pic"><img loading="lazy" src="{{ dz.pic }}" alt="The vest as designed, front and back"><div class="dz-cap"><span>Front</span><span>Back</span></div>
+<div class="dz-rows"><sc-for list="{{ dz.rows }}" as="r" hint-placeholder-count="8"><div><span class="muted">{{ r.k }}</span><span>{{ r.v }}</span></div></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<sc-if value="{{ dz.hasMany }}" hint-placeholder-val="{{ false }}"><div><label class="lbl" for="dz-prod">Product</label><select id="dz-prod" class="field" value="{{ dz.product }}" onChange="{{ dz.setProduct }}"><sc-for list="{{ dz.products }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></div></sc-if>
+<sc-for list="{{ dz.groups }}" as="g" hint-placeholder-count="8"><div role="group" aria-label="{{ g.label }}"><span class="lbl">{{ g.label }}</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{ o.on }}" style="{{ o.style }}" onClick="{{ o.pick }}"><sc-if value="{{ o.hasDot }}" hint-placeholder-val="{{ false }}"><span style="{{ o.dot }}"></span></sc-if>{{ o.label }}</button></sc-for></div></div></sc-for>
+<div role="group" aria-label="Logo places and add-ons"><span class="lbl">Logo places and add-ons</span><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px 12px"><sc-for list="{{ dz.checks }}" as="k" hint-placeholder-count="5"><label style="display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 32px"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.set }}">{{ k.label }}</label></sc-for></div></div>
+<div><label class="lbl" for="dz-logo">Customer's logo (PNG or JPG)</label><input id="dz-logo" class="field" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange="{{ dz.setLogo }}"><sc-if value="{{ dz.hasLogo }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 13px"><span class="muted">{{ dz.logoName }}</span><button type="button" class="abtn" onClick="{{ dz.dropLogo }}">Remove logo</button></div></sc-if></div>
+<div><label class="lbl" for="dz-back">Text on the back (optional)</label><input id="dz-back" class="field" type="text" maxlength="30" value="{{ dz.backText }}" onChange="{{ dz.setBack }}" placeholder="e.g. SAFETY or VISITOR"></div>
+<sc-if value="{{ dz.hasErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ dz.err }}</p></sc-if>
+<div style="display: flex; gap: 8px"><button type="button" class="btn btn-primary" onClick="{{ dz.save }}">Save design</button><button type="button" class="btn" onClick="{{ closeAll }}">Cancel</button></div>
+</div></div>
+</div></div>
+</sc-if>
+
 <sc-if value="{{ ed.open }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="{{ ed.title }}">
 <div class="modal-head"><h2 style="margin: 0; font-size: 18px">{{ ed.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
@@ -1656,6 +1680,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-for list="{{ ed.items }}" as="it" hint-placeholder-count="1">
 <div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><p class="sec" style="margin: 0">{{ it.heading }}</p><sc-if value="{{ it.canRemove }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-sm" onClick="{{ it.remove }}">Remove</button></sc-if></div>
+<sc-if value="{{ it.hasPic }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><img loading="lazy" src="{{ it.pic }}" alt="Vest design, front and back" style="width: 180px; height: 120px; object-fit: contain; border: 1px solid #E4E4DE; border-radius: 8px; background: #FFFFFF"><div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px"><span class="muted">This picture from the vest design will be printed. If you change the details here, change the design too.</span><button type="button" class="abtn" onClick="{{ it.dropPic }}">Remove picture</button></div></div></sc-if>
 <sc-if value="{{ it.showSpec }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
 <div><label class="lbl" for="{{ it.styleId }}">STYLE</label><select id="{{ it.styleId }}" class="field" value="{{ it.style }}" onChange="{{ it.setStyle }}"><option>Vest</option><option>Jacket</option><option>Trouser</option><option>Coverall</option><option>Other</option></select></div>
@@ -1694,7 +1719,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ pv.open }}" hint-placeholder-val="{{ false }}">
 <div class="pv-wrap">
-<div class="pv-bar"><strong style="font-size: 15px">{{ pv.title }}</strong><div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" onClick="{{ printPv }}">Print</button><button class="btn btn-sm" onClick="{{ closePv }}">Close</button></div></div>
+<div class="pv-bar"><strong style="font-size: 15px">{{ pv.title }}</strong><div style="display: flex; gap: 8px"><sc-if value="{{ pv.isDesign }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ pv.savePic }}">Download picture</button></sc-if><button class="btn btn-primary btn-sm" onClick="{{ printPv }}">Print</button><button class="btn btn-sm" onClick="{{ closePv }}">Close</button></div></div>
 
 <sc-if value="{{ pv.isQuote }}" hint-placeholder-val="{{ false }}">
 <div class="pv-page">
@@ -1706,7 +1731,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; font-family: Georgia, serif; font-size: 14px"><div>To,<br><strong>{{ pv.q.party }}</strong><br>{{ pv.q.addr }}</div><div><strong>Reference:</strong> {{ pv.q.ref }}</div></div>
 <div style="text-align: right; font-family: Georgia, serif; font-size: 13px; line-height: 1.9; margin-top: 8px"><div><strong>Kind Attention:</strong> {{ pv.q.attn }}</div><div><strong>Mobile No.:</strong> {{ pv.q.mobile }}</div><div><strong>Email:</strong> {{ pv.q.email }}</div><div><strong>Account Handler:</strong> {{ pv.q.handler }}</div></div>
 <sc-raw-table class="pv-table" style="margin-top: 14px"><sc-raw-thead><sc-raw-tr><sc-raw-th>SI. No.</sc-raw-th><sc-raw-th>ITEM</sc-raw-th><sc-raw-th>Sample Enclosed</sc-raw-th><sc-raw-th>Sample No.</sc-raw-th><sc-raw-th>IMAGE</sc-raw-th><sc-if value="{{ pv.q.withQty }}" hint-placeholder-val="{{ false }}"><sc-raw-th>QTY</sc-raw-th></sc-if><sc-raw-th>PRICE (Rs.)</sc-raw-th><sc-if value="{{ pv.q.withQty }}" hint-placeholder-val="{{ false }}"><sc-raw-th>AMOUNT (Rs.)</sc-raw-th></sc-if></sc-raw-tr></sc-raw-thead>
-<sc-raw-tbody><sc-for list="{{ pv.q.lines }}" as="ln" hint-placeholder-count="2"><sc-raw-tr><sc-raw-td style="text-align: center; font-weight: 700">{{ ln.n }}</sc-raw-td><sc-raw-td><div style="text-align: center; color: #0F6B63; font-weight: 700; text-decoration: underline; margin-bottom: 8px">{{ ln.title }}</div><ul style="margin: 0; padding-left: 18px"><sc-for list="{{ ln.bullets }}" as="b" hint-placeholder-count="4"><li>{{ b.t }}</li></sc-for></ul></sc-raw-td><sc-raw-td style="text-align: center; font-weight: 700">{{ ln.enc }}</sc-raw-td><sc-raw-td style="text-align: center">{{ ln.sampleNo }}</sc-raw-td><sc-raw-td><div class="pv-pic">Picture</div></sc-raw-td><sc-if value="{{ pv.q.withQty }}" hint-placeholder-val="{{ false }}"><sc-raw-td style="text-align: center">{{ ln.qty }}</sc-raw-td></sc-if><sc-raw-td style="text-align: center; color: #0F6B63; font-weight: 700">{{ ln.price }}<br>{{ ln.unit }}</sc-raw-td><sc-if value="{{ pv.q.withQty }}" hint-placeholder-val="{{ false }}"><sc-raw-td style="text-align: right">{{ ln.amount }}</sc-raw-td></sc-if></sc-raw-tr></sc-for></sc-raw-tbody></sc-raw-table>
+<sc-raw-tbody><sc-for list="{{ pv.q.lines }}" as="ln" hint-placeholder-count="2"><sc-raw-tr><sc-raw-td style="text-align: center; font-weight: 700">{{ ln.n }}</sc-raw-td><sc-raw-td><div style="text-align: center; color: #0F6B63; font-weight: 700; text-decoration: underline; margin-bottom: 8px">{{ ln.title }}</div><ul style="margin: 0; padding-left: 18px"><sc-for list="{{ ln.bullets }}" as="b" hint-placeholder-count="4"><li>{{ b.t }}</li></sc-for></ul></sc-raw-td><sc-raw-td style="text-align: center; font-weight: 700">{{ ln.enc }}</sc-raw-td><sc-raw-td style="text-align: center">{{ ln.sampleNo }}</sc-raw-td><sc-raw-td><sc-if value="{{ ln.hasPic }}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{ ln.pic }}" alt="Vest, front and back" style="width: 180px; min-width: 180px; height: auto; display: block"></sc-if><sc-if value="{{ ln.noPic }}" hint-placeholder-val="{{ true }}"><div class="pv-pic">Picture</div></sc-if></sc-raw-td><sc-if value="{{ pv.q.withQty }}" hint-placeholder-val="{{ false }}"><sc-raw-td style="text-align: center">{{ ln.qty }}</sc-raw-td></sc-if><sc-raw-td style="text-align: center; color: #0F6B63; font-weight: 700">{{ ln.price }}<br>{{ ln.unit }}</sc-raw-td><sc-if value="{{ pv.q.withQty }}" hint-placeholder-val="{{ false }}"><sc-raw-td style="text-align: right">{{ ln.amount }}</sc-raw-td></sc-if></sc-raw-tr></sc-for></sc-raw-tbody></sc-raw-table>
 <sc-if value="{{ pv.q.hasTr }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: 1fr 160px; gap: 4px 12px; margin-top: 10px; font-size: 13px; text-align: right"><span>Total (excl. GST)</span><strong>{{ pv.q.sub }}</strong><span>Transportation, all locations</span><strong>{{ pv.q.tr }}</strong><span>Grand total (excl. GST)</span><strong>{{ pv.q.grand }}</strong></div></sc-if>
 <div style="display: grid; grid-template-columns: 1.6fr 1fr; border: 1px solid #0F6B63; margin-top: 14px"><div><div class="pv-teal">Terms &amp; Conditions*: -</div><ul style="margin: 6px 0; padding-left: 22px; font-size: 12px; font-family: Georgia, serif"><sc-for list="{{ pv.q.terms }}" as="tm" hint-placeholder-count="5"><li>{{ tm.t }}</li></sc-for></ul></div><div style="border-left: 1px solid #0F6B63; display: flex; flex-direction: column; justify-content: space-between"><div class="pv-teal">For {{ pv.co.name }}</div><div style="text-align: center; font-family: Georgia, serif; font-size: 13px; padding: 8px"><strong>{{ pv.co.signatory }}</strong><br>({{ pv.co.sigRole }})</div></div></div>
 </div>
@@ -1717,7 +1742,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="lh"><div><div class="lh-brand">IN LIGHT<sup style="font-size: 10px">®</sup></div><div class="lh-sub">Be Seen Be Safe</div></div><div class="lh-name">{{ pv.co.name }}</div></div>
 <div style="display: flex; justify-content: space-between"><span class="lh-tag">{{ pv.co.tag }}</span><span class="lh-web">{{ pv.co.web }}</span></div>
 <h2 style="margin: 20px 0 0; font-size: 22px">GARMENT SKETCH</h2><div style="font-size: 14px">TDS No. {{ pv.t.no }} · {{ pv.t.title }}</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px"><div class="pv-pic" style="height: 200px">Front sketch</div><div class="pv-pic" style="height: 200px">Back sketch</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px"><sc-if value="{{ pv.t.front.noPic }}" hint-placeholder-val="{{ true }}"><div class="pv-pic" style="height: 200px">Front sketch</div></sc-if><sc-if value="{{ pv.t.back.noPic }}" hint-placeholder-val="{{ true }}"><div class="pv-pic" style="height: 200px">Back sketch</div></sc-if><sc-if value="{{ pv.t.front.hasPic }}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{ pv.t.front.pic }}" alt="Front of the vest" style="width: 100%; height: 260px; object-fit: contain"></sc-if><sc-if value="{{ pv.t.back.hasPic }}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{ pv.t.back.pic }}" alt="Back of the vest" style="width: 100%; height: 260px; object-fit: contain"></sc-if></div>
 <h2 style="margin: 18px 0 8px; font-size: 18px">FABRIC IMAGE</h2><div class="pv-pic" style="height: 90px; width: 60%">Fabric photo</div>
 <h2 style="margin: 18px 0 8px; font-size: 18px; text-align: center">TECHNICAL DATA</h2>
 <sc-raw-table class="pv-table"><sc-raw-tbody><sc-for list="{{ pv.t.rows }}" as="r" hint-placeholder-count="10"><sc-raw-tr><sc-raw-td style="width: 38%; font-weight: 700; background: #EAF4F2">{{ r.k }}</sc-raw-td><sc-raw-td>{{ r.v }}</sc-raw-td></sc-raw-tr></sc-for></sc-raw-tbody></sc-raw-table>
@@ -1730,13 +1755,26 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-if>
 
+<sc-if value="{{ pv.isDesign }}" hint-placeholder-val="{{ false }}">
+<div class="pv-page">
+<div class="lh"><div><div class="lh-brand">IN LIGHT<sup style="font-size: 10px">®</sup></div><div class="lh-sub">Be Seen Be Safe</div></div><div class="lh-name">{{ pv.co.name }}</div></div>
+<div style="display: flex; justify-content: space-between"><span class="lh-tag">{{ pv.co.tag }}</span><span class="lh-web">{{ pv.co.web }}</span></div>
+<h2 style="margin: 20px 0 4px; font-size: 22px">VEST DESIGN {{ pv.d.no }}</h2>
+<div style="font-size: 14px">For <strong>{{ pv.d.party }}</strong> · {{ pv.d.title }} · {{ pv.d.date }} · by {{ pv.d.by }}</div>
+<img loading="lazy" src="{{ pv.d.pic }}" alt="Vest, front and back" style="width: 100%; height: auto; margin-top: 16px">
+<div style="display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: 13px; font-weight: 700; margin-bottom: 14px"><span>FRONT</span><span>BACK</span></div>
+<sc-raw-table class="pv-table"><sc-raw-tbody><sc-for list="{{ pv.d.rows }}" as="r" hint-placeholder-count="8"><sc-raw-tr><sc-raw-td style="width: 34%; font-weight: 700; background: #EAF4F2">{{ r.k }}</sc-raw-td><sc-raw-td>{{ r.v }}</sc-raw-td></sc-raw-tr></sc-for></sc-raw-tbody></sc-raw-table>
+<div style="display: flex; justify-content: space-between; gap: 24px; margin-top: 40px; font-size: 13px"><span>Design approved by (name and sign): ______________________</span><span>Date: ____________</span></div>
+</div>
+</sc-if>
+
 <sc-if value="{{ pv.isSample }}" hint-placeholder-val="{{ false }}">
 <div class="pv-page" style="font-family: Georgia, serif">
 <div style="text-align: center; color: #0F6B63; font-weight: 700; font-size: 22px">Sample Sheet No. {{ pv.s.no }} ({{ pv.s.date }})</div>
 <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 15px"><span><strong>Party Name:</strong> <span class="pv-red">{{ pv.s.party }}</span></span><span>Item Code: <span class="pv-red">{{ pv.s.code }}</span></span></div>
 <div style="display: grid; grid-template-columns: 200px 1fr; gap: 6px; margin-top: 12px; font-size: 18px; font-weight: 700"><span style="color: #0F6B63">FABRIC</span><span style="color: #0EA5E9">{{ pv.s.fabric }}</span><span style="color: #0F6B63">REFLECTIVE TAPE</span><span style="color: #6B7280">{{ pv.s.tape }}</span></div>
 <sc-for list="{{ pv.s.garments }}" as="g" hint-placeholder-count="2">
-<div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin-top: 16px"><div class="pv-pic" style="height: 180px"><span>Sketch of {{ g.style }} (front / back)</span></div><div style="background: #FEF3D0; padding: 12px; font-size: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 20px; font-weight: 700">STYLE: <span style="color: #0F6B63">{{ g.style }}</span></div><sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="5"><div><strong>{{ f.label }}:</strong> <span class="pv-red">{{ f.value }}</span></div></sc-for></div></div>
+<div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin-top: 16px"><sc-if value="{{ g.hasPic }}" hint-placeholder-val="{{ false }}"><img loading="lazy" class="pv-art" src="{{ g.pic }}" alt="Vest, front and back" style="width: 100%; height: auto"></sc-if><sc-if value="{{ g.noPic }}" hint-placeholder-val="{{ true }}"><div class="pv-pic" style="height: 180px"><span>Sketch of {{ g.style }} (front / back)</span></div></sc-if><div style="background: #FEF3D0; padding: 12px; font-size: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 20px; font-weight: 700">STYLE: <span style="color: #0F6B63">{{ g.style }}</span></div><sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="5"><div><strong>{{ f.label }}:</strong> <span class="pv-red">{{ f.value }}</span></div></sc-for></div></div>
 </sc-for>
 <sc-raw-table class="pv-table" style="margin-top: 16px; text-align: center"><sc-raw-thead><sc-raw-tr><sc-raw-th></sc-raw-th><sc-for list="{{ pv.s.sizes }}" as="z" hint-placeholder-count="9"><sc-raw-th>{{ z.z }}</sc-raw-th></sc-for></sc-raw-tr></sc-raw-thead><sc-raw-tbody><sc-for list="{{ pv.s.rows }}" as="r" hint-placeholder-count="2"><sc-raw-tr><sc-raw-td style="font-weight: 700">{{ r.style }}</sc-raw-td><sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="9"><sc-raw-td>{{ cl.v }}</sc-raw-td></sc-for></sc-raw-tr></sc-for></sc-raw-tbody></sc-raw-table>
 </div>
@@ -1746,7 +1784,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="pv-page" style="font-family: Georgia, serif">
 <div style="display: flex; gap: 28px; align-items: center; font-size: 22px; font-weight: 700"><span style="background: #0F6B63; color: #FFFFFF; padding: 4px 6px">{{ pv.p.job }} ({{ pv.p.jobDate }})</span><span>LD: <span style="{{ pv.p.ldStyle }}">{{ pv.p.ld }}</span></span><span style="color: #0F6B63; font-size: 17px">DP: {{ pv.p.dp }}</span></div>
 <div style="display: flex; gap: 40px; margin-top: 12px; font-size: 15px; font-weight: 700"><span class="pv-red">{{ pv.p.customer }}</span><span>P.O.: <span class="pv-red">{{ pv.p.po }}</span> Item Code: <span style="font-weight: 400">{{ pv.p.code }}</span></span></div>
-<div class="pv-pic" style="height: 260px; margin: 18px 40px"><span>Picture of {{ pv.p.item }} (front / back)</span></div>
+<sc-if value="{{ pv.p.art.hasPic }}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{ pv.p.art.pic }}" alt="Vest, front and back" style="display: block; height: 330px; max-width: 100%; object-fit: contain; margin: 18px auto"></sc-if><sc-if value="{{ pv.p.art.noPic }}" hint-placeholder-val="{{ true }}"><div class="pv-pic" style="height: 260px; margin: 18px 40px"><span>Picture of {{ pv.p.item }} (front / back)</span></div></sc-if>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 22px; font-weight: 700"><div>FABRIC: <span style="color: #16A34A">{{ pv.p.fabric }}</span></div><div>TAPE: <span class="pv-red">{{ pv.p.tape }}</span></div><sc-if value="{{ pv.p.hasPair }}" hint-placeholder-val="{{ true }}"><div>CLOSURE: <span class="pv-red">{{ pv.p.closure }}</span></div><div>BINDING: <span class="pv-red">{{ pv.p.binding }}</span></div></sc-if></div>
 <sc-for list="{{ pv.p.rest }}" as="f" hint-placeholder-count="4"><div style="font-size: 22px; font-weight: 700; margin-top: 10px">{{ f.label }}: <span class="pv-red">{{ f.value }}</span></div></sc-for>
 <div style="display: flex; gap: 6px; margin-top: 24px; flex-wrap: wrap"><sc-for list="{{ pv.p.cells }}" as="cl" hint-placeholder-count="7"><div style="min-width: 64px; text-align: center"><div style="color: #1E3A8A; font-size: 22px; font-weight: 700">{{ cl.z }}</div><div style="font-size: 32px; font-weight: 800">{{ cl.q }}</div></div></sc-for></div>
@@ -1847,6 +1885,7 @@ class Component extends DCLogic {
             { date: '18 Nov 2026', type: 'Meeting', by: 'Rohit', note: 'Met Safety HOD at Panipat. 4 trial jackets running on the night shift. Wants a larger ID pocket.', next: '25 Nov 2026' },
             { date: '12 Nov 2026', type: 'Trial started', by: 'Rohit', note: '4 trial jackets given to the night shift team.', next: '' },
             { date: '10 Nov 2026', type: 'Sample sent', by: 'Rohit', note: '4 pieces, size L, by DTDC docket 7Z8812044.', next: '' },
+            { date: '8 Nov 2026', type: 'Vest design made', by: 'Rohit', note: 'Design D-101 for Reflective Safety Jacket: Fluorescent Orange, 2V+2H tape.', next: '', paper: 'P0D' },
             { date: '4 Nov 2026', type: 'Meeting', by: 'Rohit', note: 'Met Safety and Purchase at Panipat. Showed the jacket range and noted the logo and pocket needs.', next: '' },
             { date: '2 Nov 2026', type: 'Call', by: 'Rohit', note: 'Purchase confirmed budget of ₹230 to ₹250 per jacket, about 12,000 a year across 3 plants.', next: '' },
             { date: '28 Oct 2026', type: 'Lead created', by: 'Rohit', note: 'Referral from an existing customer.', next: '' }
@@ -2093,6 +2132,8 @@ class Component extends DCLogic {
       oldSample('P01', '0225', 'L10', 'Neha', '8 Sep 2026', '2026-09-08', 'Ridge Mining', 'Jacket', 'POLYLIGHT Air - 130 GSM', '3M-2925 (2V+2H)', { closure: 'Zipper Closure', lower: '2 Nos. Lower Pocket', logo: 'Screen-print logo' }),
       oldSample('P02', '0226', 'L14', 'Rohit', '15 Sep 2026', '2026-09-15', 'Kaveri Cables', 'Vest', 'Rehman Net - 130 GSM', '3M-2925 (2V+1H)', { closure: 'Velcro Closure', binding: 'Same', logo: 'Screen-print logo' }),
       oldSample('P03', '0227', 'L13', 'Amit', '22 Sep 2026', '2026-09-22', 'Eastern Fertilisers', 'Jacket', 'POLYLIGHT Air - 130 GSM', 'IL-WM', { closure: 'Zipper Closure', upper: 'ID Pocket', logo: 'Screen-print logo' }),
+      (() => { const art = { product: 'Reflective Safety Jacket', colour: 'Fluorescent Orange', binding: 'Same', tape: '3M-2925', pattern: '2V+2H', closure: 'Zipper', ul: 'ID pocket', ur: 'None', lower: 'Plain', dring: false, walkie: false, logoL: true, logoR: false, logoB: true, logoKind: 'Embroidery', logoImg: '', logoName: '', backText: '' };
+        return { id: 'P0D', kind: 'design', leadId: 'L1', by: 'Rohit', savedOn: '8 Nov 2026', head: { no: 'D-101', date: '2026-11-08', title: art.product }, items: [{ style: 'Vest', title: art.product, spec: this.vestSpec(art, R.specFor(art.product, 'YKK zipper')) }] }; })(),
       { id: 'P1', kind: 'sample', leadId: 'L17', by: 'Rohit', savedOn: '3 Oct 2026',
         head: { no: '0228', date: '2026-10-03', party: 'ABC Limited', code: '0000000000', fabric: 'QUIPPO (Blue) – VARDHMAN 200', tape: 'IL-WM' },
         items: [{ style: 'Jacket', spec: { chest: '2 Nos. Normal Pockets with Flap & Velcro', closure: '6 Nos. Steel Buttons', cuff: 'Normal', addons: 'Indian Collar, Hanger Loop', logo: '--------', bottom: 'Belt Type' }, qty: { L: '1' } },
@@ -2112,6 +2153,70 @@ class Component extends DCLogic {
             bullets: 'Fabric (100% Polyester Mesh Type 130 GSM)\n2.0” Wide, 3M-2925 Glass Bead Reflective Tape with 2V+2H Pattern\nWhite Zipper Closure\n2 Nos. Lower Pocket\nSame Colour Binding\n3 Nos. Customer Logo Front Left Chest & Back\nMake: INLIGHT' }],
         terms: R.TERMS.join('\n') }
     ] });
+  }
+
+  // ---- vest designer ----
+  // The shapes are traced from the drawings in "INLIGHT Customise Software.html", so one drawing works in every colour.
+  vestColours() { return [['Fluorescent Yellow', '#F8FF00'], ['Fluorescent Orange', '#FF7F27'], ['Navy Blue', '#232456'], ['Royal Blue', '#2480E6'], ['Golden Yellow', '#FFCB18'], ['Red', '#ED1C24'], ['Black', '#151515'], ['White', '#FFFFFF']]; }
+
+  // The picture of a vest as an image address. view: both, front or back.
+  vestPic(a, view) {
+    const key = JSON.stringify(a) + (view || 'both'); this._vp = this._vp || {}; if (this._vp[key]) return this._vp[key];
+    const hex = (n) => (this.vestColours().find((c) => c[0] === n) || ['', '#FFFFFF'])[1];
+    const body = hex(a.colour); const bind = a.binding === 'Same' ? body : hex(a.binding); const dark = /Navy|Black|Royal|Red/.test(a.colour); const ink = dark && a.colour !== 'Red' ? '#8A8FA3' : '#4A4A3A';
+    const FRONT = 'M56.7 6.5L57.7 6.7L60.1 7.9L62.9 9.1L67.7 10.5L72.2 11.2L76.6 11.4L80.6 11L84.9 10.1L89.1 8.5L93.6 6.4L133.3 16.1L133.7 16.5L132.6 29.8L132 40.6L132 55.8L133 68L134.7 77.5L135.9 81.1L137.3 83.9L139.3 86.7L141.1 87.7L143.3 88.3L143.6 88.8L143.6 191L143.3 191.5L142 191.8L121 193.4L96.8 194.6L90.8 194.6L89.6 194.8L58.8 194.8L57.6 194.6L46.4 194.4L28.6 193.4L9.8 191.8L9 191.6L8.7 191.3L8.6 96.8L8.8 95.6L8.8 88.8L9.1 88.3L11.1 87.7L12.9 86.7L14.9 83.9L16.3 80.9L17.3 77.7L18.8 68.8L19.6 59L19.8 47.2L19.2 33.8L17.8 16.9L19.5 16.1Z'; const BACK = 'M205.7 6.5L206.8 6.6L209.7 8.1L214.1 9.9L217.1 10.7L220.8 11.2L226.6 11.2L232.3 10.3L235.7 9.3L239.1 7.9L241.7 6.7L242.5 6.5L277.5 15.1L278.1 15.5L278.2 16.8L277.4 24.2L277 31.4L277 43.6L277.8 55L279.6 67L282.1 76.5L284.4 82L286.5 85.3L287.9 86.7L289.7 87.7L291.7 88.1L292 88.6L292 188.2L291.9 191.5L291.5 191.9L277.2 193.2L252.8 194.6L241 195L232.2 195L231 195.2L212.8 195.2L211.6 195L197.2 194.8L181 194L160.6 192.4L157.2 192L156.9 191.7L156.8 87.6L157.1 87.1L158.7 86.9L160.9 85.7L162.3 84.3L164.2 81.4L166.5 76.3L167.9 71.9L169.1 67.1L171 54L171.8 40.2L171.4 26.4L170.4 15.8L170.7 15.3L172.9 14.7Z'; const BIND = 'M93.7 6.9L95.7 7.3L96 8.2L95.6 12.4L94.7 17.9L92.1 28.1L85.7 48.3L82.9 58.5L80.6 70L79.2 80.6L78.6 96.6L78.6 167.4L78.4 168.6L78.6 170.2L78.4 171.8L78.6 184.4L79.1 187.1L80.1 188.9L81.9 189.7L87 190.6L91.2 191L102.2 191.2L112.4 190.8L131.2 189.6L141.8 188.4L142.7 188.5L143.1 188.7L143.1 190.9L141.2 191.4L134.8 192L114.2 193.4L106 193.8L94.4 193.8L93.4 194.2L91 194.4L81.6 194.4L80.4 194.6L56.8 194.4L55.2 193.8L46.2 193.8L38 193.4L17.6 192L9.3 191.1L9 190.4L9 189L9.2 188.6L9.6 188.4L20.8 189.6L32 190.4L43.6 191L55.2 191.2L63.2 190.8L67.6 190.2L71.2 189.4L72.1 188.7L72.5 188.1L73.1 186.7L73.4 184.8L73.6 179.4L73.4 89.4L72.8 79.2L71.4 70L69.5 61.1L66.3 49.9L60.1 32.3L57.1 22.9L55.3 15.5L54.4 8L54.8 7.4L56.4 7L57.7 7.3L62.5 9.3L67.1 10.7L73 11.6L78.4 11.6L85.3 10.3ZM205.5 6.9L206.3 6.9L210.1 8.7L214.3 10.3L221.4 11.6L225.6 11.6L231.1 10.9L237.3 9.1L242.4 7L243.9 7.3L244.6 7.6L244.6 7.9L243 9.2L240.2 10.8L235.5 12.7L230.4 14L223.6 14.6L216.9 13.9L213.7 13.1L210.7 11.9L207.4 10.4L203.9 8.1L203.8 7.4ZM57.6 10.1L57.4 10.6L58.1 15.1L60.7 25.3L69.1 49.1L71.5 57.1L73.3 64.5L74.4 70.8L74.9 72.3L75.6 76.4L75.6 188L74.1 190.5L72.4 191.8L72.8 192L79.4 192L79.8 191.9L79.7 191.7L78.1 190.7L76.5 188.3L76.4 187.6L76.4 76.2L79.2 61.6L80.9 54.1L82.9 47.1L90.1 24.7L92.1 16.5L93 10.6L92.9 10.2L92.5 10.1L89.5 11.7L87.1 12.7L82.1 14.1L77.4 14.6L73.6 14.6L71 14.4L65.3 13.3L61.1 11.7ZM172.5 15.3L173 15.2L173.5 15.7L174.2 25L174.6 34L174.6 47L173.6 61L172.2 69.2L171.1 74.1L169.9 77.7L168.3 81.5L166.4 85L163.9 88.1L161.8 89.8L159.5 90.9L157.5 91.3L157 90.6L157 88.6L157.3 87.9L159.7 87.1L161.9 85.9L163.8 83.6L165.3 80.9L167.9 74.7L169.9 66.7L171.4 56.2L172 48.2L172 42.2L172.2 41L171.8 27L170.8 16.2L171.2 15.6ZM275.4 15.4L275.8 15.2L277.3 15.5L277.8 16.2L277.2 22.2L276.6 32.6L276.6 47L277.4 57.4L278.9 67.5L281.3 76.3L282.7 79.9L283.9 82.3L284.8 84L286.7 86.3L288.9 87.7L291.4 88.6L291.6 90.6L291.2 91.2L288.9 90.5L285.9 88.9L283.5 86.5L281.4 83.4L280.5 81.5L278.3 76.1L275.9 66.7L274.6 56.8L274 47.4L274.2 29.6L275 17.2ZM131.1 16.1L133.1 16.5L133.4 17.2L132.4 27.8L131.6 42L131.6 57L132.2 65.6L133 71.8L134.9 79.9L137 84.6L138.5 86.7L140 87.8L143.1 88.9L143 91.8L142.6 92.3L141.3 92.1L138.6 90.8L136.1 88.7L134.6 86.6L133.2 84L132.1 81.1L130.9 76.9L130 72L129 61.8L128.8 48.6L130 25.2L130.6 18.2L130.9 16.5ZM19.9 16.5L20.5 16.5L20.7 16.9L21.2 21.2L21.2 23.4L22.4 37.6L22.8 47.8L22.8 60.8L22.4 67.6L21.8 72.4L21.1 76.9L19.9 81.1L18.5 84.5L17.4 86.6L16.3 88.3L14.6 90L12.1 91.5L9.6 92.3L9.2 91.8L9.2 89L9.8 88.6L11.5 88.1L13.3 87.1L15 85L16.1 82.7L17.1 80.3L18.3 75.9L19.2 70L20 60.8L20.2 48.8L19.6 34.4L18.2 17.6L18.6 16.8ZM157.3 188.5L158.6 188.4L180.8 190.2L207.2 191.4L208.6 191.2L210.2 191.4L239.8 191.4L240.8 191.2L243.2 191.4L269.2 190.2L290.8 188.4L291.5 188.9L291.6 190.8L291.2 191.6L290.2 191.8L262.4 193.8L234 194.8L209.6 194.8L186.8 194L174.2 193.2L158 191.8L157.4 191.6L157.1 191.1L157 189.4Z';
+    const line = 'stroke="' + ink + '" stroke-width=".5" '; const stitch = 'fill="none" stroke="' + ink + '" stroke-width=".35" stroke-dasharray="1.6 1" ';
+    const box = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + body + '" ' + line + '/>';
+    const st = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" ' + stitch + '/>';
+    const flip = (x) => '<g transform="translate(152.3 0) scale(-1 1)">' + x + '</g>';
+    let g = '<path d="' + BACK + '" fill="' + body + '" stroke="#55554A" stroke-width=".5"/><path d="' + FRONT + '" fill="' + body + '" stroke="#55554A" stroke-width=".5"/><path d="M57 7L73.5 13.5L77.5 13.5L93.4 7L92.2 16L76 75L58.5 16Z" fill="#000000" opacity=".1"/><rect x="73.2" y="15" width="5" height="9" fill="#FFFFFF" stroke="#8A8A80" stroke-width=".3"/>';
+    const tape = (d) => '<path d="' + d + '" fill="url(#t)" stroke="#7F858C" stroke-width=".4"/>';
+    let t = '';
+    if (/V/.test(a.pattern)) t += tape('M30 13.4L43.3 10V103.3H30Z') + tape('M109.2 10L122.3 13.2V103.3H109.2Z') + tape('M180.8 12.6L193.7 9.3V103.3H180.8Z') + tape('M255.9 9.6L268.8 12.9V103.3H255.9Z');
+    if (/H/.test(a.pattern)) t += tape('M7 103.3H145V116.7H7Z') + tape('M155 103.3H294V116.7H155Z');
+    if (/2H/.test(a.pattern)) t += tape('M7 142.2H145V155.3H7Z') + tape('M155 142.2H294V155.3H155Z');
+    g += '<g clip-path="url(#c)">' + t + '</g><path d="' + BIND + '" fill="' + bind + '" stroke="#55554A" stroke-width=".35"/>';
+    if (a.closure === 'Zipper') g += '<path d="M76.1 72V187" stroke="#1B1E23" stroke-width="2.2" stroke-dasharray=".9 .6"/><path d="M76.1 72V187" stroke="#C9CDD2" stroke-width=".5"/><rect x="74.6" y="70" width="3" height="5" rx="1" fill="#1B1E23"/>';
+    if (a.closure === 'Velcro') g += [92, 121, 160].map((y) => '<g fill="#FFFFFF" stroke="#1B1E23" stroke-width=".5"><rect x="79.8" y="' + y + '" width="7" height="7.6"/><path d="M79.8 ' + y + 'l7 7.6m0 -7.6l-7 7.6"/></g>').join('');
+    const UP = { 'ID pocket': '<rect x="89" y="80.2" width="19.8" height="22.6" fill="#FFFFFF" fill-opacity=".45" stroke="#1B1E23" stroke-width=".6"/><path d="M89 80.2H108.8" stroke="#FFFFFF" stroke-width=".7"/>',
+      'Normal pocket': box(81.8, 74, 26.5, 29) + st(82.8, 75, 24.5, 27), 'Mobile and pen pocket': box(102.8, 71.3, 6.7, 32.6) + st(103.5, 74.2, 5.3, 29) + box(84.7, 72, 18.1, 31.9) + st(85.6, 73, 16.3, 30.2) + box(84.3, 59.8, 21.4, 14.7) + st(85.1, 60.6, 19.8, 13.1) };
+    if (UP[a.ul]) g += UP[a.ul]; if (UP[a.ur]) g += flip(UP[a.ur]);
+    if (a.lower && a.lower !== 'None') [21.2, 90.2].forEach((x) => { const flap = a.lower !== 'Plain';
+      g += box(x, 130.9, 41.6, 42.6) + st(x + .9, 131.9, 39.8, 40.8) + (a.lower === '3D with flap' ? '<path d="M' + (x + 1.4) + ' 140L' + (x + 3.2) + ' 170.3H' + (x + 38.4) + 'L' + (x + 40.2) + ' 140M' + (x + 3.2) + ' 170.3L' + x + ' 173.5M' + (x + 38.4) + ' 170.3L' + (x + 41.6) + ' 173.5" fill="none" ' + line + '/>' : '') + (flap ? box(x - .8, 123.1, 43.2, 17.2) + st(x, 123.9, 41.6, 15.6) : ''); });
+    if (a.dring) g += '<rect x="50.4" y="103" width="3.2" height="3.4" fill="#4B4F57"/><path d="M49 106.4H55V108.4A3 3 0 0 1 49 108.4Z" fill="none" stroke="#1B1E23" stroke-width="1"/>';
+    if (a.walkie) g += '<rect x="28.6" y="31.8" width="16" height="6" fill="#3F434A"/><rect x="107.7" y="31.8" width="16" height="6" fill="#3F434A"/>';
+    const logo = (x, y, w, h) => (a.logoImg ? '<image x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" href="' + a.logoImg + '"/>' : '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#FFFFFF" stroke="#1B1E23" stroke-width=".6"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 + h * .14) + '" font-family="Arial" font-weight="700" font-size="' + h * .4 + '" text-anchor="middle" fill="#1B1E23">LOGO</text>');
+    // a chest logo sits above the pocket, so the two do not cover each other
+    const top = (p) => (p === 'Mobile and pen pocket' ? 83 : p === 'Normal pocket' ? 57 : p === 'ID pocket' ? 63 : 84);
+    if (a.logoL) g += logo(86.5, top(a.ul), 20, 13); if (a.logoR) g += logo(45.8, top(a.ur), 20, 13);
+    if (a.logoB) g += logo(199, 46, 51, 27);
+    if (String(a.backText || '').trim()) { const tx = String(a.backText).trim(); g += '<text x="224.6" y="' + (a.logoB ? 91 : 72) + '" font-family="Arial" font-weight="700" font-size="' + Math.min(13, 92 / Math.max(tx.length, 1)).toFixed(1) + '" text-anchor="middle" fill="' + (dark ? '#FFFFFF' : '#1B1E23') + '">' + tx.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>'; }
+    const vb = { front: [4, 2, 144, 197], back: [152, 2, 145, 197] }[view] || [2, 2, 296, 197];
+    const grad = a.tape === 'PVC' ? '<linearGradient id="t" x1="0" y1="0" x2="14" y2="5" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop offset="0" stop-color="#8F9499"/><stop offset=".45" stop-color="#F1F3F5"/><stop offset="1" stop-color="#A6ABB0"/></linearGradient>' : '<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D3D7DA"/><stop offset="1" stop-color="#A5AAAF"/></linearGradient>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.join(' ') + '" width="' + vb[2] * 6 + '" height="' + vb[3] * 6 + '"><defs>' + grad + '<clipPath id="c"><path d="' + FRONT + BACK + '"/></clipPath></defs>' + g + '</svg>';
+    return (this._vp[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+  }
+
+  // What the choices mean in the words of the sample sheet, TDS and quotation.
+  vestSpec(a, base) {
+    const b = base || {}; const tape = (a.tape === 'PVC' ? 'PVC Reflective' : a.tape) + (a.pattern === 'None' ? '' : ' (' + a.pattern + ')');
+    const P = { 'ID pocket': 'ID Pocket', 'Normal pocket': 'Normal Pocket', 'Mobile and pen pocket': 'Mobile + Pen Pocket' };
+    const ul = P[a.ul]; const ur = P[a.ur];
+    const at = [a.logoL && 'Left Chest', a.logoR && 'Right Chest', a.logoB && 'Back'].filter(Boolean); const txt = String(a.backText || '').trim();
+    return Object.assign({}, b, { style: 'Vest', art: a, tape: a.pattern === 'None' ? '----------' : tape,
+      closure: a.closure === 'Zipper' ? (/zip/i.test(b.closure || '') ? b.closure : 'Zipper Closure') : a.closure === 'Velcro' ? 'Velcro Closure' : '----------',
+      binding: a.binding === 'Same' || a.binding === a.colour ? 'Same' : 'Contrast Colour (' + a.binding + ')',
+      upper: ul && ul === ur ? '2 Nos. ' + ul : [ul && '1 No. ' + ul + ' (left)', ur && '1 No. ' + ur + ' (right)'].filter(Boolean).join(', ') || '----------',
+      lower: { 'Plain': '2 Nos. Lower Pocket', 'With flap': '2 Nos. Lower Pocket with flap', '3D with flap': '2 Nos. 3D Pocket with Flap & Velcro' }[a.lower] || '----------',
+      logo: [at.length && (at.length > 1 ? at.length + ' Nos. ' : '') + a.logoKind + ' Logo on ' + at.join(', ').replace(/, ([^,]*)$/, ' & $1'), txt && '“' + txt + '” text on Back'].filter(Boolean).join(', ') || '--------',
+      acc: ['Hanger Loop', a.dring && 'D-Ring', a.walkie && 'Walkie-Talkie Holder'].filter(Boolean).join(' | ') });
+  }
+
+  // The newest saved design for a product of a lead. A lead with one design uses it for any vest.
+  designFor(leadId, product) {
+    const all = this.state.papers.filter((p) => p.kind === 'design' && p.leadId === leadId); if (!all.length) return null;
+    const own = all.filter((p) => p.head.title === product).slice(-1)[0]; if (own) return own;
+    return this.refData().styleOf(product || '') === 'Vest' && all.every((p) => p.head.title === all[0].head.title) ? all[all.length - 1] : null;
   }
 
   refData() {
@@ -2301,7 +2406,7 @@ class Component extends DCLogic {
 
   closePopups() {
     this._dirty = false;
-    this.setState({ askOpen: false, fe: {}, empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', pkErr: '', dsFor: '', dsErr: '', odFor: '', sfFor: '', suFor: '', payInv: '', buyEd: null, rcFor: null, bdFor: '' });
+    this.setState({ askOpen: false, fe: {}, empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', dz: null, remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', pkErr: '', dsFor: '', dsErr: '', odFor: '', sfFor: '', suFor: '', payInv: '', buyEd: null, rcFor: null, bdFor: '' });
   }
 
   // Demo only: adds 200+ made-up rows to every list so long tables can be tried. Rows carry x: true so they can be taken out again.
@@ -2406,6 +2511,13 @@ class Component extends DCLogic {
     const at = Date.parse(l.follow); return !isNaN(at) && at <= Date.parse('25 Nov 2026');
   }
 
+  // Saves the picture of a vest as a PNG file.
+  savePic(a, name) {
+    const im = new Image(); im.onload = () => { const cv = document.createElement('canvas'); cv.width = 2368; cv.height = 1576; const x = cv.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
+      const l = document.createElement('a'); l.href = cv.toDataURL('image/png'); l.download = name + '.png'; document.body.appendChild(l); l.click(); l.remove(); };
+    im.src = this.vestPic(a);
+  }
+
   updateLead(id, fn) {
     this.setState({ leads: this.state.leads.map((l) => (l.id === id ? this.stampSteps(l, fn(l)) : l)) });
   }
@@ -2474,25 +2586,30 @@ class Component extends DCLogic {
       (R.STYLE_FIELDS[style] || R.STYLE_FIELDS.Other).forEach((k) => {
         const v = String(spec[k] || '').trim(); if (!v || /^-+$/.test(v)) return;
         if (k === 'fabric') out.push(f ? 'Fabric (' + f.blend + ' ' + f.weave + ' ' + f.gsm + ' GSM)' : 'Fabric: ' + v);
+        else if (k === 'tape' && /PVC/.test(v)) out.push('2.0” Wide, ' + v.replace(/\s*\((.*?)\)/, ' Tape with $1 Pattern'));
         else if (k === 'tape') { const m = v.match(/^(.*?)\s*\((.*?)\)(.*)$/); out.push(m ? '2.0” Wide, ' + m[1] + ' Glass Bead Reflective Tape with ' + m[2] + ' Pattern' + m[3] : '2.0” Wide, ' + v + ' Reflective Tape'); }
         else if (k === 'binding') out.push(/binding/i.test(v) ? v : v + (/colour/i.test(v) ? '' : ' Colour') + ' Binding');
         else if (k === 'logo') out.push(/logo/i.test(v) ? v : v + ' Logo');
         else if (['closure', 'upper', 'lower', 'chest', 'pant', 'back'].indexOf(k) >= 0) out.push(/pocket|closure|button|zip/i.test(v) ? v : v + ' (' + R.LABELS[k].toLowerCase() + ')');
         else out.push(R.LABELS[k].charAt(0) + R.LABELS[k].slice(1).toLowerCase() + ': ' + v);
       });
+      if (spec.art) out.splice(1, 0, 'Colour: ' + spec.art.colour);
       out.push('Make: INLIGHT');
       return out.join('\n');
     };
     const papersOf = (kind, leadId) => s.papers.filter((p) => p.kind === kind && (!leadId || p.leadId === leadId));
     const maxNo = (kind, floor) => Math.max.apply(null, [floor].concat(papersOf(kind).map((p) => num(p.head.no))));
-    const nextNo = (kind) => (kind === 'sample' ? String(maxNo('sample', 228) + 1).padStart(4, '0') : kind === 'tds' ? 'A-' + (maxNo('tds', 337) + 1) : String(maxNo('quote', 3200) + 1));
+    const nextNo = (kind) => (kind === 'sample' ? String(maxNo('sample', 228) + 1).padStart(4, '0') : kind === 'design' ? 'D-' + (maxNo('design', 100) + 1) : kind === 'tds' ? 'A-' + (maxNo('tds', 337) + 1) : String(maxNo('quote', 3200) + 1));
     const addrLine = (a) => [a.line1, a.line2, a.city].filter(Boolean).join(', ') + (a.pin ? ' - ' + a.pin : '');
     const nameOnly = (t) => String(t || '').replace(/\s*\(.*\)\s*$/, '');
     const leadItems = (l) => (l.boq ? l.boq.lines.map((b) => ({ product: b.desc, sizes: '', qty: String(b.q.reduce((t, x) => t + x, 0)), uom: b.uom, type: b.type, custom: '', price: '' }))
       : (l.items || [{ product: l.product, sizes: l.sizes, custom: l.custom, qty: l.qty, price: l.price }]).map((it) => Object.assign({ type: /helmet|glove|shoe|scotchlite/i.test(it.product) ? 'Buy-in' : 'Make', uom: 'Pcs.' }, it)));
-    const specOf = (l, it) => Object.assign({}, it.spec || R.specFor(it.product, it.custom || l.custom));
+    const withArt = (l, product, sp, older) => { const dz = this.designFor(l.id, product); return dz && (!older || s.papers.indexOf(dz) > s.papers.indexOf(older)) ? this.vestSpec(dz.items[0].spec.art, sp) : sp; };
+    const specOf = (l, it) => { const sp = Object.assign({}, it.spec || R.specFor(it.product, it.custom || l.custom)); return sp.style === 'Vest' ? withArt(l, it.product, sp) : sp; };
+    const pics = (sp, k) => (sp && sp.art ? { pic: this.vestPic(sp.art, k), hasPic: true, noPic: false } : { pic: '', hasPic: false, noPic: true });
+    const colourOf = (sp) => (sp && sp.art ? [{ key: 'colour', label: 'COLOUR', value: sp.art.colour }] : []);
     const today = '2026-11-25';
-    const KIND = { sample: 'Sample sheet', tds: 'Technical data sheet', quote: 'Quotation' };
+    const KIND = { design: 'Vest design', sample: 'Sample sheet', tds: 'Technical data sheet', quote: 'Quotation' };
     const CHARTS = {
       Vest: [['S', '41.0”', '25.0”'], ['M', '43.0”', '25.0”'], ['L', '45.0”', '26.0”'], ['XL', '47.0”', '27.0”'], ['XXL', '49.0”', '27.0”'], ['XXXL', '51.0”', '28.0”']],
       Jacket: [['S', '40.0”', '27.0”'], ['M', '42.0”', '28.0”'], ['L', '44.0”', '29.0”'], ['XL', '46.0”', '30.0”'], ['XXL', '48.0”', '31.0”'], ['XXXL', '50.0”', '32.0”']],
@@ -2512,9 +2629,9 @@ class Component extends DCLogic {
       const smp = papersOf('sample', l.id).slice(-1)[0];
       const it0 = leadItems(l).filter((x) => x.type === 'Make')[0] || { product: l.product, custom: l.custom };
       let st; let sp;
-      if (smp) { st = smp.items[0].style; sp = Object.assign({ fabric: smp.head.fabric, tape: smp.head.tape }, smp.items[0].spec); } else { sp = specOf(l, it0); st = sp.style || R.styleOf(it0.product); }
+      if (smp) { st = smp.items[0].style; sp = withArt(l, it0.product, Object.assign({}, smp.items[0].spec, { fabric: smp.head.fabric, tape: smp.head.tape }), smp); } else { sp = specOf(l, it0); st = sp.style || R.styleOf(it0.product); }
       const pat = String(sp.tape || '').match(/(\d)V\s*\+\s*(\d)H/);
-      this.setState({ ed: { kind: 'tds', leadId: l.id, head: { no: nextNo('tds'), title: titleCase(it0.product), colour: (R.findFabric(sp.fabric) || {}).colour || '', neck: st === 'Vest' ? 'V Neck' : '----------', collar: st === 'Jacket' || st === 'Coverall' ? 'Indian Collar' : '----------', pattern: pat ? pat[1] + ' Vertical Bands on Shoulders & ' + pat[2] + ' Horizontal Bands on Circumference' : '' },
+      this.setState({ ed: { kind: 'tds', leadId: l.id, head: { no: nextNo('tds'), title: titleCase(it0.product), colour: sp.art ? sp.art.colour : (R.findFabric(sp.fabric) || {}).colour || '', neck: st === 'Vest' ? 'V Neck' : '----------', collar: st === 'Jacket' || st === 'Coverall' ? 'Indian Collar' : '----------', pattern: pat ? pat[1] + ' Vertical Bands on Shoulders & ' + pat[2] + ' Horizontal Bands on Circumference' : '' },
         items: [{ style: st, spec: sp }], chart: chartOf(st) }, edErr: '', pv: null });
     };
     const openQuote = (l) => {
@@ -2522,7 +2639,7 @@ class Component extends DCLogic {
       const smp = papersOf('sample', l.id).slice(-1)[0]; const tds = papersOf('tds', l.id).slice(-1)[0]; const boq = !!l.boq;
       const items = leadItems(l).map((it) => {
         const make = it.type === 'Make'; let sp = specOf(l, it); let st = sp.style || R.styleOf(it.product);
-        if (make && tds) { st = tds.items[0].style; sp = Object.assign({}, tds.items[0].spec); }
+        if (make && tds && st === tds.items[0].style && !(sp.art && tds.items[0].spec.art && tds.items[0].spec.art.product !== it.product)) { st = tds.items[0].style; sp = withArt(l, it.product, Object.assign({}, tds.items[0].spec), tds); }
         return { title: String(it.product).toUpperCase(), style: st, spec: sp, type: it.type, enc: make && smp ? 'YES' : 'NO', sampleNo: make && smp ? smp.head.no : '----', price: num(it.price) ? String(num(it.price)) : '', unit: /pair/i.test(it.uom) ? 'Pair' : 'Each', qty: boq ? it.qty : '', uom: boq ? it.uom : '',
           bullets: make ? bulletsOf(sp, st) : 'Make: As per approved make and standard\nAs per your specification' };
       });
@@ -2552,11 +2669,11 @@ class Component extends DCLogic {
         help: k === 'sample' ? 'Filled in from the lead. Check, then save to print.' : k === 'tds' ? 'Filled in from the latest sample sheet.' : 'Filled in from the lead, TDS and sample sheet. Check prices, then save.',
         dls: Object.keys(R.SUGGEST).map((key) => ({ id: 'dl-' + key, opts: R.SUGGEST[key].map((v) => ({ v: v })) })),
         head: HEAD.map((h) => ({ id: 'ed-' + h[0], label: h[1], type: h[2] || 'text', list: h[3] ? 'dl-' + h[3] : '', value: E.head[h[0]] || '', set: setHead(h[0]), cell: h[4] ? 'grid-column: 1 / -1' : '' })),
-        items: E.items.map((it, i) => ({
+        items: E.items.map((it, i) => Object.assign(pics(it.spec), { dropPic: () => setItem(i, (x) => { const sp = Object.assign({}, x.spec); delete sp.art; return Object.assign({}, x, { spec: sp }); }) }, {
           heading: k === 'sample' ? 'Garment ' + (i + 1) : k === 'tds' ? 'Garment details' : 'Item ' + (i + 1) + (it.type === 'Buy-in' ? ' · bought in' : ''),
           showSpec: k !== 'quote', showSizes: k === 'sample', isQuote: k === 'quote', showQty: k === 'quote' && !!E.boq,
           canRemove: k !== 'tds' && E.items.length > 1, remove: () => put({ items: cur().items.filter((x, j) => j !== i) }),
-          styleId: 'ed-st' + i, style: it.style, setStyle: (e) => setItem(i, (x) => Object.assign({}, x, { style: e.target.value })),
+          styleId: 'ed-st' + i, style: it.style, setStyle: (e) => setItem(i, (x) => { const sp = Object.assign({}, x.spec); if (e.target.value !== 'Vest') delete sp.art; return Object.assign({}, x, { style: e.target.value, spec: sp }); }),
           fields: fieldsOf(it.spec, it.style, k === 'sample' ? ['fabric', 'tape'] : []).map((f) => ({ id: 'ed-f' + i + f.key, label: f.label, value: f.value, list: 'dl-' + f.key,
             set: (e) => setItem(i, (x) => Object.assign({}, x, { spec: Object.assign({}, x.spec, { [f.key]: e.target.value }) })) })),
           sizes: R.SIZES.map((z) => ({ id: 'ed-q' + i + z, size: z, value: (it.qty || {})[z] || '', set: (e) => setItem(i, (x) => Object.assign({}, x, { qty: Object.assign({}, x.qty, { [z]: e.target.value }) })) })),
@@ -2592,11 +2709,47 @@ class Component extends DCLogic {
       };
     }
 
+    // ---- vest designer ----
+    const vestItems = (l) => leadItems(l).filter((x) => x.type === 'Make' && R.styleOf(x.product) === 'Vest');
+    const firstArt = (l, it) => {
+      const t = (it.custom || '') + ' ' + (it.custom ? '' : l.custom || ''); const sp = R.specFor(it.product, t);
+      const col = [[/navy/i, 'Navy Blue'], [/royal|blue/i, 'Royal Blue'], [/orange/i, 'Fluorescent Orange'], [/golden/i, 'Golden Yellow'], [/yellow|green/i, 'Fluorescent Yellow'], [/\bred\b/i, 'Red'], [/black/i, 'Black'], [/white(?! zip)/i, 'White']].find((c0) => c0[0].test(t));
+      const logo = /logo|print/i.test(t);
+      return { product: it.product, colour: col ? col[1] : 'Fluorescent Yellow', binding: 'Same', tape: '3M-2925', pattern: '2V+2H', closure: /zip/i.test(sp.closure) ? 'Zipper' : 'Velcro', ul: /ID pocket/i.test(t) ? 'ID pocket' : 'None', ur: 'None', lower: 'Plain', dring: false, walkie: false,
+        logoL: logo && !/printed on back/i.test(t), logoR: false, logoB: /back/i.test(t) && logo, logoKind: /embroider/i.test(t) ? 'Embroidery' : /DTF/i.test(t) ? 'DTF' : 'Screen Print', logoImg: '', logoName: '', backText: '' };
+    };
+    const openDesign = (l, p) => { const its = vestItems(l); if (!p && !its.length) return; this.setState({ pv: null, dz: { leadId: l.id, editId: p ? p.id : '', no: p ? p.head.no : nextNo('design'), art: p ? Object.assign({}, p.items[0].spec.art) : firstArt(l, its[0]) } }); };
+    const Z = s.dz; let dz = { open: false, groups: [], checks: [], products: [], rows: [] };
+    if (Z) {
+      const a = Z.art; const zl = s.leads.find((l) => l.id === Z.leadId) || L; const its = vestItems(zl);
+      const set = (patch) => { this._dirty = true; this.setState({ dz: Object.assign({}, this.state.dz, { art: Object.assign({}, this.state.dz.art, patch), err: '' }) }); };
+      const COL = this.vestColours(); const hexOf = (n) => (COL.find((x) => x[0] === n) || [])[1];
+      const group = (label, key, opts) => ({ label: label, opts: opts.map((o) => { const v0 = Array.isArray(o) ? o[0] : o; const on = a[key] === v0; const hex = /colour|binding/.test(key) ? hexOf(v0) : ''; return { label: Array.isArray(o) ? o[1] : o, on: on ? 'true' : 'false', style: c.chip(on) + '; display: inline-flex; align-items: center; gap: 8px', hasDot: !!hex, dot: 'width: 16px; height: 16px; border-radius: 50%; border: 1px solid #A3A39B; background: ' + (hex || '#FFFFFF'), pick: () => set({ [key]: v0 }) }; }) });
+      const names = COL.map((x) => x[0]); const UPP = ['None', 'ID pocket', 'Normal pocket', 'Mobile and pen pocket'];
+      const check = (label, key) => ({ label: label, on: !!a[key], set: (e) => set({ [key]: e.target.checked }) });
+      const sp = this.vestSpec(a, R.specFor(a.product, '')); const zp = s.papers.find((p) => p.id === Z.editId);
+      dz = { open: true, title: (Z.editId ? 'Change vest design ' : 'New vest design ') + Z.no + ' · ' + zl.name, pic: this.vestPic(a), product: a.product, hasMany: its.length > 1 && !Z.editId, products: its.map((x) => ({ v: x.product })), setProduct: (e) => { const it = its.find((x) => x.product === e.target.value); if (it) { this._dirty = true; this.setState({ dz: Object.assign({}, this.state.dz, { art: firstArt(zl, it) }) }); } },
+        groups: [group('Vest colour', 'colour', names), group('Binding colour', 'binding', [['Same', 'Same as vest']].concat(names)), group('Reflective tape', 'tape', [['3M-2925', 'Glass bead, 3M-2925'], ['IL-WM', 'Glass bead, IL-WM'], ['PVC', 'PVC']]), group('Tape pattern', 'pattern', ['None', '2H', '2V+1H', '2V+2H']), group('Closure', 'closure', ['None', 'Velcro', 'Zipper']),
+          group('Upper pocket, left chest', 'ul', UPP), group('Upper pocket, right chest', 'ur', UPP), group('Lower pockets', 'lower', ['None', 'Plain', 'With flap', '3D with flap']), group('How the logo is made', 'logoKind', [['DTF', 'DTF print'], ['Screen Print', 'Screen print'], ['Embroidery', 'Embroidery']])],
+        checks: [check('Logo on left chest', 'logoL'), check('Logo on right chest', 'logoR'), check('Logo on back', 'logoB'), check('D-ring', 'dring'), check('Walkie-talkie holder', 'walkie')],
+        backText: a.backText, setBack: (e) => set({ backText: e.target.value.slice(0, 30) }), hasLogo: !!a.logoImg, logoName: a.logoName, hasErr: !!Z.err, err: Z.err || '', dropLogo: () => set({ logoImg: '', logoName: '' }),
+        setLogo: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const bad = () => this.setState({ dz: Object.assign({}, this.state.dz, { err: 'This file could not be read. Choose a PNG or JPG picture.' }) });
+          const rd = new FileReader(); rd.onerror = bad; rd.onload = () => { const im = new Image(); im.onerror = bad; im.onload = () => { const k = Math.min(1, 600 / Math.max(im.width, im.height, 1)); const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round((im.width || 300) * k)); cv.height = Math.max(1, Math.round((im.height || 200) * k)); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); const n = this.state.dz && this.state.dz.art; if (n) set(Object.assign({ logoImg: cv.toDataURL('image/png'), logoName: f.name }, n.logoL || n.logoR || n.logoB ? {} : { logoL: true })); }; im.src = rd.result; }; rd.readAsDataURL(f); },
+        rows: [{ k: 'Colour', v: a.colour }].concat(fieldsOf(sp, 'Vest', ['fabric']).map((f) => ({ k: titleCase(f.label), v: /^-*$/.test(f.value) ? 'None' : f.value }))),
+        save: () => {
+          const id = Z.editId || 'P' + (s.papers.length + 1) + '-' + Z.no.replace(/[^A-Za-z0-9]/g, '');
+          const paper = { id: id, kind: 'design', leadId: Z.leadId, by: me, savedOn: '25 Nov 2026', head: { no: Z.no, date: today, title: a.product }, items: [{ style: 'Vest', title: a.product, spec: Object.assign(this.vestSpec(a, R.specFor(a.product, zl.custom))) }] };
+          this._dirty = false;
+          this.setState({ papers: s.papers.filter((p) => p.id !== id).concat([paper]), dz: null, leads: s.leads.map((l) => (l.id === Z.leadId ? this.stampSteps(l, Object.assign({}, l, { activity: [{ date: '25 Nov 2026', paper: id, art: a, type: zp ? 'Vest design changed' : 'Vest design made', by: me, note: 'Design ' + Z.no + ' for ' + a.product + ': ' + a.colour + ', ' + (a.pattern === 'None' ? 'no tape' : a.pattern + ' tape') + '.', next: '' }].concat(l.activity) })) : l)) });
+          this.say('Vest design ' + Z.no + ' saved. New sample sheets, TDS and quotations will use it.', 'View', () => this.setState({ pv: { kind: 'design', id: id } }));
+        } };
+    }
+
     // ---- lead page: documents made in the system ----
     const leadPapers = s.papers.filter((p) => p.leadId === L.id).map((p) => ({
-      title: KIND[p.kind] + ' ' + p.head.no, meta: (p.kind === 'tds' ? p.head.title : dmy(p.head.date)) + ' · saved ' + p.savedOn + ' by ' + p.by,
+      title: KIND[p.kind] + ' ' + p.head.no, meta: (p.kind === 'tds' || p.kind === 'design' ? p.head.title : dmy(p.head.date)) + ' · saved ' + p.savedOn + ' by ' + p.by,
       print: () => this.setState({ pv: { kind: p.kind, id: p.id } }),
-      edit: () => this.setState({ ed: JSON.parse(JSON.stringify({ editId: p.id, kind: p.kind, leadId: p.leadId, boq: p.boq, head: p.head, items: p.items, chart: p.chart, terms: p.terms })), edErr: '', pv: null })
+      edit: p.kind === 'design' ? () => openDesign(L, p) : () => this.setState({ ed: JSON.parse(JSON.stringify({ editId: p.id, kind: p.kind, leadId: p.leadId, boq: p.boq, head: p.head, items: p.items, chart: p.chart, terms: p.terms })), edErr: '', pv: null })
     }));
     const boq = L.boq ? {
       sites: L.boq.sites.map((x) => ({ x: x })),
@@ -2618,8 +2771,12 @@ class Component extends DCLogic {
       const P = V.id ? s.papers.find((p) => p.id === V.id) : null;
       if (P && V.kind === 'sample') {
         pv = Object.assign(base, { isSample: true, title: 'Sample Sheet No. ' + P.head.no, s: { no: P.head.no, date: dmy(P.head.date), party: P.head.party, code: P.head.code || '--', fabric: P.head.fabric || '--', tape: P.head.tape || '--',
-          garments: P.items.map((g) => ({ style: g.style.toUpperCase(), fields: fieldsOf(g.spec, g.style, ['fabric', 'tape']).filter((f) => f.value) })),
+          garments: P.items.map((g) => Object.assign(pics(g.spec), { style: g.style.toUpperCase(), fields: colourOf(g.spec).concat(fieldsOf(g.spec, g.style, ['fabric', 'tape']).filter((f) => f.value)) })),
           sizes: R.SIZES.map((z) => ({ z: z })), rows: P.items.map((g) => ({ style: g.style.toUpperCase(), cells: R.SIZES.map((z) => ({ v: (g.qty || {})[z] || '--' })) })) } });
+      } else if (P && V.kind === 'design') {
+        const sp = P.items[0].spec; const a = sp.art;
+        pv = Object.assign(base, { isDesign: true, title: 'Vest design ' + P.head.no, savePic: () => this.savePic(a, 'Vest design ' + P.head.no), d: { no: P.head.no, date: dmyT(P.savedOn), by: P.by, party: (s.leads.find((l) => l.id === P.leadId) || {}).name || '', title: P.head.title, pic: this.vestPic(a),
+          rows: [['Colour', a.colour]].concat(fieldsOf(sp, 'Vest', ['fabric']).map((f) => [titleCase(f.label), /^-*$/.test(f.value) ? 'None' : f.value])).map((r) => ({ k: r[0], v: r[1] })) } });
       } else if (P && V.kind === 'tds') {
         const g = P.items[0] || { spec: {}, style: 'Other' }; const sp = g.spec; const f = R.findFabric(sp.fabric) || {};
         const tape = String(sp.tape || ''); const rows = [
@@ -2627,10 +2784,10 @@ class Component extends DCLogic {
           ['Retro Reflective Tape', /wide/i.test(tape) ? tape : tape ? '2.0” inches (50mm) wide, ' + tape.replace(/\s*\(.*\)/, '') + ' Reflective Tape' : '----------'], ['Retro Reflective Pattern', P.head.pattern || '----------']]
           .concat(fieldsOf(sp, g.style, ['fabric', 'tape']).map((x) => [titleCase(x.label).replace('Add-ons', 'Add-Ons').replace('Binding', 'Binding/ Piping'), x.value || '----------']))
           .concat([['Neck', P.head.neck || '----------'], ['Collar', P.head.collar || '----------'], ['Make', 'INLIGHT']]);
-        pv = Object.assign(base, { isTds: true, title: 'TDS No. ' + P.head.no, t: { no: P.head.no, title: P.head.title, style: g.style, rows: rows.map((r) => ({ k: r[0], v: r[1] })), cols: chartCols(g.style).map((t) => ({ t: t })), chartTitle: 'SIZE CHART OF ' + String(P.head.title || g.style).toUpperCase(), chart: P.chart || [] } });
+        pv = Object.assign(base, { isTds: true, title: 'TDS No. ' + P.head.no, t: { front: pics(sp, 'front'), back: pics(sp, 'back'), no: P.head.no, title: P.head.title, style: g.style, rows: rows.map((r) => ({ k: r[0], v: r[1] })), cols: chartCols(g.style).map((t) => ({ t: t })), chartTitle: 'SIZE CHART OF ' + String(P.head.title || g.style).toUpperCase(), chart: P.chart || [] } });
       } else if (P && V.kind === 'quote') {
         const H = P.head; const withQty = !!P.boq;
-        const lines = P.items.map((it, i) => { const amt = num(it.price) * num(it.qty); return { n: (i + 1) + '.', title: it.title, bullets: String(it.bullets || '').split('\n').filter((x) => x.trim()).map((t) => ({ t: t.trim() })), enc: it.enc || 'NO', sampleNo: it.sampleNo || '----', price: num(it.price) ? 'Rs. ' + inr(num(it.price)) : 'Rs. ____', unit: it.unit || 'Each', qty: it.qty ? pcs(num(it.qty)) + ' ' + (it.uom || '') : '', amount: amt ? 'Rs. ' + inr(amt) : '' }; });
+        const lines = P.items.map((it, i) => { const amt = num(it.price) * num(it.qty); return Object.assign(pics(it.spec), { n: (i + 1) + '.', title: it.title, bullets: String(it.bullets || '').split('\n').filter((x) => x.trim()).map((t) => ({ t: t.trim() })), enc: it.enc || 'NO', sampleNo: it.sampleNo || '----', price: num(it.price) ? 'Rs. ' + inr(num(it.price)) : 'Rs. ____', unit: it.unit || 'Each', qty: it.qty ? pcs(num(it.qty)) + ' ' + (it.uom || '') : '', amount: amt ? 'Rs. ' + inr(amt) : '' }); });
         const sub = P.items.reduce((t, it) => t + num(it.price) * num(it.qty), 0); const tr = num(H.transport);
         pv = Object.assign(base, { isQuote: true, title: 'Quotation No. ' + H.no, q: { no: H.no, date: dmy(H.date), party: H.party, addr: H.addr, ref: H.ref, attn: H.attn, mobile: H.mobile, email: H.email, handler: H.handler, lines: lines, withQty: withQty, noQty: !withQty,
           sub: 'Rs. ' + inr(sub), hasTr: withQty, tr: tr ? 'Rs. ' + inr(tr) : 'Extra as per actual', grand: 'Rs. ' + inr(sub + tr), terms: String(P.terms || '').split('\n').filter((x) => x.trim()).map((t) => ({ t: t.trim() })) } });
@@ -2640,9 +2797,9 @@ class Component extends DCLogic {
           const sp = ln.spec || R.specFor(ln.item, ''); const st = sp.style || R.styleOf(ln.item); const m = sizeMap(ln.size, ln.qty);
           const fl = fieldsOf(sp, st, []).filter((x) => x.value);
           const val = (key) => (fl.find((x) => x.key === key) || {}).value || '';
-          pv = Object.assign(base, { isProd: true, title: 'Production sheet · Job ' + ln.job, p: { job: ln.job, jobDate: dmyT(ln.jobDate || o.date), ld: o.ldOn ? 'YES' : 'NO', ldStyle: 'color: ' + (o.ldOn ? '#DC2626' : '#DC2626'), dp: dmyT(o.deliver), customer: o.customer, po: o.custPo || 'By Mail', code: ln.code || '--', item: ln.item,
+          pv = Object.assign(base, { isProd: true, title: 'Production sheet · Job ' + ln.job, p: { art: pics(sp), job: ln.job, jobDate: dmyT(ln.jobDate || o.date), ld: o.ldOn ? 'YES' : 'NO', ldStyle: 'color: ' + (o.ldOn ? '#DC2626' : '#DC2626'), dp: dmyT(o.deliver), customer: o.customer, po: o.custPo || 'By Mail', code: ln.code || '--', item: ln.item,
             fabric: val('fabric') || '--', tape: val('tape') || '--', closure: val('closure'), binding: val('binding'), hasPair: !!(val('closure') || val('binding')),
-            rest: fl.filter((x) => ['fabric', 'tape', 'closure', 'binding'].indexOf(x.key) < 0), cells: sizeCells(m), total: pcs(Object.keys(m).reduce((t, z) => t + num(m[z]), 0) || num(ln.qty)) } });
+            rest: colourOf(sp).concat(fl).filter((x) => ['fabric', 'tape', 'closure', 'binding'].indexOf(x.key) < 0), cells: sizeCells(m), total: pcs(Object.keys(m).reduce((t, z) => t + num(m[z]), 0) || num(ln.qty)) } });
         }
       } else if (V.ship) {
         const sh = s.shipments.find((x) => x.id === V.ship); const o = sh && orderOf(sh.po); const pk = sh && sh.pack;
@@ -2674,7 +2831,7 @@ class Component extends DCLogic {
 
     return {
       ed: ed, pv: pv, pvBtn: pvBtn, leadPapers: leadPapers, noLeadPapers: leadPapers.length === 0, inquiry: inquiry,
-      mkSample: () => openSample(L), mkTds: () => openTds(L), mkQuote: () => openQuote(L),
+      dz: dz, canDesign: vestItems(L).length > 0, mkDesign: () => openDesign(L), mkSample: () => openSample(L), mkTds: () => openTds(L), mkQuote: () => openQuote(L),
       closePv: () => this.setState({ pv: null }), printPv: () => { if (typeof window !== 'undefined' && window.print) window.print(); },
       envFor: (i) => () => this.setState({ pv: { kind: 'env', leadId: L.id, ci: i } }),
       prodSheet: (po, li) => () => this.setState({ pv: { kind: 'prod', po: po, li: li } }),
@@ -2719,8 +2876,8 @@ class Component extends DCLogic {
       });
     });
     s.papers.forEach((p) => { const l = c.leads.find((x) => x.id === p.leadId); if (!l) return;
-      const nm = { sample: 'Sample sheet', tds: 'Technical data sheet', quote: 'Quotation' }[p.kind];
-      add({ sample: 'sampleSheet', tds: 'tds', quote: 'quote' }[p.kind], { no: p.head.no, name: p.kind === 'tds' ? nm + ': ' + p.head.title : p.kind === 'sample' ? nm + ': ' + p.items.map((x) => x.style).join(' and ') : nm, type: nm, cust: l.name, lead: l, date: this.fmt(p.head.date) || p.savedOn, by: p.by, print: print({ kind: p.kind, id: p.id }) }); });
+      const nm = { design: 'Vest design', sample: 'Sample sheet', tds: 'Technical data sheet', quote: 'Quotation' }[p.kind];
+      add({ design: 'other', sample: 'sampleSheet', tds: 'tds', quote: 'quote' }[p.kind], { no: p.head.no, name: p.kind === 'tds' || p.kind === 'design' ? nm + ': ' + p.head.title : p.kind === 'sample' ? nm + ': ' + p.items.map((x) => x.style).join(' and ') : nm, type: nm, cust: l.name, lead: l, date: this.fmt(p.head.date) || p.savedOn, by: p.by, print: print({ kind: p.kind, id: p.id }) }); });
     s.companyDocs.forEach((d) => add('catalogue', { name: d.name, type: d.type, date: d.date, by: 'Owner', file: d.file, note: 'Company document, can be sent with any lead or quotation.', facts: [['File', d.file]] }));
     orders.forEach((o) => { const l = leadOf(o.id); const by = l ? l.owner : '';
       add('po', { no: o.custPo && !/mail/i.test(o.custPo) ? o.custPo : o.id, name: 'Purchase order ' + o.id, type: 'Customer PO', cust: o.customer, po: o.id, lead: l, date: o.date, by: by, note: 'Purchase order received from the customer.',
@@ -3771,22 +3928,23 @@ class Component extends DCLogic {
     const LC = isClient(L); const LR = LC || !!L.boq; const ltKey = (!LC && s.leadTab === 'ship') || (!LR && s.leadTab === 'req') || !LC ? 'ov' : (s.leadTab || 'ov');
     const lt = { ov: ltKey === 'ov', ship: ltKey === 'ship', req: ltKey === 'req', act: ltKey === 'act', docs: ltKey === 'docs', short: !LR, client: LC };
     const leadTabs = [['ov', 'Overview'], ['ship', 'Shipments and payments'], ['req', 'Requirement'], ['act', 'Activity', activity.length], ['docs', 'Documents', docs.length]].filter((r) => (r[0] === 'ship' ? LC : r[0] === 'req' ? LR : true)).map((r) => ({ label: r[1], current: ltKey === r[0] ? 'page' : 'false', hasN: r[2] !== undefined, n: String(r[2]), nCls: 'tn', go: () => this.setState({ leadTab: r[0] }) }));
+    const D = this.docVals({ me: me, L: L, pill: pill, chip: chip });
     const openUpload = () => this.setState(Object.assign({ screen: 'orders', upQueueNow: true, upF: {}, upLines: null, uploadOpen: true, uploadDone: false, upLead: L.id, pdfLead: L.id, upErr: '', upRepeat: isClient(L), upDdOpen: false }, chartFrom(L.custom)));
     // Lead page: one timeline, step by step, with everything that happened in each step.
     const tline = LC ? [] : (() => {
       const O = this.leadStages(); const day = (x) => Date.parse(x) || 0; const TODAY = day('25 Nov 2026');
       const paperOf = (id) => s.papers.find((p) => p.id === id && p.leadId === L.id);
       const all = this.entrySteps(L); const docsSeen = {}; const papersSeen = {};
-      all.forEach((r) => { if (r.e.doc) docsSeen[r.e.doc] = 1; if (r.e.paper) papersSeen[r.e.paper] = 1; });
+      all.forEach((r) => { if (r.e.doc) docsSeen[r.e.doc] = 1; if (r.e.paper) papersSeen[r.e.paper] = papersSeen[r.e.paper] ? 2 : 1; });
       // files and papers with no entry of their own still get a place, by their date
       const stepOn = (date) => { let st = 'New'; all.forEach((r) => { if (day(r.e.date) <= day(date) && O.indexOf(r.step) > O.indexOf(st)) st = r.step; }); return st; };
       docs.forEach((x) => { if (!docsSeen[x.name]) all.push({ e: { date: x.date, type: 'File added', by: x.by, note: x.name, doc: x.name }, step: stepOn(x.date) }); });
-      s.papers.filter((p) => p.leadId === L.id && !papersSeen[p.id]).forEach((p) => all.push({ e: { date: p.savedOn, type: p.kind === 'quote' ? 'Quotation prepared' : p.kind === 'tds' ? 'TDS made' : 'Sample sheet made', by: p.by, note: 'No. ' + p.head.no, paper: p.id }, step: stepOn(p.savedOn) }));
+      s.papers.filter((p) => p.leadId === L.id && !papersSeen[p.id]).forEach((p) => all.push({ e: { date: p.savedOn, type: p.kind === 'design' ? 'Vest design made' : p.kind === 'quote' ? 'Quotation prepared' : p.kind === 'tds' ? 'TDS made' : 'Sample sheet made', by: p.by, note: p.kind === 'design' ? 'Design ' + p.head.no + ' for ' + p.head.title + '.' : 'No. ' + p.head.no, paper: p.id }, step: stepOn(p.savedOn) }));
       const shown = all.filter((r) => !r.e.doc || docs.some((x) => x.name === r.e.doc));
       const lost = L.stage === 'Lost'; const reached = shown.reduce((m, r) => Math.max(m, O.indexOf(r.step)), 0);
       const now = lost ? reached : L.stage === 'Won' ? O.length : O.indexOf(L.stage);
       const btn = (label, go) => ({ label: label, go: go }); const logIt = (label, type) => Object.assign(btn(label, () => openAct([], type)), { type: type });
-      const B = { 'Meeting done': [logIt('Log meeting', 'Meeting')], 'Sample sent': [btn('Create sample sheet', () => D.mkSample()), logIt('Log sample sent', 'Sample sent')], 'Trial running': [logIt('Log trial started', 'Trial started')], 'Quoted': [btn('Create quotation', () => D.mkQuote()), logIt('Log quotation sent', 'Quotation sent')], 'Negotiation': [logIt('Log price discussion', 'Price discussion')] };
+      const B = { 'Meeting done': [logIt('Log meeting', 'Meeting')], 'Sample sent': (D.canDesign ? [btn('Design vest', () => D.mkDesign())] : []).concat([btn('Create sample sheet', () => D.mkSample()), logIt('Log sample sent', 'Sample sent')]), 'Trial running': [logIt('Log trial started', 'Trial started')], 'Quoted': [btn('Create quotation', () => D.mkQuote()), logIt('Log quotation sent', 'Quotation sent')], 'Negotiation': [logIt('Log price discussion', 'Price discussion')] };
       const list = O.concat(['PO received']).map((st, i) => {
         const rows = shown.filter((r) => r.step === st).sort((a, b) => day(a.e.date) - day(b.e.date)); const key = L.id + st; const open = (s.tlOpen || {})[key]; const cut = rows.length > 8 && !open;
         const isNow = !lost && i === now; const past = i < now || (lost && i <= now); const empty = !rows.length && st !== 'New' && !(st === 'Approvals' && (L.purchase.status !== 'Pending' || L.safety.status !== 'Pending'));
@@ -3799,7 +3957,7 @@ class Component extends DCLogic {
           hasMore: rows.length > 8, moreLabel: cut ? 'Show ' + (rows.length - 5) + ' earlier entries' : 'Show fewer entries', more: () => this.setState({ tlOpen: Object.assign({}, s.tlOpen, { [key]: !open }) }),
           rows: (cut ? rows.slice(-5) : rows).map((r) => { const e = r.e; const p = e.paper && paperOf(e.paper); const canView = !!(p || e.doc);
             return Object.assign({}, e, { hasNext: !!e.next, when: e.date + (e.time ? ', ' + e.time : '') + (day(e.date) > TODAY ? ' (planned)' : ''), hasWith: !!(e.withWho && e.withWho.length), withText: (e.withWho || []).join(', '), hasPlace: !!e.place, hasOutcome: !!e.outcome, hasNextStep: !!e.nextStep,
-              canView: canView, viewAria: 'View ' + (e.doc || e.note), view: () => this.setState(p ? { pv: { kind: p.kind, id: p.id } } : { docView: e.doc }) }); }) };
+              canView: canView, hasPic: !!(p && p.kind === 'design' && (e.art || papersSeen[p.id] !== 2)), pic: p && p.kind === 'design' ? this.vestPic(e.art || p.items[0].spec.art) : '', viewAria: 'View ' + (e.doc || e.note), view: () => this.setState(p ? { pv: { kind: p.kind, id: p.id } } : { docView: e.doc }) }); }) };
       });
       if (!lost) return list;
       return list.slice(0, now + 1).concat([Object.assign({}, list[0], { label: 'Lost', cls: 'lost', aria: 'Lost', hint: L.lostReason || '', isFirst: false, isAppr: false, hasBtns: false, btns: [], hasMore: false, rows: [] })]);
@@ -3891,9 +4049,10 @@ class Component extends DCLogic {
     const lineTotal = (x) => (x.type === 'Make' ? Object.keys(x.sq || {}).reduce((t, z) => t + nOf(x.sq[z]), 0) : nOf(x.qty));
     const specSrc = (from, x) => {
       if (from && from !== 'lead') { const pr = from.split(':'); const pp = s.papers.find((q) => q.id === pr[0]); const it = pp && pp.items[Number(pr[1]) || 0]; if (it) return Object.assign({ style: it.style }, pp.kind === 'sample' ? { fabric: pp.head.fabric, tape: pp.head.tape } : {}, it.spec); }
-      return RD.specFor(x.item, upLeadRec ? upLeadRec.custom : '');
+      const sp0 = RD.specFor(x.item, upLeadRec ? upLeadRec.custom : ''); const dg = upLeadRec && sp0.style === 'Vest' && this.designFor(upLeadRec.id, x.item);
+      return dg ? this.vestSpec(dg.items[0].spec.art, sp0) : sp0;
     };
-    const fromOpts = [{ v: 'lead', label: "The lead's requirement" }].concat(s.papers.filter((pp) => upLeadRec && pp.leadId === upLeadRec.id && pp.kind !== 'tds').reduce((acc, pp) => acc.concat(pp.items.map((it, k) => ({ v: pp.id + ':' + k, label: (pp.kind === 'quote' ? 'Quotation ' : 'Sample sheet ') + pp.head.no + ' · item ' + (k + 1) + ' · ' + (it.title || it.style) }))), []))
+    const fromOpts = [{ v: 'lead', label: "The lead's requirement" }].concat(s.papers.filter((pp) => upLeadRec && pp.leadId === upLeadRec.id && pp.kind !== 'tds').reduce((acc, pp) => acc.concat(pp.items.map((it, k) => ({ v: pp.id + ':' + k, label: (pp.kind === 'design' ? 'Vest design ' : pp.kind === 'quote' ? 'Quotation ' : 'Sample sheet ') + pp.head.no + ' · item ' + (k + 1) + ' · ' + (it.title || it.style) }))), []))
       .concat(s.papers.filter((pp) => upLeadRec && pp.leadId === upLeadRec.id && pp.kind === 'tds').map((pp) => ({ v: pp.id + ':0', label: 'TDS ' + pp.head.no + ' · ' + pp.head.title })));
     const UF2 = s.upSites || null;
     const defaultSites = () => { const ad = (upLeadRec && upLeadRec.addresses) || []; const one = (a, i) => ({ label: a ? a.label : 'Site ' + (i + 1), addr: a ? [a.line1, a.line2, a.city].filter(Boolean).join(', ') + (a.pin ? ' - ' + a.pin : '') : '', contact: a ? a.name : '', phone: a ? a.phone : '', q: UL.map(() => '') }); return [one(ad[0], 0), one(ad[1], 1)]; };
@@ -4022,7 +4181,6 @@ class Component extends DCLogic {
         canRemove: s.nlLines.length > 1, removeAria: 'Remove product ' + (i + 1),
         remove: () => this.setState({ nlLines: s.nlLines.filter((x, j) => j !== i) }),
         set: ['product', 'sizes', 'custom', 'qty', 'price', 'type'].reduce((m, k) => { m[k] = (e) => this.setState({ nlLines: s.nlLines.map((x, j) => (j === i ? Object.assign({}, x, { [k]: e.target.value }) : x)), nlErr: '' }); return m; }, {}) })) });
-    const D = this.docVals({ me: me, L: L, pill: pill });
     const catRows = [
         { name: 'Reflective Safety Jacket', cat: 'High-visibility', std: 'IS 15809:2017 · EN ISO 20471', custom: 'Colour, logo, name/ID, tape, ID pocket, D-ring, YKK zipper', type: 'Make' },
         { name: 'Hi-Vis Reflective Vest', cat: 'High-visibility', std: 'IS 15809:2017 · EN ISO 20471', custom: 'Colour, logo, name/ID, tape', type: 'Make' },

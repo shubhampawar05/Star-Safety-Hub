@@ -1,3 +1,15 @@
+# Vest designer on the lead: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **The customise software is now part of the lead page.** "Design vest" is in the Sample sent step and in the Documents card, for leads that have a vest or reflective jacket.
+- Choose the vest colour, binding, tape, pattern, closure, pockets, logo places, D-ring and walkie-talkie holder, and see the front and back change. Add the customer's logo and a text on the back. The first choices come from the requirement.
+- **A saved design goes everywhere by itself:** the timeline (with the picture), the lead's documents, the Documents page, new sample sheets, TDS and quotations (details and picture), the PO lines and the production sheet. Documents already saved do not change.
+- The design has its own page to print, with a place for the customer to sign, and the picture can be downloaded.
+- The 88 pictures (25 MB) were traced into one drawing of a few KB. Pockets now follow the vest colour, colour names match the drawing, and the D-ring, holder and logos can be used together.
+- Fixed: a quotation copied the vest's TDS details onto other products, such as an FR coverall.
+- Only vests for now. There are no drawings for coveralls, trousers or jackets with sleeves.
+
 # One page for a lead, with a full timeline: 17 Dec 2026
 
 On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
