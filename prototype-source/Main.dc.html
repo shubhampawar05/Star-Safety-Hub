@@ -4364,8 +4364,17 @@ class Component extends DCLogic {
           .concat(full.length ? [{ title: 'Completed POs (' + full.length + ')', rows: (all5 ? full : full.slice(0, 5)).map(rowFor), hasMore: full.length > 5 && !all5, moreLabel: 'Show all ' + full.length + ' completed POs', more: () => this.setState({ tlAll: L.id }) }] : []);
         if (pjv === 'history') return [{ title: 'Before the first order', sub: 'Requirement, samples, approvals and quotation.', groups: [{ cls: '', open: true, steps: list.filter((x) => x.has) }] }];
         const O1 = ords.find((o) => o.id === pjv); if (!O1) return [];
+        // Everything before the PO in one step, closed until asked for. It belongs to the first PO; a repeat PO only points to it.
+        const leadStep = (o) => {
+          const x = { label: 'Lead', cls: 'done', aria: 'Lead, done', isNow: false, current: 'false', hintStyle: hintStyle(false), boxes: [], rows: [] };
+          if (o.id !== first.id) return Object.assign(x, { open: true, hint: 'Repeat order. The lead history is with the first PO, ' + first.id + '.', hasBtns: true, btns: [btn('Open ' + first.id, goTo('lead', { leadId: L.id, leadPoSel: first.id }))] });
+          const key = o.id + 'lead'; const open = !!(s.tlSt || {})[key]; const rows = shown.map((r) => r.e).sort((a, b) => day(a.date) - day(b.date)); const wait = (list.find((y) => y.label === 'Approvals') || {}).hint;
+          const one = rows.length === 1 && rows[0].note && rows[0].note.length <= 90 ? ' · ' + rows[0].note.replace(/\.$/, '') : '';
+          return Object.assign(x, { open: open, canTog: true, isOpen: open ? 'true' : 'false', togLabel: open ? 'Hide' : 'Details', togAria: (open ? 'Hide' : 'Show') + ' details of the lead before ' + o.id, toggle: () => this.setState({ tlSt: Object.assign({}, s.tlSt, { [key]: !open }) }),
+            hint: [n ? pjx.hist + one : '', /pending/.test(wait || '') ? wait : 'Purchase and Safety approved'].filter(Boolean).join(' · '), isFirst: true, isAppr: true, rows: rows.map(rowOf) });
+        };
         pjx.po = Object.assign(headOf(O1), { live: true, openPo: goTo('po', { poId: O1.id }) }); pjx.po.sub = [pjx.po.item, O1.value, isComplete(O1.id) ? 'ordered ' + O1.date : 'deliver by ' + O1.deliver].filter(Boolean).join(' · ');
-        return [{ title: 'Contact and delivery address', groups: [whoBox(O1)] }, { title: 'Steps', main: true, groups: [{ cls: '', open: true, steps: stepsOf(O1) }] }];
+        return [{ title: 'Contact and delivery address', groups: [whoBox(O1)] }, { title: 'Steps', main: true, groups: [{ cls: '', open: true, steps: [leadStep(O1)].concat(stepsOf(O1)) }] }];
       }
       const one = (steps) => [{ title: 'Timeline', main: true, groups: [{ cls: '', open: true, steps: steps }] }];
       if (!lost) return one(list);

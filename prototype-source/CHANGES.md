@@ -1,3 +1,8 @@
+# A PO in a project shows its lead history too: 17 Dec 2026
+
+- The Steps of a PO now start with one **Lead** step, above "PO received". Its "Details" has everything from before the PO: requirement, meetings, samples, trial, quotation and approvals.
+- A repeat PO has no lead of its own, so its Lead step says which PO was the first one and links to it.
+
 # Invoice to Payment: record payments, late by the PO's own terms: 17 Dec 2026
 
 On the branch `simple-project-page-17dec`. `index.html` includes these changes.
