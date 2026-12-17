@@ -1,3 +1,14 @@
+# Ongoing and completed orders are separate: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes. This replaces the single long project timeline described below.
+
+- The project page has three separate parts: **Ongoing orders**, **Completed orders** (delivered and fully paid) and **Before the first order** (the lead history).
+- Each order has its own box, and only one box is open at a time, so the activities of two orders are never mixed.
+- A finished step shows one line, such as "Dispatched · TCI · LR 171702116 · 24 Oct 2026", with a Details link. The current step, and any late step, is open.
+- A closed ongoing order shows a small progress bar and what is happening now. Late work is in red.
+- Uploaded files say which order they belong to.
+- The status beside the customer's name is now "1 ongoing" or "All orders complete". The projects list counts orders the same way.
+
 # A project is one page: 17 Dec 2026
 
 On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.

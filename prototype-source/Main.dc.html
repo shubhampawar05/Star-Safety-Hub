@@ -148,8 +148,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tl>li.now::after{background:#C2410C;border-color:#C2410C;box-shadow:0 0 0 4px #FDEEE6}
 .tl>li.lost::after{background:#B91C1C;border-color:#B91C1C}
 .tl>li.late::after{background:#B91C1C;border-color:#B91C1C;box-shadow:0 0 0 4px #FBEAEA}
-.tl>li.grp{padding-left:0}.tl>li.grp::before,.tl>li.grp::after{display:none}.tl>li.end::before{display:none}
-.tlg{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;background:#F6F6F2;border:1px solid #E4E4DE;border-radius:10px;padding:12px 14px}
+.ordb{border:1px solid #DCDCD5;border-radius:12px;overflow:hidden;min-width:0}.ordb.open{border-color:#A9A9A0}
+.ordh{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 14px}.ordb.open>.ordh{background:#F6F6F2;border-bottom:1px solid #DCDCD5}
+.ordb>.tl{padding:16px 14px}
 .tl>li.later h3{color:#5D6470;font-weight:600}
 .tle{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;border-top:1px solid #EFEFEA;padding-top:10px}.tle>div{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}.tle>.abtn{flex:none}
 .sec{font-size:13px;font-weight:700;color:#1B1E23;margin:4px 0 0;text-transform:uppercase;letter-spacing:.04em}
@@ -558,15 +559,19 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-if>
 <div class="leadgrid">
-<section class="card" aria-label="Timeline" style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; gap: 8px 12px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Timeline</h2><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ openAct }}">+ Log activity</button><button class="btn btn-sm" onClick="{{ toggleAi }}">Upload meeting recording</button></div></div>
-<ol class="tl">
-<sc-for list="{{ tline }}" as="st" hint-placeholder-count="8"><li class="{{ st.cls }}" aria-label="{{ st.aria }}" aria-current="{{ st.current }}">
-<sc-if value="{{ st.isGrp }}" hint-placeholder-val="{{ false }}"><div class="tlg"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px"><div style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap"><h3 style="margin: 0; font-size: 15px">{{ st.label }}</h3><sc-if value="{{ st.pillText }}" hint-placeholder-val="{{ false }}"><span style="{{ st.pill }}">{{ st.pillText }}</span></sc-if></div><span class="muted" style="font-size: 13px">{{ st.sub }}</span><sc-if value="{{ st.warn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B91C1C; font-weight: 600">{{ st.warn }}</span></sc-if></div><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-if value="{{ st.hasOpen }}" hint-placeholder-val="{{ false }}"><button class="abtn" onClick="{{ st.openPo }}">{{ st.openLabel }}</button></sc-if><button class="abtn" aria-expanded="{{ st.isOpen }}" aria-label="{{ st.togAria }}" onClick="{{ st.toggle }}">{{ st.togLabel }}</button></div></div></sc-if>
-<sc-if value="{{ st.isStep }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; min-height: 24px"><h3 style="margin: 0; font-size: 15px">{{ st.label }}</h3><sc-if value="{{ st.isNow }}" hint-placeholder-val="{{ false }}"><span style="{{ st.nowPill }}">Now</span></sc-if><sc-if value="{{ st.hint }}" hint-placeholder-val="{{ false }}"><span style="{{ st.hintStyle }}">{{ st.hint }}</span></sc-if></div></sc-if>
-<sc-if value="{{ st.hasLines }}" hint-placeholder-val="{{ false }}"><div style="overflow-x: auto"><div class="tw" style="min-width: 530px">
-<div class="th" style="grid-template-columns: minmax(104px, 2fr) 76px 104px 70px 98px"><span>Item</span><span>Sizes</span><span>Quantity</span><span>Type</span><span>Status</span></div>
-<sc-for list="{{ st.lines }}" as="ln" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: minmax(104px, 2fr) 76px 104px 70px 98px"><strong class="c1" style="font-weight: 600">{{ ln.item }}</strong><span data-l="Sizes">{{ ln.size }}</span><span data-l="Quantity">{{ ln.qty }}</span><span><span style="{{ ln.typePill }}">{{ ln.type }}</span></span><span><span style="{{ ln.statusPill }}">{{ ln.status }}</span></span></div></sc-for>
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<sc-for list="{{ tsecs }}" as="sec" hint-placeholder-count="1"><section class="card" aria-label="{{ sec.title }}" style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px 12px; align-items: center; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 16px">{{ sec.title }}</h2><sc-if value="{{ sec.sub }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 2px 0 0; font-size: 13px">{{ sec.sub }}</p></sc-if></div><sc-if value="{{ sec.main }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ openAct }}">+ Log activity</button><button class="btn btn-sm" onClick="{{ toggleAi }}">Upload meeting recording</button></div></sc-if></div>
+<sc-for list="{{ sec.groups }}" as="g" hint-placeholder-count="1"><div class="{{ g.cls }}">
+<sc-if value="{{ g.head }}" hint-placeholder-val="{{ false }}"><div class="ordh"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px"><div style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap"><h3 style="margin: 0; font-size: 15px">{{ g.label }}</h3><sc-if value="{{ g.pillText }}" hint-placeholder-val="{{ false }}"><span style="{{ g.pill }}">{{ g.pillText }}</span></sc-if></div><span class="muted" style="font-size: 13px">{{ g.sub }}</span><sc-if value="{{ g.warn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B91C1C; font-weight: 600">{{ g.warn }}</span></sc-if></div><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-if value="{{ g.hasOpen }}" hint-placeholder-val="{{ false }}"><button class="abtn" onClick="{{ g.openPo }}">{{ g.openLabel }}</button></sc-if><button class="abtn" aria-expanded="{{ g.isOpen }}" aria-label="{{ g.togAria }}" onClick="{{ g.toggle }}">{{ g.togLabel }}</button></div>
+<sc-if value="{{ g.hasBar }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px"><div aria-hidden="true" style="display: flex; gap: 4px"><sc-for list="{{ g.bar }}" as="b" hint-placeholder-count="6"><span style="{{ b.style }}"></span></sc-for></div><span style="{{ g.nowStyle }}">{{ g.nowText }}</span></div></sc-if></div></sc-if>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}"><ol class="tl">
+<sc-for list="{{ g.steps }}" as="st" hint-placeholder-count="8"><li class="{{ st.cls }}" aria-label="{{ st.aria }}" aria-current="{{ st.current }}">
+<div style="display: flex; gap: 4px 12px; align-items: flex-start; justify-content: space-between"><div style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; min-height: 24px; min-width: 0"><h3 style="margin: 0; font-size: 15px">{{ st.label }}</h3><sc-if value="{{ st.isNow }}" hint-placeholder-val="{{ false }}"><span style="{{ st.nowPill }}">Now</span></sc-if><sc-if value="{{ st.hint }}" hint-placeholder-val="{{ false }}"><span style="{{ st.hintStyle }}">{{ st.hint }}</span></sc-if></div><sc-if value="{{ st.canTog }}" hint-placeholder-val="{{ false }}"><button class="linkbtn" style="flex: none; font-size: 13px; min-height: 24px; text-decoration: underline; text-underline-offset: 3px" aria-expanded="{{ st.isOpen }}" aria-label="{{ st.togAria }}" onClick="{{ st.toggle }}">{{ st.togLabel }}</button></sc-if></div>
+<sc-if value="{{ st.open }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ st.hasLines }}" hint-placeholder-val="{{ false }}"><div style="overflow-x: auto"><div class="tw" style="min-width: 500px">
+<div class="th" style="grid-template-columns: minmax(84px, 2fr) 66px 104px 66px 98px"><span>Item</span><span>Sizes</span><span>Quantity</span><span>Type</span><span>Status</span></div>
+<sc-for list="{{ st.lines }}" as="ln" hint-placeholder-count="2"><div class="tr" style="grid-template-columns: minmax(84px, 2fr) 66px 104px 66px 98px"><strong class="c1" style="font-weight: 600">{{ ln.item }}</strong><span data-l="Sizes">{{ ln.size }}</span><span data-l="Quantity">{{ ln.qty }}</span><span><span style="{{ ln.typePill }}">{{ ln.type }}</span></span><span><span style="{{ ln.statusPill }}">{{ ln.status }}</span></span></div></sc-for>
 </div></div></sc-if>
 <sc-for list="{{ st.boxes }}" as="bx" hint-placeholder-count="0"><div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{ bx.title }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><span style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; font-size: 14px"><strong>{{ bx.title }}</strong><span style="{{ bx.pill }}">{{ bx.pillText }}</span></span><button class="abtn" aria-label="{{ bx.goAria }}" onClick="{{ bx.go }}">{{ bx.goLabel }}</button></div></sc-if>
@@ -622,10 +627,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </sc-for>
 </div></sc-if>
 <sc-if value="{{ st.hasBtns }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ st.btns }}" as="b" hint-placeholder-count="1"><button class="abtn" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div></sc-if>
+</sc-if>
 </li></sc-for>
-</ol>
+</ol></sc-if>
+</div></sc-for>
+<sc-if value="{{ sec.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">{{ sec.none }}</p></sc-if>
+<sc-if value="{{ sec.hasMore }}" hint-placeholder-val="{{ false }}"><div><button class="abtn" onClick="{{ sec.more }}">{{ sec.moreLabel }}</button></div></sc-if>
 <sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 12px; border-top: 1px solid #EFEFEA; font-size: 13px"><span class="muted">The stage moves by itself when you log work. To correct it:</span><select class="fsel" aria-label="Change the stage of this lead" value="{{ lead.stage }}" onChange="{{ setStage }}"><sc-for list="{{ stageOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></div></sc-if>
-</section>
+</section></sc-for>
+</div>
 <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <section class="card" style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 16px">Contacts</h2><button class="btn btn-sm" onClick="{{ openContact }}">+ Add contact</button></div>
@@ -650,7 +660,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-for list="{{ leadPapers }}" as="pp" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ pp.title }}</strong><span class="muted" style="font-size: 13px">{{ pp.meta }}</span></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ pp.print }}">View and print</button><button class="abtn" onClick="{{ pp.edit }}">Edit</button></div></div></sc-for>
 <p class="sec" style="margin-top: 8px">Uploaded files</p>
 <sc-if value="{{ noDocs }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">No documents yet.</p></sc-if>
-<sc-for list="{{ tdoc.rows }}" as="d" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ d.name }}</strong> <span class="muted">· {{ d.type }}</span></span><span class="muted" style="font-size: 13px">{{ d.date }} · {{ d.by }}</span><sc-if value="{{ d.hasNote }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">{{ d.note }}</span></sc-if></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ d.view }}">View</button><a class="abtn" href="{{ d.href }}" download="{{ d.fileName }}">Download</a></div></div></sc-for>
+<sc-for list="{{ tdoc.rows }}" as="d" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ d.name }}</strong> <span class="muted">· {{ d.type }}</span></span><span class="muted" style="font-size: 13px">{{ d.date }} · {{ d.by }}{{ d.forText }}</span><sc-if value="{{ d.hasNote }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">{{ d.note }}</span></sc-if></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ d.view }}">View</button><a class="abtn" href="{{ d.href }}" download="{{ d.fileName }}">Download</a></div></div></sc-for>
 <sc-if value="{{ tdoc.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tdoc.pg.text }}</span>
 <sc-if value="{{ tdoc.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tdoc.pg.first }}" onClick="{{ tdoc.pg.prev }}">Previous</button><sc-for list="{{ tdoc.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tdoc.pg.last }}" onClick="{{ tdoc.pg.next }}">Next</button></nav></sc-if>
 <sc-if value="{{ tdoc.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tdoc.pg.size }}" onChange="{{ tdoc.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
@@ -2836,7 +2846,7 @@ class Component extends DCLogic {
     const navBtn = (on) => 'font: inherit; font-size: 14px; text-align: left; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; ' + (on ? 'background: #FDEEE6; color: #9A3412; font-weight: 600' : 'background: transparent; color: #1B1E23');
     const roleBtn = (on) => 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 12px; border-radius: 8px; cursor: pointer; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF');
     const goTo = (screen, extra) => () => {
-      const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '' }, extra || {});
+      const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '', tlSel: null }, extra || {});
       const KEYS = { leads: ['leads'], clients: ['clients'], orders: ['orders'], production: ['queue'], dispatch: ['ready', 'packed'], tracking: ['ships'], payments: ['payments'], documents: ['docs'], employees: ['emps'] }[screen] || [];
       const tb = Object.assign({}, this.state.tb);
       if (this.state.screen !== screen && ['lead', 'po'].indexOf(this.state.screen) < 0) KEYS.forEach((k) => { tb[k] = { size: (tb[k] || {}).size }; });
@@ -2946,6 +2956,8 @@ class Component extends DCLogic {
     // the parcel that still needs attention first: not delivered, then not paid
     const shipFor = (id) => { const all = shipsOf(id).filter((x) => x.state !== 'packed'); if (openById[id] && openById[id].sites) return undefined; return all.find((x) => x.state === 'overdue') || all.find((x) => x.state !== 'delivered') || all.find((x) => { const p = payFor(x.inv); return p && p.kind !== 'green'; }) || all[0]; };
     const payFor = (inv) => s.payments.find((p) => p.inv === inv);
+    // complete = everything delivered and every invoice paid
+    const isComplete = (id) => { if (openById[id]) return false; const went = shipsOf(id); return went.every((x) => { const p = payFor(x.inv); return x.state === 'delivered' && p && p.kind === 'green'; }); };
     const orderShort = (l, id) => {
       const lp = id || lastPo(l);
       if (!lp) return l.stage;
@@ -3004,7 +3016,7 @@ class Component extends DCLogic {
       lines: isQuote ? (L.items || []).map((it) => ({ a: it.product + ' · ' + (it.sizes || '') + ' · ' + (it.qty || '') + ' pcs/yr', b: (it.price || '') + ' per piece' })).concat([{ a: 'Payment terms', b: '30 days after delivery' }, { a: 'Validity', b: '30 days' }])
         : [{ a: 'File', b: DV.type }, { a: 'Uploaded by', b: DV.by + ', ' + DV.date }] } : { open: false, lines: [] };
     const Lpos = L.pos || [];
-    const selPo = Lpos.indexOf(s.leadPoSel) >= 0 ? s.leadPoSel : lastPo(L);
+    const going = Lpos.filter((id) => !isComplete(id)); const selPo = Lpos.indexOf(s.leadPoSel) >= 0 ? s.leadPoSel : going[going.length - 1] || lastPo(L);
     const jo = selPo ? (openById[selPo] || closedById[selPo]) : null;
     const j = { needPo: L.stage === 'Won' && !jo };
     const AF = s.actF || {};
@@ -3661,7 +3673,7 @@ class Component extends DCLogic {
       const value = ords.reduce((t, o) => t + num0(o.value), 0);
       const out = pays.reduce((t, p) => t + num0(p.bal), 0);
       const recd = pays.reduce((t, p) => t + num0(p.received), 0);
-      return { ords: ords, pays: pays, value: value, out: out, recd: recd, openOrders: ords.filter((o) => openById[o.id]).length, over45: pays.filter((p) => p.kind === 'red').length };
+      return { ords: ords, pays: pays, value: value, out: out, recd: recd, openOrders: ords.filter((o) => !isComplete(o.id)).length, over45: pays.filter((p) => p.kind === 'red').length };
     };
     const ODx = s.shipments.find((x) => x.id === s.odFor && x.state !== 'packed');
     const od = ODx ? (function (self) {
@@ -3706,7 +3718,7 @@ class Component extends DCLogic {
     const cl = {
       since: CS.ords.length ? CS.ords[0].date : '–',
       tiles: [
-        { label: 'Orders', value: String(CS.ords.length), hint: CS.openOrders + ' open', numStyle: num(false) },
+        { label: 'Orders', value: String(CS.ords.length), hint: CS.openOrders + ' ongoing, ' + (CS.ords.length - CS.openOrders) + ' completed', numStyle: num(false) },
         { label: 'Order value', value: inr(CS.value), hint: 'All POs', numStyle: num(false) },
         { label: 'Received', value: inr(CS.recd), hint: 'From Busy', numStyle: num(false) },
         { label: 'Outstanding', value: inr(CS.out), hint: CS.out ? 'Still to be paid' : 'Nothing pending', numStyle: num(CS.over45 > 0) },
@@ -3720,7 +3732,7 @@ class Component extends DCLogic {
     const clientRows = clientList.map((c) => {
       const st = clientStats(c);
       const lbl = orderShort(c);
-      return { name: c.name, plant: c.plant, industry: c.industry, owner: c.owner, orders: st.ords.length + (st.openOrders ? ' (' + st.openOrders + ' open)' : ''),
+      return { name: c.name, plant: c.plant, industry: c.industry, owner: c.owner, orders: st.ords.length + (st.openOrders ? ' (' + st.openOrders + ' ongoing)' : ''),
         value: inr(st.value), out: inr(st.out), outStyle: st.over45 ? 'color: #B91C1C; font-weight: 600' : 'color: #1B1E23',
         latest: (c.pos[c.pos.length - 1]) + ' · ' + lbl, pillStyle: pill(orderKind(lbl)),
         open: goTo('lead', { leadId: c.id, leadPoSel: '' }), rowGo: rowGo(goTo('lead', { leadId: c.id, leadPoSel: '' })) };
@@ -3782,11 +3794,11 @@ class Component extends DCLogic {
       const pk = has(2, 'Packed'); const ds = has(3, 'Dispatched'); const dl = has(4, 'Delivered');
       ships.forEach((x) => (x.trk || []).forEach((e) => { if (e.stage === 'Packed') { if (!pk) track(2, e, x); } else if (e.stage === 'Packing changed') { if (!has(2, 'Packing changed')) track(2, e, x); } else if (e.stage === 'Dispatched') { if (!ds) track(3, e, x); } else if (e.stage !== 'Delivered' || !dl) track(4, e, x); }));
       const part = (n, word) => n + ' of ' + sites + ' sites ' + word; const qpos = s.queue.indexOf(o.id) + 1; const toTrack = (x) => goTo('tracking', { openShip: x.id, shipFilter: 'All' });
-      const hints = ['', made ? (o.prodDone ? 'Ready on ' + o.prodDone : '') : o.prod === 'Not in queue' ? 'Not in the production queue yet' : o.prod === 'Ready to pack' ? 'Made items ready · waiting for buy-in items' : o.prod === 'In production' ? 'In production now' : 'Waiting · #' + qpos + ' of ' + s.queue.length + ' in queue',
-        done[2] ? [o.boxes ? o.boxes.split(' · ')[0] : '', many ? sites + ' sites' : ''].filter(Boolean).join(' · ') : many && ships.length ? part(ships.length, 'packed') : now === 2 ? 'Not packed yet' : '',
-        done[3] ? (sent.length ? '' : 'No parcel recorded in the system') : many && sent.length ? part(sent.length, 'dispatched') : boxed.length ? 'Packed, not dispatched yet' : '',
+      const sentBy = sent.length === 1 ? sent[0].carrier + ' · ' + sent[0].lr + ' · ' + sent[0].sent : sent.length + ' parcels'; const hints = [o.date + (o.custPo ? ' · Customer PO ' + o.custPo : ''), made ? (o.prodDone ? 'Ready on ' + o.prodDone : '') : o.prod === 'Not in queue' ? 'Not in the production queue yet' : o.prod === 'Ready to pack' ? 'Made items ready · waiting for buy-in items' : o.prod === 'In production' ? 'In production now' : 'Waiting · #' + qpos + ' of ' + s.queue.length + ' in queue',
+        done[2] ? [o.boxes ? o.boxes.split(' · ')[0] : '', many ? sites + ' sites' : '', o.packed].filter(Boolean).join(' · ') : many && ships.length ? part(ships.length, 'packed') : now === 2 ? 'Not packed yet' : '',
+        done[3] ? (sent.length ? sentBy : 'No parcel recorded in the system') : many && sent.length ? part(sent.length, 'dispatched') : boxed.length ? 'Packed, not dispatched yet' : '',
         late.length ? late.map((x) => (sent.length > 1 ? x.inv + ': ' : '') + x.late).join(', ') : done[4] ? (dels.length ? dels[dels.length - 1].late : '') : sent.length ? (many ? part(dels.length, 'delivered') : 'Expected ' + sent[0].exp) : '',
-        done[5] ? (bills.length ? 'Paid in full' : '') : bills.length ? (owed.some((p) => num0(p.bal)) ? 'Balance ' + inr(owed.reduce((t, p) => t + num0(p.bal), 0)) : 'Not paid yet') : 'After delivery'];
+        done[5] ? (bills.length ? 'Paid in full · received ' + inr(bills.reduce((t, p) => t + num0(p.received), 0)) : '') : bills.length ? (owed.some((p) => num0(p.bal)) ? 'Balance ' + inr(owed.reduce((t, p) => t + num0(p.bal), 0)) : 'Not paid yet') : 'After delivery'];
       const isLate = [false, false, false, false, late.length > 0, owed.some((p) => p.kind === 'red')];
       const box = (title, kind, text, facts, goLabel, go) => ({ title: title, pill: pill(kind), pillText: text, facts: facts.map((f) => ({ k: f[0], v: f[1] || '–' })), goLabel: goLabel, goAria: goLabel + ' ' + title, go: go }); const fact = (facts) => ({ facts: facts.map((f) => ({ k: f[0], v: f[1] })) });
       const boxes = [[fact([['Order value', o.value || 'Not recorded'], ['Deliver by', o.deliver], ['Late penalty', o.ld || 'Not recorded'], ['Payment terms', o.terms || '30 days after delivery']])], [],
@@ -3797,13 +3809,14 @@ class Component extends DCLogic {
       const btns = [[], (made ? [] : [o.prod === 'Not in queue' ? B('Add to the production queue', goTo('po', { poId: o.id })) : o.prod === 'Ready to pack' ? B('See buy-in items', goTo('po', { poId: o.id })) : B('Open in queue', goTo('production', { prodFocus: o.id, reqFor: '' }))]).concat(makes.length > 3 ? [] : makes.map((r) => B('Production sheet' + (makes.length > 1 ? ' · ' + r.x.item : ''), () => this.setState({ pv: { kind: 'prod', po: o.id, li: r.li } })))),
         now === 2 ? [B(ships.length ? 'Pack the next site' : 'Pack this order', goTo('dispatch', { dispTab: 'pack' }))] : [], [], way ? [B('Update delivery', toTrack(way))] : [], []];
       const tm = (e) => day(e.date) + (e.time ? (Number(e.time.split(':')[0]) * 60 + Number(e.time.split(':')[1] || 0)) : 0) * 60000;
-      return S.map((st, i) => Object.assign({ isStep: true, label: st, cls: isLate[i] ? 'late' : done[i] ? 'done' : i === now ? 'now' : 'later', aria: st + ', ' + (isLate[i] ? 'late' : done[i] ? 'done' : i === now ? 'current step' : 'not done yet'), current: i === now ? 'step' : 'false', isNow: i === now, nowPill: pill('accent'), hint: hints[i], hintStyle: T.hintStyle(isLate[i]),
+      return S.map((st, i) => { const key = o.id + st; const was = (s.tlSt || {})[key]; const inside = rows[i].length > 0 || i === 0 || boxes[i].length > 0 || btns[i].length > 0; const open = inside && (was === undefined ? isLate[i] || i === now : was);
+        return Object.assign({ open: open, canTog: inside, isOpen: open ? 'true' : 'false', togLabel: open ? 'Hide' : 'Details', togAria: (open ? 'Hide' : 'Show') + ' details of ' + st + ', ' + o.id, toggle: () => this.setState({ tlSt: Object.assign({}, s.tlSt, { [key]: !open }) }), label: st, cls: isLate[i] ? 'late' : done[i] ? 'done' : i === now ? 'now' : 'later', aria: st + ', ' + (isLate[i] ? 'late' : done[i] ? 'done' : i === now ? 'current step' : 'not done yet'), current: i === now ? 'step' : 'false', isNow: i === now, nowPill: pill('accent'), hint: hints[i], hintStyle: T.hintStyle(isLate[i]),
         hasLines: i === 0, lines: i ? [] : o.lines.map((x) => Object.assign({}, x, { typePill: pill(x.type === 'Make' ? 'accent' : 'blue'), statusPill: pill(lineKind(x.status)) })), boxes: boxes[i], hasBtns: btns[i].length > 0, btns: btns[i] },
-        T.cutRows(rows[i].map((e, k) => ({ e: e, k: k })).sort((a, b) => (tm(a.e) - tm(b.e)) || (a.k - b.k)).map((r) => r.e), o.id + st)));
+        T.cutRows(rows[i].map((e, k) => ({ e: e, k: k })).sort((a, b) => (tm(a.e) - tm(b.e)) || (a.k - b.k)).map((r) => r.e), o.id + st)); });
     };
     // Lead page: one timeline, step by step, with everything that happened in each step.
     // A project has the same timeline: first the lead steps, then the steps of each order up to the payment.
-    const tline = (() => {
+    const tsecs = (() => {
       const O = this.leadStages(); const day = (x) => Date.parse(String(x).split(',')[0]) || 0; const TODAY = day('25 Nov 2026');
       const ords = Lpos.map((id) => openById[id] || closedById[id]).filter(Boolean).sort((a, b) => day(a.date) - day(b.date));
       const marks = ords.map((o) => [o.id, /\d{3}/.test(o.custPo || '') ? o.custPo : ''].concat(shipsOf(o.id).reduce((m, x) => m.concat([x.inv, (String(x.lr).match(/[A-Z0-9]{6,}$/i) || [''])[0]]), [])).filter(Boolean));
@@ -3838,30 +3851,36 @@ class Component extends DCLogic {
         const waits = st === 'Approvals' && past ? [['purchase', 'Purchase'], ['safety', 'Safety']].filter((a) => L[a[0]].status === 'Pending').map((a) => a[1]) : [];
         const part = empty || waits.length > 0;
         const btns = leadOpen && (i > now || (isNow && st !== 'New')) ? (B[st] || (st === 'PO received' ? [btn('Upload PO for this lead', openUpload)] : [])).filter((b) => !b.type || !rows.some((r) => r.type === b.type)) : [];
-        return Object.assign({ isStep: true, boxes: [], hintStyle: hintStyle(false), label: st, cls: isNow ? 'now' : past ? (part ? 'skip' : 'done') : 'later', aria: st + ', ' + (isNow ? 'current step' : past ? (empty ? 'passed, nothing recorded' : part ? 'passed, approval still pending' : 'done') : 'not done yet'), current: isNow ? 'step' : 'false', isNow: isNow, nowPill: pill('accent'),
+        return Object.assign({ open: true, boxes: [], hintStyle: hintStyle(false), label: st, cls: isNow ? 'now' : past ? (part ? 'skip' : 'done') : 'later', aria: st + ', ' + (isNow ? 'current step' : past ? (empty ? 'passed, nothing recorded' : part ? 'passed, approval still pending' : 'done') : 'not done yet'), current: isNow ? 'step' : 'false', isNow: isNow, nowPill: pill('accent'),
           hint: waits.length && !lost ? waits.join(' and ') + ' approval still pending' : past && empty ? 'Nothing recorded in this step' : isNow && empty ? 'Nothing recorded yet' : !past && !isNow && st === 'Approvals' ? 'Both are needed before the order' : '',
           isFirst: i === 0, isAppr: st === 'Approvals' && !lost, hasBtns: btns.length > 0, btns: btns,
           has: rows.length > 0 || i === 0 || (st === 'Approvals' && (L.purchase.status !== 'Pending' || L.safety.status !== 'Pending')) }, cutRows(rows, L.id + st));
       });
       if (LC) {
-        const group = (key, openNow, g) => { const on = (s.tlPo || {})[key]; const open = on === undefined ? openNow : on; return Object.assign({ isGrp: true, boxes: [], rows: [], cls: 'grp', current: 'false', open: open, isOpen: open ? 'true' : 'false', togLabel: open ? 'Hide steps' : 'Show steps', togAria: (open ? 'Hide' : 'Show') + ' the steps of ' + g.label, aria: g.label, toggle: () => this.setState({ tlPo: Object.assign({}, s.tlPo, { [key]: !open }) }) }, g); };
-        const endLast = (steps) => steps.map((x, i) => (i === steps.length - 1 ? Object.assign({}, x, { cls: x.cls + ' end' }) : x));
+        // one order, or the lead history, is open at a time, so two orders never mix
+        const sel = s.tlSel && s.tlSel.lead === L.id ? s.tlSel.key : selPo;
+        const group = (key, word, g) => { const open = sel === key; return Object.assign({ head: true, open: open, cls: 'ordb' + (open ? ' open' : ''), isOpen: open ? 'true' : 'false', togLabel: open ? 'Hide ' + word : 'Show ' + word, togAria: (open ? 'Hide ' : 'Show ') + word + ' of ' + g.label, toggle: () => this.setState({ tlSel: { lead: L.id, key: open ? '' : key } }) }, g); };
         const dates = shown.map((r) => day(r.e.date)).filter(Boolean).sort((a, b) => a - b); const n = shown.length; const D8 = (x) => { const q = new Date(x); return q.getDate() + ' ' + MON[q.getMonth()] + ' ' + q.getFullYear(); };
-        const out = [group(L.id + '|lead', false, { label: 'Lead', sub: 'Requirement, samples, approvals and quotation' + (n ? ' · ' + n + (n === 1 ? ' entry' : ' entries') + ' · ' + D8(dates[0]) + (dates[0] !== dates[n - 1] ? ' to ' + D8(dates[n - 1]) : '') : '') })];
-        if (out[0].open) out.push.apply(out, endLast(list.filter((x) => x.has)));
         const warnOf = (o) => { const went = shipsOf(o.id).filter((x) => x.state !== 'packed'); return went.filter((x) => x.state === 'overdue').map((x) => 'Delivery is ' + x.late).concat(went.map((x) => payFor(x.inv)).filter((p) => p && p.kind === 'red').map((p) => 'Payment is over 45 days, balance ' + p.bal)).join(' · '); };
-        const keep = 5; const old = ords.length > keep ? ords.slice(0, -keep) : [];
-        if (old.length) out.push(group(L.id + '|old', old.some((o) => o.id === selPo), { label: 'Earlier orders', warn: old.filter(warnOf).map((o) => o.id + ': ' + warnOf(o)).join(' · '), sub: old.length + (old.length === 1 ? ' order' : ' orders') + ' · ' + old[0].date + (old[0].date === old[old.length - 1].date ? '' : ' to ' + old[old.length - 1].date) }));
-        const showOld = old.length && out[out.length - 1].open;
-        (showOld ? ords : ords.slice(old.length)).forEach((o) => {
-          const live = !!openById[o.id]; const label = 'Order ' + o.id; const status = orderShort(L, o.id);
-          const g = group(o.id, o.id === selPo, { label: label, warn: warnOf(o), pillText: status, pill: pill(orderKind(status)), sub: [o.custPo ? 'Customer PO ' + o.custPo : '', o.date, o.value, live ? 'deliver by ' + o.deliver : ''].filter(Boolean).join(' · '), hasOpen: live, openLabel: 'Open ' + o.id, openPo: goTo('po', { poId: o.id }) });
-          out.push(g); if (g.open) out.push.apply(out, endLast(orderSteps(o, live, L.activity.filter((e, i) => entryOrder[i] === o.id).reverse().concat(extra.filter((r) => r.po === o.id).map((r) => r.e)), { day: day, cutRows: cutRows, hintStyle: hintStyle })));
-        });
-        return out;
+        const SEG = { done: '#15803D', now: '#C2410C', late: '#B91C1C', later: '#E4E4DE' };
+        const orderBox = (o) => {
+          const live = !!openById[o.id]; const full = isComplete(o.id); const status = orderShort(L, o.id); const pcs = o.lines.reduce((t, x) => t + sumQty(x.qty), 0);
+          const g = group(o.id, 'steps', { label: o.id, pillText: full ? 'Complete' : status, pill: pill(full ? 'green' : orderKind(status)), hasOpen: live, openLabel: 'Open ' + o.id, openPo: goTo('po', { poId: o.id }),
+            sub: [o.lines[0].item + (o.lines.length > 1 ? ' and ' + (o.lines.length - 1) + ' more' : ''), pcs.toLocaleString('en-IN') + ' pcs', o.value, full ? 'ordered ' + o.date : 'deliver by ' + o.deliver].filter(Boolean).join(' · ') });
+          if (full && !g.open) return g;
+          g.steps = orderSteps(o, live, L.activity.filter((e, i) => entryOrder[i] === o.id).reverse().concat(extra.filter((r) => r.po === o.id).map((r) => r.e)), { day: day, cutRows: cutRows, hintStyle: hintStyle });
+          if (!g.open) { const at = g.steps.find((x) => x.isNow); g.hasBar = true; g.warn = warnOf(o).split(' · ').filter((w) => /^Payment/.test(w)).join(' · '); g.nowStyle = 'font-size: 13px' + (at && at.cls === 'late' ? '; color: #B91C1C; font-weight: 600' : ''); g.bar = g.steps.map((x) => ({ style: 'height: 6px; flex: 1; border-radius: 3px; background: ' + SEG[x.cls] })); g.nowText = at ? 'Now: ' + ({ 'Packed': 'Packing', 'Dispatched': 'Dispatch', 'Delivered': 'Delivery' }[at.label] || at.label) + (at.hint ? ' · ' + at.hint : '') : ''; }
+          return g;
+        };
+        const run = ords.filter((o) => !isComplete(o.id)).reverse(); const full = ords.filter((o) => isComplete(o.id)).reverse(); const all5 = s.tlAll === L.id || full.slice(5).some((o) => o.id === sel);
+        docs.forEach((x) => { const e = L.activity.findIndex((y) => y.doc === x.name); const po = e >= 0 ? entryOrder[e] : orderOf(x, x.name + ' ' + (x.note || '')); x.forText = ' · ' + (po || 'Lead'); });
+        return [{ title: 'Ongoing orders (' + run.length + ')', main: true, groups: run.map(orderBox), none: run.length ? '' : 'No ongoing order. Every order is delivered and paid.' }]
+          .concat(full.length ? [{ title: 'Completed orders (' + full.length + ')', sub: 'Delivered and fully paid.', groups: (all5 ? full : full.slice(0, 5)).map(orderBox), hasMore: full.length > 5 && !all5, moreLabel: 'Show all ' + full.length + ' completed orders', more: () => this.setState({ tlAll: L.id }) }] : [])
+          .concat([{ title: 'Before the first order', groups: [group('lead', 'history', { label: 'Lead history', sub: 'Requirement, samples, approvals and quotation' + (n ? ' · ' + (dates[0] !== dates[n - 1] ? D8(dates[0]) + ' to ' : '') + D8(dates[n - 1]) : ''), steps: list.filter((x) => x.has) })] }]);
       }
-      if (!lost) return list;
-      return list.slice(0, now + 1).concat([Object.assign({}, list[0], { label: 'Lost', cls: 'lost', aria: 'Lost', hint: L.lostReason || '', isFirst: false, isAppr: false, hasBtns: false, btns: [], hasMore: false, rows: [] })]);
+      const one = (steps) => [{ title: 'Timeline', main: true, groups: [{ cls: '', open: true, steps: steps }] }];
+      if (!lost) return one(list);
+      return one(list.slice(0, now + 1).concat([Object.assign({}, list[0], { label: 'Lost', cls: 'lost', aria: 'Lost', hint: L.lostReason || '', isFirst: false, isAppr: false, hasBtns: false, btns: [], hasMore: false, rows: [] })]));
     })();
     const nx = (() => {
       const out = (text, sub, label, go, late) => ({ show: true, text: text, sub: sub, hasGo: !!go, label: label || '', go: go || (() => {}), subStyle: 'font-size: 14px; ' + (late ? 'color: #B91C1C; font-weight: 600' : 'color: #5D6470') });
@@ -4212,8 +4231,8 @@ class Component extends DCLogic {
       cl: cl,
       lead: Object.assign({}, L, { itemRows: (L.items || []).map((it, i) => ({ n: i + 1, product: it.product || 'Not set', std: stdOf(it.product || ''), sizes: it.sizes || 'Not set', custom: it.custom || 'Not set', qty: it.qty || 'Not set', price: it.price && !/\d/.test(it.price) ? it.price : it.price ? (String(it.price).charAt(0) === '₹' ? it.price : '₹' + it.price) + ' per piece' : 'Not set' })), isClient: isClient(L), notClient: !isClient(L), back: goTo(isClient(L) ? 'clients' : 'leads'), backLabel: isClient(L) ? 'All projects' : 'All leads',
         firstContact: L.activity.length ? L.activity[L.activity.length - 1].date : '–', clientSince: cl.since,
-        canUploadPo: isClient(L) || isOpenStage(L.stage), poBtn: isClient(L) ? 'Upload repeat PO' : 'Upload PO for this lead', stageLabel: orderShort(L), std: (function (p) { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; })(L.product), pillStyle: pill(lastPo(L) ? orderKind(orderShort(L)) : stageKind[L.stage]), isOpen: leadOpen, isWon: L.stage === 'Won', isLost: L.stage === 'Lost' }),
-      nx: Object.assign({ needLog: nx.label !== 'Log activity' && LC }, nx), tline: tline,
+        canUploadPo: isClient(L) || isOpenStage(L.stage), poBtn: isClient(L) ? 'Upload repeat PO' : 'Upload PO for this lead', stageLabel: Lpos.length ? (going.length ? going.length + ' ongoing' : 'All orders complete') : L.stage, std: (function (p) { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; })(L.product), pillStyle: pill(Lpos.length ? (going.length ? 'blue' : 'green') : stageKind[L.stage]), isOpen: leadOpen, isWon: L.stage === 'Won', isLost: L.stage === 'Lost' }),
+      nx: Object.assign({ needLog: nx.label !== 'Log activity' && LC }, nx), tsecs: tsecs,
       steps: steps, stageOpts: this.leadStages().map((v) => ({ v: v })),
       setStage: (e) => { const to = e.target.value; const was = L; if (to === was.stage) return;
         if (to === 'Quoted' && !this.hasQuote(was)) { this.setState({}); this.say('There is no quotation on this lead yet.', 'Create quotation', () => D.mkQuote()); return; }
@@ -4243,7 +4262,7 @@ class Component extends DCLogic {
           place: (AF.type === 'Meeting' || AF.type === 'Site visit') ? (AF.place || '').trim() : '', note: AF.note.trim(), outcome: (AF.outcome || '').trim(), nextStep: (AF.nextStep || '').trim(), next: next };
         if (Lpos.length > 1 && AF.po) entry.po = AF.po;
         this.updateLead(L.id, (l) => this.stageUp(Object.assign({}, l, { activity: [entry].concat(l.activity), follow: next || l.follow }), actTo));
-        this.setState({ actOpen: false }); this.say('Activity saved' + (actMoves ? '. Stage is now ' + actMoves : '') + (next ? '. Next follow-up: ' + next : '') + '.');
+        this.setState(Object.assign({ actOpen: false }, entry.po ? { tlSel: { lead: L.id, key: entry.po } } : {})); this.say('Activity saved' + (entry.po ? ' on ' + entry.po : '') + (actMoves ? '. Stage is now ' + actMoves : '') + (next ? '. Next follow-up: ' + next : '') + '.');
       },
 
       clientRows: clientRows, clientsSub: (admin ? 'Every project. ' : 'Your projects only. ') + clientRows.length + ' in total.',
