@@ -148,9 +148,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tl>li.now::after{background:#C2410C;border-color:#C2410C;box-shadow:0 0 0 4px #FDEEE6}
 .tl>li.lost::after{background:#B91C1C;border-color:#B91C1C}
 .tl>li.late::after{background:#B91C1C;border-color:#B91C1C;box-shadow:0 0 0 4px #FBEAEA}
-.ordb{border:1px solid #DCDCD5;border-radius:12px;overflow:hidden;min-width:0}.ordb.open{border-color:#A9A9A0}
-.ordh{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 14px}.ordb.open>.ordh{background:#F6F6F2;border-bottom:1px solid #DCDCD5}
-.ordb>.tl{padding:16px 14px}
+.leadone{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.polist{padding:0;overflow:hidden}.polist>h2{margin:0;font-size:16px;padding:16px 20px 12px}
+.porow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(120px,.7fr) minmax(0,1.4fr) 16px;gap:8px 20px;align-items:center;width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-top:1px solid #EFEFEA;background:none;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer}.porow:hover{background:#F6F6F2}.porow:focus-visible{outline:2px solid #1D4ED8;outline-offset:-2px}.porow .pc{display:flex;flex-direction:column;gap:2px;min-width:0}.porow svg{color:#5D6470}
+.porow.pt{grid-template-columns:minmax(150px,.5fr) minmax(0,1.6fr) 16px;padding:13px 20px}
+@media (max-width:720px){.porow{grid-template-columns:minmax(0,1fr) 16px}.porow .pc{grid-column:1}.porow svg{grid-column:2;grid-row:1}.porow.pt{grid-template-columns:minmax(0,1fr) 16px}.porow.pt>.muted{grid-column:1}}
+.pochg{display:flex;align-items:center;gap:8px;font-size:13px;color:#5D6470;margin-top:6px;max-width:100%}.pochg select{min-width:0}
+.powho{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 20px;font-size:14px}.powho>div{display:flex;flex-direction:column;gap:2px;min-width:0;align-items:flex-start}
 .tl>li.later h3{color:#5D6470;font-weight:600}
 .tle{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;border-top:1px solid #EFEFEA;padding-top:10px}.tle>div{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}.tle>.abtn{flex:none}
 .sec{font-size:13px;font-weight:700;color:#1B1E23;margin:4px 0 0;text-transform:uppercase;letter-spacing:.04em}
@@ -490,12 +494,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div></div>
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><button class="btn btn-sm" onClick="{{ lead.back }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ lead.backLabel }}</button></div>
-<section class="card" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start">
+<div><button class="btn btn-sm" onClick="{{ pj.back }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ pj.backLabel }}</button></div>
+<sc-if value="{{ pj.isPo }}" hint-placeholder-val="{{ false }}"><section class="card" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><h1 style="margin: 0; font-size: 24px">{{ pj.po.label }}</h1><span style="{{ pj.po.pill }}">{{ pj.po.pillText }}</span></div>
+<span style="font-size: 14px">{{ pj.po.sub }}</span><span class="muted" style="font-size: 14px">{{ lead.name }} · {{ lead.plant }}</span></div>
+<sc-if value="{{ pj.po.live }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pj.po.openPo }}">Open full PO</button></sc-if>
+</section></sc-if>
+<sc-if value="{{ pj.head }}" hint-placeholder-val="{{ true }}"><section class="card" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><h1 style="margin: 0; font-size: 24px">{{ lead.name }}</h1><span style="{{ lead.pillStyle }}">{{ lead.stageLabel }}</span></div>
-<span class="muted" style="font-size: 14px">{{ lead.plant }} · {{ lead.industry }} · Source: {{ lead.source }}</span>
-<sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px">Account handler: <strong>{{ lead.owner }}</strong> · First contact: <strong>{{ lead.firstContact }}</strong> · Client since: <strong>{{ lead.clientSince }}</strong></span></sc-if>
+<sc-if value="{{ lead.notClient }}" hint-placeholder-val="{{ true }}"><span class="muted" style="font-size: 14px">{{ lead.plant }} · {{ lead.industry }} · Source: {{ lead.source }}</span></sc-if>
+<sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 14px">{{ lead.plant }} · handled by {{ lead.owner }}</span><span style="font-size: 14px">Order value <strong>{{ pj.value }}</strong> · Still to receive <strong style="{{ pj.outStyle }}">{{ pj.out }}</strong></span></sc-if>
 <sc-if value="{{ lead.notClient }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px">Account handler: <strong>{{ lead.owner }}</strong></span></sc-if>
 </div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
@@ -503,7 +512,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ nx.needLog }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ openAct }}">Log activity</button></sc-if>
 <sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{ toggleLost }}">Mark as Lost</button></sc-if>
 </div>
-</section>
+</section></sc-if>
 <sc-if value="{{ docOpen }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Upload a document"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Upload a document</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 
@@ -550,21 +559,35 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ lead.isLost }}" hint-placeholder-val="{{ false }}">
 <section class="card" style="background: #FBEAEA; border-color: #EBB4B4; font-size: 14px"><strong>Lost.</strong> Reason: {{ lead.lostReason }}. This is kept for the next time we approach this customer.</section>
 </sc-if>
-<sc-if value="{{ nx.show }}" hint-placeholder-val="{{ true }}">
-<section class="card nextup" aria-label="Next step"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="muted" style="font-size: 13px; font-weight: 600">Next step</span><strong style="font-size: 16px">{{ nx.text }}</strong><span style="{{ nx.subStyle }}">{{ nx.sub }}</span></div><sc-if value="{{ nx.hasGo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ nx.go }}">{{ nx.label }}</button></sc-if></section>
+<sc-if value="{{ pj.nx }}" hint-placeholder-val="{{ true }}">
+<section class="card nextup" aria-label="Next step"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="muted" style="font-size: 13px; font-weight: 600">{{ nx.head }}</span><strong style="font-size: 16px">{{ nx.text }}</strong><span style="{{ nx.subStyle }}">{{ nx.sub }}</span></div><sc-if value="{{ nx.hasGo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ nx.go }}">{{ nx.label }}</button></sc-if></section>
 </sc-if>
-<sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-<sc-for list="{{ cl.tiles }}" as="t" hint-placeholder-count="5"><div class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px"><span class="muted" style="font-size: 13px; font-weight: 600">{{ t.label }}</span><span style="{{ t.numStyle }}">{{ t.value }}</span><span class="muted" style="font-size: 12px">{{ t.hint }}</span></div></sc-for>
-</div>
+<sc-if value="{{ pj.list }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ pj.lists }}" as="sec" hint-placeholder-count="1"><section class="card polist" aria-label="{{ sec.title }}">
+<h2>{{ sec.title }}</h2>
+<sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="2"><button type="button" class="porow" aria-label="{{ r.aria }}" onClick="{{ r.go }}">
+<span class="pc"><span style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap"><strong style="font-size: 16px">{{ r.label }}</strong><span style="{{ r.pill }}">{{ r.pillText }}</span></span><span class="muted">{{ r.item }}</span></span>
+<span class="pc"><span class="muted">{{ r.dateK }}</span><span>{{ r.dateV }}</span><sc-if value="{{ r.late }}" hint-placeholder-val="{{ false }}"><span style="color: #B91C1C; font-weight: 600">{{ r.late }}</span></sc-if></span>
+<span class="pc"><sc-if value="{{ r.bar }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: flex; gap: 4px; margin-bottom: 4px"><sc-for list="{{ r.bar }}" as="b" hint-placeholder-count="6"><span style="{{ b.style }}"></span></sc-for></span></sc-if><span style="{{ r.nowStyle }}">{{ r.nowText }}</span></span>
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-for>
+<sc-if value="{{ sec.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 4px 20px 18px; font-size: 14px">{{ sec.none }}</p></sc-if>
+<sc-if value="{{ sec.hasMore }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 20px"><button class="abtn" onClick="{{ sec.more }}">{{ sec.moreLabel }}</button></div></sc-if>
+</section></sc-for>
+<section class="card polist" aria-label="Customer details"><h2>Customer details</h2>
+<sc-for list="{{ pj.parts }}" as="r" hint-placeholder-count="5"><button type="button" class="porow pt" onClick="{{ r.go }}"><strong>{{ r.label }}</strong><span class="muted">{{ r.sub }}</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-for>
+</section>
 </sc-if>
-<div class="leadgrid">
-<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<sc-if value="{{ pj.grid }}" hint-placeholder-val="{{ true }}"><div class="{{ pj.gridCls }}">
+<sc-if value="{{ pj.main }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <sc-for list="{{ tsecs }}" as="sec" hint-placeholder-count="1"><section class="card" aria-label="{{ sec.title }}" style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
 <div style="display: flex; justify-content: space-between; gap: 8px 12px; align-items: center; flex-wrap: wrap"><div><h2 style="margin: 0; font-size: 16px">{{ sec.title }}</h2><sc-if value="{{ sec.sub }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 2px 0 0; font-size: 13px">{{ sec.sub }}</p></sc-if></div><sc-if value="{{ sec.main }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ openAct }}">+ Log activity</button><button class="btn btn-sm" onClick="{{ toggleAi }}">Upload meeting recording</button></div></sc-if></div>
 <sc-for list="{{ sec.groups }}" as="g" hint-placeholder-count="1"><div class="{{ g.cls }}">
-<sc-if value="{{ g.head }}" hint-placeholder-val="{{ false }}"><div class="ordh"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px"><div style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap"><h3 style="margin: 0; font-size: 15px">{{ g.label }}</h3><sc-if value="{{ g.pillText }}" hint-placeholder-val="{{ false }}"><span style="{{ g.pill }}">{{ g.pillText }}</span></sc-if></div><span class="muted" style="font-size: 13px">{{ g.sub }}</span><sc-if value="{{ g.warn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B91C1C; font-weight: 600">{{ g.warn }}</span></sc-if></div><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-if value="{{ g.hasOpen }}" hint-placeholder-val="{{ false }}"><button class="abtn" onClick="{{ g.openPo }}">{{ g.openLabel }}</button></sc-if><button class="abtn" aria-expanded="{{ g.isOpen }}" aria-label="{{ g.togAria }}" onClick="{{ g.toggle }}">{{ g.togLabel }}</button></div>
-<sc-if value="{{ g.hasBar }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px"><div aria-hidden="true" style="display: flex; gap: 4px"><sc-for list="{{ g.bar }}" as="b" hint-placeholder-count="6"><span style="{{ b.style }}"></span></sc-for></div><span style="{{ g.nowStyle }}">{{ g.nowText }}</span></div></sc-if></div></sc-if>
+<sc-if value="{{ g.full }}" hint-placeholder-val="{{ false }}"><div class="powho">
+<div><div class="lbl">{{ g.whoTitle }}</div><strong>{{ g.who.name }}</strong><span class="muted">{{ g.who.role }}</span><span>{{ g.who.phone }}</span><span style="overflow-wrap: anywhere">{{ g.who.email }}</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><a class="abtn" href="{{ g.who.tel }}" aria-label="{{ g.who.callAria }}">Call</a><a class="abtn" href="{{ g.who.wa }}" target="_blank" rel="noopener" aria-label="{{ g.who.waAria }}">WhatsApp</a></div><sc-if value="{{ g.pickWho }}" hint-placeholder-val="{{ false }}"><label class="pochg">Change <select class="fsel" aria-label="{{ g.whoAria }}" value="{{ g.who.name }}" onChange="{{ g.setWho }}"><sc-for list="{{ g.whoOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></label></sc-if></div>
+<div><div class="lbl">{{ g.toTitle }}</div><sc-for list="{{ g.places }}" as="a" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px"><strong>{{ a.label }}</strong><span style="white-space: pre-line">{{ a.text }}</span><span class="muted" style="font-size: 13px">{{ a.note }}</span></div></sc-for>
+<sc-if value="{{ g.pickTo }}" hint-placeholder-val="{{ false }}"><label class="pochg">Change <select class="fsel" aria-label="{{ g.toAria }}" value="{{ g.toVal }}" onChange="{{ g.setTo }}"><sc-for list="{{ g.toOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></label></sc-if></div>
+</div></sc-if>
 <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}"><ol class="tl">
 <sc-for list="{{ g.steps }}" as="st" hint-placeholder-count="8"><li class="{{ st.cls }}" aria-label="{{ st.aria }}" aria-current="{{ st.current }}">
 <div style="display: flex; gap: 4px 12px; align-items: flex-start; justify-content: space-between"><div style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; min-height: 24px; min-width: 0"><h3 style="margin: 0; font-size: 15px">{{ st.label }}</h3><sc-if value="{{ st.isNow }}" hint-placeholder-val="{{ false }}"><span style="{{ st.nowPill }}">Now</span></sc-if><sc-if value="{{ st.hint }}" hint-placeholder-val="{{ false }}"><span style="{{ st.hintStyle }}">{{ st.hint }}</span></sc-if></div><sc-if value="{{ st.canTog }}" hint-placeholder-val="{{ false }}"><button class="linkbtn" style="flex: none; font-size: 13px; min-height: 24px; text-decoration: underline; text-underline-offset: 3px" aria-expanded="{{ st.isOpen }}" aria-label="{{ st.togAria }}" onClick="{{ st.toggle }}">{{ st.togLabel }}</button></sc-if></div>
@@ -635,14 +658,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ sec.hasMore }}" hint-placeholder-val="{{ false }}"><div><button class="abtn" onClick="{{ sec.more }}">{{ sec.moreLabel }}</button></div></sc-if>
 <sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 12px; border-top: 1px solid #EFEFEA; font-size: 13px"><span class="muted">The stage moves by itself when you log work. To correct it:</span><select class="fsel" aria-label="Change the stage of this lead" value="{{ lead.stage }}" onChange="{{ setStage }}"><sc-for list="{{ stageOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></div></sc-if>
 </section></sc-for>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<section class="card" style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 16px">Contacts</h2><button class="btn btn-sm" onClick="{{ openContact }}">+ Add contact</button></div>
+</div></sc-if>
+<sc-if value="{{ pj.side }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<sc-if value="{{ pj.contacts }}" hint-placeholder-val="{{ true }}"><section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 16px">{{ ctHead }}</h2><button class="btn btn-sm" onClick="{{ openContact }}">+ Add contact</button></div>
+<sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 13px">Everyone we know at {{ lead.name }}, and the POs they handle.</p></sc-if>
 <sc-for list="{{ contactRows }}" as="c" hint-placeholder-count="2">
 <div style="font-size: 14px; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #EFEFEA; padding-top: 10px">
 <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span><strong>{{ c.name }}</strong> · {{ c.role }}</span><span class="muted">{{ c.dept }}</span></div>
 <span class="muted" style="font-size: 13px">{{ c.phone }} · {{ c.email }}</span>
+<sc-if value="{{ c.forPo }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600">{{ c.forPo }}</span></sc-if>
 <div style="display: flex; gap: 6px; flex-wrap: wrap">
 <a class="abtn" href="{{ c.tel }}" aria-label="{{ c.callAria }}">Call</a>
 <a class="abtn" href="{{ c.wa }}" target="_blank" rel="noopener" aria-label="{{ c.waAria }}">WhatsApp</a>
@@ -652,12 +677,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </div>
 </sc-for>
-</section>
-<section id="tb-ldocs1" class="card" style="display: flex; flex-direction: column; gap: 8px">
+</section></sc-if>
+<sc-if value="{{ pj.docs }}" hint-placeholder-val="{{ true }}"><section id="tb-ldocs1" class="card" style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Documents</h2><button class="btn btn-sm" onClick="{{ toggleDoc }}">+ Upload document</button></div>
 <p class="muted" style="margin: 0; font-size: 13px">Made here and filled in from the requirement.</p>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ canDesign }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ mkDesign }}">Design vest</button></sc-if><button class="btn btn-sm" onClick="{{ mkSample }}">Create sample sheet</button><button class="btn btn-sm" onClick="{{ mkTds }}">Create TDS</button><button class="btn btn-sm" onClick="{{ mkQuote }}">Create quotation</button></div>
-<sc-for list="{{ leadPapers }}" as="pp" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ pp.title }}</strong><span class="muted" style="font-size: 13px">{{ pp.meta }}</span></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ pp.print }}">View and print</button><button class="abtn" onClick="{{ pp.edit }}">Edit</button></div></div></sc-for>
+<sc-for list="{{ leadPapers }}" as="pp" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ pp.title }}</strong><span class="muted" style="font-size: 13px">{{ pp.meta }}{{ pp.forText }}</span></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ pp.print }}">View and print</button><button class="abtn" onClick="{{ pp.edit }}">Edit</button></div></div></sc-for>
 <p class="sec" style="margin-top: 8px">Uploaded files</p>
 <sc-if value="{{ noDocs }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">No documents yet.</p></sc-if>
 <sc-for list="{{ tdoc.rows }}" as="d" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ d.name }}</strong> <span class="muted">· {{ d.type }}</span></span><span class="muted" style="font-size: 13px">{{ d.date }} · {{ d.by }}{{ d.forText }}</span><sc-if value="{{ d.hasNote }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">{{ d.note }}</span></sc-if></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ d.view }}">View</button><a class="abtn" href="{{ d.href }}" download="{{ d.fileName }}">Download</a></div></div></sc-for>
@@ -665,18 +690,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ tdoc.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tdoc.pg.first }}" onClick="{{ tdoc.pg.prev }}">Previous</button><sc-for list="{{ tdoc.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tdoc.pg.last }}" onClick="{{ tdoc.pg.next }}">Next</button></nav></sc-if>
 <sc-if value="{{ tdoc.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tdoc.pg.size }}" onChange="{{ tdoc.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><p class="muted" style="margin: 0; font-size: 12px">Cost sheets are visible to admins only.</p></sc-if>
-</section>
-<sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}"><section class="card" style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 16px">Delivery addresses</h2>
-<p class="muted" style="margin: 0; font-size: 13px">Saved from past dispatches.</p>
+</section></sc-if>
+<sc-if value="{{ pj.addresses }}" hint-placeholder-val="{{ false }}"><section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px">All delivery addresses</h2>
+<p class="muted" style="margin: 0; font-size: 13px">Every saved address of {{ lead.name }}, and the POs that go there.</p>
 <sc-if value="{{ cl.noAddr }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">No saved address yet. It is added at the first dispatch.</p></sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
-<sc-for list="{{ cl.addrs }}" as="a" hint-placeholder-count="2"><div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 12px; font-size: 14px; display: flex; flex-direction: column; gap: 4px"><strong>{{ a.label }}</strong><span style="white-space: pre-line">{{ a.text }}</span><span class="muted" style="font-size: 12px">{{ a.used }}</span></div></sc-for>
+<sc-for list="{{ cl.addrs }}" as="a" hint-placeholder-count="2"><div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 12px; font-size: 14px; display: flex; flex-direction: column; gap: 4px"><strong>{{ a.label }}</strong><span style="white-space: pre-line">{{ a.text }}</span><span style="font-size: 13px; font-weight: 600">{{ a.forPo }}</span></div></sc-for>
 </div>
 </section></sc-if>
-</div>
-</div>
-<sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}">
+</div></sc-if>
+</div></sc-if>
+<sc-if value="{{ pj.payments }}" hint-placeholder-val="{{ false }}">
 <section id="tb-ppays" class="card tcard">
 <div style="padding: 16px 16px 8px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center"><div><h2 style="margin: 0; font-size: 16px">All invoices and payments</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">From Busy, with the delivery status of each parcel.</p></div><select class="fsel only-cards" aria-label="Sort by" value="{{ tcp.sortV }}" onChange="{{ tcp.setSort }}"><sc-for list="{{ tcp.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
 <div class="tw" style="min-width: 940px">
@@ -732,6 +757,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><label class="lbl" for="up-ldon">Late-delivery penalty (LD)</label><select id="up-ldon" class="field" value="{{ up.ldOn }}" onChange="{{ up.set.ldOn }}"><option>Yes</option><option>No</option></select></div>
 <sc-if value="{{ up.showLd }}" hint-placeholder-val="{{ true }}"><div><label class="lbl" for="up-ld">LD terms</label><input id="up-ld" class="field" type="text" value="{{ up.ld }}" onChange="{{ up.set.ld }}"></div></sc-if>
 <div><label class="lbl" for="up-terms">Payment terms</label><input id="up-terms" class="field" type="text" value="{{ up.terms }}" onChange="{{ up.set.terms }}"></div>
+<sc-if value="{{ up.hasWho }}" hint-placeholder-val="{{ false }}"><div><label class="lbl" for="up-who">Contact for this PO</label><select id="up-who" class="field" value="{{ up.contact }}" onChange="{{ up.set.contact }}"><sc-for list="{{ up.whoOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div></sc-if>
+<sc-if value="{{ up.hasTo }}" hint-placeholder-val="{{ false }}"><div><label class="lbl" for="up-to">Deliver to</label><select id="up-to" class="field" value="{{ up.shipTo }}" onChange="{{ up.set.shipTo }}"><sc-for list="{{ up.toOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div></sc-if>
 </div>
 <span class="lbl" style="margin: 4px 0 0">Items on the PO</span>
 <datalist id="prod-list2"><option value="Reflective Safety Jacket"></option><option value="Hi-Vis Reflective Vest"></option><option value="LED Reflective Safety Jacket"></option><option value="Auto-Glow Reflective Safety Jacket"></option><option value="FR Coverall"></option><option value="FR Jacket"></option><option value="FR Trousers"></option><option value="FR Hood"></option><option value="3M Scotchlite reflective tape"></option><option value="Safety helmet"></option><option value="Safety gloves"></option><option value="Safety shoes"></option></datalist>
@@ -831,6 +858,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><div class="lbl">Production queue</div><div>{{ po.posText }}</div></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 14px">
+<div><div class="lbl">Contact for this PO</div><div style="white-space: pre-line">{{ po.whoText }}</div></div>
 <div><div class="lbl">Deliver to</div><div style="white-space: pre-line">{{ po.addrText }}</div></div>
 <div><div class="lbl">Invoice envelope to</div><div>{{ po.envText }}</div></div>
 </div>
@@ -1731,7 +1759,7 @@ class Component extends DCLogic {
       newLeadOpen: false, nlCompany: '', nlProduct: 'Reflective Safety Jacket', nlProducts: [], nlOther: '', nlQty: '', nlSource: 'Referral',
       lostOpen: false, lostReason: 'Price too high', aiOpen: false,
       actType: 'Meeting', actNote: '', actNext: '',
-      uploadOpen: false, uploadDone: false, printOpen: false, uploadMsg: '', upLead: '', pdfLead: 'L8', upErr: '', upRepeat: false, upDdOpen: false, uploadCount: 0, leadPoSel: '',
+      uploadOpen: false, uploadDone: false, printOpen: false, uploadMsg: '', upLead: '', pdfLead: 'L8', upErr: '', upRepeat: false, upDdOpen: false, uploadCount: 0, leadPoSel: '', pj: '',
       chColour: 'Fluorescent yellow', chLogo: 'Screen print', chTape: '3M Scotchlite 50 mm', chZip: 'YKK zipper', chNotes: '', chartOpen: false, lastUp: '',
       remOpen: false, remVia: 'Email (PDF uploaded)', remNote: '', remFile: '',
       docOpen: false, docType: 'Quotation', docFile: '', docNote: '', docAdmin: false,
@@ -1800,8 +1828,8 @@ class Component extends DCLogic {
         { id: 'L8', name: 'Western Cement', plant: 'Kota plant', industry: 'Manufacturing', product: 'Reflective Safety Jacket', sizes: 'M, L, XL', custom: 'Screen-printed logo', qty: '6,000', price: '₹210', owner: 'Amit', source: 'Referral', stage: 'Negotiation', follow: '25 Nov 2026', due: true, lostReason: '',
           contacts: [{ name: 'N. Sharma', role: 'Buyer', dept: 'Purchase' }], purchase: { status: 'Pending', note: 'Asked for 5% discount.' }, safety: { status: 'Approved', note: 'Approved.' },
           activity: [{ date: '22 Nov 2026', type: 'Call', by: 'Amit', note: 'Asked for 5% off for a 1-year rate contract.', next: '25 Nov 2026', step: 'Negotiation' }, { date: '12 Nov 2026', type: 'Quotation sent', by: 'Amit', note: 'Quotation v1 sent by mail.', next: '' }, { date: '22 Oct 2026', type: 'Trial started', by: 'Amit', note: 'Trial with the kiln team.', next: '' }, { date: '15 Oct 2026', type: 'Sample sent', by: 'Amit', note: '2 jackets, size L, by courier.', next: '' }, { date: '8 Oct 2026', type: 'Meeting', by: 'Amit', note: 'Met the buyer at Kota. Needs a printed logo.', next: '' }, { date: '1 Oct 2026', type: 'Lead created', by: 'Amit', note: 'New lead added.', next: '' }], docs: [{ name: 'Quotation v1', type: 'PDF', date: '12 Nov 2026', by: 'Amit', adminOnly: false }] },
-        { id: 'L10', name: 'Ridge Mining', plant: 'Chennai site', industry: 'Mining', product: 'Reflective Safety Jacket', sizes: 'S, M, L', custom: 'Screen-print logo, fluorescent orange', qty: '6,000', price: '₹260', owner: 'Neha', source: 'Existing customer', stage: 'Won', follow: 'Closed', due: false, lostReason: '', pos: ['PO-4388', 'PO-4402'], addresses: [{ label: 'Chennai site stores', name: 'G. Pillai (Purchase Manager)', company: 'Ridge Mining Pvt Ltd', line1: 'Survey No. 112, SIPCOT Industrial Park', line2: 'Irungattukottai', city: 'Chennai', state: 'Tamil Nadu', pin: '602117', phone: '044 2715 0100' }, { label: 'Head office', name: 'Accounts Department', company: 'Ridge Mining Pvt Ltd', line1: '4th Floor, 88 Anna Salai', line2: '', city: 'Chennai', state: 'Tamil Nadu', pin: '600002', phone: '044 2852 0000' }],
-          contacts: [{ name: 'G. Pillai', role: 'Purchase manager', dept: 'Purchase' }], purchase: { status: 'Approved', note: 'Approved before go-live.' }, safety: { status: 'Approved', note: 'Approved before go-live.' },
+        { id: 'L10', name: 'Ridge Mining', plant: 'Chennai site', industry: 'Mining', product: 'Reflective Safety Jacket', sizes: 'S, M, L', custom: 'Screen-print logo, fluorescent orange', qty: '6,000', price: '₹260', owner: 'Neha', source: 'Existing customer', stage: 'Won', follow: 'Closed', due: false, lostReason: '', pos: ['PO-4388', 'PO-4402'], addresses: [{ label: 'Chennai site stores', name: 'G. Pillai (Purchase Manager)', company: 'Ridge Mining Pvt Ltd', line1: 'Survey No. 112, SIPCOT Industrial Park', line2: 'Irungattukottai', city: 'Chennai', state: 'Tamil Nadu', pin: '602117', phone: '044 2715 0100' }, { label: 'Hosur Road pit', name: 'S. Anand (Site Manager)', company: 'Ridge Mining Pvt Ltd', line1: 'Pit 2, Hosur Road, Km 31', line2: '', city: 'Krishnagiri', state: 'Tamil Nadu', pin: '635001', phone: '04343 220 000' }, { label: 'Head office', name: 'Accounts Department', company: 'Ridge Mining Pvt Ltd', line1: '4th Floor, 88 Anna Salai', line2: '', city: 'Chennai', state: 'Tamil Nadu', pin: '600002', phone: '044 2852 0000' }],
+          contacts: [{ name: 'G. Pillai', role: 'Purchase manager', dept: 'Purchase' }, { name: 'S. Anand', role: 'Site manager', dept: 'Admin' }], purchase: { status: 'Approved', note: 'Approved before go-live.' }, safety: { status: 'Approved', note: 'Approved before go-live.' },
           activity: [{ date: '2 Nov 2026', type: 'PO received', by: 'Neha', note: 'PO uploaded as PO-4402.', next: '' }, { date: '1 Oct 2026', type: 'Imported', by: 'Owner', note: 'Existing customer imported from Busy and the old Excel sheet at go-live.', next: '' }], docs: [] },
         { id: 'L11', name: 'Harbor Ports Trust', plant: 'Mumbai port', industry: 'Ports', product: 'Hi-Vis Reflective Vest', sizes: 'Free size', custom: 'Name/ID printed on back', qty: '10,000', price: '₹150', owner: 'Rohit', source: 'Existing customer', stage: 'Won', follow: 'Closed', due: false, lostReason: '', pos: ['PO-4381', 'PO-4419'],
           contacts: [{ name: 'F. Shaikh', role: 'Stores in-charge', dept: 'Purchase' }], purchase: { status: 'Approved', note: 'Rate contract till Mar 2027.' }, safety: { status: 'Approved', note: 'Approved before go-live.' },
@@ -1868,7 +1896,7 @@ class Component extends DCLogic {
         { id: 'PO-4425', custPo: 'KCL/SAFE/0932', customer: 'Kaveri Cables', plant: 'Jaipur plant', date: '6 Nov 2026', deliver: '28 Nov 2026', ldStart: '29 Nov 2026', ld: '0.5% per week, max 5%', value: '₹1,86,000', prod: 'Ready to pack', prodDone: '22 Nov 2026',
           addr: 'Stores In-charge\nKaveri Cables Ltd, Plot 14, RIICO Industrial Area\nSitapura, Jaipur, Rajasthan 302022', env: 'Purchase Manager, Kaveri Cables, Jaipur', city: 'Jaipur',
           lines: [{ item: 'Hi-Vis Reflective Vest', size: 'M / L / XL', qty: '300 / 400 / 300', type: 'Make', status: 'Ready' }, { item: 'Safety gloves', size: '9', qty: '1,000', type: 'Buy-in', status: 'Received' }], reminders: [] },
-        { id: 'PO-4460', custPo: '4500110740', customer: 'ABC Limited', plant: 'Bengaluru and Kannur', date: '28 Oct 2026', deliver: '30 Nov 2026', ldStart: '', ld: 'No late-delivery penalty', ldOn: false, terms: '45 days after delivery', prod: 'Ready to pack', prodDone: '24 Nov 2026', city: 'Bengaluru',
+        { id: 'PO-4460', custPo: '4500110740', customer: 'ABC Limited', plant: 'Bengaluru and Kannur', date: '28 Oct 2026', deliver: '30 Nov 2026', ldStart: '', ld: 'No late-delivery penalty', ldOn: false, value: '₹3,44,100', terms: '45 days after delivery', prod: 'Ready to pack', prodDone: '24 Nov 2026', city: 'Bengaluru',
           env: 'Mr. Sachin (Purchase Manager), ABC Limited',
           lines: [{ item: 'Hi-Vis Reflective Vest', size: 'S / M / L / XL / 2XL / 3XL', qty: '300 / 435 / 209 / 111 / 46 / 9', type: 'Make', status: 'Ready', job: '1015', jobDate: '28 Oct 2026', code: '0002940000', rate: 310, uom: 'Pcs.',
             spec: { style: 'Vest', fabric: 'Rehman Net - 130 GSM', tape: '3M-2925 (2V+1H) With Label', closure: 'Velcro Closure', binding: 'Same', upper: 'ID Pocket with Binding', lower: '2 Nos. 3D Pocket with Flap & Velcro', logo: '2 Nos. DTF (ABC) Logo on Celebi Fabric', acc: 'Hanger Loop | 3M Hanging Tag' } }],
@@ -1876,7 +1904,7 @@ class Component extends DCLogic {
             { label: 'Bengaluru warehouse', a: { name: 'Mr. Ganesh N', company: 'ABC Limited', line1: '123/749, Nagawara', line2: 'Nagwara Main Road', city: 'Bengaluru', state: 'Karnataka', pin: '560111', phone: '+91 96200 00010' }, qty: ['150 / 300 / 150 / 70 / 25 / 5'], ship: '' },
             { label: 'Kannur office', a: { name: 'Stores', company: 'ABC Limited', line1: '46-777/9, Karayi Building, Near Bellmare Apartments', line2: 'Souhrudam Road', city: 'Kannur', state: 'Kerala', pin: '670113', phone: '+91 73051 13123' }, qty: ['150 / 135 / 59 / 41 / 21 / 4'], ship: '' }
           ], reminders: [] },
-        { id: 'PO-4402', customer: 'Ridge Mining', plant: 'Chennai site', date: '2 Nov 2026', deliver: '2 Dec 2026', ldStart: '3 Dec 2026', ld: '0.5% per week, max 5%', value: '₹3,90,000', prod: 'In production',
+        { id: 'PO-4402', contact: 'S. Anand', shipTo: 'Hosur Road pit', customer: 'Ridge Mining', plant: 'Chennai site', date: '2 Nov 2026', deliver: '2 Dec 2026', ldStart: '3 Dec 2026', ld: '0.5% per week, max 5%', value: '₹3,90,000', prod: 'In production',
           lines: [{ item: 'Reflective Safety Jacket', size: 'S / M / L', qty: '500 / 500 / 500', type: 'Make', status: 'In production' }], reminders: [] },
         { id: 'PO-4419', customer: 'Harbor Ports Trust', plant: 'Mumbai port', date: '8 Nov 2026', deliver: '8 Dec 2026', ldStart: '9 Dec 2026', ld: '0.5% per week, max 5%', value: '₹6,40,000', prod: 'Waiting',
           lines: [{ item: 'Hi-Vis Reflective Vest', size: 'Free size', qty: '4,000', type: 'Make', status: 'Waiting' }, { item: 'Safety gloves', size: '9', qty: '4,000', type: 'Buy-in', status: 'Part received' }], reminders: [{ date: '22 Nov 2026', via: 'WhatsApp', note: 'Stores asked if part delivery is possible by 5 Dec.', by: 'Rohit' }] },
@@ -1966,6 +1994,8 @@ class Component extends DCLogic {
     };
     this.state.shipments = this.state.shipments.map((x) => Object.assign({}, x, { trk: x.trk || TRK[x.id] || [] }));
     Object.assign(this.state, { sfFor: '', sfF: {}, sfErr: '', suFor: '', suF: {}, suErr: '' });
+    const PS = this.projectSamples();
+    this.state.leads = this.state.leads.concat(PS.leads); this.state.shipments = this.state.shipments.concat(PS.shipments); this.state.payments = this.state.payments.concat(PS.payments); this.state.queue = this.state.queue.concat(PS.queue);
     let k = 0;
     const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.+|\.+$/g, '');
     this.state.leads = this.state.leads.map((l) => {
@@ -2000,7 +2030,8 @@ class Component extends DCLogic {
       lines: o.lines.map((ln, li) => { if (ln.type !== 'Make') return Object.assign({ buys: (BUYS[o.id] || {})[li] || [] }, ln); job += 1; return Object.assign({ job: String(job), jobDate: o.date, code: '', uom: 'Pcs.', spec: R.specFor(ln.item, '') }, ln); }) });
     this.state.closedOrders = this.state.closedOrders.map(withJobs);
     this.state.orders = this.state.orders.map(withJobs);
-    this.state.nextJob = 1016;
+    this.state.closedOrders = this.state.closedOrders.concat(PS.closedOrders.map(withJobs)); this.state.orders = this.state.orders.concat(PS.orders.map(withJobs));
+    this.state.nextJob = PS.nextJob;
     const oldSample = (id, no, leadId, by, savedOn, date, party, style, fabric, tape, spec) => ({ id: id, kind: 'sample', leadId: leadId, by: by, savedOn: savedOn, head: { no: no, date: date, party: party, code: '', fabric: fabric, tape: tape }, items: [{ style: style, spec: spec, qty: { L: '1' } }] });
     Object.assign(this.state, { dcFolder: '', dcF: {}, dcView: '',
       companyDocs: [
@@ -2212,14 +2243,17 @@ class Component extends DCLogic {
   // ---- page address: each page has its own link, so Back, Forward and refresh work ----
   urlOf(s) {
     const x = s.screen;
-    return '#/' + (x === 'lead' ? 'lead/' + s.leadId : x === 'po' ? 'po/' + s.poId : x === 'dispatch' ? 'dispatch/' + (s.dispTab || 'pack') : x === 'documents' && s.dcFolder ? 'documents/' + s.dcFolder : x);
+    return '#/' + (x === 'lead' ? 'lead/' + s.leadId + (s.pj ? '/' + s.pj : '') : x === 'po' ? 'po/' + s.poId : x === 'dispatch' ? 'dispatch/' + (s.dispTab || 'pack') : x === 'documents' && s.dcFolder ? 'documents/' + s.dcFolder : x);
   }
 
   setUrl(h, push) { try { window.history[push ? 'pushState' : 'replaceState'](null, '', h); } catch (err) { /* a preview frame may not allow it */ } }
 
+  // What is open on a project: one PO, or one part of the customer's details. Empty = the list of POs.
+  pjOk(l, key) { return l.pos && l.pos.length && (l.pos.indexOf(key) >= 0 || ['contacts', 'addresses', 'docs', 'payments', 'history'].indexOf(key) >= 0) ? key : ''; }
+
   readUrl(role) {
     const s = this.state; const sales = (role || s.role) === 'sales'; const p = String(window.location.hash || '').replace(/^#\/?/, '').split('/');
-    if (p[0] === 'lead') { const l = s.leads.find((y) => y.id === p[1]); return l && (!sales || l.owner === 'Rohit') ? { screen: 'lead', leadId: l.id } : { screen: 'leads' }; }
+    if (p[0] === 'lead') { const l = s.leads.find((y) => y.id === p[1]); return l && (!sales || l.owner === 'Rohit') ? { screen: 'lead', leadId: l.id, pj: this.pjOk(l, p[2]) } : { screen: 'leads' }; }
     if (p[0] === 'po') return s.orders.some((o) => o.id === p[1]) ? { screen: 'po', poId: p[1] } : { screen: 'orders' };
     if (p[0] === 'dispatch' && p[1] === 'sent') return { screen: 'tracking' }; // the old address of this list
     if (p[0] === 'dispatch') return { screen: 'dispatch', dispTab: p[1] === 'packed' ? 'packed' : 'pack' };
@@ -2232,10 +2266,10 @@ class Component extends DCLogic {
     const s = this.state; const h = this.urlOf(s);
     if (s.role !== this._role) { this._role = s.role; try { window.sessionStorage.setItem('ssh-role', s.role); } catch (err) { /* private mode */ } }
     const L = s.leads.find((l) => l.id === s.leadId);
-    const names = { dashboard: 'Dashboard', leads: 'Leads', clients: 'Projects', lead: L ? L.name : 'Lead', orders: 'Purchase orders', po: s.poId, production: 'Production queue', buyin: 'Buy-in items', dispatch: 'Packing and dispatch', tracking: 'Tracking', payments: 'Payments', documents: 'Documents', employees: 'Employees', catalogue: 'Products and fabrics' };
+    const names = { dashboard: 'Dashboard', leads: 'Leads', clients: 'Projects', lead: L ? (this.pjOk(L, s.pj).indexOf('PO-') === 0 ? s.pj + ' · ' : '') + L.name : 'Lead', orders: 'Purchase orders', po: s.poId, production: 'Production queue', buyin: 'Buy-in items', dispatch: 'Packing and dispatch', tracking: 'Tracking', payments: 'Payments', documents: 'Documents', employees: 'Employees', catalogue: 'Products and fabrics' };
     document.title = (names[s.screen] || 'Dashboard') + ' · Star Safety Hub';
     if (h !== this._route) {
-      const page = (u) => u.split('/').slice(0, u.indexOf('#/dispatch') === 0 ? 2 : 3).join('/');
+      const page = (u) => u.split('/').slice(0, u.indexOf('#/dispatch') === 0 ? 2 : u.indexOf('#/lead/') === 0 ? 4 : 3).join('/');
       const samePage = page(h) === page(this._route); const back = this._popping; const top = back ? this._scroll[h] || 0 : 0;
       this._route = h; if (!back) this.setUrl(h, true);
       if (back || !samePage) { const mc = document.querySelector('.mainc'); if (mc) mc.scrollTop = top; window.scrollTo(0, top); }
@@ -2298,6 +2332,145 @@ class Component extends DCLogic {
     const gone = this.state.leads.some((l) => l.x && l.id === this.state.leadId) || this.state.orders.some((o) => o.x && o.id === this.state.poId);
     this.setState(Object.assign(on ? this.bigRows() : this.smallRows(), { menuOpen: false, qDraft: null, qMoved: [], tb: {} }, !on && gone ? { leadId: 'L9', poId: 'PO-4436', screen: 'dashboard' } : {}));
     this.say(on ? '200+ sample rows added to every list.' : 'Back to the small sample.');
+  }
+
+  // The person a PO is handled with, and the saved address it goes to. Until one is chosen, both are the first in the customer's list.
+  poContact(l, o) { const c = (l && l.contacts) || []; return c.find((x) => x.name === o.contact) || c[0] || null; }
+
+  poAddr(l, o) { const b = (l && l.addresses) || []; return b.find((x) => x.label === o.shipTo) || b[0] || null; }
+
+  // Every place a PO goes to: one for each site, else where its parcels went, else the address chosen for it.
+  poPlaces(l, o, ships) {
+    const book = (l && l.addresses) || []; const saved = (a) => book.find((b) => b.line1 === a.line1 && b.pin === a.pin);
+    const state = (x) => (!x ? 'Not packed yet' : x.state === 'packed' ? 'Packed for here' : x.state === 'delivered' ? 'Delivered here' : 'On the way here');
+    if (o.sites) return o.sites.map((st) => ({ label: st.label, a: st.a, note: state(st.ship && ships.find((x) => x.id === st.ship)) }));
+    const out = [];
+    ships.forEach((x) => { const a = x.addrObj || book.find((b) => b.city === x.dest); const b = a && (saved(a) || a); const label = b ? b.label || b.city : x.dest; if (!out.some((y) => y.label === label)) out.push({ label: label, a: b, note: state(x) }); });
+    if (out.length) return out;
+    const a = this.poAddr(l, o); return a ? [{ label: a.label, a: a, note: book.length > 1 ? 'You can change this until it is packed' : 'Confirmed at packing' }] : [{ label: l ? l.plant : o.plant, a: null, note: 'The full address is added at packing' }];
+  }
+
+  // Sample customers for the Projects page: one for each situation a project can be in. Today is 25 Nov 2026.
+  projectSamples() {
+    const out = { leads: [], orders: [], closedOrders: [], shipments: [], payments: [], queue: [] };
+    const rs = (n) => '₹' + n.toLocaleString('en-IN'); const ago = (d) => Math.round((Date.parse('25 Nov 2026') - Date.parse(d)) / 86400000); const short = (d) => d.replace(/ \d{4}$/, '');
+    let lead = 18; let ship = 7; let oldJob = 940; let job = 1015; let lr = 171690000;
+    const make = (item, size, qty, status) => ({ item: item, size: size, qty: qty, type: 'Make', status: status || 'Dispatched' });
+    const buy = (item, size, qty, status, party, rate, ordered, tent, got) => ({ item: item, size: size, qty: qty.toLocaleString('en-IN'), type: 'Buy-in', status: status,
+      buys: party ? [{ party: party, qty: qty, rate: rate, ordered: ordered, tent: tent, file: '', by: 'Owner', got: got ? [{ date: got[0], qty: got[1], bill: got[2], by: 'Owner' }] : [] }] : [] });
+    const cust = (c) => { lead += 1; const l = Object.assign({ id: 'L' + lead, custom: 'Screen-print logo', source: 'Referral', stage: 'Won', follow: 'Closed', due: false, lostReason: '', pos: [], docs: [], activity: [], purchase: { status: 'Approved', note: 'Approved.' }, safety: { status: 'Approved', note: 'Approved.' } }, c);
+      const a = c.addr; delete l.addr; l.addresses = a.map((x) => ({ label: x[0], name: x[1], company: c.name, line1: x[2], line2: '', city: x[3], state: x[4], pin: x[5], phone: x[6] })); out.leads.push(l); return l; };
+    const log = (l, date, type, note, by) => l.activity.unshift({ date: date, type: type, by: by || l.owner, note: note, next: '' });
+    const history = (l, d, need) => { log(l, d[0], 'Lead created', 'Enquiry from ' + l.contacts[0].name + '.'); log(l, d[1], 'Meeting', need); log(l, d[2], 'Sample sent', '2 pieces, size L, by courier.'); log(l, d[3], 'Trial started', 'Trial with one shift.'); log(l, d[4], 'Quotation sent', 'Quotation sent by mail at ' + l.price + ' a piece.'); };
+    const imported = (l) => { l.source = 'Existing customer'; log(l, '1 Oct 2026', 'Imported', 'Existing customer imported from Busy and the old Excel sheet at go-live.', 'Owner'); };
+    // One order with its parcels and invoices. f.parts: one for each parcel; f.prod is set while the order is still with us.
+    const order = (l, id, f) => {
+      const open = !!f.prod; const pn = f.parts || []; const site = (i) => (f.sites ? f.sites[i] : null); const pcs = (q) => String(q).split(' / ').reduce((t, v) => t + (Number(v.replace(/\D/g, '')) || 0), 0);
+      l.pos.push(id); log(l, f.date, 'PO received', 'Customer PO ' + f.custPo + ' uploaded as ' + id + '.');
+      const ld = f.ld === undefined ? '0.5% per week, max 5%' : f.ld; const dl = new Date(Date.parse(f.deliver) + 86400000);
+      const o = { id: id, custPo: f.custPo, customer: l.name, plant: l.plant, date: f.date, deliver: f.deliver, ldStart: ld ? dl.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dl.getMonth()] + ' ' + dl.getFullYear() : '', ld: ld || 'No late-delivery penalty', ldOn: !!ld,
+        value: rs(f.value), terms: '30 days after delivery', prod: f.prod || 'Dispatched', prodDone: f.ready || '', packed: f.packed || '', boxes: f.boxes || '', reminders: f.reminders || [], ptl: f.ptl || [],
+        lines: f.lines.map((x) => { if (x.type !== 'Make') return x; if (open) job += 1; else oldJob += 1; return Object.assign({ job: String(open ? job : oldJob), jobDate: f.date }, x); }) };
+      if (f.holdNote) o.holdNote = f.holdNote;
+      if (f.sites) o.sites = f.sites.map((st) => ({ label: st[0], a: l.addresses.find((a) => a.label === st[0]), qty: st[1], ship: '' }));
+      pn.forEach((x, i) => {
+        ship += 1; lr += 317; const st = site(i); const a = st ? o.sites[i].a : l.addresses[0]; const sid = 'S' + ship; if (st) o.sites[i].ship = sid; const qty = st ? st[1].reduce((t, q) => t + pcs(q), 0) : f.lines.reduce((t, q) => t + pcs(q.qty), 0);
+        const car = x.car || 'TCI'; const no = 'LR ' + lr; const state = !x.sent ? 'packed' : x.del ? 'delivered' : ago(x.exp) > 0 ? 'overdue' : 'transit'; const where = st ? id + ' (' + st[0] + ')' : id; const n = x.boxes || 2; const bx = n + (n === 1 ? ' box' : ' boxes');
+        const trk = [{ stage: 'Packed', at: x.packed + ', 17:00', src: 'by Owner', place: '', note: bx }];
+        if (x.sent) { trk.push({ stage: 'Dispatched', at: x.sent + ', 10:30', src: 'by Owner', place: 'Faridabad', note: 'Handed to ' + car + ', ' + no }); log(l, x.sent, 'Dispatched', x.inv + ' for ' + where + ' by ' + car + ', ' + no + '. ' + bx + ' to ' + a.city + '.', 'Owner'); } else log(l, x.packed, 'Packed', where + ' · ' + bx + ' for ' + a.city, 'Owner');
+        if (x.hub) trk.push({ stage: 'In transit', at: x.hub[0] + ', 08:20', src: 'auto', place: x.hub[1], note: '' });
+        if (x.del) { trk.push({ stage: 'Delivered', at: x.del + ', 14:30', src: 'auto', place: a.city, note: 'Received by ' + a.name }); log(l, x.del, 'Delivered', x.inv + ' delivered at ' + a.city + '. Received by ' + a.name + '.'); }
+        const amt = x.amt || f.value; const base = { id: sid, orderId: id, inv: x.inv, customer: l.name, dest: a.city, carrier: x.sent ? car : '', lr: x.sent ? no : '', sent: x.sent || '', exp: x.exp || '', state: state, late: state === 'packed' ? 'Packed, not dispatched' : state === 'delivered' ? 'Delivered ' + short(x.del) : state === 'overdue' ? ago(x.exp) + ' days late' : 'On time', po: where, boxes: bx, env: 'Purchase Manager, ' + l.name + ', ' + a.city, follow: '', addrObj: a, siteIdx: st ? i : -1, trk: trk };
+        const each = Math.floor(qty / n); const cartons = []; for (let c = 0; c < n; c += 1) cartons.push({ wt: '', item: f.lines.length > 1 ? 'As per PO' : f.lines[0].item, desc: 'Carton ' + (c + 1) + ' of ' + n, qty: String(c === n - 1 ? qty - each * (n - 1) : each) });
+        base.pack = { invDate: x.sent || x.packed, attn: l.contacts[0].name, shipNote: 'Material in ' + bx, addl: '', orderQty: qty, cartons: cartons, covers: [], docs: [] }; out.shipments.push(base);
+        if (!x.sent) return;
+        const got = x.got || 0; const ded = x.ded || 0; const bal = amt - got - ded; const over = bal > 0 && ago(x.sent) > 45;
+        if (got) log(l, x.paidOn, 'Payment received', rs(got) + ' received in Busy against ' + x.inv + '. ' + (ded ? rs(ded) + ' ' + (x.why || 'TDS') + ' deducted. ' : '') + (bal ? 'Balance ' + rs(bal) + '.' : 'Fully settled.'), 'Owner');
+        out.payments.push({ inv: x.inv, date: x.sent, customer: l.name, amount: rs(amt), received: rs(got), ded: ded ? rs(ded) + ' ' + (x.why || 'TDS') : '–', bal: rs(bal), days: bal ? ago(x.sent) + ' days' : '–', status: !bal ? 'Paid' : over ? 'Over 45 days' : got ? 'Part paid' : 'Not due yet', kind: !bal ? 'green' : over ? 'red' : got ? 'amber' : 'blue' });
+      });
+      (open ? out.orders : out.closedOrders).push(o); if (f.prod === 'Waiting') out.queue.push(id);
+    };
+    const J = 'Reflective Safety Jacket'; const V = 'Hi-Vis Reflective Vest'; const made = (d) => [{ stage: 'Added to queue', at: d[0] + ', 11:00', by: 'Owner' }, { stage: 'Fabric cutting', at: d[1] + ', 09:30', by: 'Owner' }, { stage: 'Production starts', at: d[2] + ', 10:00', by: 'Owner' }, { stage: 'Ready to pack', at: d[3] + ', 16:00', by: 'Owner' }];
+    let c;
+
+    // 1. One order, delivered and paid, nothing ongoing
+    c = cust({ name: 'Redstone Foundry', plant: 'Rajkot plant', industry: 'Manufacturing', product: J, sizes: 'M, L, XL', qty: '500', price: '₹240', owner: 'Rohit', contacts: [{ name: 'K. Solanki', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Rajkot plant stores', 'K. Solanki', 'Plot 41, GIDC Lodhika', 'Rajkot', 'Gujarat', '360021', '0281 200 0000']] });
+    history(c, ['3 Aug 2026', '7 Aug 2026', '12 Aug 2026', '18 Aug 2026', '28 Aug 2026'], 'Needs 500 jackets for the furnace and yard teams.');
+    order(c, 'PO-4301', { custPo: 'RF/PO/0611', date: '4 Sep 2026', deliver: '5 Oct 2026', value: 120000, ready: '24 Sep 2026', packed: '25 Sep 2026', boxes: '2 boxes', lines: [make(J, 'M / L / XL', '150 / 250 / 100')], parts: [{ inv: 'SSH/26-27/2231', packed: '25 Sep 2026', sent: '26 Sep 2026', exp: '1 Oct 2026', del: '30 Sep 2026', got: 119880, ded: 120, paidOn: '24 Oct 2026' }] });
+
+    // 2. Regular customer, seven orders, all complete
+    c = cust({ name: 'Silverpeak Textiles', plant: 'Surat mill', industry: 'Manufacturing', product: V, sizes: 'M, L, XL', qty: '4,000', price: '₹100', owner: 'Neha', contacts: [{ name: 'A. Desai', role: 'Purchase officer', dept: 'Purchase' }], addr: [['Surat mill stores', 'A. Desai', 'Block 9, Pandesara GIDC', 'Surat', 'Gujarat', '394221', '0261 200 0000']] });
+    imported(c);
+    [['PO-4105', '0102', '12 Jan 2026', '12 Feb 2026', '2 Feb 2026', '3 Feb 2026', '7 Feb 2026', '4 Mar 2026', '25-26/3105', 400], ['PO-4132', '0140', '24 Feb 2026', '25 Mar 2026', '14 Mar 2026', '16 Mar 2026', '20 Mar 2026', '15 Apr 2026', '25-26/3290', 600], ['PO-4168', '0187', '10 Apr 2026', '10 May 2026', '29 Apr 2026', '30 Apr 2026', '5 May 2026', '1 Jun 2026', '26-27/1120', 500], ['PO-4203', '0215', '22 May 2026', '22 Jun 2026', '10 Jun 2026', '11 Jun 2026', '15 Jun 2026', '10 Jul 2026', '26-27/1498', 500], ['PO-4239', '0260', '3 Jul 2026', '3 Aug 2026', '22 Jul 2026', '23 Jul 2026', '27 Jul 2026', '21 Aug 2026', '26-27/1811', 800], ['PO-4276', '0301', '10 Aug 2026', '10 Sep 2026', '28 Aug 2026', '29 Aug 2026', '2 Sep 2026', '28 Sep 2026', '26-27/2044', 600], ['PO-4318', '0344', '14 Sep 2026', '14 Oct 2026', '1 Oct 2026', '3 Oct 2026', '7 Oct 2026', '2 Nov 2026', '26-27/2268', 600]].forEach((r) => {
+      const v = r[9] * 100; order(c, r[0], { custPo: 'SPT/26/' + r[1], date: r[2], deliver: r[3], value: v, ld: '', ready: r[4], packed: r[4], boxes: '2 boxes', lines: [make(V, 'M / L / XL', [0.3, 0.5, 0.2].map((q) => Math.round(r[9] * q)).join(' / '))], parts: [{ inv: 'SSH/' + r[8], packed: r[4], sent: r[5], exp: r[6], del: r[6], got: v - v / 1000, ded: v / 1000, paidOn: r[7], car: 'Gati' }] }); });
+
+    // 3. First PO saved today, not in the production queue
+    c = cust({ name: 'Stonebridge Roads', plant: 'Udaipur bypass', industry: 'Road construction', product: J, sizes: 'L, XL', qty: '800', price: '₹245', owner: 'Amit', contacts: [{ name: 'D. Mathur', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Udaipur site office', 'D. Mathur', 'Camp office, Km 18 bypass', 'Udaipur', 'Rajasthan', '313002', '0294 200 0000']] });
+    history(c, ['12 Oct 2026', '16 Oct 2026', '22 Oct 2026', '29 Oct 2026', '12 Nov 2026'], 'Needs jackets for the night road crew.');
+    order(c, 'PO-4478', { custPo: 'SBR/2026/077', date: '25 Nov 2026', deliver: '30 Dec 2026', value: 196000, prod: 'Not in queue', holdNote: 'Saved today, not yet added to the production queue. Waiting for the final size list.', lines: [make(J, 'L / XL', '500 / 300', 'Not started')] });
+
+    // 4. Packed, waiting to be dispatched
+    c = cust({ name: 'Lakeview Dairy', plant: 'Anand plant', industry: 'Food', product: V, sizes: 'M, L', qty: '600', price: '₹110', owner: 'Neha', contacts: [{ name: 'P. Chauhan', role: 'Stores in-charge', dept: 'Stores' }], addr: [['Anand plant stores', 'P. Chauhan', 'Vithal Udyognagar, Plot 7', 'Anand', 'Gujarat', '388121', '02692 200 000']] });
+    history(c, ['28 Sep 2026', '3 Oct 2026', '9 Oct 2026', '15 Oct 2026', '29 Oct 2026'], 'Needs light vests for the cold store and loading dock.');
+    order(c, 'PO-4416', { custPo: 'LVD/418', date: '5 Nov 2026', deliver: '30 Nov 2026', value: 66000, prod: 'Ready to pack', ready: '23 Nov 2026', packed: '24 Nov 2026', boxes: '2 boxes', ptl: made(['5 Nov 2026', '14 Nov 2026', '17 Nov 2026', '23 Nov 2026']), lines: [make(V, 'M / L', '250 / 350', 'Ready')], parts: [{ inv: 'SSH/26-27/2338', packed: '24 Nov 2026' }] });
+
+    // 5. Delivered, payment not due yet
+    c = cust({ name: 'Amber Glass Works', plant: 'Firozabad plant', industry: 'Manufacturing', product: 'FR Jacket', sizes: 'L, XL', qty: '150', price: '₹1,600', owner: 'Rohit', contacts: [{ name: 'N. Agrawal', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Firozabad plant stores', 'N. Agrawal', 'Industrial Estate, Shed 12', 'Firozabad', 'Uttar Pradesh', '283203', '05612 200 000']] });
+    history(c, ['7 Sep 2026', '11 Sep 2026', '17 Sep 2026', '24 Sep 2026', '8 Oct 2026'], 'Needs FR jackets for the furnace team.');
+    order(c, 'PO-4405', { custPo: 'AGW/PUR/93', date: '16 Oct 2026', deliver: '18 Nov 2026', value: 240000, ready: '7 Nov 2026', packed: '9 Nov 2026', boxes: '3 boxes', lines: [make('FR Jacket', 'L / XL', '90 / 60')], parts: [{ inv: 'SSH/26-27/2315', packed: '9 Nov 2026', sent: '10 Nov 2026', exp: '15 Nov 2026', del: '14 Nov 2026', boxes: 3 }] });
+
+    // 6. Delivered, payment over 45 days
+    c = cust({ name: 'Cedar Paper Mills', plant: 'Saharanpur mill', industry: 'Manufacturing', product: J, sizes: 'M, L, XL', qty: '700', price: '₹235', owner: 'Amit', contacts: [{ name: 'V. Tyagi', role: 'Accounts head', dept: 'Accounts' }], addr: [['Saharanpur mill stores', 'V. Tyagi', 'Paper Mill Road', 'Saharanpur', 'Uttar Pradesh', '247001', '0132 200 0000']] });
+    history(c, ['3 Aug 2026', '6 Aug 2026', '11 Aug 2026', '18 Aug 2026', '31 Aug 2026'], 'Needs jackets for the yard and boiler teams.');
+    order(c, 'PO-4322', { custPo: 'CPM/26/1180', date: '8 Sep 2026', deliver: '10 Oct 2026', value: 164500, ready: '28 Sep 2026', packed: '30 Sep 2026', boxes: '3 boxes', lines: [make(J, 'M / L / XL', '200 / 350 / 150')], parts: [{ inv: 'SSH/26-27/2262', packed: '30 Sep 2026', sent: '1 Oct 2026', exp: '6 Oct 2026', del: '6 Oct 2026', boxes: 3 }] });
+    log(c, '20 Nov 2026', 'Call', 'Asked for the payment of SSH/26-27/2262. Accounts said next week.');
+
+    // 7. Delivered, part of the payment received
+    c = cust({ name: 'Maple Auto Parts', plant: 'Chakan plant', industry: 'Automobile', product: V, sizes: 'M, L, XL', qty: '1,500', price: '₹120', owner: 'Neha', contacts: [{ name: 'S. Kulkarni', role: 'Buyer', dept: 'Purchase' }], addr: [['Chakan plant stores', 'S. Kulkarni', 'Plot B-22, MIDC Phase 2', 'Pune', 'Maharashtra', '410501', '02135 200 000']] });
+    history(c, ['17 Aug 2026', '21 Aug 2026', '27 Aug 2026', '3 Sep 2026', '15 Sep 2026'], 'Needs vests for the assembly line visitors and staff.');
+    order(c, 'PO-4361', { custPo: 'MAP/7712', date: '22 Sep 2026', deliver: '25 Oct 2026', value: 180000, ready: '13 Oct 2026', packed: '15 Oct 2026', boxes: '4 boxes', lines: [make(V, 'M / L / XL', '500 / 700 / 300')], parts: [{ inv: 'SSH/26-27/2302', packed: '15 Oct 2026', sent: '16 Oct 2026', exp: '21 Oct 2026', del: '21 Oct 2026', boxes: 4, got: 90000, paidOn: '18 Nov 2026', car: 'Gati' }] });
+
+    // 8. Our items are made, waiting for the buy-in items
+    c = cust({ name: 'Tidewater Shipyard', plant: 'Kochi yard', industry: 'Ports', product: 'FR Coverall', sizes: 'L, XL', qty: '300', price: '₹1,250', owner: 'Rohit', contacts: [{ name: 'J. Thomas', role: 'Safety officer', dept: 'Safety' }, { name: 'L. Menon', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Kochi yard stores', 'L. Menon', 'Yard Road, Gate 3', 'Kochi', 'Kerala', '682015', '0484 200 0000']] });
+    history(c, ['21 Sep 2026', '26 Sep 2026', '5 Oct 2026', '12 Oct 2026', '2 Nov 2026'], 'Needs FR coveralls for welders, with helmets and shoes in the same order.');
+    order(c, 'PO-4429', { custPo: 'TWS/PO/2026/58', date: '10 Nov 2026', deliver: '8 Dec 2026', value: 589500, prod: 'Ready to pack', ready: '23 Nov 2026', ptl: made(['10 Nov 2026', '16 Nov 2026', '18 Nov 2026', '23 Nov 2026']), lines: [make('FR Coverall', 'L / XL', '180 / 120', 'Ready'), buy('Safety helmet', 'Free size', 300, 'Part received', 'Om Helmet House', 165, '11 Nov 2026', '27 Nov 2026', ['21 Nov 2026', 200, 'OHH/961']), buy('Safety shoes', '7 to 10', 300, 'Ordered', 'Kiran Footwear', 540, '12 Nov 2026', '28 Nov 2026')] });
+
+    // 9. One PO for three sites: one delivered, one packed, one not packed
+    c = cust({ name: 'Falcon Airfield Services', plant: 'Nagpur, Indore and Raipur', industry: 'Aviation', product: J, sizes: 'M, L, XL', qty: '600', price: '₹250', owner: 'Amit', contacts: [{ name: 'R. Bhatt', role: 'Operations head', dept: 'Admin' }], addr: [['Nagpur airfield', 'S. Wankhede', 'Cargo Road, Sonegaon', 'Nagpur', 'Maharashtra', '440005', '0712 200 0000'], ['Indore airfield', 'M. Yadav', 'Airport Road', 'Indore', 'Madhya Pradesh', '452005', '0731 200 0000'], ['Raipur airfield', 'T. Sahu', 'Mana Road', 'Raipur', 'Chhattisgarh', '492015', '0771 200 0000']] });
+    history(c, ['14 Sep 2026', '18 Sep 2026', '25 Sep 2026', '3 Oct 2026', '20 Oct 2026'], 'Needs jackets for ground staff at three airfields, delivered to each.');
+    order(c, 'PO-4407', { custPo: 'FAS/2026/31', date: '30 Oct 2026', deliver: '5 Dec 2026', value: 150000, prod: 'Ready to pack', ready: '13 Nov 2026', packed: '24 Nov 2026', boxes: '2 boxes', ptl: made(['30 Oct 2026', '5 Nov 2026', '7 Nov 2026', '13 Nov 2026']), lines: [make(J, 'M / L / XL', '200 / 280 / 120', 'Ready')],
+      sites: [['Nagpur airfield', ['100 / 140 / 60']], ['Indore airfield', ['60 / 100 / 40']], ['Raipur airfield', ['40 / 40 / 20']]], parts: [{ inv: 'SSH/26-27/2325', packed: '14 Nov 2026', sent: '16 Nov 2026', exp: '21 Nov 2026', del: '20 Nov 2026', amt: 75000 }, { inv: 'SSH/26-27/2339', packed: '24 Nov 2026', amt: 50000 }] });
+
+    // 10. Three orders ongoing together, and one complete
+    c = cust({ name: 'Granite Quarries', plant: 'Hosur quarry', industry: 'Mining', product: J, sizes: 'M, L, XL', qty: '3,000', price: '₹240', owner: 'Neha', contacts: [{ name: 'B. Murugan', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Hosur quarry stores', 'B. Murugan', 'Survey No. 60, Denkanikottai Road', 'Hosur', 'Tamil Nadu', '635109', '04344 200 000']] });
+    imported(c);
+    order(c, 'PO-4309', { custPo: 'GQ/201', date: '7 Sep 2026', deliver: '8 Oct 2026', value: 96000, ready: '26 Sep 2026', packed: '28 Sep 2026', boxes: '2 boxes', lines: [make(J, 'M / L / XL', '100 / 200 / 100')], parts: [{ inv: 'SSH/26-27/2258', packed: '28 Sep 2026', sent: '29 Sep 2026', exp: '4 Oct 2026', del: '4 Oct 2026', got: 95904, ded: 96, paidOn: '30 Oct 2026' }] });
+    order(c, 'PO-4396', { custPo: 'GQ/214', date: '13 Oct 2026', deliver: '20 Nov 2026', value: 192000, ready: '6 Nov 2026', packed: '9 Nov 2026', boxes: '3 boxes', lines: [make(J, 'M / L / XL', '200 / 400 / 200')], parts: [{ inv: 'SSH/26-27/2316', packed: '9 Nov 2026', sent: '10 Nov 2026', exp: '18 Nov 2026', hub: ['16 Nov 2026', 'Bengaluru hub'], boxes: 3 }] });
+    order(c, 'PO-4431', { custPo: 'GQ/226', date: '11 Nov 2026', deliver: '4 Dec 2026', value: 57000, prod: 'Ready to pack', ready: '24 Nov 2026', ptl: made(['11 Nov 2026', '18 Nov 2026', '20 Nov 2026', '24 Nov 2026']), lines: [make(V, 'M / L / XL', '150 / 300 / 150', 'Ready')] });
+    order(c, 'PO-4465', { custPo: 'GQ/231', date: '22 Nov 2026', deliver: '24 Dec 2026', value: 240000, prod: 'Waiting', ptl: made(['22 Nov 2026', '', '', '']).slice(0, 1), lines: [make(J, 'M / L / XL', '300 / 500 / 200', 'Waiting')] });
+
+    // 11. Buy-in items only, nothing to make
+    c = cust({ name: 'Brightway Couriers', plant: 'Ludhiana hub', industry: 'Logistics', product: 'Safety gloves, Safety shoes', sizes: 'As per order', custom: 'None', qty: '1,000', price: 'Varies', owner: 'Amit', contacts: [{ name: 'H. Sandhu', role: 'Admin manager', dept: 'Admin' }], addr: [['Ludhiana hub', 'H. Sandhu', 'Transport Nagar, Bay 14', 'Ludhiana', 'Punjab', '141003', '0161 200 0000']] });
+    imported(c);
+    order(c, 'PO-4340', { custPo: 'BWC/55', date: '16 Sep 2026', deliver: '10 Oct 2026', value: 60000, ld: '', packed: '30 Sep 2026', boxes: '1 box', lines: [buy('Safety gloves', '9', 1000, 'Dispatched', 'Balaji Safety Traders', 43, '17 Sep 2026', '26 Sep 2026', ['25 Sep 2026', 1000, 'BST/1120'])], parts: [{ inv: 'SSH/26-27/2260', packed: '30 Sep 2026', sent: '1 Oct 2026', exp: '4 Oct 2026', del: '3 Oct 2026', boxes: 1, got: 60000, paidOn: '29 Oct 2026', car: 'DTDC' }] });
+    order(c, 'PO-4442', { custPo: 'BWC/61', date: '17 Nov 2026', deliver: '10 Dec 2026', value: 98000, ld: '', prod: 'Ready to pack', lines: [buy('Safety shoes', '7 to 10', 100, 'Ordered', 'Kiran Footwear', 545, '18 Nov 2026', '30 Nov 2026'), buy('Safety gloves', '9', 500, 'To buy')] });
+
+    // 12. Last order paid with a late penalty; this order is past its delivery date
+    c = cust({ name: 'Oakline Packaging', plant: 'Bhiwandi unit', industry: 'Manufacturing', product: J, sizes: 'M, L, XL', qty: '1,800', price: '₹250', owner: 'Rohit', contacts: [{ name: 'F. Ansari', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Bhiwandi unit stores', 'F. Ansari', 'Gala 8, Mankoli Road', 'Bhiwandi', 'Maharashtra', '421302', '02522 200 000']] });
+    imported(c);
+    order(c, 'PO-4295', { custPo: 'OLP/880', date: '20 Aug 2026', deliver: '20 Sep 2026', value: 200000, ready: '24 Sep 2026', packed: '25 Sep 2026', boxes: '3 boxes', lines: [make(J, 'M / L / XL', '250 / 400 / 150')], parts: [{ inv: 'SSH/26-27/2229', packed: '25 Sep 2026', sent: '26 Sep 2026', exp: '1 Oct 2026', del: '2 Oct 2026', boxes: 3, got: 198000, ded: 2000, why: 'late penalty', paidOn: '28 Oct 2026' }] });
+    order(c, 'PO-4384', { custPo: 'OLP/912', date: '14 Oct 2026', deliver: '20 Nov 2026', value: 250000, prod: 'Waiting', ptl: [{ stage: 'Added to queue', at: '24 Nov 2026, 12:10', by: 'Owner', note: 'customer approved the new logo on 23 Nov' }], lines: [make(J, 'M / L / XL', '300 / 500 / 200', 'Waiting')],
+      reminders: [{ date: '18 Nov 2026', via: 'Email (PDF uploaded)', note: 'Asked for the dispatch date.', by: 'Rohit' }, { date: '23 Nov 2026', via: 'Phone call', note: 'Delivery date has passed. Approved the new logo and asked for a new date.', by: 'Rohit' }] });
+
+    // 13. One PO for two sites, all delivered and paid
+    c = cust({ name: 'Harvest Agro Foods', plant: 'Karnal and Hisar', industry: 'Food', product: V, sizes: 'M, L', qty: '900', price: '₹105', owner: 'Neha', contacts: [{ name: 'G. Malik', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Karnal plant', 'G. Malik', 'GT Road, Sector 3', 'Karnal', 'Haryana', '132001', '0184 200 0000'], ['Hisar plant', 'O. Punia', 'Delhi Road, Plot 5', 'Hisar', 'Haryana', '125005', '01662 200 000']] });
+    history(c, ['10 Aug 2026', '13 Aug 2026', '19 Aug 2026', '26 Aug 2026', '4 Sep 2026'], 'Needs vests for two plants, delivered to each.');
+    order(c, 'PO-4330', { custPo: 'HAF/26/140', date: '11 Sep 2026', deliver: '12 Oct 2026', value: 94500, ready: '29 Sep 2026', packed: '1 Oct 2026', boxes: '3 boxes', lines: [make(V, 'M / L', '400 / 500')], sites: [['Karnal plant', ['250 / 350']], ['Hisar plant', ['150 / 150']]],
+      parts: [{ inv: 'SSH/26-27/2263', packed: '30 Sep 2026', sent: '1 Oct 2026', exp: '3 Oct 2026', del: '3 Oct 2026', amt: 63000, got: 62937, ded: 63, paidOn: '30 Oct 2026', car: 'DTDC' }, { inv: 'SSH/26-27/2266', packed: '1 Oct 2026', sent: '3 Oct 2026', exp: '6 Oct 2026', del: '5 Oct 2026', boxes: 1, amt: 31500, got: 31468, ded: 32, paidOn: '3 Nov 2026', car: 'DTDC' }] });
+
+    out.leads.forEach((l) => { l.activity = l.activity.map((e, i) => ({ e: e, i: i })).sort((a, b) => (Date.parse(b.e.date) - Date.parse(a.e.date)) || (a.i - b.i)).map((r) => r.e); });
+    out.nextJob = job + 1;
+    return out;
   }
 
   smallRows() {
@@ -2630,7 +2803,7 @@ class Component extends DCLogic {
 
     // ---- lead page: documents made in the system ----
     const leadPapers = s.papers.filter((p) => p.leadId === L.id).map((p) => ({
-      title: KIND[p.kind] + ' ' + p.head.no, meta: (p.kind === 'tds' || p.kind === 'design' ? p.head.title : dmy(p.head.date)) + ' · saved ' + p.savedOn + ' by ' + p.by,
+      id: p.id, title: KIND[p.kind] + ' ' + p.head.no, meta: (p.kind === 'tds' || p.kind === 'design' ? p.head.title : dmy(p.head.date)) + ' · saved ' + p.savedOn + ' by ' + p.by,
       print: () => this.setState({ pv: { kind: p.kind, id: p.id } }),
       edit: p.kind === 'design' ? () => openDesign(L, p) : () => this.setState({ ed: JSON.parse(JSON.stringify({ editId: p.id, kind: p.kind, leadId: p.leadId, boq: p.boq, head: p.head, items: p.items, chart: p.chart, terms: p.terms })), edErr: '', pv: null })
     }));
@@ -2846,7 +3019,7 @@ class Component extends DCLogic {
     const navBtn = (on) => 'font: inherit; font-size: 14px; text-align: left; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; ' + (on ? 'background: #FDEEE6; color: #9A3412; font-weight: 600' : 'background: transparent; color: #1B1E23');
     const roleBtn = (on) => 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 12px; border-radius: 8px; cursor: pointer; ' + (on ? 'background: #1B1E23; color: #FFFFFF; border: 1px solid #1B1E23' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF');
     const goTo = (screen, extra) => () => {
-      const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '', tlSel: null }, extra || {});
+      const x = Object.assign({ screen: screen, menuOpen: false, gOpen: false, payInv: '', pj: (extra && extra.leadPoSel) || '' }, extra || {});
       const KEYS = { leads: ['leads'], clients: ['clients'], orders: ['orders'], production: ['queue'], dispatch: ['ready', 'packed'], tracking: ['ships'], payments: ['payments'], documents: ['docs'], employees: ['emps'] }[screen] || [];
       const tb = Object.assign({}, this.state.tb);
       if (this.state.screen !== screen && ['lead', 'po'].indexOf(this.state.screen) < 0) KEYS.forEach((k) => { tb[k] = { size: (tb[k] || {}).size }; });
@@ -3016,7 +3189,7 @@ class Component extends DCLogic {
       lines: isQuote ? (L.items || []).map((it) => ({ a: it.product + ' · ' + (it.sizes || '') + ' · ' + (it.qty || '') + ' pcs/yr', b: (it.price || '') + ' per piece' })).concat([{ a: 'Payment terms', b: '30 days after delivery' }, { a: 'Validity', b: '30 days' }])
         : [{ a: 'File', b: DV.type }, { a: 'Uploaded by', b: DV.by + ', ' + DV.date }] } : { open: false, lines: [] };
     const Lpos = L.pos || [];
-    const going = Lpos.filter((id) => !isComplete(id)); const selPo = Lpos.indexOf(s.leadPoSel) >= 0 ? s.leadPoSel : going[going.length - 1] || lastPo(L);
+    const going = Lpos.filter((id) => !isComplete(id)); const pjv = this.pjOk(L, s.pj); const selPo = Lpos.indexOf(pjv) >= 0 ? pjv : Lpos.indexOf(s.leadPoSel) >= 0 ? s.leadPoSel : going[going.length - 1] || lastPo(L);
     const jo = selPo ? (openById[selPo] || closedById[selPo]) : null;
     const j = { needPo: L.stage === 'Won' && !jo };
     const AF = s.actF || {};
@@ -3036,8 +3209,11 @@ class Component extends DCLogic {
         toggle: () => this.setState({ actF: Object.assign({}, AF, { people: on ? AF.people.filter((x) => x !== lb) : (AF.people || []).concat([lb]) }), actErr: '', fe: Object.assign({}, s.fe, { 'act-people': '' }) }),
         style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; ' + (on ? 'background: #FDEEE6; color: #9A3412; border: 1px solid #C2410C' : 'background: #FFFFFF; color: #1B1E23; border: 1px solid #D6D6CF') }; })
     });
+    // which POs a person handles or an address is used for
+    const ordersOfL = Lpos.map((id) => openById[id] || closedById[id]).filter(Boolean).reverse();
+    const poNames = (list, none) => (list.length ? 'For ' + list.slice(0, 3).map((o) => o.id).join(', ') + (list.length > 3 ? ' and ' + (list.length - 3) + ' more' : '') : none);
     const contactRows = L.contacts.map((c) => { const d = digits(c.phone); const intl = d.length === 10 ? '91' + d : d; return Object.assign({}, c, {
-      phone: c.phone || 'No phone', email: c.email || 'No email',
+      phone: c.phone || 'No phone', email: c.email || 'No email', forPo: ordersOfL.length ? poNames(ordersOfL.filter((o) => this.poContact(L, o) === c), 'Not linked to a PO') : '',
       tel: 'tel:+' + intl, wa: 'https://wa.me/' + intl, mail: 'mailto:' + (c.email || ''),
       callAria: 'Call ' + c.name, waAria: 'WhatsApp ' + c.name, mailAria: 'Email ' + c.name,
       log: () => openAct([contactLabel(c)]), envelope: () => this.setState({ pv: { kind: 'env', leadId: L.id, ci: L.contacts.indexOf(c) } }) }); });
@@ -3266,7 +3442,8 @@ class Component extends DCLogic {
       prodChip: 'display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 700; background: #E7F4EC; color: #15803D; border: 1px solid #A7D7B8',
       posShort: posOf(P0.id) ? '#' + posOf(P0.id) + ' of ' + s.queue.length : '',
       daysText: daysLeft(P0.deliver).text, daysStyle: daysLeft(P0.deliver).style,
-      addrText: (function () { const bk = poLead && poLead.addresses && poLead.addresses[0]; if (bk) return [bk.name, bk.company, [bk.line1, bk.line2].filter(Boolean).join(', '), bk.city + (bk.pin ? ' - ' + bk.pin : '')].join('\n'); return P0.addr || ('Stores, ' + P0.customer + '\n' + P0.plant); })() + '\n(confirmed at packing)',
+      whoText: ((c) => (c ? [c.name + (c.role ? ' · ' + c.role : ''), c.phone, c.email].filter(Boolean).join('\n') : 'Not set'))(this.poContact(poLead, P0)),
+      addrText: P0.sites && P0.sites.length ? P0.sites.length + ' sites: ' + P0.sites.map((x) => x.label).join(', ') + '\n(see Delivery sites below)' : ((bk) => { if (bk) return [bk.name, bk.company, [bk.line1, bk.line2].filter(Boolean).join(', '), bk.city + (bk.pin ? ' - ' + bk.pin : '')].join('\n'); return P0.addr || ('Stores, ' + P0.customer + '\n' + P0.plant); })(this.poAddr(poLead, P0)) + '\n(confirmed at packing)',
       envText: P0.env || ('Purchase Manager, ' + P0.customer),
       itemsSummary: P0.lines.length + ' item' + (P0.lines.length === 1 ? '' : 's') + ' · ' + P0.lines.filter((x) => x.type === 'Make').length + ' to make, ' + P0.lines.filter((x) => x.type === 'Buy-in').length + ' to buy in',
       totalPcs: P0.lines.reduce((t, x) => t + sumQty(x.qty), 0).toLocaleString('en-IN') + ' units',
@@ -3508,7 +3685,7 @@ class Component extends DCLogic {
     const openPack = (o) => {
       const si = firstOpenSite(o); const site = si >= 0 ? o.sites[si] : null; const cl = clientOf(o.id);
       const A0 = site ? Object.assign({}, site.a) : addrFromOrder(o); const crt = cartonsFor(o, si); const inv = 'SSH/26-27/' + (2401 + s.shipments.length);
-      this.setState({ packFor: o.id, pkSite: si, pkA: A0, pkBookIdx: site ? -1 : ((cl && (cl.addresses || []).length) ? 0 : -1), pkSaveAddr: !site, pkEnv: o.env || ('Purchase Manager, ' + o.customer), pkInv: inv, pkEdit: '', pkDocs: [], pkCovers: coverDefaults(o), pkErr: '', lastShip: '',
+      this.setState({ packFor: o.id, pkSite: si, pkA: A0, pkBookIdx: site ? -1 : ((cl && (cl.addresses || []).length) ? cl.addresses.indexOf(this.poAddr(cl, o)) : -1), pkSaveAddr: !site, pkEnv: o.env || ('Purchase Manager, ' + o.customer), pkInv: inv, pkEdit: '', pkDocs: [], pkCovers: coverDefaults(o), pkErr: '', lastShip: '',
         pkCartons: crt, pkF: { attn: String(A0.name || '').replace(/\s*\(.*\)\s*$/, ''), shipNote: 'Material in ' + crt.length + ' Carton' + (crt.length === 1 ? '' : 's'), addl: 'Single GR for 1 Invoices (' + inv + ')', invDate: '2026-11-25' } });
     };
     // Edit packing: only while the shipment is still packed (not dispatched).
@@ -3535,7 +3712,7 @@ class Component extends DCLogic {
     const clientOf = (poId) => s.leads.find((l) => (l.pos || []).indexOf(poId) >= 0);
     const fmtAddr = (a) => [a.name, a.company, [a.line1, a.line2].filter(Boolean).join(', '), [a.city, a.state].filter(Boolean).join(', ') + (a.pin ? ' - ' + a.pin : ''), a.phone ? 'Phone: ' + a.phone : ''].filter((x) => x && x.trim()).join('\n');
     const shortAddr = (a) => [a.line1, a.city, a.pin].filter(Boolean).join(', ');
-    const addrFromOrder = (o) => { const c = clientOf(o.id); const bk = c && c.addresses && c.addresses[0]; if (bk) return Object.assign({}, bk); return { name: 'Stores In-charge', company: o.customer, line1: o.plant, line2: '', city: o.city || '', state: '', pin: '', phone: '' }; };
+    const addrFromOrder = (o) => { const c = clientOf(o.id); const bk = this.poAddr(c, o); if (bk) return Object.assign({}, bk); return { name: 'Stores In-charge', company: o.customer, line1: o.plant, line2: '', city: o.city || '', state: '', pin: '', phone: '' }; };
     const pkAddrText = fmtAddr(s.pkA || {});
     const lrText = (c, n) => (['DTDC', 'Delhivery'].indexOf(c) >= 0 ? 'Docket ' : 'LR ') + n;
     const PF = s.pkF || {}; const PC = s.pkCartons || [];
@@ -3716,15 +3893,7 @@ class Component extends DCLogic {
     })(this) : { open: false, facts: [], items: [], cartons: [], stages: [] };
     const CS = clientStats(L);
     const cl = {
-      since: CS.ords.length ? CS.ords[0].date : '–',
-      tiles: [
-        { label: 'Orders', value: String(CS.ords.length), hint: CS.openOrders + ' ongoing, ' + (CS.ords.length - CS.openOrders) + ' completed', numStyle: num(false) },
-        { label: 'Order value', value: inr(CS.value), hint: 'All POs', numStyle: num(false) },
-        { label: 'Received', value: inr(CS.recd), hint: 'From Busy', numStyle: num(false) },
-        { label: 'Outstanding', value: inr(CS.out), hint: CS.out ? 'Still to be paid' : 'Nothing pending', numStyle: num(CS.over45 > 0) },
-        { label: 'Over 45 days', value: String(CS.over45), hint: 'MSME payment rule', numStyle: num(CS.over45 > 0) }
-      ],
-      addrs: (L.addresses || []).map((a) => ({ label: a.label, text: fmtAddr(a), used: (function (n) { return n === 0 ? 'No dispatches here yet' : n + (n === 1 ? ' dispatch' : ' dispatches') + ' sent here'; })(s.shipments.filter((x) => x.state !== 'packed' && x.addrObj && x.addrObj.line1 === a.line1 && x.addrObj.pin === a.pin).length) })),
+      addrs: (L.addresses || []).map((a) => ({ label: a.label, text: fmtAddr(a), forPo: poNames(ordersOfL.filter((o) => this.poPlaces(L, o, shipsOf(o.id)).some((x) => x.a && x.a.line1 === a.line1 && x.a.pin === a.pin)), 'Not used for a PO yet') })),
       pays: CS.pays.map((p) => Object.assign({}, p, { pillStyle: pill(p.kind) }))
     };
     cl.noAddr = cl.addrs.length === 0; cl.noPays = cl.pays.length === 0;
@@ -3794,7 +3963,7 @@ class Component extends DCLogic {
       const pk = has(2, 'Packed'); const ds = has(3, 'Dispatched'); const dl = has(4, 'Delivered');
       ships.forEach((x) => (x.trk || []).forEach((e) => { if (e.stage === 'Packed') { if (!pk) track(2, e, x); } else if (e.stage === 'Packing changed') { if (!has(2, 'Packing changed')) track(2, e, x); } else if (e.stage === 'Dispatched') { if (!ds) track(3, e, x); } else if (e.stage !== 'Delivered' || !dl) track(4, e, x); }));
       const part = (n, word) => n + ' of ' + sites + ' sites ' + word; const qpos = s.queue.indexOf(o.id) + 1; const toTrack = (x) => goTo('tracking', { openShip: x.id, shipFilter: 'All' });
-      const sentBy = sent.length === 1 ? sent[0].carrier + ' · ' + sent[0].lr + ' · ' + sent[0].sent : sent.length + ' parcels'; const hints = [o.date + (o.custPo ? ' · Customer PO ' + o.custPo : ''), made ? (o.prodDone ? 'Ready on ' + o.prodDone : '') : o.prod === 'Not in queue' ? 'Not in the production queue yet' : o.prod === 'Ready to pack' ? 'Made items ready · waiting for buy-in items' : o.prod === 'In production' ? 'In production now' : 'Waiting · #' + qpos + ' of ' + s.queue.length + ' in queue',
+      const sentBy = sent.length === 1 ? sent[0].carrier + ' · ' + sent[0].lr + ' · ' + sent[0].sent : sent.length + ' parcels'; const hints = [o.date + (o.custPo ? ' · Customer PO ' + o.custPo : ''), made ? (o.prodDone ? 'Ready on ' + o.prodDone : '') : o.prod === 'Not in queue' ? 'Not in the production queue yet' : o.prod === 'Ready to pack' ? (o.lines.some((x) => x.type === 'Make') ? 'Made items ready · waiting for buy-in items' : 'Nothing to make · waiting for buy-in items') : o.prod === 'In production' ? 'In production now' : 'Waiting · #' + qpos + ' of ' + s.queue.length + ' in queue',
         done[2] ? [o.boxes ? o.boxes.split(' · ')[0] : '', many ? sites + ' sites' : '', o.packed].filter(Boolean).join(' · ') : many && ships.length ? part(ships.length, 'packed') : now === 2 ? 'Not packed yet' : '',
         done[3] ? (sent.length ? sentBy : 'No parcel recorded in the system') : many && sent.length ? part(sent.length, 'dispatched') : boxed.length ? 'Packed, not dispatched yet' : '',
         late.length ? late.map((x) => (sent.length > 1 ? x.inv + ': ' : '') + x.late).join(', ') : done[4] ? (dels.length ? dels[dels.length - 1].late : '') : sent.length ? (many ? part(dels.length, 'delivered') : 'Expected ' + sent[0].exp) : '',
@@ -3816,6 +3985,7 @@ class Component extends DCLogic {
     };
     // Lead page: one timeline, step by step, with everything that happened in each step.
     // A project has the same timeline: first the lead steps, then the steps of each order up to the payment.
+    const pjx = { lists: [], hist: '', po: {} };
     const tsecs = (() => {
       const O = this.leadStages(); const day = (x) => Date.parse(String(x).split(',')[0]) || 0; const TODAY = day('25 Nov 2026');
       const ords = Lpos.map((id) => openById[id] || closedById[id]).filter(Boolean).sort((a, b) => day(a.date) - day(b.date));
@@ -3857,26 +4027,36 @@ class Component extends DCLogic {
           has: rows.length > 0 || i === 0 || (st === 'Approvals' && (L.purchase.status !== 'Pending' || L.safety.status !== 'Pending')) }, cutRows(rows, L.id + st));
       });
       if (LC) {
-        // one order, or the lead history, is open at a time, so two orders never mix
-        const sel = s.tlSel && s.tlSel.lead === L.id ? s.tlSel.key : selPo;
-        const group = (key, word, g) => { const open = sel === key; return Object.assign({ head: true, open: open, cls: 'ordb' + (open ? ' open' : ''), isOpen: open ? 'true' : 'false', togLabel: open ? 'Hide ' + word : 'Show ' + word, togAria: (open ? 'Hide ' : 'Show ') + word + ' of ' + g.label, toggle: () => this.setState({ tlSel: { lead: L.id, key: open ? '' : key } }) }, g); };
+        // the list shows every PO in one row; a PO or the lead history opens on its own, so two POs never mix
         const dates = shown.map((r) => day(r.e.date)).filter(Boolean).sort((a, b) => a - b); const n = shown.length; const D8 = (x) => { const q = new Date(x); return q.getDate() + ' ' + MON[q.getMonth()] + ' ' + q.getFullYear(); };
-        const warnOf = (o) => { const went = shipsOf(o.id).filter((x) => x.state !== 'packed'); return went.filter((x) => x.state === 'overdue').map((x) => 'Delivery is ' + x.late).concat(went.map((x) => payFor(x.inv)).filter((p) => p && p.kind === 'red').map((p) => 'Payment is over 45 days, balance ' + p.bal)).join(' · '); };
         const SEG = { done: '#15803D', now: '#C2410C', late: '#B91C1C', later: '#E4E4DE' };
-        const orderBox = (o) => {
-          const live = !!openById[o.id]; const full = isComplete(o.id); const status = orderShort(L, o.id); const pcs = o.lines.reduce((t, x) => t + sumQty(x.qty), 0);
-          const g = group(o.id, 'steps', { label: o.id, pillText: full ? 'Complete' : status, pill: pill(full ? 'green' : orderKind(status)), hasOpen: live, openLabel: 'Open ' + o.id, openPo: goTo('po', { poId: o.id }),
-            sub: [o.lines[0].item + (o.lines.length > 1 ? ' and ' + (o.lines.length - 1) + ' more' : ''), pcs.toLocaleString('en-IN') + ' pcs', o.value, full ? 'ordered ' + o.date : 'deliver by ' + o.deliver].filter(Boolean).join(' · ') });
-          if (full && !g.open) return g;
-          g.steps = orderSteps(o, live, L.activity.filter((e, i) => entryOrder[i] === o.id).reverse().concat(extra.filter((r) => r.po === o.id).map((r) => r.e)), { day: day, cutRows: cutRows, hintStyle: hintStyle });
-          if (!g.open) { const at = g.steps.find((x) => x.isNow); g.hasBar = true; g.warn = warnOf(o).split(' · ').filter((w) => /^Payment/.test(w)).join(' · '); g.nowStyle = 'font-size: 13px' + (at && at.cls === 'late' ? '; color: #B91C1C; font-weight: 600' : ''); g.bar = g.steps.map((x) => ({ style: 'height: 6px; flex: 1; border-radius: 3px; background: ' + SEG[x.cls] })); g.nowText = at ? 'Now: ' + ({ 'Packed': 'Packing', 'Dispatched': 'Dispatch', 'Delivered': 'Delivery' }[at.label] || at.label) + (at.hint ? ' · ' + at.hint : '') : ''; }
-          return g;
+        const stepsOf = (o) => orderSteps(o, !!openById[o.id], L.activity.filter((e, i) => entryOrder[i] === o.id).reverse().concat(extra.filter((r) => r.po === o.id).map((r) => r.e)), { day: day, cutRows: cutRows, hintStyle: hintStyle });
+        const headOf = (o) => { const full = isComplete(o.id); const status = orderShort(L, o.id); return { label: o.id, pillText: full ? 'Complete' : status, pill: pill(full ? 'green' : orderKind(status)),
+          item: o.lines[0].item + (o.lines.length > 1 ? ' and ' + (o.lines.length - 1) + ' more' : '') + ' · ' + o.lines.reduce((t, x) => t + sumQty(x.qty), 0).toLocaleString('en-IN') + ' pcs' }; };
+        const rowFor = (o) => {
+          const r = Object.assign(headOf(o), { aria: 'Open ' + o.id, go: goTo('lead', { leadId: L.id, leadPoSel: o.id }) });
+          if (isComplete(o.id)) return Object.assign(r, { dateK: 'Ordered', dateV: o.date, nowText: 'Delivered and paid', nowStyle: 'color: #5D6470' });
+          const st = stepsOf(o); const at = st.find((x) => x.isNow) || {}; const left = openById[o.id] ? daysLeft(o.deliver).text : ''; const owed = shipsOf(o.id).some((x) => { const p = payFor(x.inv); return p && p.kind === 'red'; });
+          return Object.assign(r, { dateK: 'Deliver by', dateV: o.deliver, late: /^(Late|Due)/.test(left) ? left : '', bar: st.map((x) => ({ style: 'height: 6px; flex: 1; border-radius: 3px; background: ' + SEG[x.cls] })), nowStyle: at.cls === 'late' || owed ? 'color: #B91C1C; font-weight: 600' : '',
+            nowText: 'Now: ' + ({ 'Packed': 'Packing', 'Dispatched': 'Dispatch', 'Delivered': 'Delivery' }[at.label] || at.label) + (at.hint && !/^In production/.test(at.hint) ? ' · ' + at.hint : '') + (owed ? ' · payment over 45 days' : '') });
         };
-        const run = ords.filter((o) => !isComplete(o.id)).reverse(); const full = ords.filter((o) => isComplete(o.id)).reverse(); const all5 = s.tlAll === L.id || full.slice(5).some((o) => o.id === sel);
-        docs.forEach((x) => { const e = L.activity.findIndex((y) => y.doc === x.name); const po = e >= 0 ? entryOrder[e] : orderOf(x, x.name + ' ' + (x.note || '')); x.forText = ' · ' + (po || 'Lead'); });
-        return [{ title: 'Ongoing orders (' + run.length + ')', main: true, groups: run.map(orderBox), none: run.length ? '' : 'No ongoing order. Every order is delivered and paid.' }]
-          .concat(full.length ? [{ title: 'Completed orders (' + full.length + ')', sub: 'Delivered and fully paid.', groups: (all5 ? full : full.slice(0, 5)).map(orderBox), hasMore: full.length > 5 && !all5, moreLabel: 'Show all ' + full.length + ' completed orders', more: () => this.setState({ tlAll: L.id }) }] : [])
-          .concat([{ title: 'Before the first order', groups: [group('lead', 'history', { label: 'Lead history', sub: 'Requirement, samples, approvals and quotation' + (n ? ' · ' + (dates[0] !== dates[n - 1] ? D8(dates[0]) + ' to ' : '') + D8(dates[n - 1]) : ''), steps: list.filter((x) => x.has) })] }]);
+        const whoBox = (o) => {
+          const live = !!openById[o.id]; const full = isComplete(o.id);
+          const who = this.poContact(L, o); const w = who && contactRows[L.contacts.indexOf(who)]; const ships = shipsOf(o.id); const places = this.poPlaces(L, o, ships); const put = (patch, msg) => { const f = (y) => (y.id === o.id ? Object.assign({}, y, patch) : y); this.setState({ orders: s.orders.map(f), closedOrders: s.closedOrders.map(f) }); this.say(msg); };
+          return { cls: '', full: !!w, steps: [], who: w || {}, whoTitle: 'Contact for ' + o.id, whoAria: 'Change the contact for ' + o.id, pickWho: L.contacts.length > 1 && !full, whoOpts: L.contacts.map((c) => ({ v: c.name })), setWho: (e) => put({ contact: e.target.value }, e.target.value + ' is now the contact for ' + o.id + '.'),
+            toTitle: o.id + (live && !ships.length ? ' will go to' : ships.every((x) => x.state === 'delivered') && ships.length ? ' was delivered to' : ' goes to'),
+            places: places.map((x) => ({ label: x.label, text: x.a ? fmtAddr(x.a) : '', note: x.note })), pickTo: live && !o.sites && !ships.length && (L.addresses || []).length > 1, toAria: 'Change the delivery address of ' + o.id, toVal: places[0].label, toOpts: (L.addresses || []).map((a) => ({ v: a.label })), setTo: (e) => put({ shipTo: e.target.value }, o.id + ' will go to ' + e.target.value + '.') };
+        };
+        const run = ords.filter((o) => !isComplete(o.id)).reverse(); const full = ords.filter((o) => isComplete(o.id)).reverse(); const all5 = s.tlAll === L.id;
+        docs.forEach((x) => { const e = L.activity.findIndex((y) => y.doc === x.name); const po = e >= 0 ? entryOrder[e] : orderOf(x, x.name + ' ' + (x.note || '')); x.forText = ' · ' + (po ? 'For ' + po : 'Before the first order'); });
+        D.leadPapers.forEach((x) => { const p = paperOf(x.id); const po = p ? orderOf(p, p.kind) : ''; x.forText = ' · ' + (po ? 'For ' + po : 'Before the first order'); });
+        pjx.hist = n ? (dates[0] !== dates[n - 1] ? D8(dates[0]) + ' to ' : '') + D8(dates[n - 1]) : 'Nothing recorded';
+        pjx.lists = [{ title: 'Ongoing POs (' + run.length + ')', rows: run.map(rowFor), none: run.length ? '' : 'No ongoing PO. Everything is delivered and paid.' }]
+          .concat(full.length ? [{ title: 'Completed POs (' + full.length + ')', rows: (all5 ? full : full.slice(0, 5)).map(rowFor), hasMore: full.length > 5 && !all5, moreLabel: 'Show all ' + full.length + ' completed POs', more: () => this.setState({ tlAll: L.id }) }] : []);
+        if (pjv === 'history') return [{ title: 'Before the first order', sub: 'Requirement, samples, approvals and quotation.', groups: [{ cls: '', open: true, steps: list.filter((x) => x.has) }] }];
+        const O1 = ords.find((o) => o.id === pjv); if (!O1) return [];
+        pjx.po = Object.assign(headOf(O1), { live: !!openById[O1.id], openPo: goTo('po', { poId: O1.id }) }); pjx.po.sub = [pjx.po.item, O1.value, isComplete(O1.id) ? 'ordered ' + O1.date : 'deliver by ' + O1.deliver].filter(Boolean).join(' · ');
+        return [{ title: 'Contact and delivery address', groups: [whoBox(O1)] }, { title: 'Steps', main: true, groups: [{ cls: '', open: true, steps: stepsOf(O1) }] }];
       }
       const one = (steps) => [{ title: 'Timeline', main: true, groups: [{ cls: '', open: true, steps: steps }] }];
       if (!lost) return one(list);
@@ -3905,6 +4085,14 @@ class Component extends DCLogic {
       if (sh && sh.state !== 'delivered') return out(sh.state === 'overdue' ? 'Chase the transporter, this shipment is late' : 'Track the shipment until it is delivered', sh.inv + ' · ' + sh.carrier + ' ' + sh.lr + ' · expected ' + sh.exp, 'Track shipment', goTo('tracking', { openShip: sh.id, shipFilter: 'All' }), sh.state === 'overdue');
       if (pay && pay.kind !== 'green') return out('Collect the payment', pay.inv + ' · balance ' + pay.bal + ' · ' + pay.status, 'Open invoice', goTo('payments', { payInv: pay.inv, payF: 'All' }), pay.kind === 'red');
       return out('Nothing pending on ' + jo.id, pay ? 'Delivered and paid in full.' : 'Delivered.');
+    })();
+    // The project page shows one thing at a time: the list of POs, one PO, or one part of the customer's details.
+    const pj = (() => {
+      const open = (key) => goTo('lead', { leadId: L.id, leadPoSel: '', pj: key }); const at = (k) => pjv === k; const isPo = Lpos.indexOf(pjv) >= 0; const few = (a) => a.slice(0, 3).join(', ') + (a.length > 3 ? ' and ' + (a.length - 3) + ' more' : ''); const nd = docs.length + D.leadPapers.length;
+      return { head: !LC || !pjv, list: LC && !pjv, isPo: isPo, po: pjx.po, lists: pjx.lists, nx: nx.show && (!LC || isPo), grid: !LC || (!!pjv && !at('payments')), gridCls: LC ? 'leadone' : 'leadgrid', main: !LC || isPo || at('history'), side: !LC || at('contacts') || at('docs') || at('addresses'),
+        contacts: !LC || at('contacts'), docs: !LC || at('docs'), addresses: at('addresses'), payments: at('payments'), value: inr(CS.value), out: inr(CS.out) + (CS.over45 ? ' (' + CS.over45 + ' invoice' + (CS.over45 === 1 ? '' : 's') + ' over 45 days)' : ''), outStyle: CS.over45 ? 'color: #B91C1C' : '',
+        back: pjv ? open('') : goTo(LC ? 'clients' : 'leads'), backLabel: pjv ? L.name : LC ? 'All projects' : 'All leads',
+        parts: [['contacts', 'Contacts', few(L.contacts.map((c) => c.name)) || 'None yet'], ['addresses', 'Delivery addresses', few((L.addresses || []).map((a) => a.label)) || 'None saved yet'], ['docs', 'Documents', nd ? nd + ' saved' : 'None yet'], ['payments', 'Invoices and payments', CS.pays.length ? CS.pays.length + (CS.pays.length === 1 ? ' invoice' : ' invoices') : 'No invoices yet'], ['history', 'Before the first order', pjx.hist]].map((r) => ({ label: r[1], sub: r[2], go: open(r[0]) })) };
     })();
     const withDocTable = (v) => Object.assign(v, { t: table('docs', v.rows, [{ l: 'Document no.', g: (r) => r.noText }, { l: 'Document', g: (r) => r.name }, { l: 'Customer / lead', g: (r) => r.custText }, { l: 'Linked PO', g: (r) => r.poText }, { l: 'Date', t: 'date', g: (r) => dateNo(r.dateText) }, { l: 'By', g: (r) => r.by }, { l: '' }],
       { one: 'document', many: 'documents', sig: s.dcFolder + JSON.stringify(s.dcF || {}), text: (r) => [r.name] }) });
@@ -3983,7 +4171,9 @@ class Component extends DCLogic {
     const up = { customer: PDF.name + ', ' + PDF.plant, custPo: UF.custPo !== undefined ? UF.custPo : pdfCustPo, date: UF.date || '2026-11-25', deliver: UF.deliver || '2026-12-26',
       ldOn: UF.ldOn || 'Yes', showLd: (UF.ldOn || 'Yes') === 'Yes',
       ld: UF.ld !== undefined ? UF.ld : '0.5% per week after delivery date, max 5%', terms: UF.terms !== undefined ? UF.terms : '30 days after delivery',
-      set: ['custPo', 'date', 'deliver', 'ld', 'terms', 'ldOn'].reduce((m, k) => { m[k] = (e) => this.setState({ upF: Object.assign({}, UF, { [k]: e.target.value }) }); return m; }, {}),
+      hasWho: !!(upLeadRec && upLeadRec.contacts.length), contact: (this.poContact(upLeadRec, UF) || {}).name || '', whoOpts: ((upLeadRec || {}).contacts || []).map((c) => ({ v: c.name, t: contactLabel(c) })),
+      hasTo: !UF2 && !!(upLeadRec && (upLeadRec.addresses || []).length), shipTo: (this.poAddr(upLeadRec, UF) || {}).label || '', toOpts: ((upLeadRec || {}).addresses || []).map((a) => ({ v: a.label, t: a.label + ', ' + a.city })),
+      set: ['custPo', 'date', 'deliver', 'ld', 'terms', 'ldOn', 'contact', 'shipTo'].reduce((m, k) => { m[k] = (e) => this.setState({ upF: Object.assign({}, UF, { [k]: e.target.value }) }); return m; }, {}),
       addLine: () => this.setState({ upLines: UL.concat([{ item: '', sq: {}, size: '', qty: '', type: 'Make', code: '', rate: '', from: 'lead' }]), upSites: UF2 ? UF2.map((st) => Object.assign({}, st, { q: (st.q || []).concat(['']) })) : UF2 }),
       valueText: orderValue ? '₹' + orderValue.toLocaleString('en-IN') : 'add rates to see it',
       split: !!UF2, setSplit: (e) => putSites(e.target.checked ? defaultSites() : null),
@@ -4229,10 +4419,9 @@ class Component extends DCLogic {
       },
 
       cl: cl,
-      lead: Object.assign({}, L, { itemRows: (L.items || []).map((it, i) => ({ n: i + 1, product: it.product || 'Not set', std: stdOf(it.product || ''), sizes: it.sizes || 'Not set', custom: it.custom || 'Not set', qty: it.qty || 'Not set', price: it.price && !/\d/.test(it.price) ? it.price : it.price ? (String(it.price).charAt(0) === '₹' ? it.price : '₹' + it.price) + ' per piece' : 'Not set' })), isClient: isClient(L), notClient: !isClient(L), back: goTo(isClient(L) ? 'clients' : 'leads'), backLabel: isClient(L) ? 'All projects' : 'All leads',
-        firstContact: L.activity.length ? L.activity[L.activity.length - 1].date : '–', clientSince: cl.since,
+      lead: Object.assign({}, L, { itemRows: (L.items || []).map((it, i) => ({ n: i + 1, product: it.product || 'Not set', std: stdOf(it.product || ''), sizes: it.sizes || 'Not set', custom: it.custom || 'Not set', qty: it.qty || 'Not set', price: it.price && !/\d/.test(it.price) ? it.price : it.price ? (String(it.price).charAt(0) === '₹' ? it.price : '₹' + it.price) + ' per piece' : 'Not set' })), isClient: isClient(L), notClient: !isClient(L),
         canUploadPo: isClient(L) || isOpenStage(L.stage), poBtn: isClient(L) ? 'Upload repeat PO' : 'Upload PO for this lead', stageLabel: Lpos.length ? (going.length ? going.length + ' ongoing' : 'All orders complete') : L.stage, std: (function (p) { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; })(L.product), pillStyle: pill(Lpos.length ? (going.length ? 'blue' : 'green') : stageKind[L.stage]), isOpen: leadOpen, isWon: L.stage === 'Won', isLost: L.stage === 'Lost' }),
-      nx: Object.assign({ needLog: nx.label !== 'Log activity' && LC }, nx), tsecs: tsecs,
+      nx: Object.assign({ needLog: nx.label !== 'Log activity' && LC, head: LC && jo ? 'Next step for ' + jo.id : 'Next step' }, nx), ctHead: LC ? 'All contacts' : 'Contacts', tsecs: tsecs, pj: pj,
       steps: steps, stageOpts: this.leadStages().map((v) => ({ v: v })),
       setStage: (e) => { const to = e.target.value; const was = L; if (to === was.stage) return;
         if (to === 'Quoted' && !this.hasQuote(was)) { this.setState({}); this.say('There is no quotation on this lead yet.', 'Create quotation', () => D.mkQuote()); return; }
@@ -4262,7 +4451,7 @@ class Component extends DCLogic {
           place: (AF.type === 'Meeting' || AF.type === 'Site visit') ? (AF.place || '').trim() : '', note: AF.note.trim(), outcome: (AF.outcome || '').trim(), nextStep: (AF.nextStep || '').trim(), next: next };
         if (Lpos.length > 1 && AF.po) entry.po = AF.po;
         this.updateLead(L.id, (l) => this.stageUp(Object.assign({}, l, { activity: [entry].concat(l.activity), follow: next || l.follow }), actTo));
-        this.setState(Object.assign({ actOpen: false }, entry.po ? { tlSel: { lead: L.id, key: entry.po } } : {})); this.say('Activity saved' + (entry.po ? ' on ' + entry.po : '') + (actMoves ? '. Stage is now ' + actMoves : '') + (next ? '. Next follow-up: ' + next : '') + '.');
+        this.setState(Object.assign({ actOpen: false }, entry.po ? { pj: entry.po } : {})); this.say('Activity saved' + (entry.po ? ' on ' + entry.po : '') + (actMoves ? '. Stage is now ' + actMoves : '') + (next ? '. Next follow-up: ' + next : '') + '.');
       },
 
       clientRows: clientRows, clientsSub: (admin ? 'Every project. ' : 'Your projects only. ') + clientRows.length + ' in total.',
@@ -4318,7 +4507,7 @@ class Component extends DCLogic {
         });
         const splitSites = UF2 ? UF2.map((st) => ({ label: st.label.trim(), a: { name: (st.contact || '').trim() || 'Stores', company: upTarget.name, line1: st.addr.trim(), line2: '', city: st.label.trim().split(' ')[0], state: '', pin: (st.addr.match(/(\d{6})\s*$/) || [])[1] || '', phone: (st.phone || '').trim() }, qty: goodLines.map((x) => String(nOf((st.q || [])[UL.indexOf(x)]))), ship: '' })) : null;
         Object.assign(o, { custPo: String(up.custPo).trim(), date: this.fmt(up.date), deliver: this.fmt(up.deliver), ldOn: ldOn, ldStart: ldOn ? minusDays(this.fmt(up.deliver), -1) : '', ld: ldOn ? up.ld : 'No late-delivery penalty', terms: up.terms,
-          value: orderValue ? '₹' + orderValue.toLocaleString('en-IN') : 'Not set', lines: outLines, sites: splitSites || undefined });
+          value: orderValue ? '₹' + orderValue.toLocaleString('en-IN') : 'Not set', lines: outLines, sites: splitSites || undefined, contact: up.contact, shipTo: splitSites ? '' : up.shipTo });
         delete o.chart;
         const qNow = s.upQueueNow !== false; o.ptl = qNow ? [{ stage: 'Added to queue', at: nowAt(), by: me }] : []; if (!qNow) { o.prod = 'Not in queue'; o.holdNote = 'Saved without adding to the production queue.'; }
         const repeat = isClient(upTarget);

@@ -1,3 +1,48 @@
+# A simpler project page: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes. This replaces the project page layout described below.
+
+- **The project page is a short list.** Each PO is one row: item, delivery date, and where it is now. Ongoing POs are first, then completed POs.
+- **Click a PO to see only that PO:** its next step, contact, delivery address and steps. The button at the top goes back to the customer.
+- Contacts, delivery addresses, documents, invoices and payments, and the history before the first order are under "Customer details". Each opens on its own.
+- The five number boxes are gone. The order value and the amount still to receive are under the customer's name.
+- A PO that is past its delivery date and not dispatched yet says so in red in its row.
+- Each PO and each part has its own link, such as `#/lead/L10/PO-4402`, and the browser's Back button works.
+
+# Each PO shows its own contact and address: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- On the project page, **each PO box shows its own contact person and delivery address.** Two POs of one customer can have different ones.
+- The contact of an ongoing PO can be changed there. The address can be changed until the PO is packed.
+- Until a contact or address is chosen for a PO, the first one saved for the customer is used.
+- The side cards are now "All contacts" and "All delivery addresses". Each one says which POs it is for. Documents say it too.
+- "Next step" says which PO it is about.
+- The PO upload form asks for the contact and the delivery address. Packing starts with the address chosen for the PO, and the PO page shows the contact.
+- Sample: the two POs of Ridge Mining now have different contacts and addresses.
+
+# More sample projects: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- **13 new sample customers on the Projects page**, one for each situation a project can be in:
+  - Redstone Foundry: one order, complete, nothing ongoing
+  - Silverpeak Textiles: seven orders, all complete
+  - Stonebridge Roads: first PO saved today, not in the production queue
+  - Lakeview Dairy: packed, not dispatched
+  - Amber Glass Works: delivered, payment not due yet
+  - Cedar Paper Mills: delivered, payment over 45 days
+  - Maple Auto Parts: delivered, part of the payment received
+  - Tidewater Shipyard: our items are made, waiting for buy-in items
+  - Falcon Airfield Services: one PO for three sites, at three different steps
+  - Granite Quarries: three orders ongoing together (one late on the way), one complete
+  - Brightway Couriers: buy-in items only, nothing to make
+  - Oakline Packaging: order past its delivery date, and an earlier one paid with a late penalty
+  - Harvest Agro Foods: one PO for two sites, complete
+- The same samples show in Purchase orders, Production queue, Buy-in items, Dispatch, Tracking and Payments.
+- An order with only buy-in items now says "Nothing to make · waiting for buy-in items".
+- The sample order of ABC Limited now has a value.
+
 # Ongoing and completed orders are separate: 17 Dec 2026
 
 On the branch `fix-lead-stages-17dec`. `index.html` includes these changes. This replaces the single long project timeline described below.
