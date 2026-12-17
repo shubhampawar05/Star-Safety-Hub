@@ -130,6 +130,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .ptabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}.ptab{flex:none}
 .toast{bottom:12px;width:calc(100vw - 24px);justify-content:space-between}
 }
+.leadgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width: 1180px){.leadgrid{grid-template-columns:minmax(0,1fr) 340px}}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{position:relative;padding:0 0 20px 28px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:6px;top:12px;bottom:-12px;width:2px;background:#E4E4DE}
+.tl>li:last-child::before{display:none}
+.tl>li::after{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:2px solid #B9B9B1}
+.tl>li.done::before{background:#15803D}.tl>li.done::after{background:#15803D;border-color:#15803D}
+.tl>li.skip::before{background:#15803D}.tl>li.skip::after{border-color:#15803D}
+.tl>li.now::after{background:#C2410C;border-color:#C2410C;box-shadow:0 0 0 4px #FDEEE6}
+.tl>li.lost::after{background:#B91C1C;border-color:#B91C1C}
+.tl>li.later h3{color:#5D6470;font-weight:600}
+.tle{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;border-top:1px solid #EFEFEA;padding-top:10px}.tle>div{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}.tle>.abtn{flex:none}
 .sec{font-size:13px;font-weight:700;color:#1B1E23;margin:4px 0 0;text-transform:uppercase;letter-spacing:.04em}
 @media print{.modal-bg{position:static;background:none;padding:0}.modal{box-shadow:none;padding:0}.modal-head,.xbtn{display:none}}
 @media print{nav,header,.noprint{display:none !important}}
@@ -480,6 +494,34 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{ toggleLost }}">Mark as Lost</button></sc-if>
 </div>
 </section>
+<sc-if value="{{ docOpen }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Upload a document"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Upload a document</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+
+<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ addDoc }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<div><label class="lbl" for="doc-type">What is it?</label><select id="doc-type" class="field" value="{{ docType }}" onChange="{{ setDocType }}"><option>Quotation</option><option>Revised quotation</option><option>Technical data sheet</option><option>Test report / certificate</option><option>Artwork / logo proof</option><option>Sample photo</option><option>Customer email (PDF)</option><option>Meeting notes</option><option>Cost sheet</option><option>Other</option></select></div>
+<div><label class="lbl" for="doc-file">File (PDF, image, Excel, Word)</label><input id="doc-file" class="field" type="file" onChange="{{ setDocFile }}"></div>
+</div>
+<div><label class="lbl" for="doc-note">Short note (optional)</label><input id="doc-note" class="field" type="text" value="{{ docNote }}" onChange="{{ setDocNote }}" placeholder="e.g. price revised to ₹235 after discussion"></div>
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ docAdmin }}" onChange="{{ setDocAdmin }}">Only admins can see this file</label></sc-if>
+<p class="muted" style="margin: 0; font-size: 12px">Saved on this lead with your name and date.</p>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" type="submit">Save document</button><button class="btn btn-sm" type="button" onClick="{{ closeAll }}">Cancel</button></div>
+</form>
+</div></div>
+</sc-if>
+<sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="AI summary of a meeting recording"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">AI summary of a meeting recording</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<strong>"Meeting 25 Nov.m4a" (42 min). Check it before saving.</strong>
+<span>With: S. Verma (HOD, Safety), P. Nair (Senior buyer, Purchase) · Panipat plant · by Rohit</span>
+<span>Discussed: Safety HOD approved the trial jackets. Wants a bigger ID pocket on the left chest.</span>
+<span>Price: Purchase asked for a revised quote near ₹235 for 12,000 pieces a year.</span>
+<span>Next step: send revised quotation and updated artwork by 28 Nov.</span>
+<div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" onClick="{{ saveAi }}">Save to activity</button><button class="btn btn-sm" onClick="{{ toggleAi }}">Discard</button></div>
+</div>
+</div></div>
+</sc-if>
 <sc-if value="{{ lostOpen }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Mark {{ lead.name }} as lost"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Mark {{ lead.name }} as lost</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 
@@ -501,16 +543,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ nx.show }}" hint-placeholder-val="{{ true }}">
 <section class="card nextup" aria-label="Next step"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="muted" style="font-size: 13px; font-weight: 600">Next step</span><strong style="font-size: 16px">{{ nx.text }}</strong><span style="{{ nx.subStyle }}">{{ nx.sub }}</span></div><sc-if value="{{ nx.hasGo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ nx.go }}">{{ nx.label }}</button></sc-if></section>
 </sc-if>
-<nav class="tabs noprint" aria-label="Sections of this page"><sc-for list="{{ leadTabs }}" as="t" hint-placeholder-count="3"><button type="button" class="tab" aria-current="{{ t.current }}" onClick="{{ t.go }}"><span>{{ t.label }}</span><sc-if value="{{ t.hasN }}" hint-placeholder-val="{{ false }}"><span class="{{ t.nCls }}">{{ t.n }}</span></sc-if></button></sc-for></nav>
+<sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}"><nav class="tabs noprint" aria-label="Sections of this page"><sc-for list="{{ leadTabs }}" as="t" hint-placeholder-count="3"><button type="button" class="tab" aria-current="{{ t.current }}" onClick="{{ t.go }}"><span>{{ t.label }}</span><sc-if value="{{ t.hasN }}" hint-placeholder-val="{{ false }}"><span class="{{ t.nCls }}">{{ t.n }}</span></sc-if></button></sc-for></nav></sc-if>
 <sc-if value="{{ lt.ov }}" hint-placeholder-val="{{ true }}">
-<sc-if value="{{ lead.notClient }}" hint-placeholder-val="{{ true }}">
-<section class="card" aria-label="Lead stages">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center">
-<sc-for list="{{ steps }}" as="st" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 8px"><span style="{{ st.dot }}"></span><span style="{{ st.text }}">{{ st.label }}</span></div></sc-for>
-</div>
-<sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EFEFEA; font-size: 13px"><span class="muted">The stage moves by itself when you log work. To correct it:</span><select class="fsel" aria-label="Change the stage of this lead" value="{{ lead.stage }}" onChange="{{ setStage }}"><sc-for list="{{ stageOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></div></sc-if>
-</section>
-</sc-if>
 <sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
 <sc-for list="{{ cl.tiles }}" as="t" hint-placeholder-count="5"><div class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px"><span class="muted" style="font-size: 13px; font-weight: 600">{{ t.label }}</span><span style="{{ t.numStyle }}">{{ t.value }}</span><span class="muted" style="font-size: 12px">{{ t.hint }}</span></div></sc-for>
@@ -541,10 +575,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 </sc-if>
 <sc-if value="{{ lead.notClient }}" hint-placeholder-val="{{ true }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; align-items: start">
-<sc-if value="{{ lt.short }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 16px">
-<section class="card" style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 16px">Requirement</h2>
+<div class="leadgrid">
+<section class="card" aria-label="Timeline" style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px 12px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Timeline</h2><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ openAct }}">+ Log activity</button><button class="btn btn-sm" onClick="{{ toggleAi }}">Upload meeting recording</button></div></div>
+<ol class="tl">
+<sc-for list="{{ tline }}" as="st" hint-placeholder-count="8"><li class="{{ st.cls }}" aria-label="{{ st.aria }}" aria-current="{{ st.current }}">
+<div style="display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; min-height: 24px"><h3 style="margin: 0; font-size: 15px">{{ st.label }}</h3><sc-if value="{{ st.isNow }}" hint-placeholder-val="{{ false }}"><span style="{{ st.nowPill }}">Now</span></sc-if><sc-if value="{{ st.hint }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">{{ st.hint }}</span></sc-if></div>
+<sc-if value="{{ st.isFirst }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<strong style="font-size: 14px">Requirement</strong>
 <sc-for list="{{ lead.itemRows }}" as="it" hint-placeholder-count="2">
 <div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: 120px 1fr; gap: 4px 12px; font-size: 14px">
 <span class="muted">Product {{ it.n }}</span><strong>{{ it.product }}</strong>
@@ -555,10 +593,48 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <span class="muted">Target price</span><span>{{ it.price }}</span>
 </div>
 </sc-for>
-</section>
+<sc-if value="{{ inquiry.has }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline"><strong style="font-size: 14px">Inquiry</strong><span class="muted" style="font-size: 13px">Received by {{ inquiry.by }} on {{ inquiry.date }}</span></div>
+<sc-if value="{{ inquiry.note }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px">{{ inquiry.note }}</p></sc-if>
+<sc-if value="{{ inquiry.hasAsks }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px"><span class="muted">The customer asked us to include:</span><ul style="margin: 4px 0 0; padding-left: 20px"><sc-for list="{{ inquiry.asks }}" as="a" hint-placeholder-count="3"><li>{{ a.t }}</li></sc-for></ul></div></sc-if>
+<sc-if value="{{ inquiry.hasBoq }}" hint-placeholder-val="{{ false }}">
+<p class="muted" style="margin: 0; font-size: 13px">Read from the BOQ Excel: {{ inquiry.boq.count }} items, {{ inquiry.boq.total }} pieces in total, across {{ inquiry.boq.siteCount }} delivery sites. Make items go to production; the rest are bought in.</p>
+<div style="overflow-x: auto; border: 1px solid #E4E4DE; border-radius: 10px">
+<div style="{{ inquiry.boq.width }}">
+<div class="th" style="{{ inquiry.boq.cols }}"><span>#</span><span>Item</span><span>UOM</span><span>Total</span><span>Type</span><sc-for list="{{ inquiry.boq.sites }}" as="st" hint-placeholder-count="4"><span>{{ st.x }}</span></sc-for></div>
+<sc-for list="{{ inquiry.boq.lines }}" as="b" hint-placeholder-count="4"><div class="tr" style="{{ inquiry.boq.cols }}; padding: 8px 16px; font-size: 13px"><span class="muted">{{ b.n }}</span><strong>{{ b.desc }}</strong><span>{{ b.uom }}</span><strong>{{ b.total }}</strong><span><span style="{{ b.typePill }}">{{ b.type }}</span></span><sc-for list="{{ b.cells }}" as="cl" hint-placeholder-count="4"><span class="muted">{{ cl.v }}</span></sc-for></div></sc-for>
+</div>
 </div>
 </sc-if>
-<div style="display: flex; flex-direction: column; gap: 16px">
+</div>
+</sc-if>
+</div></sc-if>
+<sc-if value="{{ st.hasMore }}" hint-placeholder-val="{{ false }}"><div><button class="abtn" onClick="{{ st.more }}">{{ st.moreLabel }}</button></div></sc-if>
+<sc-for list="{{ st.rows }}" as="e" hint-placeholder-count="1"><div class="tle"><div>
+<span><strong>{{ e.type }}</strong> <span class="muted">· {{ e.when }} · by {{ e.by }}</span></span>
+<sc-if value="{{ e.hasWith }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px"><span class="muted">With:</span> {{ e.withText }}</span></sc-if>
+<sc-if value="{{ e.hasPlace }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px"><span class="muted">Where:</span> {{ e.place }}</span></sc-if>
+<sc-if value="{{ e.note }}" hint-placeholder-val="{{ true }}"><span>{{ e.note }}</span></sc-if>
+<sc-if value="{{ e.hasOutcome }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px"><span class="muted">Outcome:</span> {{ e.outcome }}</span></sc-if>
+<sc-if value="{{ e.hasNextStep }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px"><span class="muted">Next step:</span> {{ e.nextStep }}</span></sc-if>
+<sc-if value="{{ e.hasNext }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">Next follow-up: {{ e.next }}</span></sc-if>
+</div><sc-if value="{{ e.canView }}" hint-placeholder-val="{{ false }}"><button class="abtn" aria-label="{{ e.viewAria }}" onClick="{{ e.view }}">View</button></sc-if></div></sc-for>
+<sc-if value="{{ st.isAppr }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ approvals }}" as="a" hint-placeholder-count="2">
+<div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><div><div style="font-weight: 600; font-size: 14px">{{ a.title }}</div><div class="muted" style="font-size: 13px">{{ a.what }}</div></div><span style="{{ a.pillStyle }}">{{ a.status }}</span></div>
+<span class="muted" style="font-size: 13px">{{ a.note }}</span>
+<sc-if value="{{ a.canRecord }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px"><button class="btn btn-sm" onClick="{{ a.approve }}">Record approved</button><button class="btn btn-sm" onClick="{{ a.reject }}">Record rejected</button></div></sc-if>
+</div>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{ st.hasBtns }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ st.btns }}" as="b" hint-placeholder-count="1"><button class="abtn" onClick="{{ b.go }}">{{ b.label }}</button></sc-for></div></sc-if>
+</li></sc-for>
+</ol>
+<sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 12px; border-top: 1px solid #EFEFEA; font-size: 13px"><span class="muted">The stage moves by itself when you log work. To correct it:</span><select class="fsel" aria-label="Change the stage of this lead" value="{{ lead.stage }}" onChange="{{ setStage }}"><sc-for list="{{ stageOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></div></sc-if>
+</section>
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <section class="card" style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 16px">Contacts</h2><button class="btn btn-sm" onClick="{{ openContact }}">+ Add contact</button></div>
 <sc-for list="{{ contactRows }}" as="c" hint-placeholder-count="2">
@@ -575,36 +651,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 </sc-for>
 </section>
-<section class="card" style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 16px">Customer approvals</h2>
-<p class="muted" style="margin: 0; font-size: 13px">Both are needed before the order.</p>
-<sc-for list="{{ approvals }}" as="a" hint-placeholder-count="2">
-<div style="border: 1px solid #E4E4DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><div><div style="font-weight: 600; font-size: 14px">{{ a.title }}</div><div class="muted" style="font-size: 13px">{{ a.what }}</div></div><span style="{{ a.pillStyle }}">{{ a.status }}</span></div>
-<span class="muted" style="font-size: 13px">{{ a.note }}</span>
-<sc-if value="{{ a.canRecord }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px"><button class="btn btn-sm" onClick="{{ a.approve }}">Record approved</button><button class="btn btn-sm" onClick="{{ a.reject }}">Record rejected</button></div></sc-if>
-</div>
-</sc-for>
+<section id="tb-ldocs1" class="card" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Documents</h2><button class="btn btn-sm" onClick="{{ toggleDoc }}">+ Upload document</button></div>
+<p class="muted" style="margin: 0; font-size: 13px">Sample sheet, TDS and quotation, filled in from this lead.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ mkSample }}">Create sample sheet</button><button class="btn btn-sm" onClick="{{ mkTds }}">Create TDS</button><button class="btn btn-sm" onClick="{{ mkQuote }}">Create quotation</button></div>
+<sc-for list="{{ leadPapers }}" as="pp" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>{{ pp.title }}</strong><span class="muted" style="font-size: 13px">{{ pp.meta }}</span></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ pp.print }}">View and print</button><button class="abtn" onClick="{{ pp.edit }}">Edit</button></div></div></sc-for>
+<p class="sec" style="margin-top: 8px">Uploaded files</p>
+<sc-if value="{{ noDocs }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 14px">No documents yet.</p></sc-if>
+<sc-for list="{{ tdoc.rows }}" as="d" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px solid #EFEFEA; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ d.name }}</strong> <span class="muted">· {{ d.type }}</span></span><span class="muted" style="font-size: 13px">{{ d.date }} · {{ d.by }}</span><sc-if value="{{ d.hasNote }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px">{{ d.note }}</span></sc-if></div><div style="display: flex; gap: 6px"><button class="abtn" onClick="{{ d.view }}">View</button><a class="abtn" href="{{ d.href }}" download="{{ d.fileName }}">Download</a></div></div></sc-for>
+<sc-if value="{{ tdoc.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tdoc.pg.text }}</span>
+<sc-if value="{{ tdoc.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tdoc.pg.first }}" onClick="{{ tdoc.pg.prev }}">Previous</button><sc-for list="{{ tdoc.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tdoc.pg.last }}" onClick="{{ tdoc.pg.next }}">Next</button></nav></sc-if>
+<sc-if value="{{ tdoc.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tdoc.pg.size }}" onChange="{{ tdoc.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><p class="muted" style="margin: 0; font-size: 12px">Cost sheets are visible to admins only.</p></sc-if>
 </section>
 </div>
 </div>
-<sc-if value="{{ lt.short }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ inquiry.has }}" hint-placeholder-val="{{ false }}">
-<section class="card" style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline"><h2 style="margin: 0; font-size: 16px">Inquiry</h2><span class="muted" style="font-size: 13px">Received by {{ inquiry.by }} on {{ inquiry.date }}</span></div>
-<sc-if value="{{ inquiry.note }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px">{{ inquiry.note }}</p></sc-if>
-<sc-if value="{{ inquiry.hasAsks }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px"><span class="muted">The customer asked us to include:</span><ul style="margin: 4px 0 0; padding-left: 20px"><sc-for list="{{ inquiry.asks }}" as="a" hint-placeholder-count="3"><li>{{ a.t }}</li></sc-for></ul></div></sc-if>
-<sc-if value="{{ inquiry.hasBoq }}" hint-placeholder-val="{{ false }}">
-<p class="muted" style="margin: 0; font-size: 13px">Read from the BOQ Excel: {{ inquiry.boq.count }} items, {{ inquiry.boq.total }} pieces in total, across {{ inquiry.boq.siteCount }} delivery sites. Make items go to production; the rest are bought in.</p>
-<div style="overflow-x: auto; border: 1px solid #E4E4DE; border-radius: 10px">
-<div style="{{ inquiry.boq.width }}">
-<div class="th" style="{{ inquiry.boq.cols }}"><span>#</span><span>Item</span><span>UOM</span><span>Total</span><span>Type</span><sc-for list="{{ inquiry.boq.sites }}" as="st" hint-placeholder-count="4"><span>{{ st.x }}</span></sc-for></div>
-<sc-for list="{{ inquiry.boq.lines }}" as="b" hint-placeholder-count="4"><div class="tr" style="{{ inquiry.boq.cols }}; padding: 8px 16px; font-size: 13px"><span class="muted">{{ b.n }}</span><strong>{{ b.desc }}</strong><span>{{ b.uom }}</span><strong>{{ b.total }}</strong><span><span style="{{ b.typePill }}">{{ b.type }}</span></span><sc-for list="{{ b.cells }}" as="cl" hint-placeholder-count="4"><span class="muted">{{ cl.v }}</span></sc-for></div></sc-for>
-</div>
-</div>
-</sc-if>
-</section>
-</sc-if>
-</sc-if>
 </sc-if>
 <sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}">
 <section class="card" style="display: flex; flex-direction: column; gap: 12px">
@@ -715,39 +776,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ tdoc.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tdoc.pg.first }}" onClick="{{ tdoc.pg.prev }}">Previous</button><sc-for list="{{ tdoc.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tdoc.pg.last }}" onClick="{{ tdoc.pg.next }}">Next</button></nav></sc-if>
 <sc-if value="{{ tdoc.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tdoc.pg.size }}" onChange="{{ tdoc.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
 <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><p class="muted" style="margin: 0; font-size: 12px">Cost sheets are visible to admins only.</p></sc-if>
-<sc-if value="{{ docOpen }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Upload a document"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Upload a document</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
-
-<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ addDoc }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
-<div><label class="lbl" for="doc-type">What is it?</label><select id="doc-type" class="field" value="{{ docType }}" onChange="{{ setDocType }}"><option>Quotation</option><option>Revised quotation</option><option>Technical data sheet</option><option>Test report / certificate</option><option>Artwork / logo proof</option><option>Sample photo</option><option>Customer email (PDF)</option><option>Meeting notes</option><option>Cost sheet</option><option>Other</option></select></div>
-<div><label class="lbl" for="doc-file">File (PDF, image, Excel, Word)</label><input id="doc-file" class="field" type="file" onChange="{{ setDocFile }}"></div>
-</div>
-<div><label class="lbl" for="doc-note">Short note (optional)</label><input id="doc-note" class="field" type="text" value="{{ docNote }}" onChange="{{ setDocNote }}" placeholder="e.g. price revised to ₹235 after discussion"></div>
-<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ docAdmin }}" onChange="{{ setDocAdmin }}">Only admins can see this file</label></sc-if>
-<p class="muted" style="margin: 0; font-size: 12px">Saved on this lead with your name and date.</p>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" type="submit">Save document</button><button class="btn btn-sm" type="button" onClick="{{ closeAll }}">Cancel</button></div>
-</form>
-</div></div>
-</sc-if>
 </section>
 </sc-if>
 <sc-if value="{{ lt.act }}" hint-placeholder-val="{{ false }}">
 <section id="tb-act" class="card" style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">{{ lead.activityTitle }}</h2><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openAct }}">+ Log activity</button><button class="btn btn-sm" onClick="{{ toggleAi }}">Upload meeting recording</button></div></div>
-<sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="AI summary of a meeting recording"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">AI summary of a meeting recording</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
-
-<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
-<strong>"Meeting 25 Nov.m4a" (42 min). Check it before saving.</strong>
-<span>With: S. Verma (HOD, Safety), P. Nair (Senior buyer, Purchase) · Panipat plant · by Rohit</span>
-<span>Discussed: Safety HOD approved the trial jackets. Wants a bigger ID pocket on the left chest.</span>
-<span>Price: Purchase asked for a revised quote near ₹235 for 12,000 pieces a year.</span>
-<span>Next step: send revised quotation and updated artwork by 28 Nov.</span>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary btn-sm" onClick="{{ saveAi }}">Save to activity</button><button class="btn btn-sm" onClick="{{ toggleAi }}">Discard</button></div>
-</div>
-</div></div>
-</sc-if>
 <sc-for list="{{ tact.rows }}" as="e" hint-placeholder-count="4">
 <div style="display: flex; gap: 12px; border-top: 1px solid #EFEFEA; padding-top: 12px">
 <span style="width: 10px; height: 10px; border-radius: 50%; background: #C2410C; margin-top: 5px; flex: none"></span>
@@ -1812,7 +1845,9 @@ class Component extends DCLogic {
           purchase: { status: 'Pending', note: 'Price talks after the trial.' }, safety: { status: 'Approved', note: 'Trial passed on 20 Nov 2026.' },
           activity: [
             { date: '18 Nov 2026', type: 'Meeting', by: 'Rohit', note: 'Met Safety HOD at Panipat. 4 trial jackets running on the night shift. Wants a larger ID pocket.', next: '25 Nov 2026' },
+            { date: '12 Nov 2026', type: 'Trial started', by: 'Rohit', note: '4 trial jackets given to the night shift team.', next: '' },
             { date: '10 Nov 2026', type: 'Sample sent', by: 'Rohit', note: '4 pieces, size L, by DTDC docket 7Z8812044.', next: '' },
+            { date: '4 Nov 2026', type: 'Meeting', by: 'Rohit', note: 'Met Safety and Purchase at Panipat. Showed the jacket range and noted the logo and pocket needs.', next: '' },
             { date: '2 Nov 2026', type: 'Call', by: 'Rohit', note: 'Purchase confirmed budget of ₹230 to ₹250 per jacket, about 12,000 a year across 3 plants.', next: '' },
             { date: '28 Oct 2026', type: 'Lead created', by: 'Rohit', note: 'Referral from an existing customer.', next: '' }
           ],
@@ -1824,25 +1859,25 @@ class Component extends DCLogic {
           ] },
         { id: 'L2', name: 'Apex Infra Builders', plant: 'Noida site', industry: 'Construction', product: 'FR Coverall', sizes: 'M, L, XL', custom: 'Screen-print logo, navy, reflective tape', qty: '3,000', price: '₹1,150', owner: 'Neha', source: 'Phone call', stage: 'Approvals', follow: '23 Nov 2026', due: true, lostReason: '',
           contacts: [{ name: 'A. Khan', role: 'Purchase manager', dept: 'Purchase' }], purchase: { status: 'Pending', note: 'Waiting for budget sign-off.' }, safety: { status: 'Approved', note: 'Sample approved on 15 Nov 2026.' },
-          activity: [{ date: '16 Nov 2026', type: 'Email', by: 'Neha', note: 'Sent quotation and technical data sheet.', next: '23 Nov 2026' }], docs: [] },
+          activity: [{ date: '16 Nov 2026', type: 'Email', by: 'Neha', note: 'Sent quotation and technical data sheet.', next: '23 Nov 2026', step: 'Approvals' }, { date: '7 Nov 2026', type: 'Trial started', by: 'Neha', note: 'Wear trial with 5 workers at the Noida site.', next: '' }, { date: '3 Nov 2026', type: 'Sample sent', by: 'Neha', note: '2 coveralls, sizes M and L, by courier.', next: '' }, { date: '27 Oct 2026', type: 'Meeting', by: 'Neha', note: 'Met A. Khan at the site. Needs FR coveralls with logo and tape.', next: '' }, { date: '20 Oct 2026', type: 'Lead created', by: 'Neha', note: 'Phone call from the purchase office.', next: '' }], docs: [{ name: 'Quotation v1', type: 'PDF', date: '16 Nov 2026', by: 'Neha', adminOnly: false }] },
         { id: 'L3', name: 'Coastal Gas Ltd', plant: 'Kakinada plant', industry: 'Oil and gas', product: 'FR Coverall', sizes: 'L, XL, XXL', custom: 'Embroidered logo, red', qty: '5,000', price: '₹1,300', owner: 'Rohit', source: 'Email', stage: 'Quoted', follow: '28 Nov 2026', due: false, lostReason: '',
           contacts: [{ name: 'M. Reddy', role: 'Buyer', dept: 'Purchase' }], purchase: { status: 'Approved', note: 'Price accepted at ₹1,300.' }, safety: { status: 'Approved', note: 'Field trial passed.' },
-          activity: [{ date: '20 Nov 2026', type: 'Quotation sent', by: 'Rohit', note: 'Revised quote v2 at ₹1,300.', next: '28 Nov 2026' }], docs: [] },
+          activity: [{ date: '20 Nov 2026', type: 'Quotation sent', by: 'Rohit', note: 'Revised quote v2 at ₹1,300.', next: '28 Nov 2026' }, { date: '2 Nov 2026', type: 'Trial started', by: 'Rohit', note: 'Field trial with the maintenance team.', next: '' }, { date: '26 Oct 2026', type: 'Sample sent', by: 'Rohit', note: '3 coveralls, size XL, by courier.', next: '' }, { date: '19 Oct 2026', type: 'Meeting', by: 'Rohit', note: 'Met M. Reddy at Kakinada. Red coverall with embroidered logo.', next: '' }, { date: '12 Oct 2026', type: 'Lead created', by: 'Rohit', note: 'Inquiry by email.', next: '' }], docs: [{ name: 'Quotation v2', type: 'PDF', date: '20 Nov 2026', by: 'Rohit', adminOnly: false }] },
         { id: 'L4', name: 'Metro Rail Works', plant: 'Delhi depot', industry: 'Government', product: 'Hi-Vis Reflective Vest', sizes: 'Free size', custom: 'Name/ID printed on back, fluorescent yellow', qty: '20,000', price: '₹95', owner: 'Amit', source: 'Word of mouth', stage: 'Sample sent', follow: '27 Nov 2026', due: false, lostReason: '',
           contacts: [{ name: 'R. Singh', role: 'Safety officer', dept: 'Safety' }], purchase: { status: 'Pending', note: '' }, safety: { status: 'Pending', note: 'Trial not started.' },
-          activity: [{ date: '21 Nov 2026', type: 'Sample sent', by: 'Amit', note: '2 vests by hand delivery.', next: '27 Nov 2026' }], docs: [] },
+          activity: [{ date: '21 Nov 2026', type: 'Sample sent', by: 'Amit', note: '2 vests by hand delivery.', next: '27 Nov 2026' }, { date: '17 Nov 2026', type: 'Meeting', by: 'Amit', note: 'Met R. Singh at the depot. Needs names and ID numbers printed on the back.', next: '' }, { date: '10 Nov 2026', type: 'Lead created', by: 'Amit', note: 'Came through word of mouth.', next: '' }], docs: [] },
         { id: 'L5', name: 'Sunrise Steel', plant: 'Jamshedpur works', industry: 'Manufacturing', product: 'Reflective Safety Jacket', sizes: 'M, L, XL', custom: 'To be discussed', qty: '8,000', price: '₹260', owner: 'Neha', source: 'Website form', stage: 'Meeting done', follow: '26 Nov 2026', due: false, lostReason: '',
           contacts: [{ name: 'D. Ghosh', role: 'HOD', dept: 'Safety' }], purchase: { status: 'Pending', note: '' }, safety: { status: 'Pending', note: '' },
-          activity: [{ date: '19 Nov 2026', type: 'Meeting', by: 'Neha', note: 'Intro meeting. Shared the company profile, safety products brochure and Hi-Vis (Premium) price list.', next: '26 Nov 2026' }], docs: [] },
+          activity: [{ date: '19 Nov 2026', type: 'Meeting', by: 'Neha', note: 'Intro meeting. Shared the company profile, safety products brochure and Hi-Vis (Premium) price list.', next: '26 Nov 2026' }, { date: '12 Nov 2026', type: 'Lead created', by: 'Neha', note: 'Enquiry through the website form.', next: '' }], docs: [] },
         { id: 'L6', name: 'Greenfield Logistics', plant: 'Gurugram hub', industry: 'Logistics', product: 'Hi-Vis Reflective Vest', sizes: 'Free size', custom: 'None', qty: '500', price: '₹45', owner: 'Amit', source: 'WhatsApp', stage: 'Lost', follow: 'Closed', due: false, lostReason: 'Quantity too small',
           contacts: [{ name: 'V. Jain', role: 'Admin', dept: 'Purchase' }], purchase: { status: 'Rejected', note: 'Budget ₹45 per vest.' }, safety: { status: 'Pending', note: '' },
-          activity: [{ date: '12 Nov 2026', type: 'Call', by: 'Amit', note: 'Needs only 500 vests at ₹45. Closed.', next: '' }], docs: [] },
+          activity: [{ date: '12 Nov 2026', type: 'Call', by: 'Amit', note: 'Needs only 500 vests at ₹45. Closed.', next: '' }, { date: '10 Nov 2026', type: 'Lead created', by: 'Amit', note: 'First call from the customer.', next: '' }], docs: [] },
         { id: 'L7', name: 'Bharat Power Corp', plant: 'Unit 2', industry: 'Power', product: 'FR Jacket', sizes: 'M, L, XL', custom: 'Embroidered logo', qty: '2,500', price: '₹1,600', owner: 'Rohit', source: 'Referral', stage: 'Won', follow: 'Closed', due: false, lostReason: '', pos: ['PO-4471'],
           contacts: [{ name: 'T. Mehta', role: 'Purchase head', dept: 'Purchase' }], purchase: { status: 'Approved', note: 'PO-4471 received.' }, safety: { status: 'Approved', note: 'Approved.' },
           activity: [{ date: '24 Nov 2026', type: 'Email', by: 'Rohit', note: 'PO received and uploaded as PO-4471.', next: '' }], docs: [] },
         { id: 'L8', name: 'Western Cement', plant: 'Kota plant', industry: 'Manufacturing', product: 'Reflective Safety Jacket', sizes: 'M, L, XL', custom: 'Screen-printed logo', qty: '6,000', price: '₹210', owner: 'Amit', source: 'Referral', stage: 'Negotiation', follow: '25 Nov 2026', due: true, lostReason: '',
           contacts: [{ name: 'N. Sharma', role: 'Buyer', dept: 'Purchase' }], purchase: { status: 'Pending', note: 'Asked for 5% discount.' }, safety: { status: 'Approved', note: 'Approved.' },
-          activity: [{ date: '22 Nov 2026', type: 'Call', by: 'Amit', note: 'Asked for 5% off for a 1-year rate contract.', next: '25 Nov 2026' }], docs: [] },
+          activity: [{ date: '22 Nov 2026', type: 'Call', by: 'Amit', note: 'Asked for 5% off for a 1-year rate contract.', next: '25 Nov 2026', step: 'Negotiation' }, { date: '12 Nov 2026', type: 'Quotation sent', by: 'Amit', note: 'Quotation v1 sent by mail.', next: '' }, { date: '22 Oct 2026', type: 'Trial started', by: 'Amit', note: 'Trial with the kiln team.', next: '' }, { date: '15 Oct 2026', type: 'Sample sent', by: 'Amit', note: '2 jackets, size L, by courier.', next: '' }, { date: '8 Oct 2026', type: 'Meeting', by: 'Amit', note: 'Met the buyer at Kota. Needs a printed logo.', next: '' }, { date: '1 Oct 2026', type: 'Lead created', by: 'Amit', note: 'New lead added.', next: '' }], docs: [{ name: 'Quotation v1', type: 'PDF', date: '12 Nov 2026', by: 'Amit', adminOnly: false }] },
         { id: 'L10', name: 'Ridge Mining', plant: 'Chennai site', industry: 'Mining', product: 'Reflective Safety Jacket', sizes: 'S, M, L', custom: 'Screen-print logo, fluorescent orange', qty: '6,000', price: '₹260', owner: 'Neha', source: 'Existing customer', stage: 'Won', follow: 'Closed', due: false, lostReason: '', pos: ['PO-4388', 'PO-4402'], addresses: [{ label: 'Chennai site stores', name: 'G. Pillai (Purchase Manager)', company: 'Ridge Mining Pvt Ltd', line1: 'Survey No. 112, SIPCOT Industrial Park', line2: 'Irungattukottai', city: 'Chennai', state: 'Tamil Nadu', pin: '602117', phone: '044 2715 0100' }, { label: 'Head office', name: 'Accounts Department', company: 'Ridge Mining Pvt Ltd', line1: '4th Floor, 88 Anna Salai', line2: '', city: 'Chennai', state: 'Tamil Nadu', pin: '600002', phone: '044 2852 0000' }],
           contacts: [{ name: 'G. Pillai', role: 'Purchase manager', dept: 'Purchase' }], purchase: { status: 'Approved', note: 'Approved before go-live.' }, safety: { status: 'Approved', note: 'Approved before go-live.' },
           activity: [{ date: '2 Nov 2026', type: 'PO received', by: 'Neha', note: 'PO uploaded as PO-4402.', next: '' }, { date: '1 Oct 2026', type: 'Imported', by: 'Owner', note: 'Existing customer imported from Busy and the old Excel sheet at go-live.', next: '' }], docs: [] },
@@ -2302,7 +2337,7 @@ class Component extends DCLogic {
       return { item: BI[k], size: 'Free size', qty: q.toLocaleString('en-IN'), type: 'Buy-in', status: done ? 'Dispatched' : ['To buy', 'Ordered', 'Part received', 'Received', 'Ordered'][step], buys: step === 0 && !done ? [] : [{ party: at(BP, i), qty: q, rate: BR[k] + (i % 7) - 3, ordered: day(from - (i % 6)), tent: done ? day(from + 10) : step === 3 ? day(-1) : day(wait), file: '', by: 'Owner', got: got }] }; };
     for (let i = 0; i < N; i += 1) {
       const st = at(ST, i * 3 + Math.floor(i / 8)); const f = (i * 7) % 24 - 3; const open = st !== 'Lost';
-      out.leads.push(lead('L' + (1001 + i), i, A2, { stage: st, follow: open ? day(f) : 'Closed', due: open && f <= 0, lostReason: open ? '' : 'Price too high', purchase: { status: i % 8 > 4 ? 'Approved' : 'Pending', note: '' }, safety: { status: i % 8 > 4 ? 'Approved' : 'Pending', note: '' }, activity: [{ date: day(-5 - (i % 40)), type: 'Call', by: at(OWN, i), note: 'Sample lead for trying long lists.', next: '' }] }));
+      out.leads.push(lead('L' + (1001 + i), i, A2, { stage: st, follow: open ? day(f) : 'Closed', due: open && f <= 0, lostReason: open ? '' : 'Price too high', purchase: { status: i % 8 > 4 ? 'Approved' : 'Pending', note: '' }, safety: { status: i % 8 > 4 ? 'Approved' : 'Pending', note: '' }, activity: [{ date: day(-5 - (i % 40)), type: 'Call', by: at(OWN, i), note: 'Sample lead for trying long lists.', next: '', step: st }] }));
       // one delivered or moving order and one open order for each project
       const oldPo = 'PO-' + (3001 + i); const newPo = 'PO-' + (5001 + i); const C = lead('L' + (2001 + i), i, A1, { pos: [oldPo, newPo], stage: 'Won', follow: 'Closed', purchase: { status: 'Approved', note: 'Approved.' }, safety: { status: 'Approved', note: 'Approved.' }, activity: [{ date: day(-20 - (i % 60)), type: 'PO received', by: at(OWN, i), note: 'PO uploaded as ' + newPo + '.', next: '' }] });
       out.leads.push(C);
@@ -2372,7 +2407,27 @@ class Component extends DCLogic {
   }
 
   updateLead(id, fn) {
-    this.setState({ leads: this.state.leads.map((l) => (l.id === id ? fn(l) : l)) });
+    this.setState({ leads: this.state.leads.map((l) => (l.id === id ? this.stampSteps(l, fn(l)) : l)) });
+  }
+
+  // Each new entry keeps the step it was made in. Work logged late goes to its own step.
+  stampSteps(was, l) {
+    const O = this.leadStages(); const at = O.indexOf(l.stage) >= 0 ? l.stage : was.stage;
+    return Object.assign({}, l, { activity: l.activity.map((e) => {
+      if (e.step || was.activity.indexOf(e) >= 0) return e;
+      const own = this.stageOfActivity(e.type); const late = own && Date.parse(e.date) < Date.parse('25 Nov 2026') && O.indexOf(own) < O.indexOf(at);
+      return Object.assign({}, e, { step: late ? own : at });
+    }) });
+  }
+
+  // Entries in the order they happened, each with its step. Old entries get the step from the work before them.
+  entrySteps(l) {
+    const O = this.leadStages(); let cur = 'New';
+    return l.activity.slice().reverse().map((e) => {
+      if (O.indexOf(e.step) >= 0) { if (O.indexOf(e.step) > O.indexOf(cur)) cur = e.step; return { e: e, step: e.step }; }
+      const to = this.stageOfActivity(e.type); if (to && O.indexOf(to) > O.indexOf(cur)) cur = to;
+      return { e: e, step: cur };
+    });
   }
 
   approveReq(r) {
@@ -2530,7 +2585,7 @@ class Component extends DCLogic {
           const up = (l) => (k === 'quote' && !exists ? this.stageUp(l, 'Quoted') : l);
           const note = KIND[k] + ' ' + X.head.no + (exists ? ' updated' : ' created') + (k === 'quote' ? ' · ' + X.items.length + ' item' + (X.items.length === 1 ? '' : 's') : '') + '.';
           this.setState({ papers: exists ? s.papers.map((p) => (p.id === id ? paper : p)) : s.papers.concat([paper]), ed: null, edErr: '', pv: { kind: k, id: id },
-            leads: s.leads.map((l) => (l.id === X.leadId ? up(Object.assign({}, l, { activity: [{ date: '25 Nov 2026', type: k === 'quote' ? 'Quotation prepared' : KIND[k] + ' made', by: me, note: note, next: '' }].concat(l.activity) })) : l)) });
+            leads: s.leads.map((l) => (l.id === X.leadId ? this.stampSteps(l, up(Object.assign({}, l, { activity: [{ date: '25 Nov 2026', paper: id, type: k === 'quote' ? 'Quotation prepared' : KIND[k] + ' made', by: me, note: note, next: '' }].concat(l.activity) }))) : l)) });
           const was = s.leads.find((l) => l.id === X.leadId);
           this.say(KIND[k] + ' ' + X.head.no + ' saved.' + (was && up(was) !== was ? ' Stage is now Quoted.' : ''));
         }
@@ -2968,7 +3023,7 @@ class Component extends DCLogic {
     const AF = s.actF || {};
     const contactLabel = (c) => { const r = [c.role, c.dept].filter((x) => x && !/not set/i.test(x)).join(', '); return c.name + (r ? ' (' + r + ')' : ''); };
     const actDefaults = (people) => ({ type: 'Meeting', date: '2026-11-25', time: '', by: me, people: people || [], other: '', place: '', note: '', outcome: '', nextStep: '', next: '' });
-    const openAct = (people) => this.setState({ actOpen: true, actF: actDefaults(people), actErr: '' });
+    const openAct = (people, type) => this.setState({ actOpen: true, actF: Object.assign(actDefaults(people), type ? { type: type } : {}), actErr: '' });
     const setAF = (k) => (e) => this.setState({ actF: Object.assign({}, AF, { [k]: e.target.value }), actErr: '', fe: Object.assign({}, s.fe, k === 'other' ? { 'act-people': '' } : {}) });
     // a visit planned for a later date has not happened yet
     const actTo = !AF.date || AF.date <= '2026-11-25' ? this.stageOfActivity(AF.type || 'Meeting') : '';
@@ -3713,9 +3768,42 @@ class Component extends DCLogic {
 
     const openCount = visibleLeads.filter((l) => isOpenStage(l.stage)).length;
     // Lead and project page: what to do next, and the tabs.
-    const LC = isClient(L); const LR = LC || !!L.boq; const ltKey = (!LC && s.leadTab === 'ship') || (!LR && s.leadTab === 'req') ? 'ov' : (s.leadTab || 'ov');
+    const LC = isClient(L); const LR = LC || !!L.boq; const ltKey = (!LC && s.leadTab === 'ship') || (!LR && s.leadTab === 'req') || !LC ? 'ov' : (s.leadTab || 'ov');
     const lt = { ov: ltKey === 'ov', ship: ltKey === 'ship', req: ltKey === 'req', act: ltKey === 'act', docs: ltKey === 'docs', short: !LR, client: LC };
     const leadTabs = [['ov', 'Overview'], ['ship', 'Shipments and payments'], ['req', 'Requirement'], ['act', 'Activity', activity.length], ['docs', 'Documents', docs.length]].filter((r) => (r[0] === 'ship' ? LC : r[0] === 'req' ? LR : true)).map((r) => ({ label: r[1], current: ltKey === r[0] ? 'page' : 'false', hasN: r[2] !== undefined, n: String(r[2]), nCls: 'tn', go: () => this.setState({ leadTab: r[0] }) }));
+    const openUpload = () => this.setState(Object.assign({ screen: 'orders', upQueueNow: true, upF: {}, upLines: null, uploadOpen: true, uploadDone: false, upLead: L.id, pdfLead: L.id, upErr: '', upRepeat: isClient(L), upDdOpen: false }, chartFrom(L.custom)));
+    // Lead page: one timeline, step by step, with everything that happened in each step.
+    const tline = LC ? [] : (() => {
+      const O = this.leadStages(); const day = (x) => Date.parse(x) || 0; const TODAY = day('25 Nov 2026');
+      const paperOf = (id) => s.papers.find((p) => p.id === id && p.leadId === L.id);
+      const all = this.entrySteps(L); const docsSeen = {}; const papersSeen = {};
+      all.forEach((r) => { if (r.e.doc) docsSeen[r.e.doc] = 1; if (r.e.paper) papersSeen[r.e.paper] = 1; });
+      // files and papers with no entry of their own still get a place, by their date
+      const stepOn = (date) => { let st = 'New'; all.forEach((r) => { if (day(r.e.date) <= day(date) && O.indexOf(r.step) > O.indexOf(st)) st = r.step; }); return st; };
+      docs.forEach((x) => { if (!docsSeen[x.name]) all.push({ e: { date: x.date, type: 'File added', by: x.by, note: x.name, doc: x.name }, step: stepOn(x.date) }); });
+      s.papers.filter((p) => p.leadId === L.id && !papersSeen[p.id]).forEach((p) => all.push({ e: { date: p.savedOn, type: p.kind === 'quote' ? 'Quotation prepared' : p.kind === 'tds' ? 'TDS made' : 'Sample sheet made', by: p.by, note: 'No. ' + p.head.no, paper: p.id }, step: stepOn(p.savedOn) }));
+      const shown = all.filter((r) => !r.e.doc || docs.some((x) => x.name === r.e.doc));
+      const lost = L.stage === 'Lost'; const reached = shown.reduce((m, r) => Math.max(m, O.indexOf(r.step)), 0);
+      const now = lost ? reached : L.stage === 'Won' ? O.length : O.indexOf(L.stage);
+      const btn = (label, go) => ({ label: label, go: go }); const logIt = (label, type) => Object.assign(btn(label, () => openAct([], type)), { type: type });
+      const B = { 'Meeting done': [logIt('Log meeting', 'Meeting')], 'Sample sent': [btn('Create sample sheet', () => D.mkSample()), logIt('Log sample sent', 'Sample sent')], 'Trial running': [logIt('Log trial started', 'Trial started')], 'Quoted': [btn('Create quotation', () => D.mkQuote()), logIt('Log quotation sent', 'Quotation sent')], 'Negotiation': [logIt('Log price discussion', 'Price discussion')] };
+      const list = O.concat(['PO received']).map((st, i) => {
+        const rows = shown.filter((r) => r.step === st).sort((a, b) => day(a.e.date) - day(b.e.date)); const key = L.id + st; const open = (s.tlOpen || {})[key]; const cut = rows.length > 8 && !open;
+        const isNow = !lost && i === now; const past = i < now || (lost && i <= now); const empty = !rows.length && st !== 'New' && !(st === 'Approvals' && (L.purchase.status !== 'Pending' || L.safety.status !== 'Pending'));
+        const waits = st === 'Approvals' && past ? [['purchase', 'Purchase'], ['safety', 'Safety']].filter((a) => L[a[0]].status === 'Pending').map((a) => a[1]) : [];
+        const part = empty || waits.length > 0;
+        const btns = leadOpen && (i > now || (isNow && st !== 'New')) ? (B[st] || (st === 'PO received' ? [btn('Upload PO for this lead', openUpload)] : [])).filter((b) => !b.type || !rows.some((r) => r.e.type === b.type)) : [];
+        return { label: st, cls: isNow ? 'now' : past ? (part ? 'skip' : 'done') : 'later', aria: st + ', ' + (isNow ? 'current step' : past ? (empty ? 'passed, nothing recorded' : part ? 'passed, approval still pending' : 'done') : 'not done yet'), current: isNow ? 'step' : 'false', isNow: isNow, nowPill: pill('accent'),
+          hint: waits.length && !lost ? waits.join(' and ') + ' approval still pending' : past && empty ? 'Nothing recorded in this step' : isNow && empty ? 'Nothing recorded yet' : !past && !isNow && st === 'Approvals' ? 'Both are needed before the order' : '',
+          isFirst: i === 0, isAppr: st === 'Approvals' && !lost, hasBtns: btns.length > 0, btns: btns,
+          hasMore: rows.length > 8, moreLabel: cut ? 'Show ' + (rows.length - 5) + ' earlier entries' : 'Show fewer entries', more: () => this.setState({ tlOpen: Object.assign({}, s.tlOpen, { [key]: !open }) }),
+          rows: (cut ? rows.slice(-5) : rows).map((r) => { const e = r.e; const p = e.paper && paperOf(e.paper); const canView = !!(p || e.doc);
+            return Object.assign({}, e, { hasNext: !!e.next, when: e.date + (e.time ? ', ' + e.time : '') + (day(e.date) > TODAY ? ' (planned)' : ''), hasWith: !!(e.withWho && e.withWho.length), withText: (e.withWho || []).join(', '), hasPlace: !!e.place, hasOutcome: !!e.outcome, hasNextStep: !!e.nextStep,
+              canView: canView, viewAria: 'View ' + (e.doc || e.note), view: () => this.setState(p ? { pv: { kind: p.kind, id: p.id } } : { docView: e.doc }) }); }) };
+      });
+      if (!lost) return list;
+      return list.slice(0, now + 1).concat([Object.assign({}, list[0], { label: 'Lost', cls: 'lost', aria: 'Lost', hint: L.lostReason || '', isFirst: false, isAppr: false, hasBtns: false, btns: [], hasMore: false, rows: [] })]);
+    })();
     const nx = (() => {
       const out = (text, sub, label, go, late) => ({ show: true, text: text, sub: sub, hasGo: !!go, label: label || '', go: go || (() => {}), subStyle: 'font-size: 14px; ' + (late ? 'color: #B91C1C; font-weight: 600' : 'color: #5D6470') });
       if (!LC) {
@@ -4063,10 +4151,10 @@ class Component extends DCLogic {
       },
 
       cl: cl,
-      lead: Object.assign({}, L, { itemRows: (L.items || []).map((it, i) => ({ n: i + 1, product: it.product || 'Not set', std: stdOf(it.product || ''), sizes: it.sizes || 'Not set', custom: it.custom || 'Not set', qty: it.qty || 'Not set', price: it.price && it.price !== 'Not set' ? (String(it.price).charAt(0) === '₹' ? it.price : '₹' + it.price) + ' per piece' : 'Not set' })), isClient: isClient(L), notClient: !isClient(L), back: goTo(isClient(L) ? 'clients' : 'leads'), backLabel: isClient(L) ? 'All projects' : 'All leads', activityTitle: isClient(L) ? 'Full history, from the first contact' : 'Activity',
+      lead: Object.assign({}, L, { itemRows: (L.items || []).map((it, i) => ({ n: i + 1, product: it.product || 'Not set', std: stdOf(it.product || ''), sizes: it.sizes || 'Not set', custom: it.custom || 'Not set', qty: it.qty || 'Not set', price: it.price && !/\d/.test(it.price) ? it.price : it.price ? (String(it.price).charAt(0) === '₹' ? it.price : '₹' + it.price) + ' per piece' : 'Not set' })), isClient: isClient(L), notClient: !isClient(L), back: goTo(isClient(L) ? 'clients' : 'leads'), backLabel: isClient(L) ? 'All projects' : 'All leads', activityTitle: isClient(L) ? 'Full history, from the first contact' : 'Activity',
         firstContact: L.activity.length ? L.activity[L.activity.length - 1].date : '–', clientSince: cl.since,
         canUploadPo: isClient(L) || isOpenStage(L.stage), poBtn: isClient(L) ? 'Upload repeat PO' : 'Upload PO for this lead', stageLabel: orderShort(L), std: (function (p) { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; })(L.product), pillStyle: pill(lastPo(L) ? orderKind(orderShort(L)) : stageKind[L.stage]), isOpen: leadOpen, isWon: L.stage === 'Won', isLost: L.stage === 'Lost' }),
-      nx: Object.assign({ needLog: nx.label !== 'Log activity' && (LC || leadOpen) }, nx), lt: lt, leadTabs: leadTabs,
+      nx: Object.assign({ needLog: nx.label !== 'Log activity' && LC }, nx), lt: lt, leadTabs: leadTabs, tline: tline,
       steps: steps, stageOpts: this.leadStages().map((v) => ({ v: v })),
       setStage: (e) => { const to = e.target.value; const was = L; if (to === was.stage) return;
         if (to === 'Quoted' && !this.hasQuote(was)) { this.setState({}); this.say('There is no quotation on this lead yet.', 'Create quotation', () => D.mkQuote()); return; }
@@ -4076,7 +4164,7 @@ class Component extends DCLogic {
       lostOpen: s.lostOpen, lostReason: s.lostReason,
       toggleLost: () => this.setState({ lostOpen: !s.lostOpen }),
       setLostReason: (e) => this.setState({ lostReason: e.target.value }),
-      confirmLost: () => { this.updateLead(L.id, (l) => Object.assign({}, l, { stage: 'Lost', lostReason: s.lostReason, follow: 'Closed', due: false })); this.setState({ lostOpen: false }); const was = L; this.say(L.name + ' marked as lost.', 'Undo', () => this.updateLead(was.id, () => was)); },
+      confirmLost: () => { this.updateLead(L.id, (l) => Object.assign({}, l, { stage: 'Lost', lostReason: s.lostReason, follow: 'Closed', due: false, activity: [{ date: '25 Nov 2026', type: 'Marked as lost', by: me, note: 'Reason: ' + s.lostReason + '.', next: '' }].concat(l.activity) })); this.setState({ lostOpen: false }); const was = L; this.say(L.name + ' marked as lost.', 'Undo', () => this.updateLead(was.id, () => was)); },
       markWon: () => this.updateLead(L.id, (l) => Object.assign({}, l, { stage: 'Won', follow: 'Closed', due: false })),
       aiOpen: s.aiOpen, toggleAi: () => this.setState({ aiOpen: !s.aiOpen }),
       saveAi: () => { this.updateLead(L.id, (l) => this.stageUp(Object.assign({}, l, { activity: [{ date: '25 Nov 2026', time: '10:00', withWho: ['S. Verma (HOD, Safety)', 'P. Nair (Senior buyer, Purchase)'], place: 'Panipat plant', outcome: 'Safety approved the trial. Purchase wants a revised price.', nextStep: 'Send revised quotation and updated artwork', type: 'Meeting (AI summary)', by: me, note: 'Safety HOD approved the trial jackets; wants a bigger ID pocket. Purchase asked for a revised quote near ₹235. Send revised quote and artwork by 28 Nov.', next: '28 Nov 2026' }].concat(l.activity), follow: '28 Nov 2026' }), 'Meeting done')); this.setState({ aiOpen: false }); this.say('Meeting summary saved to the activity.'); },
@@ -4099,7 +4187,7 @@ class Component extends DCLogic {
       },
 
       clientRows: clientRows, clientsSub: (admin ? 'Every project. ' : 'Your projects only. ') + clientRows.length + ' in total.',
-      j: j, openUpload: () => this.setState(Object.assign({ screen: 'orders', upQueueNow: true, upF: {}, upLines: null, uploadOpen: true, uploadDone: false, upLead: L.id, pdfLead: L.id, upErr: '', upRepeat: isClient(L), upDdOpen: false }, chartFrom(L.custom))),
+      j: j, openUpload: openUpload,
       docOpen: s.docOpen, docType: s.docType, docNote: s.docNote, docAdmin: s.docAdmin,
       toggleDoc: () => this.setState({ docOpen: !s.docOpen, docFile: '', docNote: '', docAdmin: false }),
       setDocType: (e) => this.setState({ docType: e.target.value, docAdmin: e.target.value === 'Cost sheet' }),
@@ -4113,7 +4201,7 @@ class Component extends DCLogic {
         const ext = (file.split('.').pop() || 'PDF').toUpperCase();
         const nd = { name: s.docType + ' v' + (same + 1), kind: s.docType, type: ext + ' · ' + file, note: s.docNote.trim(), date: '25 Nov 2026', by: me, adminOnly: admin && s.docAdmin };
         const isQ = /quot/i.test(s.docType); const moved = isQ && this.stageUp(L, 'Quoted') !== L;
-        this.updateLead(L.id, (l) => Object.assign({}, isQ ? this.stageUp(l, 'Quoted') : l, { docs: [nd].concat(l.docs), activity: [{ date: '25 Nov 2026', type: 'Document uploaded', by: me, note: nd.name + ' (' + file + ')' + (nd.note ? ': ' + nd.note : '') + (nd.adminOnly ? ' · admins only' : ''), next: '' }].concat(l.activity) }));
+        this.updateLead(L.id, (l) => Object.assign({}, isQ ? this.stageUp(l, 'Quoted') : l, { docs: [nd].concat(l.docs), activity: [{ date: '25 Nov 2026', doc: nd.name, type: 'Document uploaded', by: me, note: nd.name + ' (' + file + ')' + (nd.note ? ': ' + nd.note : '') + (nd.adminOnly ? ' · admins only' : ''), next: '' }].concat(l.activity) }));
         this.setState({ docOpen: false, docFile: '', docNote: '', docAdmin: false }); this.say('Document saved: ' + nd.name + '.' + (moved ? ' Stage is now Quoted.' : ''));
       },
       orderRows: orderRows, noOrderRows: orderRows.length === 0, ordersSub: s.orderFilter === 'Delivered' ? 'Orders delivered to the customer.' : (s.orderFilter || 'All') === 'All' ? 'Open orders and delivered orders.' : 'Orders not yet dispatched.',

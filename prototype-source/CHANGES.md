@@ -1,3 +1,15 @@
+# One page for a lead, with a full timeline: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **A lead no longer has the Overview, Activity and Documents tabs.** Everything is on one page. Projects keep their tabs.
+- **The timeline goes step by step**, from New to PO received. Each step shows what happened in it, oldest first: the requirement and inquiry, meetings, calls, samples, files, approvals and quotations, with date and person. The current step is marked "Now".
+- **Each step still to come has its own button**, such as Log meeting, Create sample sheet or Create quotation.
+- A step that was passed with nothing recorded, or with an approval still pending, says so. A lost lead ends with Lost and the reason.
+- Work logged late, with an earlier date, goes into its own step. Future dates show "(planned)". A step with more than 8 entries shows the last 5 and a button for the rest.
+- Contacts and the list of all documents stay beside the timeline, or below it on a phone.
+- The sample leads now have a full history.
+
 # Lead stages and follow-ups fixed: 17 Dec 2026
 
 On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
