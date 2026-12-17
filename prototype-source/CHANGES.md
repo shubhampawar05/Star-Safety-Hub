@@ -1,3 +1,39 @@
+# Invoice to Payment: record payments, late by the PO's own terms: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- **Record payment.** An invoice now has "Record payment": date, amount received, TDS cut, late penalty cut and bank reference. It shows what is left before saving. A part payment is fine. It cannot be more than the balance, in the future, or before the invoice. Saving has "Undo". The invoice keeps a list of its payments and who entered them. When everything is delivered and paid, the PO shows "Paid".
+- **Late follows the PO.** An invoice is late after the payment terms of its PO, for example 30 days after delivery. If the PO has no terms, it is late 45 days after the invoice. Before, it was always 45 days. Payments shows the due date, and the filter "Over 45 days" is now "Late". The Dashboard and alerts use the same rule.
+- **Tracking.** "Refresh tracking" on a parcel (a sample check in the prototype). A delivery date cannot be in the future or before dispatch.
+- Amounts with paise add up correctly in the totals.
+- Not built yet, from the PRD: one payment split over many invoices, import from Busy, profit for each PO, and reports.
+
+# Production sheet: final picture, versions and print history: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- **Final picture on the sheet.** A vest uses its drawing from the vest designer. Any other item uses an uploaded picture. "Draw the vest" also works from the sheet itself. A sheet with no picture cannot be printed. It can be opened to look at, and shows "Add final picture".
+- **Versions.** "Change sheet" edits the picture and the details (fabric, tape, pockets, logo). It asks who wanted the change and why, and saves a new version. Quantity, sizes and dates stay as on the PO. A sheet can be changed until production is finished.
+- **Print history.** Each print saves who printed, when, and which version. The same line is on the paper. "See this sheet" opens exactly what was printed. Old versions can be seen but not printed.
+- If the sheet changed after the last print, the PO page says in red which version the floor has.
+- The PO history and Documents show the prints and changes too.
+- A browser cannot tell if the print was cancelled, so the message after printing has "I did not print" to take the entry out.
+- Samples: PO-4402 (changed and printed again), PO-4419 (changed, new version not printed), PO-4477 (not printed yet), PO-4436 and PO-4471 (no picture yet).
+
+# PO to Invoice: full quantity, invoice typed from Busy, advance payment: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes. Some of this is not in the PRD, on purpose.
+
+- **An order goes out complete.** "Mark as packed" needs the full quantity of every item, and says how many are short or too many. An order for many sites is still packed site by site.
+- **The invoice is typed by hand from Busy:** number, date and total with GST. It can be typed while packing or while dispatching, and is needed to dispatch. One number cannot be used twice. The payment uses this total, not the PO value.
+- **Advance payment (rare).** A PO page has "Add proforma invoice" for a customer who pays before we start, then "Mark advance received". The advance is taken off the final invoice. A missing advance shows on the PO, the project, the queue, the dispatch form and the Dashboard, but production does not wait for it. Samples: PO-4478 (not received) and PO-4431 (received).
+- **Dispatched POs stay in Purchase orders.** New filters: Packed and Dispatched. The PO page also opens after dispatch, with its invoice.
+- A packed PO says "Packed". A PO for many sites says "2 of 3 sites packed" until all are packed.
+- A PO with only buy-in items skips the production queue.
+- The customer PO number is optional.
+- **Raw material orders, only for a PO that needs them.** Tick "We will buy raw material for this PO" while saving the PO. Its page then has a list of supplier POs for fabric, tape and other material: party, quantity, amount, dates and file, then "Mark received" with the bill number. They also show in the PO history and in Documents. Production does not wait for them. Samples: PO-4402 and PO-4419.
+- Only one PO is in production at a time. This was confirmed and has not changed.
+
 # A simpler project page: 17 Dec 2026
 
 On the branch `simple-project-page-17dec`. `index.html` includes these changes. This replaces the project page layout described below.
