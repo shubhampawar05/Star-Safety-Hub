@@ -1,3 +1,16 @@
+# A project is one page: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **The five project tabs are gone.** The project page now has one timeline, like the lead page. Contacts, documents and delivery addresses are beside it, and all invoices and payments are below it.
+- The timeline has a part for the lead and a part for each order. The newest order is open; the others show one line and open with "Show steps". After five orders, the older ones go under "Earlier orders".
+- **Each order has six steps:** PO received, Production, Packed, Dispatched, Delivered, Payment. Production stages, buy-in items, parcels, transporter updates, files and invoices appear in their own step.
+- An order for several sites shows each parcel and invoice, for example "1 of 2 sites packed".
+- A late delivery, or a payment over 45 days, shows in red even when the order is closed up.
+- With more than one order, "Log activity" asks which order it is about.
+- Fixed: a delivered order that was sent in parts showed "Waiting" on the project page.
+- Old links to a tab, such as `/docs`, open the page.
+
 # Vest designer on the lead: 17 Dec 2026
 
 On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
