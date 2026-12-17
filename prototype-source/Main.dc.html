@@ -415,11 +415,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Log activity · {{ lead.name }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Log activity · {{ lead.name }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 <form style="display: flex; flex-direction: column; gap: 14px" onSubmit="{{ addActivity }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<div><label class="lbl" for="act-type">What kind?</label><select id="act-type" class="field" value="{{ act.type }}" onChange="{{ act.set.type }}"><option>Meeting</option><option>Call</option><option>WhatsApp</option><option>Email</option><option>Site visit</option><option>Sample sent</option><option>Quotation sent</option></select></div>
+<div><label class="lbl" for="act-type">What kind?</label><select id="act-type" class="field" value="{{ act.type }}" onChange="{{ act.set.type }}"><option>Meeting</option><option>Call</option><option>WhatsApp</option><option>Email</option><option>Site visit</option><option>Sample sent</option><option>Trial started</option><option>Quotation sent</option><option>Price discussion</option></select></div>
 <div><label class="lbl" for="act-date">When (date)</label><input id="act-date" class="field" type="date" value="{{ act.date }}" onChange="{{ act.set.date }}"></div>
 <div><label class="lbl" for="act-time">Time</label><input id="act-time" class="field" type="time" value="{{ act.time }}" onChange="{{ act.set.time }}"></div>
 <div><label class="lbl" for="act-by">Who from our side</label><select id="act-by" class="field" value="{{ act.by }}" onChange="{{ act.set.by }}"><option>Rohit</option><option>Neha</option><option>Amit</option><option>Owner</option></select></div>
 </div>
+<sc-if value="{{ act.moves }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 14px; background: #FDEEE6; border-radius: 8px; padding: 8px 12px">{{ act.moves }}</p></sc-if>
 <div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl" id="act-with-lbl" style="margin: 0">With whom at the customer *</span>
 <div id="act-people" tabindex="-1" role="group" aria-labelledby="act-with-lbl" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ act.people }}" as="pp" hint-placeholder-count="3"><button type="button" aria-pressed="{{ pp.on }}" style="{{ pp.style }}" onClick="{{ pp.toggle }}">{{ pp.label }}</button></sc-for></div>
 <input class="field" type="text" aria-label="Someone else, not in the contact list" value="{{ act.other }}" onChange="{{ act.set.other }}" placeholder="Someone else? Type name and role, e.g. M. Gupta, Plant Head"><sc-if value="{{ fe.act_people }}" hint-placeholder-val="{{ false }}"><p class="ferr" style="margin: 0">{{ fe.act_people }}</p></sc-if></div>
@@ -504,9 +505,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ lt.ov }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ lead.notClient }}" hint-placeholder-val="{{ true }}">
 <section class="card" aria-label="Lead stages">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center">
 <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 8px"><span style="{{ st.dot }}"></span><span style="{{ st.text }}">{{ st.label }}</span></div></sc-for>
 </div>
+<sc-if value="{{ lead.isOpen }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid #EFEFEA; font-size: 13px"><span class="muted">The stage moves by itself when you log work. To correct it:</span><select class="fsel" aria-label="Change the stage of this lead" value="{{ lead.stage }}" onChange="{{ setStage }}"><sc-for list="{{ stageOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></div></sc-if>
 </section>
 </sc-if>
 <sc-if value="{{ lead.isClient }}" hint-placeholder-val="{{ false }}">
@@ -2344,6 +2346,31 @@ class Component extends DCLogic {
     return ids.length === 1 ? 'Check the field marked in red.' : 'Check the ' + ids.length + ' fields marked in red.';
   }
 
+  leadStages() { return ['New', 'Meeting done', 'Sample sent', 'Trial running', 'Approvals', 'Quoted', 'Negotiation']; }
+
+  // Moves an open lead forward to a stage. Never moves it back, and leaves won and lost leads alone.
+  stageUp(l, to) {
+    const O = this.leadStages(); const at = O.indexOf(l.stage);
+    return at >= 0 && O.indexOf(to) > at ? Object.assign({}, l, { stage: to }) : l;
+  }
+
+  // The stage a logged activity leads to. Calls and mails can be about anything, so they do not move it.
+  stageOfActivity(type) {
+    return { 'Meeting': 'Meeting done', 'Site visit': 'Meeting done', 'Sample sent': 'Sample sent', 'Trial started': 'Trial running', 'Quotation sent': 'Quoted', 'Price discussion': 'Negotiation' }[type] || '';
+  }
+
+  // Has a quotation been made here, uploaded, or logged as sent?
+  hasQuote(l) {
+    return this.state.papers.some((p) => p.kind === 'quote' && p.leadId === l.id) || l.activity.some((a) => a.type === 'Quotation sent') || l.docs.some((x) => /quot/i.test(x.name + ' ' + (x.kind || '')));
+  }
+
+  // Due when the date is today or earlier, worked out from the date each time.
+  isDue(l) {
+    if (this.leadStages().indexOf(l.stage) < 0) return false;
+    if (l.follow === 'Today') return true;
+    const at = Date.parse(l.follow); return !isNaN(at) && at <= Date.parse('25 Nov 2026');
+  }
+
   updateLead(id, fn) {
     this.setState({ leads: this.state.leads.map((l) => (l.id === id ? fn(l) : l)) });
   }
@@ -2500,10 +2527,12 @@ class Component extends DCLogic {
           const id = X.editId || 'P' + (s.papers.length + 1) + '-' + String(X.head.no).replace(/[^A-Za-z0-9]/g, '');
           const paper = { id: id, kind: k, leadId: X.leadId, by: me, savedOn: '25 Nov 2026', boq: X.boq, head: X.head, items: X.items, chart: X.chart, terms: X.terms };
           const exists = s.papers.some((p) => p.id === id);
+          const up = (l) => (k === 'quote' && !exists ? this.stageUp(l, 'Quoted') : l);
           const note = KIND[k] + ' ' + X.head.no + (exists ? ' updated' : ' created') + (k === 'quote' ? ' · ' + X.items.length + ' item' + (X.items.length === 1 ? '' : 's') : '') + '.';
           this.setState({ papers: exists ? s.papers.map((p) => (p.id === id ? paper : p)) : s.papers.concat([paper]), ed: null, edErr: '', pv: { kind: k, id: id },
-            leads: s.leads.map((l) => (l.id === X.leadId ? Object.assign({}, l, { activity: [{ date: '25 Nov 2026', type: k === 'quote' ? 'Quotation prepared' : KIND[k] + ' made', by: me, note: note, next: '' }].concat(l.activity) }) : l)) });
-          this.say(KIND[k] + ' ' + X.head.no + ' saved.');
+            leads: s.leads.map((l) => (l.id === X.leadId ? up(Object.assign({}, l, { activity: [{ date: '25 Nov 2026', type: k === 'quote' ? 'Quotation prepared' : KIND[k] + ' made', by: me, note: note, next: '' }].concat(l.activity) })) : l)) });
+          const was = s.leads.find((l) => l.id === X.leadId);
+          this.say(KIND[k] + ' ' + X.head.no + ' saved.' + (was && up(was) !== was ? ' Stage is now Quoted.' : ''));
         }
       };
     }
@@ -2704,7 +2733,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const s = this.state;
+    const s = Object.assign({}, this.state, { leads: this.state.leads.map((l) => { const due = this.isDue(l); return !!l.due === due ? l : Object.assign({}, l, { due: due }); }) });
     const admin = s.role === 'admin';
     const me = admin ? 'Owner' : 'Rohit';
     const pillBase = 'display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; ';
@@ -2861,8 +2890,8 @@ class Component extends DCLogic {
         const n = Object.assign({}, l);
         n[key] = { status: status, note: (status === 'Approved' ? 'Approved' : 'Rejected') + ' · recorded by ' + me + ' on 25 Nov 2026.' };
         const other = key === 'purchase' ? l.safety : l.purchase;
-        if (status === 'Approved' && other.status === 'Approved' && stages.indexOf(l.stage) < stages.indexOf('Quoted')) n.stage = 'Quoted';
-        return n;
+        if (status !== 'Approved') return n;
+        return this.stageUp(n, other.status === 'Approved' && this.hasQuote(l) ? 'Quoted' : 'Approvals');
       });
       if (status === 'Rejected') this.setState({ lostOpen: true, lostReason: key === 'purchase' ? 'Price too high' : 'Quality not approved' });
     };
@@ -2941,9 +2970,13 @@ class Component extends DCLogic {
     const actDefaults = (people) => ({ type: 'Meeting', date: '2026-11-25', time: '', by: me, people: people || [], other: '', place: '', note: '', outcome: '', nextStep: '', next: '' });
     const openAct = (people) => this.setState({ actOpen: true, actF: actDefaults(people), actErr: '' });
     const setAF = (k) => (e) => this.setState({ actF: Object.assign({}, AF, { [k]: e.target.value }), actErr: '', fe: Object.assign({}, s.fe, k === 'other' ? { 'act-people': '' } : {}) });
+    // a visit planned for a later date has not happened yet
+    const actTo = !AF.date || AF.date <= '2026-11-25' ? this.stageOfActivity(AF.type || 'Meeting') : '';
+    const actMoves = actTo && this.stageUp(L, actTo) !== L ? actTo : '';
     const act = Object.assign({}, AF, {
       set: ['type', 'date', 'time', 'by', 'other', 'place', 'note', 'outcome', 'nextStep', 'next'].reduce((m, k) => { m[k] = setAF(k); return m; }, {}),
       showPlace: AF.type === 'Meeting' || AF.type === 'Site visit',
+      moves: actMoves ? 'Saving this moves the lead from ' + L.stage + ' to ' + actMoves + '.' : '',
       hasErr: !!s.actErr, err: s.actErr,
       people: L.contacts.map((c) => { const lb = contactLabel(c); const on = (AF.people || []).indexOf(lb) >= 0; return { label: (on ? '✓ ' : '') + lb, on: on ? 'true' : 'false',
         toggle: () => this.setState({ actF: Object.assign({}, AF, { people: on ? AF.people.filter((x) => x !== lb) : (AF.people || []).concat([lb]) }), actErr: '', fe: Object.assign({}, s.fe, { 'act-people': '' }) }),
@@ -3691,9 +3724,9 @@ class Component extends DCLogic {
         const wait = approvals.filter((a) => a.status !== 'Approved').map((a) => a.title.toLowerCase()).join(' and ');
         const said = (L.activity[0] || {}).nextStep; const log = () => openAct();
         const M = { 'New': ['Talk to the customer and note what they need', 'Log activity', log], 'Meeting done': ['Send a sample', 'Create sample sheet', () => D.mkSample()], 'Sample sent': ['Agree the trial with the customer', 'Log activity', log], 'Trial running': ['Get feedback on the trial', 'Log activity', log],
-          'Approvals': ['Get approval from the ' + (wait || 'customer'), 'Log activity', log], 'Quoted': ['Follow up on the quotation', 'Log activity', log], 'Negotiation': ['Agree the price and get the PO', 'Log activity', log] };
+          'Approvals': wait ? ['Get approval from the ' + wait, 'Log activity', log] : this.hasQuote(L) ? ['Send the quotation', 'Log activity', log] : ['Make the quotation', 'Create quotation', () => D.mkQuote()], 'Quoted': ['Follow up on the quotation', 'Log activity', log], 'Negotiation': ['Agree the price and get the PO', 'Log activity', log] };
         const m = M[L.stage]; if (!m) return { show: false };
-        return out(said ? said.charAt(0).toUpperCase() + said.slice(1) : m[0], due, m[1], m[2], L.due);
+        return out(said && !(L.stage === 'Approvals' && !wait) ? said.charAt(0).toUpperCase() + said.slice(1) : m[0], due, m[1], m[2], L.due);
       }
       if (!jo) return { show: false };
       const sh = shipFor(jo.id); const pay = sh ? payFor(sh.inv) : null; const packed = s.shipments.find((x) => x.orderId === jo.id && x.state === 'packed'); const by = jo.id + ' · deliver by ' + jo.deliver;
@@ -4034,14 +4067,19 @@ class Component extends DCLogic {
         firstContact: L.activity.length ? L.activity[L.activity.length - 1].date : '–', clientSince: cl.since,
         canUploadPo: isClient(L) || isOpenStage(L.stage), poBtn: isClient(L) ? 'Upload repeat PO' : 'Upload PO for this lead', stageLabel: orderShort(L), std: (function (p) { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; })(L.product), pillStyle: pill(lastPo(L) ? orderKind(orderShort(L)) : stageKind[L.stage]), isOpen: leadOpen, isWon: L.stage === 'Won', isLost: L.stage === 'Lost' }),
       nx: Object.assign({ needLog: nx.label !== 'Log activity' && (LC || leadOpen) }, nx), lt: lt, leadTabs: leadTabs,
-      steps: steps, approvals: approvals, docs: docs, noDocs: docs.length === 0, activity: activity,
+      steps: steps, stageOpts: this.leadStages().map((v) => ({ v: v })),
+      setStage: (e) => { const to = e.target.value; const was = L; if (to === was.stage) return;
+        if (to === 'Quoted' && !this.hasQuote(was)) { this.setState({}); this.say('There is no quotation on this lead yet.', 'Create quotation', () => D.mkQuote()); return; }
+        this.updateLead(was.id, (l) => Object.assign({}, l, { stage: to, activity: [{ date: '25 Nov 2026', type: 'Stage changed', by: me, note: 'From ' + was.stage + ' to ' + to + ', by hand.', next: '' }].concat(l.activity) }));
+        this.say('Stage is now ' + to + '.', 'Undo', () => this.updateLead(was.id, () => was)); },
+      approvals: approvals, docs: docs, noDocs: docs.length === 0, activity: activity,
       lostOpen: s.lostOpen, lostReason: s.lostReason,
       toggleLost: () => this.setState({ lostOpen: !s.lostOpen }),
       setLostReason: (e) => this.setState({ lostReason: e.target.value }),
       confirmLost: () => { this.updateLead(L.id, (l) => Object.assign({}, l, { stage: 'Lost', lostReason: s.lostReason, follow: 'Closed', due: false })); this.setState({ lostOpen: false }); const was = L; this.say(L.name + ' marked as lost.', 'Undo', () => this.updateLead(was.id, () => was)); },
       markWon: () => this.updateLead(L.id, (l) => Object.assign({}, l, { stage: 'Won', follow: 'Closed', due: false })),
       aiOpen: s.aiOpen, toggleAi: () => this.setState({ aiOpen: !s.aiOpen }),
-      saveAi: () => { this.updateLead(L.id, (l) => Object.assign({}, l, { activity: [{ date: '25 Nov 2026', time: '10:00', withWho: ['S. Verma (HOD, Safety)', 'P. Nair (Senior buyer, Purchase)'], place: 'Panipat plant', outcome: 'Safety approved the trial. Purchase wants a revised price.', nextStep: 'Send revised quotation and updated artwork', type: 'Meeting (AI summary)', by: me, note: 'Safety HOD approved the trial jackets; wants a bigger ID pocket. Purchase asked for a revised quote near ₹235. Send revised quote and artwork by 28 Nov.', next: '28 Nov 2026' }].concat(l.activity), follow: '28 Nov 2026', due: false })); this.setState({ aiOpen: false }); this.say('Meeting summary saved to the activity.'); },
+      saveAi: () => { this.updateLead(L.id, (l) => this.stageUp(Object.assign({}, l, { activity: [{ date: '25 Nov 2026', time: '10:00', withWho: ['S. Verma (HOD, Safety)', 'P. Nair (Senior buyer, Purchase)'], place: 'Panipat plant', outcome: 'Safety approved the trial. Purchase wants a revised price.', nextStep: 'Send revised quotation and updated artwork', type: 'Meeting (AI summary)', by: me, note: 'Safety HOD approved the trial jackets; wants a bigger ID pocket. Purchase asked for a revised quote near ₹235. Send revised quote and artwork by 28 Nov.', next: '28 Nov 2026' }].concat(l.activity), follow: '28 Nov 2026' }), 'Meeting done')); this.setState({ aiOpen: false }); this.say('Meeting summary saved to the activity.'); },
       actType: s.actType, actNote: s.actNote, actNext: s.actNext,
       setActType: (e) => this.setState({ actType: e.target.value }),
       setActNote: (e) => this.setState({ actNote: e.target.value }),
@@ -4056,8 +4094,8 @@ class Component extends DCLogic {
         const next = this.fmt(AF.next);
         const entry = { date: this.fmt(AF.date) || '25 Nov 2026', time: AF.time || '', type: AF.type || 'Meeting', by: AF.by || me, withWho: people,
           place: (AF.type === 'Meeting' || AF.type === 'Site visit') ? (AF.place || '').trim() : '', note: AF.note.trim(), outcome: (AF.outcome || '').trim(), nextStep: (AF.nextStep || '').trim(), next: next };
-        this.updateLead(L.id, (l) => Object.assign({}, l, { activity: [entry].concat(l.activity), follow: next || l.follow, due: next ? false : l.due }));
-        this.setState({ actOpen: false }); this.say('Activity saved' + (next ? '. Next follow-up: ' + next : '') + '.');
+        this.updateLead(L.id, (l) => this.stageUp(Object.assign({}, l, { activity: [entry].concat(l.activity), follow: next || l.follow }), actTo));
+        this.setState({ actOpen: false }); this.say('Activity saved' + (actMoves ? '. Stage is now ' + actMoves : '') + (next ? '. Next follow-up: ' + next : '') + '.');
       },
 
       clientRows: clientRows, clientsSub: (admin ? 'Every project. ' : 'Your projects only. ') + clientRows.length + ' in total.',
@@ -4074,8 +4112,9 @@ class Component extends DCLogic {
         const file = s.docFile || (s.docType.replace(/[^A-Za-z]+/g, '_') + '.pdf');
         const ext = (file.split('.').pop() || 'PDF').toUpperCase();
         const nd = { name: s.docType + ' v' + (same + 1), kind: s.docType, type: ext + ' · ' + file, note: s.docNote.trim(), date: '25 Nov 2026', by: me, adminOnly: admin && s.docAdmin };
-        this.updateLead(L.id, (l) => Object.assign({}, l, { docs: [nd].concat(l.docs), activity: [{ date: '25 Nov 2026', type: 'Document uploaded', by: me, note: nd.name + ' (' + file + ')' + (nd.note ? ': ' + nd.note : '') + (nd.adminOnly ? ' · admins only' : ''), next: '' }].concat(l.activity) }));
-        this.setState({ docOpen: false, docFile: '', docNote: '', docAdmin: false }); this.say('Document saved: ' + nd.name + '.');
+        const isQ = /quot/i.test(s.docType); const moved = isQ && this.stageUp(L, 'Quoted') !== L;
+        this.updateLead(L.id, (l) => Object.assign({}, isQ ? this.stageUp(l, 'Quoted') : l, { docs: [nd].concat(l.docs), activity: [{ date: '25 Nov 2026', type: 'Document uploaded', by: me, note: nd.name + ' (' + file + ')' + (nd.note ? ': ' + nd.note : '') + (nd.adminOnly ? ' · admins only' : ''), next: '' }].concat(l.activity) }));
+        this.setState({ docOpen: false, docFile: '', docNote: '', docAdmin: false }); this.say('Document saved: ' + nd.name + '.' + (moved ? ' Stage is now Quoted.' : ''));
       },
       orderRows: orderRows, noOrderRows: orderRows.length === 0, ordersSub: s.orderFilter === 'Delivered' ? 'Orders delivered to the customer.' : (s.orderFilter || 'All') === 'All' ? 'Open orders and delivered orders.' : 'Orders not yet dispatched.',
       orderFilters: orderFilterList.map((f) => ({ label: f + ' (' + (f === 'Delivered' ? deliveredRows : f === 'All' ? orderRowsAll.concat(deliveredRows) : orderRowsAll).filter((o) => f === 'Delivered' || f === 'All' || o.stage === f || (f === 'Ready to pack' && o.stage === 'Waiting for buy-in')).length + ')', style: chip((s.orderFilter || 'All') === f), pick: () => this.setState({ orderFilter: f }) })),

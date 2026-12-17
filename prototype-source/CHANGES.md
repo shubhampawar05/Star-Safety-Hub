@@ -1,3 +1,14 @@
+# Lead stages and follow-ups fixed: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **The lead stage moves by itself when work is logged.** Meeting or site visit: Meeting done. Sample sent: Sample sent. Trial started: Trial running. First approval: Approvals. Quotation made, uploaded or sent: Quoted. Price discussion: Negotiation. The form says so before saving.
+- It only moves forward. Calls, WhatsApp, emails and meetings dated in the future do not move it.
+- **The stage can be corrected by hand** on the lead page, forward or back, with Undo. The change is saved in the activity.
+- New activity types: Trial started, Price discussion.
+- **Follow-ups due** are worked out from the date, so a follow-up set for today or earlier always shows on the dashboard, in To do today, the bell, the menu count and the Leads filter.
+- **Quoted needs a quotation.** With both approvals but no quotation, the lead stays in Approvals and the next step is "Make the quotation".
+
 # UI/UX improvements: 16 Dec 2026
 
 On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
