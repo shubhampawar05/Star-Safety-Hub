@@ -330,8 +330,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 <sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Projects</h1><p class="muted" style="margin: 4px 0 0">{{ clientsSub }}</p></div>
-<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search projects" placeholder="Search projects" value="{{ tc.q }}" onChange="{{ tc.setQ }}"></div><select class="fsel only-cards" aria-label="Sort by" value="{{ tc.sortV }}" onChange="{{ tc.setSort }}"><sc-for list="{{ tc.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div><h1 style="margin: 0; font-size: 24px">Clients</h1><p class="muted" style="margin: 4px 0 0">{{ clientsSub }}</p></div>
+<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search clients" placeholder="Search clients" value="{{ tc.q }}" onChange="{{ tc.setQ }}"></div><select class="fsel only-cards" aria-label="Sort by" value="{{ tc.sortV }}" onChange="{{ tc.setSort }}"><sc-for list="{{ tc.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
 <div id="tb-clients" class="card tcard">
 <div class="tw" style="min-width: 960px">
 <div class="th" style="grid-template-columns: minmax(160px, 1.6fr) 120px 80px 110px 110px minmax(205px, 1.3fr) 76px"><sc-for list="{{ tc.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
@@ -725,12 +725,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><h1 style="margin: 0; font-size: 24px">Purchase orders</h1><p class="muted" style="margin: 4px 0 0">{{ ordersSub }}</p></div>
 <button class="btn btn-primary" onClick="{{ toggleUpload }}">+ New order (upload PO)</button>
 </div>
-<sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Open the PO</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the project</button></div></section></sc-if>
+<sc-if value="{{ uploadDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="background: #E7F4EC; border-color: #A7D7B8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span>{{ uploadMsg }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-primary btn-sm" onClick="{{ openChart }}">Open the PO</button><button class="btn btn-sm" onClick="{{ openUpLead }}">Open the client</button></div></section></sc-if>
 <sc-if value="{{ uploadOpen }}" hint-placeholder-val="{{ false }}">
 <div class="modal-bg" onClick="{{ modalBg }}"><div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Upload a customer PO"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Upload a customer PO</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
 
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div><h2 style="margin: 0; font-size: 16px">New PO from "{{ pdfFile }}"</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Every PO belongs to a lead. The lead then moves to Projects.</p></div>
+<div><h2 style="margin: 0; font-size: 16px">New PO from "{{ pdfFile }}"</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Every PO belongs to a lead. The lead then moves to Clients.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 14px">Step 1 · Which lead is this PO for?</h3>
 <sc-if value="{{ upIsRepeat }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; padding: 10px 12px; border-radius: 8px; background: #E8EEFC; color: #1D4ED8">Repeat order for the client <strong>{{ upRepeatName }}</strong>. It will be added to their client page.</div></sc-if>
@@ -744,7 +744,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ upNoOpts }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 10px; font-size: 14px">No open leads.</p></sc-if>
 </div>
 </sc-if>
-<p class="muted" style="margin: 6px 0 0; font-size: 12px">Open leads only. For a repeat order, use Upload repeat PO on the project.</p>
+<p class="muted" style="margin: 6px 0 0; font-size: 12px">Open leads only. For a repeat order, use Upload repeat PO on the client page.</p>
 </div>
 </sc-if>
 <sc-if value="{{ upHasMatch }}" hint-placeholder-val="{{ true }}"><div style="{{ upMatchStyle }}">{{ upMatchText }}</div></sc-if>
@@ -801,8 +801,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </sc-if>
 <h3 style="margin: 0; font-size: 14px">Step 4 · Production</h3>
 <sc-if value="{{ up.hasMake }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked="{{ upQueueNow }}" onChange="{{ setUpQueueNow }}">Add to the production queue now</label>
-<label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input id="up-mat" type="checkbox" checked="{{ upMat }}" onChange="{{ setUpMat }}">We will buy raw material for this PO (fabric, tape)</label>
-<p class="muted" style="margin: 0; font-size: 13px">Each Make item gets its own job number.</p></sc-if><sc-if value="{{ up.noMake }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 13px">Nothing to make on this PO, so it skips the production queue. Order the items in Buy-in items.</p></sc-if>
+<p class="muted" style="margin: 0; font-size: 13px">Each Make item gets its own job number.</p></sc-if><sc-if value="{{ up.noMake }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 13px">Nothing to make on this PO, so it skips the production queue. Order the items on the PO page.</p></sc-if>
 <sc-if value="{{ upHasErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ upErr }}</p></sc-if>
 <div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ saveUpload }}">{{ upSaveLabel }}</button><button class="btn" onClick="{{ closeAll }}">Cancel</button></div>
 </section>
@@ -842,7 +841,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <span class="muted" style="font-size: 14px">Customer PO {{ po.custPoText }} · {{ po.plant }} · Handled by {{ po.handler }}</span>
 </div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-<sc-if value="{{ po.hasLead }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ po.openLead }}">Open project</button></sc-if>
+<sc-if value="{{ po.hasLead }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{ po.openLead }}">Open client</button></sc-if>
 <sc-if value="{{ po.notQueued }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ po.addToQueue }}">Add to production queue</button></sc-if>
 <sc-if value="{{ po.prodWaiting }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary btn-sm" onClick="{{ po.goProd }}">Go to Production queue · {{ po.posShort }}</button></sc-if>
 <sc-if value="{{ po.prodStarted }}" hint-placeholder-val="{{ false }}"><span role="status" style="{{ po.prodChip }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ po.prodChipText }}</span></sc-if>
@@ -869,11 +868,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ po.notQueued }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 14px; padding: 10px 12px; border-radius: 8px; background: #FBF1DF; color: #8A4B05"><strong>Not in the production queue yet.</strong> {{ po.holdText }} When it is ready, click Add to production queue. It joins at the end of the queue.</div></sc-if>
 <sc-if value="{{ po.showReady }}" hint-placeholder-val="{{ false }}"><div style="{{ po.readyBox }}">{{ po.readyText }}</div></sc-if>
 </section>
-<sc-if value="{{ pi.show }}" hint-placeholder-val="{{ false }}"><section class="card noprint" style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 10px 16px; flex-wrap: wrap; justify-content: space-between; align-items: flex-start"><div><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Advance payment</h2><sc-if value="{{ pi.has }}" hint-placeholder-val="{{ false }}"><span style="{{ pi.pill }}">{{ pi.pillText }}</span></sc-if></div><p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ pi.note }}</p></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ pi.canAdd }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ pi.edit }}">Add proforma invoice</button></sc-if><sc-if value="{{ pi.canEdit }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ pi.edit }}">Edit</button></sc-if><sc-if value="{{ pi.canGet }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" onClick="{{ pi.get }}">Mark advance received</button></sc-if></div></div>
-<sc-if value="{{ pi.has }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; font-size: 14px"><sc-for list="{{ pi.facts }}" as="r" hint-placeholder-count="4"><div><div class="lbl">{{ r.k }}</div><div>{{ r.v }}</div></div></sc-for></div></sc-if>
-</section></sc-if>
 <section class="card noprint" style="padding: 0; overflow-x: auto">
 <div style="padding: 16px 16px 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline"><h2 style="margin: 0; font-size: 16px">Items</h2><span class="muted" style="font-size: 13px">{{ po.itemsSummary }}</span></div>
 <div class="tw" style="min-width: 900px">
@@ -882,11 +876,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="tr" style="grid-template-columns: minmax(180px, 2fr) 100px minmax(200px, 2fr) 100px 130px; border-bottom: 0; font-weight: 700"><span>Total</span><span></span><span></span><span>{{ po.totalPcs }}</span><span></span></div>
 </div>
 </section>
-<sc-if value="{{ mt.show }}" hint-placeholder-val="{{ false }}"><section class="card noprint" style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 10px 16px; flex-wrap: wrap; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-size: 16px">Raw material orders</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">{{ mt.note }}</p></div><sc-if value="{{ mt.canAdd }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{ mt.add }}">Add supplier PO</button></sc-if></div>
-<sc-for list="{{ mt.rows }}" as="m" hint-placeholder-count="2"><div style="display: flex; gap: 8px 16px; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #EFEFEA; font-size: 14px"><div style="flex: 1 1 260px; min-width: 0"><div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><strong>{{ m.title }}</strong><span style="{{ m.pill }}">{{ m.status }}</span></div><div class="muted" style="margin-top: 4px; font-size: 13px">{{ m.sub }}</div><div class="muted" style="margin-top: 2px; font-size: 13px">{{ m.when }}</div></div>
-<sc-if value="{{ m.can }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-sm" onClick="{{ m.edit }}" aria-label="{{ m.editAria }}">Edit</button><button class="btn btn-sm" onClick="{{ m.remove }}" aria-label="{{ m.removeAria }}">Remove</button><button class="btn btn-sm" onClick="{{ m.get }}" aria-label="{{ m.getAria }}">Mark received</button></div></sc-if></div></sc-for>
-</section></sc-if>
 <sc-if value="{{ by.poHas }}" hint-placeholder-val="{{ false }}">
 <section class="noprint" style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline"><div><h2 style="margin: 0; font-size: 16px">Buy-in items</h2><p class="muted" style="margin: 4px 0 0; font-size: 13px">Ordered from other parties for this PO.</p></div><select class="fsel only-cards" aria-label="Sort by" value="{{ tpb.sortV }}" onChange="{{ tpb.setSort }}"><sc-for list="{{ tpb.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
@@ -928,55 +917,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <sc-if value="{{ sh.hasHist }}" hint-placeholder-val="{{ false }}"><div><button type="button" class="linkbtn" aria-expanded="{{ sh.histOn }}" onClick="{{ sh.togHist }}">{{ sh.histLabel }}</button></div></sc-if><sc-if value="{{ sh.histOpen }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; background: #FAFAF7; border-radius: 8px; padding: 4px 12px"><sc-for list="{{ sh.hist }}" as="h" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EFEFEA; font-size: 13px"><div style="min-width: 0"><strong>{{ h.title }}</strong><div class="muted">{{ h.when }}</div><div>{{ h.what }}</div></div><button class="btn btn-sm" style="flex: none" onClick="{{ h.open }}" aria-label="{{ h.aria }}">See this sheet</button></div></sc-for></div></sc-if>
 </div></sc-for>
 </section>
-</sc-if>
-<sc-if value="{{ pi.editOpen }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Proforma invoice"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Proforma invoice</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
-<p class="muted" style="margin: 0; font-size: 14px">{{ pi.info }}</p>
-<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ pi.save }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<div><label class="lbl" for="pi-no">Proforma invoice No. *</label><input id="pi-no" class="field" type="text" value="{{ pi.f.no }}" onChange="{{ pi.set.no }}" aria-invalid="{{ fi.pi_no }}" aria-describedby="pi-no-err" placeholder="As in Busy"><sc-if value="{{ fe.pi_no }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="pi-no-err">{{ fe.pi_no }}</p></sc-if></div>
-<div><label class="lbl" for="pi-date">Date *</label><input id="pi-date" class="field" type="date" value="{{ pi.f.date }}" onChange="{{ pi.set.date }}" aria-invalid="{{ fi.pi_date }}" aria-describedby="pi-date-err"><sc-if value="{{ fe.pi_date }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="pi-date-err">{{ fe.pi_date }}</p></sc-if></div>
-<div><label class="lbl" for="pi-amt">Total with GST (₹) *</label><input id="pi-amt" class="field" type="text" value="{{ pi.f.amt }}" onChange="{{ pi.set.amt }}" aria-invalid="{{ fi.pi_amt }}" aria-describedby="pi-amt-err" inputmode="numeric"><sc-if value="{{ fe.pi_amt }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="pi-amt-err">{{ fe.pi_amt }}</p></sc-if></div>
-<div><label class="lbl" for="pi-adv">Advance to receive (₹) *</label><input id="pi-adv" class="field" type="text" value="{{ pi.f.adv }}" onChange="{{ pi.set.adv }}" aria-invalid="{{ fi.pi_adv }}" aria-describedby="pi-adv-err" inputmode="numeric"><sc-if value="{{ fe.pi_adv }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="pi-adv-err">{{ fe.pi_adv }}</p></sc-if></div>
-</div>
-<sc-if value="{{ pi.err }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ pi.err }}</p></sc-if>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">Save proforma invoice</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
-</form>
-</div></div>
-</sc-if><sc-if value="{{ pi.getOpen }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="Mark advance received"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">Mark advance received</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
-<p class="muted" style="margin: 0; font-size: 14px">{{ pi.info }}</p>
-<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ pi.save }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<div><label class="lbl" for="pi-got">Received on *</label><input id="pi-got" class="field" type="date" value="{{ pi.f.got }}" onChange="{{ pi.set.got }}" aria-invalid="{{ fi.pi_got }}" aria-describedby="pi-got-err"><sc-if value="{{ fe.pi_got }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="pi-got-err">{{ fe.pi_got }}</p></sc-if></div>
-<div><label class="lbl" for="pi-ref">Bank reference (optional)</label><input id="pi-ref" class="field" type="text" value="{{ pi.f.ref }}" onChange="{{ pi.set.ref }}"></div>
-</div>
-<sc-if value="{{ pi.err }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ pi.err }}</p></sc-if>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">Mark advance received</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
-</form>
-</div></div>
-</sc-if>
-<sc-if value="{{ mt.open }}" hint-placeholder-val="{{ false }}">
-<div class="modal-bg" onClick="{{ modalBg }}"><div class="modal" role="dialog" aria-modal="true" aria-label="{{ mt.title }}"><div class="modal-head"><h2 style="margin: 0; font-size: 18px">{{ mt.title }}</h2><button type="button" class="xbtn" aria-label="Close" onClick="{{ closeAll }}">×</button></div>
-<p class="muted" style="margin: 0; font-size: 14px">{{ mt.info }}</p>
-<form style="display: flex; flex-direction: column; gap: 12px" onSubmit="{{ mt.save }}">
-<datalist id="mt-parties"><sc-for list="{{ mt.parties }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}"></option></sc-for></datalist>
-<sc-if value="{{ mt.isEdit }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<div><label class="lbl" for="mt-item">Material *</label><input id="mt-item" class="field" type="text" value="{{ mt.f.item }}" onChange="{{ mt.set.item }}" aria-invalid="{{ fi.mt_item }}" aria-describedby="mt-item-err" placeholder="e.g. Reflective tape, 2 inch"><sc-if value="{{ fe.mt_item }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-item-err">{{ fe.mt_item }}</p></sc-if></div>
-<div><label class="lbl" for="mt-party">Party name *</label><input id="mt-party" class="field" type="text" value="{{ mt.f.party }}" onChange="{{ mt.set.party }}" aria-invalid="{{ fi.mt_party }}" aria-describedby="mt-party-err" list="mt-parties" autocomplete="off"><sc-if value="{{ fe.mt_party }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-party-err">{{ fe.mt_party }}</p></sc-if></div>
-<div><label class="lbl" for="mt-qty">Quantity *</label><input id="mt-qty" class="field" type="text" value="{{ mt.f.qty }}" onChange="{{ mt.set.qty }}" aria-invalid="{{ fi.mt_qty }}" aria-describedby="mt-qty-err" inputmode="decimal"><sc-if value="{{ fe.mt_qty }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-qty-err">{{ fe.mt_qty }}</p></sc-if></div>
-<div><label class="lbl" for="mt-unit">Unit</label><select id="mt-unit" class="field" value="{{ mt.f.unit }}" onChange="{{ mt.set.unit }}"><option>metres</option><option>rolls</option><option>kg</option><option>pcs</option></select></div>
-<div><label class="lbl" for="mt-amt">Order amount before GST (₹) *</label><input id="mt-amt" class="field" type="text" value="{{ mt.f.amt }}" onChange="{{ mt.set.amt }}" aria-invalid="{{ fi.mt_amt }}" aria-describedby="mt-amt-err" inputmode="decimal"><sc-if value="{{ fe.mt_amt }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-amt-err">{{ fe.mt_amt }}</p></sc-if></div>
-<div><label class="lbl" for="mt-no">Supplier PO number (optional)</label><input id="mt-no" class="field" type="text" value="{{ mt.f.no }}" onChange="{{ mt.set.no }}" aria-invalid="{{ fi.mt_no }}" aria-describedby="mt-no-err"><sc-if value="{{ fe.mt_no }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-no-err">{{ fe.mt_no }}</p></sc-if></div>
-<div><label class="lbl" for="mt-ordered">Order placed on *</label><input id="mt-ordered" class="field" type="date" value="{{ mt.f.ordered }}" onChange="{{ mt.set.ordered }}" aria-invalid="{{ fi.mt_ordered }}" aria-describedby="mt-ordered-err"><sc-if value="{{ fe.mt_ordered }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-ordered-err">{{ fe.mt_ordered }}</p></sc-if></div>
-<div><label class="lbl" for="mt-tent">Tentative date *</label><input id="mt-tent" class="field" type="date" value="{{ mt.f.tent }}" onChange="{{ mt.set.tent }}" aria-invalid="{{ fi.mt_tent }}" aria-describedby="mt-tent-err"><sc-if value="{{ fe.mt_tent }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-tent-err">{{ fe.mt_tent }}</p></sc-if></div>
-</div></sc-if><sc-if value="{{ mt.isGet }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<div><label class="lbl" for="mt-got">Came in on *</label><input id="mt-got" class="field" type="date" value="{{ mt.f.got }}" onChange="{{ mt.set.got }}" aria-invalid="{{ fi.mt_got }}" aria-describedby="mt-got-err"><sc-if value="{{ fe.mt_got }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-got-err">{{ fe.mt_got }}</p></sc-if></div>
-<div><label class="lbl" for="mt-bill">Supplier bill number (optional)</label><input id="mt-bill" class="field" type="text" value="{{ mt.f.bill }}" onChange="{{ mt.set.bill }}" aria-invalid="{{ fi.mt_bill }}" aria-describedby="mt-bill-err"><sc-if value="{{ fe.mt_bill }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="mt-bill-err">{{ fe.mt_bill }}</p></sc-if></div>
-</div></sc-if><div><label class="lbl" for="mt-file">{{ mt.fileLabel }}</label><input id="mt-file" class="field" type="file" onChange="{{ mt.setFile }}"><sc-if value="{{ mt.f.file }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 4px 0 0; font-size: 13px">Saved: {{ mt.f.file }}</p></sc-if></div><sc-if value="{{ mt.err }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #B91C1C; font-size: 14px; font-weight: 600">{{ mt.err }}</p></sc-if>
-<div style="display: flex; gap: 8px"><button class="btn btn-primary" type="submit">{{ mt.saveLabel }}</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
-</form>
-</div></div>
 </sc-if>
 <section id="tb-prem" class="card noprint" style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">Customer reminders</h2><button class="btn btn-sm" onClick="{{ toggleRem }}">+ Log a reminder</button></div>
@@ -1218,7 +1158,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div><label class="lbl" for="ds-inva">Invoice total with GST (₹) *</label><input id="ds-inva" class="field" type="text" value="{{ ds.f.invAmt }}" onChange="{{ ds.set.invAmt }}" aria-invalid="{{ fi.ds_inva }}" aria-describedby="ds-inva-err" inputmode="numeric"><sc-if value="{{ fe.ds_inva }}" hint-placeholder-val="{{ false }}"><p class="ferr" id="ds-inva-err">{{ fe.ds_inva }}</p></sc-if></div>
 </div>
 <p class="muted" style="margin: 0; font-size: 13px">{{ ds.valueHint }}</p>
-<sc-if value="{{ ds.advText }}" hint-placeholder-val="{{ false }}"><p role="status" style="{{ ds.advStyle }}">{{ ds.advText }}</p></sc-if>
 <h3 style="margin: 0; font-size: 15px">Transporter</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
 <div><label class="lbl" for="ds-car">Transporter</label><select id="ds-car" class="field" value="{{ ds.f.carrier }}" onChange="{{ ds.set.carrier }}"><option>TCI</option><option>DTDC</option><option>Gati</option><option>Safexpress</option><option>Delhivery</option><option>VRL Logistics</option></select></div>
@@ -1234,34 +1173,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div style="display: flex; gap: 8px"><button class="btn btn-primary" onClick="{{ ds.save }}">Dispatch now</button><button class="btn" type="button" onClick="{{ closeAll }}">Cancel</button></div>
 </section></div>
 </sc-if>
-</div>
-</sc-if>
-
-<sc-if value="{{ isBuyin }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1 style="margin: 0; font-size: 24px">Buy-in items</h1><p class="muted" style="margin: 4px 0 0">Items we buy from other parties for customer orders.</p></div>
-<div class="fbar"><div class="tsearch"><input class="field" type="search" aria-label="Search item, party or PO" placeholder="Search item, party or PO" value="{{ tb.q }}" onChange="{{ tb.setQ }}"></div><sc-for list="{{ by.filters }}" as="f" hint-placeholder-count="5"><button style="{{ f.style }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for><select class="{{ by.partyCls }}" aria-label="Party" value="{{ by.party }}" onChange="{{ by.setParty }}"><option value="">All parties</option><sc-for list="{{ by.parties }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select><sc-if value="{{ mine.show }}" hint-placeholder-val="{{ false }}"><button type="button" style="{{ mine.style }}" aria-pressed="{{ mine.on }}" onClick="{{ mine.toggle }}">Only my customers</button></sc-if><select class="fsel only-cards" aria-label="Sort by" value="{{ tb.sortV }}" onChange="{{ tb.setSort }}"><sc-for list="{{ tb.sorts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
-<div id="tb-buyin" class="card tcard">
-<div class="tw" style="min-width: 900px">
-<div class="th" style="{{ by.grid }}"><sc-for list="{{ tb.head }}" as="h" hint-placeholder-count="5"><span><sc-if value="{{ h.can }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ h.cls }}" aria-label="{{ h.aria }}" onClick="{{ h.go }}">{{ h.label }}<span class="ar" aria-hidden="true">{{ h.arrow }}</span></button></sc-if><sc-if value="{{ h.no }}" hint-placeholder-val="{{ false }}">{{ h.label }}</sc-if></span></sc-for></div>
-<sc-if value="{{ by.none }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing here.</p></sc-if>
-<sc-if value="{{ tb.noHit }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; padding: 16px; font-size: 14px">Nothing matches "{{ tb.q }}". <button type="button" class="linkbtn" onClick="{{ tb.clearQ }}">Clear search</button></p></sc-if>
-<sc-for list="{{ tb.rows }}" as="r" hint-placeholder-count="4">
-<div class="tr" style="{{ by.grid }}">
-<div class="c1" style="display: flex; flex-direction: column; gap: 2px"><strong>{{ r.item }}</strong><span style="font-size: 13px"><button class="linkbtn" onClick="{{ r.openPo }}">{{ r.po }}</button></span><span class="muted" style="font-size: 12px">{{ r.customer }}</span></div>
-<div class="c2" data-l="Party" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.party }}</span><span class="muted" style="font-size: 12px">{{ r.partySub }}</span></div>
-<div data-l="Quantity" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.qtyText }}</span><span style="font-size: 12px; color: #8A4B05">{{ r.qtySub }}</span></div>
-<div data-l="Buying price" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.rateText }}</span><span style="{{ r.rateStyle }}">{{ r.rateSub }}</span></div>
-<div data-l="Tentative date" style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.tentText }}</span><span style="{{ r.whenStyle }}">{{ r.when }}</span></div>
-<span><span style="{{ r.pill }}">{{ r.status }}</span></span>
-<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-if value="{{ r.canPlace }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" aria-label="Place order: {{ r.ref }}" onClick="{{ r.place }}">Place order</button></sc-if><sc-if value="{{ r.canRecv }}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" aria-label="Mark received: {{ r.ref }}" onClick="{{ r.recv }}">Mark received</button></sc-if><sc-if value="{{ r.hasMore }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" aria-label="Details: {{ r.ref }}" onClick="{{ r.details }}">Details</button></sc-if></div>
-</div>
-</sc-for>
-</div>
-<sc-if value="{{ tb.pg.show }}" hint-placeholder-val="{{ false }}"><div class="pager"><span role="status">{{ tb.pg.text }}</span>
-<sc-if value="{{ tb.pg.many }}" hint-placeholder-val="{{ false }}"><nav aria-label="Pages"><button type="button" class="pgb step" disabled="{{ tb.pg.first }}" onClick="{{ tb.pg.prev }}">Previous</button><sc-for list="{{ tb.pg.pages }}" as="g" hint-placeholder-count="3"><button type="button" class="pgb" disabled="{{ g.gap }}" aria-current="{{ g.cur }}" aria-label="{{ g.aria }}" onClick="{{ g.go }}">{{ g.n }}</button></sc-for><button type="button" class="pgb step" disabled="{{ tb.pg.last }}" onClick="{{ tb.pg.next }}">Next</button></nav></sc-if>
-<sc-if value="{{ tb.pg.sizes }}" hint-placeholder-val="{{ false }}"><label>Rows on a page <select class="fsel" value="{{ tb.pg.size }}" onChange="{{ tb.pg.setSize }}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label></sc-if></div></sc-if>
-</div>
 </div>
 </sc-if>
 
@@ -1426,7 +1337,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div aria-hidden="true" style="display: flex; gap: 2px; margin-bottom: 8px"><sc-for list="{{ pd.bar }}" as="seg" hint-placeholder-count="5"><span style="{{ seg.style }}"></span></sc-for></div>
 <sc-for list="{{ pd.tl }}" as="t" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid #EFEFEA; font-size: 13px"><span style="{{ t.dot }}"></span><div style="display: flex; flex-direction: column; gap: 2px"><span><strong>{{ t.stage }}</strong>{{ t.place }}</span><span class="muted">{{ t.at }} · {{ t.src }}</span><sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><span>{{ t.note }}</span></sc-if></div></div></sc-for>
 </div></sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ pd.hasShip }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openShip }}">Open in Tracking</button></sc-if><sc-if value="{{ pd.hasLead }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openLead }}">Open project</button></sc-if></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-if value="{{ pd.hasShip }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openShip }}">Open in Tracking</button></sc-if><sc-if value="{{ pd.hasLead }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ pd.openLead }}">Open client</button></sc-if></div>
 </div></div>
 </sc-if>
 </div>
@@ -2077,10 +1988,6 @@ class Component extends DCLogic {
       ], docView: '', notifOpen: false, notifRead: [],
       nlF: {}, nlLines: [], nlErr: ''
     });
-    const MATS = {
-      'PO-4402': [{ id: 'M1', item: 'Orange polyester fabric, 130 GSM', party: 'Rehman Textiles', qty: 2100, unit: 'metres', amt: 136500, no: 'SSH/RM/118', ordered: '5 Nov 2026', tent: '15 Nov 2026', file: 'rm-118-rehman.pdf', by: 'Owner', got: { date: '14 Nov 2026', bill: 'RT/2291', file: '', by: 'Owner' } }, { id: 'M2', item: 'Reflective tape, 2 inch', party: 'Bright Tapes India', qty: 60, unit: 'rolls', amt: 78000, no: 'SSH/RM/119', ordered: '5 Nov 2026', tent: '18 Nov 2026', file: '', by: 'Owner', got: { date: '18 Nov 2026', bill: 'BT/0764', file: '', by: 'Owner' } }],
-      'PO-4419': [{ id: 'M3', item: 'Reflective tape, 2 inch', party: 'Bright Tapes India', qty: 90, unit: 'rolls', amt: 117000, no: 'SSH/RM/124', ordered: '12 Nov 2026', tent: '23 Nov 2026', file: '', by: 'Owner', got: null }, { id: 'M4', item: 'Rehman Net fabric, 130 GSM', party: 'Rehman Textiles', qty: 3200, unit: 'metres', amt: 208000, no: 'SSH/RM/125', ordered: '16 Nov 2026', tent: '30 Nov 2026', file: '', by: 'Owner', got: null }]
-    };
     const PTL = {
       'PO-4402': [{ stage: 'Added to queue', at: '2 Nov 2026, 11:05', by: 'Neha' }, { stage: 'Fabric cutting', at: '20 Nov 2026, 09:30', by: 'Owner' }, { stage: 'Logo printing', at: '22 Nov 2026, 10:15', by: 'Owner' }, { stage: 'Production starts', at: '24 Nov 2026, 15:40', by: 'Owner' }],
       'PO-4419': [{ stage: 'Added to queue', at: '8 Nov 2026, 12:20', by: 'Rohit' }],
@@ -2089,7 +1996,7 @@ class Component extends DCLogic {
       'PO-4471': [{ stage: 'Added to queue', at: '24 Nov 2026, 17:30', by: 'Rohit' }],
       'PO-4425': [{ stage: 'Added to queue', at: '6 Nov 2026, 11:00', by: 'Rohit' }, { stage: 'Fabric cutting', at: '12 Nov 2026, 09:00', by: 'Owner' }, { stage: 'Logo printing', at: '14 Nov 2026, 10:30', by: 'Owner' }, { stage: 'Production starts', at: '17 Nov 2026, 14:00', by: 'Owner' }, { stage: 'Thread cutting', at: '19 Nov 2026, 11:15', by: 'Owner' }, { stage: 'Individual / 25 piece packing', at: '21 Nov 2026, 16:00', by: 'Owner' }, { stage: 'Ready to pack', at: '22 Nov 2026, 12:30', by: 'Owner' }]
     };
-    this.state.orders = this.state.orders.map((o) => Object.assign({}, o, { ptl: o.ptl || PTL[o.id] || [], mats: o.mats || MATS[o.id] || [], needMat: !!(o.needMat || MATS[o.id]) }));
+    this.state.orders = this.state.orders.map((o) => Object.assign({}, o, { ptl: o.ptl || PTL[o.id] || [] }));
     const A = (stage, at, src, place, note) => ({ stage: stage, at: at, src: src, place: place || '', note: note || '' });
     const TRK = {
       S1: [A('Packed', '4 Nov 2026, 17:20', 'by Owner', '', '3 boxes'), A('Dispatched', '5 Nov 2026, 11:00', 'by Owner', 'Faridabad', 'Handed to TCI, LR 171754483'), A('In transit', '6 Nov 2026, 08:10', 'auto', 'Delhi hub'), A('In transit', '9 Nov 2026, 14:30', 'auto', 'Nagpur hub'), A('In transit', '12 Nov 2026, 19:45', 'auto', 'Chennai hub'), A('Follow-up', '20 Nov 2026, 11:30', 'by Owner', '', 'Called TCI Chennai: waiting for local vehicle, no new date given.')],
@@ -2390,14 +2297,14 @@ class Component extends DCLogic {
     if (p[0] === 'dispatch') return { screen: 'dispatch', dispTab: p[1] === 'packed' ? 'packed' : 'pack' };
     if (p[0] === 'documents') return { screen: 'documents', dcFolder: /^[a-zA-Z]+$/.test(p[1] || '') && !(sales && p[1] === 'cost') ? p[1] : '' };
     if (p[0] === 'employees') return { screen: sales ? 'dashboard' : 'employees' };
-    return ['dashboard', 'leads', 'clients', 'orders', 'production', 'buyin', 'tracking', 'payments', 'catalogue'].indexOf(p[0]) >= 0 ? { screen: p[0] } : null;
+    return ['dashboard', 'leads', 'clients', 'orders', 'production', 'tracking', 'payments', 'catalogue'].indexOf(p[0]) >= 0 ? { screen: p[0] } : null;
   }
 
   syncUrl() {
     const s = this.state; const h = this.urlOf(s);
     if (s.role !== this._role) { this._role = s.role; try { window.sessionStorage.setItem('ssh-role', s.role); } catch (err) { /* private mode */ } }
     const L = s.leads.find((l) => l.id === s.leadId);
-    const names = { dashboard: 'Dashboard', leads: 'Leads', clients: 'Projects', lead: L ? (this.pjOk(L, s.pj).indexOf('PO-') === 0 ? s.pj + ' · ' : '') + L.name : 'Lead', orders: 'Purchase orders', po: s.poId, production: 'Production queue', buyin: 'Buy-in items', dispatch: 'Packing and dispatch', tracking: 'Tracking', payments: 'Payments', documents: 'Documents', employees: 'Employees', catalogue: 'Products and fabrics' };
+    const names = { dashboard: 'Dashboard', leads: 'Leads', clients: 'Clients', lead: L ? (this.pjOk(L, s.pj).indexOf('PO-') === 0 ? s.pj + ' · ' : '') + L.name : 'Lead', orders: 'Purchase orders', po: s.poId, production: 'Production queue', dispatch: 'Packing and dispatch', tracking: 'Tracking', payments: 'Payments', documents: 'Documents', employees: 'Employees', catalogue: 'Products and fabrics' };
     document.title = (names[s.screen] || 'Dashboard') + ' · Star Safety Hub';
     if (h !== this._route) {
       const page = (u) => u.split('/').slice(0, u.indexOf('#/dispatch') === 0 ? 2 : u.indexOf('#/lead/') === 0 ? 4 : 3).join('/');
@@ -2456,7 +2363,7 @@ class Component extends DCLogic {
 
   closePopups() {
     this._dirty = false;
-    this.setState({ askOpen: false, fe: {}, empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', dz: null, remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', pkErr: '', dsFor: '', dsErr: '', odFor: '', sfFor: '', suFor: '', payInv: '', rpF: null, rpErr: '', buyEd: null, rcFor: null, bdFor: '', piFor: '', mtFor: '', shFor: null });
+    this.setState({ askOpen: false, fe: {}, empF: null, empInvite: '', ed: null, pv: null, newLeadOpen: false, lostOpen: false, docOpen: false, aiOpen: false, actOpen: false, contactOpen: false, docView: '', dcView: '', dz: null, remOpen: false, reqFor: '', uploadOpen: false, notifOpen: false, packFor: '', pkEdit: '', pkErr: '', dsFor: '', dsErr: '', odFor: '', sfFor: '', suFor: '', payInv: '', rpF: null, rpErr: '', buyEd: null, rcFor: null, bdFor: '', shFor: null });
   }
 
   // Demo only: adds 200+ made-up rows to every list so long tables can be tried. Rows carry x: true so they can be taken out again.
@@ -2484,7 +2391,7 @@ class Component extends DCLogic {
     const a = this.poAddr(l, o); return a ? [{ label: a.label, a: a, note: book.length > 1 ? 'You can change this until it is packed' : 'Confirmed at packing' }] : [{ label: l ? l.plant : o.plant, a: null, note: 'The full address is added at packing' }];
   }
 
-  // Sample customers for the Projects page: one for each situation a project can be in. Today is 25 Nov 2026.
+  // Sample customers for the Clients page: one for each situation a client can be in. Today is 25 Nov 2026.
   projectSamples() {
     const out = { leads: [], orders: [], closedOrders: [], shipments: [], payments: [], queue: [] };
     const rs = (n) => '₹' + n.toLocaleString('en-IN'); const ago = (d) => Math.round((Date.parse('25 Nov 2026') - Date.parse(d)) / 86400000); const short = (d) => d.replace(/ \d{4}$/, '');
@@ -2505,7 +2412,7 @@ class Component extends DCLogic {
       const o = { id: id, custPo: f.custPo, customer: l.name, plant: l.plant, date: f.date, deliver: f.deliver, ldStart: ld ? dl.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dl.getMonth()] + ' ' + dl.getFullYear() : '', ld: ld || 'No late-delivery penalty', ldOn: !!ld,
         value: rs(f.value), terms: '30 days after delivery', prod: f.prod || 'Dispatched', prodDone: f.ready || '', packed: f.packed || '', boxes: f.boxes || '', reminders: f.reminders || [], ptl: f.ptl || [],
         lines: f.lines.map((x) => { if (x.type !== 'Make') return x; if (open) job += 1; else oldJob += 1; return Object.assign({ job: String(open ? job : oldJob), jobDate: f.date }, x); }) };
-      if (f.holdNote) o.holdNote = f.holdNote; if (f.pi) o.pi = f.pi;
+      if (f.holdNote) o.holdNote = f.holdNote;
       if (f.sites) o.sites = f.sites.map((st) => ({ label: st[0], a: l.addresses.find((a) => a.label === st[0]), qty: st[1], ship: '' }));
       pn.forEach((x, i) => {
         ship += 1; lr += 317; const st = site(i); const a = st ? o.sites[i].a : l.addresses[0]; const sid = 'S' + ship; if (st) o.sites[i].ship = sid; const qty = st ? st[1].reduce((t, q) => t + pcs(q), 0) : f.lines.reduce((t, q) => t + pcs(q.qty), 0);
@@ -2541,7 +2448,7 @@ class Component extends DCLogic {
     // 3. First PO saved today, not in the production queue
     c = cust({ name: 'Stonebridge Roads', plant: 'Udaipur bypass', industry: 'Road construction', product: J, sizes: 'L, XL', qty: '800', price: '₹245', owner: 'Amit', contacts: [{ name: 'D. Mathur', role: 'Purchase manager', dept: 'Purchase' }], addr: [['Udaipur site office', 'D. Mathur', 'Camp office, Km 18 bypass', 'Udaipur', 'Rajasthan', '313002', '0294 200 0000']] });
     history(c, ['12 Oct 2026', '16 Oct 2026', '22 Oct 2026', '29 Oct 2026', '12 Nov 2026'], 'Needs jackets for the night road crew.');
-    order(c, 'PO-4478', { custPo: 'SBR/2026/077', date: '25 Nov 2026', deliver: '30 Dec 2026', value: 196000, prod: 'Not in queue', holdNote: 'Waiting for the final size list.', pi: { no: 'PI/SSH/26-27/041', date: '25 Nov 2026', amt: 205800, adv: 205800, got: null, by: 'Owner' }, lines: [make(J, 'L / XL', '500 / 300', 'Not started')] });
+    order(c, 'PO-4478', { custPo: 'SBR/2026/077', date: '25 Nov 2026', deliver: '30 Dec 2026', value: 196000, prod: 'Not in queue', holdNote: 'Waiting for the final size list.', lines: [make(J, 'L / XL', '500 / 300', 'Not started')] });
 
     // 4. Packed, waiting to be dispatched
     c = cust({ name: 'Lakeview Dairy', plant: 'Anand plant', industry: 'Food', product: V, sizes: 'M, L', qty: '600', price: '₹110', owner: 'Neha', contacts: [{ name: 'P. Chauhan', role: 'Stores in-charge', dept: 'Stores' }], addr: [['Anand plant stores', 'P. Chauhan', 'Vithal Udyognagar, Plot 7', 'Anand', 'Gujarat', '388121', '02692 200 000']] });
@@ -2580,7 +2487,7 @@ class Component extends DCLogic {
     imported(c);
     order(c, 'PO-4309', { custPo: 'GQ/201', date: '7 Sep 2026', deliver: '8 Oct 2026', value: 96000, ready: '26 Sep 2026', packed: '28 Sep 2026', boxes: '2 boxes', lines: [make(J, 'M / L / XL', '100 / 200 / 100')], parts: [{ inv: 'SSH/26-27/2258', packed: '28 Sep 2026', sent: '29 Sep 2026', exp: '4 Oct 2026', del: '4 Oct 2026', got: 95904, ded: 96, paidOn: '30 Oct 2026' }] });
     order(c, 'PO-4396', { custPo: 'GQ/214', date: '13 Oct 2026', deliver: '20 Nov 2026', value: 192000, ready: '6 Nov 2026', packed: '9 Nov 2026', boxes: '3 boxes', lines: [make(J, 'M / L / XL', '200 / 400 / 200')], parts: [{ inv: 'SSH/26-27/2316', packed: '9 Nov 2026', sent: '10 Nov 2026', exp: '18 Nov 2026', hub: ['16 Nov 2026', 'Bengaluru hub'], boxes: 3 }] });
-    order(c, 'PO-4431', { custPo: 'GQ/226', date: '11 Nov 2026', deliver: '4 Dec 2026', value: 57000, pi: { no: 'PI/SSH/26-27/038', date: '11 Nov 2026', amt: 59850, adv: 30000, got: { date: '12 Nov 2026', ref: 'NEFT', by: 'Owner' }, by: 'Owner' }, prod: 'Ready to pack', ready: '24 Nov 2026', ptl: made(['11 Nov 2026', '18 Nov 2026', '20 Nov 2026', '24 Nov 2026']), lines: [make(V, 'M / L / XL', '150 / 300 / 150', 'Ready')] });
+    order(c, 'PO-4431', { custPo: 'GQ/226', date: '11 Nov 2026', deliver: '4 Dec 2026', value: 57000, prod: 'Ready to pack', ready: '24 Nov 2026', ptl: made(['11 Nov 2026', '18 Nov 2026', '20 Nov 2026', '24 Nov 2026']), lines: [make(V, 'M / L / XL', '150 / 300 / 150', 'Ready')] });
     order(c, 'PO-4465', { custPo: 'GQ/231', date: '22 Nov 2026', deliver: '24 Dec 2026', value: 240000, prod: 'Waiting', ptl: made(['22 Nov 2026', '', '', '']).slice(0, 1), lines: [make(J, 'M / L / XL', '300 / 500 / 200', 'Waiting')] });
 
     // 11. Buy-in items only, nothing to make
@@ -3121,10 +3028,6 @@ class Component extends DCLogic {
         if (b.file) add('supplier', Object.assign({ name: 'Supplier PO: ' + ln.item + ', ' + b.party, type: 'Supplier PO', date: b.ordered, file: b.file, note: 'The order we sent to the party.', facts: facts.concat([['File', b.file]]) }, own));
         (b.got || []).filter((g) => g.bill || g.file).forEach((g) => add('supplier', Object.assign({ no: g.bill, name: 'Supplier bill: ' + ln.item + ', ' + b.party, type: 'Supplier bill', date: g.date, file: g.file || '', note: 'Recorded when the goods came in.', facts: facts.slice(0, 2).concat([['Quantity received', g.qty.toLocaleString('en-IN')], ['File', g.file || 'Not uploaded']]) }, own))); }));
       o.lines.forEach((ln, li) => { if (ln.type === 'Make' && ln.job) add('prod', { no: 'Job ' + ln.job, name: ln.item, type: 'Production sheet', cust: o.customer, po: o.id, lead: l, date: ln.jobDate || o.date, by: by, note: ((v) => 'Version ' + v)((ln.vers || [0]).length) + ((q) => (q ? ' · last print: version ' + q.v + ', ' + q.at + ' by ' + q.by : ' · not printed yet'))((ln.prints || []).slice(-1)[0]), print: print({ kind: 'prod', po: o.id, li: li }) }); }); });
-    orders.forEach((o) => (o.mats || []).forEach((m) => { const own = { cust: o.customer, po: o.id, lead: leadOf(o.id), by: m.by }; const facts = [['Party', m.party], ['Material', m.item], ['Quantity', m.qty.toLocaleString('en-IN') + ' ' + m.unit], ['Amount', '₹' + m.amt.toLocaleString('en-IN')]];
-      if (m.no || m.file) add('supplier', Object.assign({ no: m.no, name: 'Supplier PO: ' + m.item + ', ' + m.party, type: 'Supplier PO', date: m.ordered, file: m.file, note: 'Raw material ordered for this PO.', facts: facts.concat([['Tentative date', m.tent], ['File', m.file || 'Not uploaded']]) }, own));
-      if (m.got && (m.got.bill || m.got.file)) add('supplier', Object.assign({ no: m.got.bill, name: 'Supplier bill: ' + m.item + ', ' + m.party, type: 'Supplier bill', date: m.got.date, file: m.got.file, note: 'Recorded when the material came in.', facts: facts.concat([['File', m.got.file || 'Not uploaded']]) }, own)); }));
-    orders.filter((o) => o.pi).forEach((o) => add('invoice', { no: o.pi.no, name: 'Proforma invoice', type: 'Proforma invoice', cust: o.customer, po: o.id, lead: leadOf(o.id), date: o.pi.date, by: 'Busy', note: 'Sent for an advance payment. Made in Busy.', facts: [['Total with GST', '₹' + o.pi.amt.toLocaleString('en-IN')], ['Advance', '₹' + o.pi.adv.toLocaleString('en-IN')], ['Received', o.pi.got ? 'On ' + o.pi.got.date : 'Not yet']] }));
     const invs = s.payments.map((p) => ({ inv: p.inv, pay: p, ship: s.shipments.find((x) => x.inv === p.inv) })).concat(s.shipments.filter((x) => x.inv && !s.payments.some((p) => p.inv === x.inv)).map((x) => ({ inv: x.inv, pay: null, ship: x })));
     invs.forEach((v) => { const id = v.ship ? poId(v.ship.po) : ''; const x = v.ship || {}; const p = v.pay;
       add('invoice', { no: v.inv, name: 'Tax invoice', type: 'Invoice', cust: p ? p.customer : x.customer, po: id, lead: leadOf(id), date: p && p.date ? p.date : (x.pack || {}).invDate || x.sent, by: 'Busy', note: 'Made in Busy. The system keeps its number and payment details.',
@@ -3199,7 +3102,7 @@ class Component extends DCLogic {
       const left = Math.round((TODAY - due) / MS); const paid = money(p.bal) <= 0; const late = !paid && due > 0 && left > 0;
       return Object.assign({}, p, { dedN: money(p.ded), terms: own ? terms : '45 days from the invoice (' + (o ? 'no terms on the PO' : 'PO is from before go-live') + ')', due: due ? show(due) : '', late: late,
         dueText: paid ? '' : due ? (left === 0 ? 'Due today' : 'Due ' + show(due)) : n ? 'Due ' + n + ' days after delivery' : 'Due on delivery',
-        status: paid ? 'Paid' : late ? left + ' day' + (left === 1 ? '' : 's') + ' late' : p.adv && money(p.received) <= money(p.adv) ? 'Advance received' : money(p.received) ? 'Part paid' : 'Not due yet',
+        status: paid ? 'Paid' : late ? left + ' day' + (left === 1 ? '' : 's') + ' late' : money(p.received) ? 'Part paid' : 'Not due yet',
         kind: paid ? 'green' : late ? 'red' : money(p.received) ? 'amber' : 'blue' });
     });
   }
@@ -3426,7 +3329,7 @@ class Component extends DCLogic {
       set: ['name', 'role', 'dept', 'phone', 'email'].reduce((m, k) => { m[k] = (e) => this.setState({ ctF: Object.assign({}, CF, { [k]: e.target.value }), ctErr: '' }); return m; }, {}) });
 
     // Employees (admin only)
-    const EMP_ACCESS = { Admin: 'Everything, and approves changes', Sales: 'Leads, projects, orders and payments for their own clients', Production: 'Production queue', Dispatch: 'Packing, dispatch and tracking', Accounts: 'Tracking and payments' };
+    const EMP_ACCESS = { Admin: 'Everything, and approves changes', Sales: 'Leads, clients, orders and payments for their own customers', Production: 'Production queue', Dispatch: 'Packing, dispatch and tracking', Accounts: 'Tracking and payments' };
     const EF = s.empF || {};
     const empStatusKind = (st) => (st === 'Active' ? 'green' : st === 'Invite sent' ? 'amber' : 'neutral');
     const empRows = s.employees.map((e) => ({
@@ -3558,17 +3461,12 @@ class Component extends DCLogic {
       }); });
     buyAll.forEach((r) => { r.pill = pill(lineKind(r.status)); r.tentText = r.tent || '–'; r.ref = r.item + ', ' + r.po; });
     buyAll.sort((a, b) => a.rank - b.rank || a.sortDay - b.sortDay);
-    const buyPass = (r, f) => f === 'All' || (f === 'To buy' ? r.toBuy : f === 'On order' ? !r.toBuy && r.status !== 'Received' : f === 'Late' ? r.late : r.status === 'Received');
-    const buyMine = buyAll.filter((r) => inScope(r.customer)); const buyParties = Array.from(new Set(buyMine.filter((r) => r.b).map((r) => r.party))).sort();
-    const buyPartySel = buyParties.indexOf(s.buyParty) >= 0 ? s.buyParty : ''; const buyPool = buyMine.filter((r) => !buyPartySel || (r.b && r.party === buyPartySel)); const buyFilter = s.buyFilter || 'All'; const buyList = buyPool.filter((r) => buyPass(r, buyFilter));
     const buyCols = (first) => [{ l: first, g: (r) => r.item }, { l: 'Party', g: (r) => (r.b ? r.party : '') }, { l: 'Quantity', t: 'num', g: (r) => r.qty }].concat([{ l: 'Buying price', t: 'num', g: (r) => r.rate }, { l: 'Tentative date', t: 'date', g: (r) => dateNo(r.tent) }, { l: 'Status', t: 'step', g: (r) => ['To buy', 'Ordered', 'Part received', 'Received'].indexOf(r.status) }, { l: 'Action' }]);
     const buyGrid = 'grid-template-columns: minmax(130px, 1.5fr) minmax(130px, 1.3fr) 106px 112px 128px 108px 116px';
     const buyText = (r) => [r.item, r.po, r.customer, r.b ? r.party : '', r.status].concat(r.b ? r.b.got.map((g) => g.bill) : []);
-    const tb = table('buyin', buyList, buyCols('Item / PO'), { one: 'entry', many: 'entries', def: 'Sort: late first', sig: [buyFilter, buyPartySel, s.mineOnly, s.role].join(), text: buyText });
     const poBuys = buyAll.filter((r) => r.po === P0.id);
     const tpb = table('pobuy', poBuys, buyCols('Item'), { one: 'entry', many: 'entries', size: 10, def: 'Sort: late first', sig: P0.id, text: buyText });
-    const by = { grid: buyGrid, none: buyList.length === 0, party: buyPartySel, setParty: (e) => this.setState({ buyParty: e.target.value }), parties: buyParties.map((v) => ({ v: v })), partyCls: 'fsel' + (buyPartySel ? ' fset' : ''), poHas: poBuys.length > 0,
-      filters: ['All', 'To buy', 'On order', 'Late', 'Received'].map((f) => ({ label: f + ' (' + buyPool.filter((r) => buyPass(r, f)).length + ')', on: buyFilter === f ? 'true' : 'false', style: chip(buyFilter === f), pick: () => this.setState({ buyFilter: f }) })) };
+    const by = { grid: buyGrid, poHas: poBuys.length > 0 };
     const lateBuys = buyAll.filter((r) => (r.late || r.after) && isMine(r.customer));
     const toBuys = buyAll.filter((r) => r.toBuy && isMine(r.customer));
     // place or change an order
@@ -3629,9 +3527,7 @@ class Component extends DCLogic {
     const orderHist = (P0) => {
     const h = [];
     h.push({ date: P0.date, title: P0.prod === 'Not in queue' || !P0.lines.some((x) => x.type === 'Make') || s.log.some((g) => g.text.indexOf(P0.id + ' added to the production queue') === 0) ? 'PO received' : 'PO received and added to the production queue', detail: (P0.custPo ? 'Customer PO ' + P0.custPo + ' · ' : '') + (P0.lines.some((x) => x.type === 'Make') ? 'production chart created' : 'nothing to make, buy-in items only') });
-    if (P0.pi) { h.push({ date: P0.pi.date, title: 'Proforma invoice ' + P0.pi.no, detail: 'Total ' + cash(P0.pi.amt) + ' · advance to receive ' + cash(P0.pi.adv) }); if (P0.pi.got) h.push({ date: P0.pi.got.date, title: 'Advance received', detail: cash(P0.pi.adv) + (P0.pi.got.ref ? ' · ' + P0.pi.got.ref : '') + (P0.pi.got.by ? ' · by ' + P0.pi.got.by : '') }); }
     P0.lines.forEach((x) => { (x.vers || []).filter((v) => v.v > 1).forEach((v) => h.push({ date: v.at.split(',')[0], title: 'Production sheet changed · Job ' + x.job + ' · version ' + v.v, detail: v.what + (v.note ? ' · ' + v.note : '') + ' · by ' + v.by })); (x.prints || []).forEach((v) => h.push({ date: v.at.split(',')[0], n: v.n, title: 'Production sheet printed · Job ' + x.job + ' · version ' + v.v, detail: v.at.split(', ')[1] + ' · by ' + v.by })); });
-    (P0.mats || []).forEach((m) => { h.push({ date: m.ordered, title: 'Raw material ordered · ' + m.item, detail: m.qty.toLocaleString('en-IN') + ' ' + m.unit + ' from ' + m.party + (m.by ? ' · by ' + m.by : '') }); if (m.got) h.push({ date: m.got.date, title: 'Raw material received · ' + m.item, detail: m.party + (m.got.bill ? ' · bill ' + m.got.bill : '') + (m.got.by ? ' · by ' + m.got.by : '') }); });
     (P0.reminders || []).forEach((r, i) => h.push({ date: r.date, title: 'Customer reminder ' + (i + 1), detail: r.via + ': ' + r.note + (r.by ? ' · logged by ' + r.by : '') }));
     s.requests.filter((r) => r.po === P0.id).forEach((r) => h.push({ date: '25 Nov 2026', title: 'Priority request · ' + r.status, detail: 'Asked by ' + r.by + ': ' + r.reason }));
     s.log.filter((g) => g.text.indexOf(P0.id) >= 0 && !/ added at position | added to the production queue | started production| moved to | made items ready/.test(g.text)).forEach((g) => { const m = g.detail.match(/(\d{1,2} [A-Z][a-z]{2} \d{4})/); h.push({ date: m ? m[1] : '', title: g.text, detail: g.detail.replace(/ · \d{1,2} [A-Z][a-z]{2} \d{4}$/, '') }); });
@@ -3661,12 +3557,12 @@ class Component extends DCLogic {
       itemsSummary: P0.lines.length + ' item' + (P0.lines.length === 1 ? '' : 's') + ' · ' + P0.lines.filter((x) => x.type === 'Make').length + ' to make, ' + P0.lines.filter((x) => x.type === 'Buy-in').length + ' to buy in',
       totalPcs: P0.lines.reduce((t, x) => t + sumQty(x.qty), 0).toLocaleString('en-IN') + ' units',
       steps: (function () {
-        const I = P0.pi; const paid = !poLive && isComplete(P0.id);
-        const labels = ['PO received'].concat(I ? ['Advance'] : [], makeN ? ['In queue', 'In production'] : [], !makeN || PR.stage === 'Waiting for buy-in' ? ['Buy-in items'] : [], ['Ready to pack', 'Packed', 'Dispatched', 'Delivered', 'Paid']);
+        const paid = !poLive && isComplete(P0.id);
+        const labels = ['PO received'].concat(makeN ? ['In queue', 'In production'] : [], !makeN || PR.stage === 'Waiting for buy-in' ? ['Buy-in items'] : [], ['Ready to pack', 'Packed', 'Dispatched', 'Delivered', 'Paid']);
         const name = paid ? 'Paid' : PR.stage === 'Not in queue' ? 'PO received' : { 'Waiting': 'In queue', 'Waiting for buy-in': 'Buy-in items' }[PR.stage] || PR.stage;
         const cur = labels.indexOf(name); const q0 = (P0.ptl || []).find((e) => e.stage === 'Added to queue'); const endE = PS0.map((x) => (x.trk || []).find((e) => e.stage === 'Delivered')).filter(Boolean).pop();
-        const dates = { 'PO received': P0.date, 'Advance': I && I.got ? I.got.date : 'not received', 'In queue': q0 ? q0.at.split(',')[0] : P0.date, 'In production': name === 'In production' ? 'now' : '', 'Ready to pack': P0.prodDone || '', 'Packed': P0.packed || '', 'Dispatched': (PS0.find((x) => x.sent) || {}).sent || '', 'Delivered': endE ? endE.at.split(',')[0] : '', 'Paid': paid ? PS0.map((x) => ((payFor(x.inv) || {}).got || []).slice(-1)[0]).filter(Boolean).map((g) => g.date).pop() || '' : '' };
-        return labels.map((lb, i) => { const wait = lb === 'Advance' && !I.got; const ok = (i < cur || paid) && !wait; const on = (i === cur && !paid) || wait; return { label: lb, date: i <= cur || lb === 'Advance' ? dates[lb] || '' : '', arrow: i < labels.length - 1,
+        const dates = { 'PO received': P0.date, 'In queue': q0 ? q0.at.split(',')[0] : P0.date, 'In production': name === 'In production' ? 'now' : '', 'Ready to pack': P0.prodDone || '', 'Packed': P0.packed || '', 'Dispatched': (PS0.find((x) => x.sent) || {}).sent || '', 'Delivered': endE ? endE.at.split(',')[0] : '', 'Paid': paid ? PS0.map((x) => ((payFor(x.inv) || {}).got || []).slice(-1)[0]).filter(Boolean).map((g) => g.date).pop() || '' : '' };
+        return labels.map((lb, i) => { const ok = i < cur || paid; const on = i === cur && !paid; return { label: lb, date: i <= cur ? dates[lb] || '' : '', arrow: i < labels.length - 1,
           dot: 'width: 10px; height: 10px; border-radius: 50%; flex: none; ' + (ok ? 'background: #15803D' : on ? 'background: #C2410C; box-shadow: 0 0 0 4px #FDEEE6' : 'background: #D6D6CF'),
           text: 'font-size: 13px; ' + (on ? 'font-weight: 700; color: #1B1E23' : ok ? 'color: #1B1E23' : 'color: #5D6470') }; });
       })(),
@@ -3689,51 +3585,6 @@ class Component extends DCLogic {
       readyBox0: '', readyText: PR.stage === 'Packed' ? 'Packed. Dispatch it when the goods leave.' : readyLines === P0.lines.length ? 'All items are ready. Pack the order.' : readyLines + ' of ' + P0.lines.length + ' items ready. It can be packed when all are ready.',
       readyBox: 'font-size: 14px; padding: 10px 12px; border-radius: 8px; ' + (readyLines === P0.lines.length ? 'background: #E7F4EC; color: #15803D' : 'background: #FBF1DF; color: #8A4B05')
     });
-
-    // Proforma invoice: only for the rare customer who pays before we start. Made in Busy, typed here.
-    const I0 = P0.pi; const IF0 = s.piF || {}; const putPi = (x) => this.setState({ piFor: '', piErr: '', orders: s.orders.map((o) => (o.id === P0.id ? Object.assign({}, o, { pi: x }) : o)) });
-    const sentAny = s.shipments.some((x) => x.orderId === P0.id && x.state !== 'packed');
-    const pi = { show: !!I0 || (poLive && !sentAny), has: !!I0, canAdd: !I0, canEdit: !!I0 && !I0.got && poLive && !sentAny, canGet: !!I0 && !I0.got && poLive && !sentAny,
-      pill: pill(I0 && I0.got ? 'green' : 'amber'), pillText: I0 && I0.got ? 'Advance received' : 'Advance not received',
-      note: !I0 ? 'Only if this customer pays before we start. Make a proforma invoice in Busy and type it here.' : I0.got ? 'It is taken off the final invoice when the order is dispatched.' : sentAny || !poLive ? 'Dispatched before the advance came. Collect the full amount on the invoice.' : 'Not received yet. Production does not wait for it.',
-      facts: I0 ? [['Proforma invoice', I0.no], ['Date', I0.date], ['Total with GST', cash(I0.amt)], ['Advance', cash(I0.adv)]].concat(I0.got ? [['Received on', I0.got.date + (I0.got.ref ? ' · ' + I0.got.ref : '')]] : []).map((r) => ({ k: r[0], v: r[1] })) : [],
-      editOpen: s.piFor === 'edit', getOpen: s.piFor === 'get', info: s.piFor === 'get' && I0 ? P0.id + ' · ' + P0.customer + ' · ' + cash(I0.adv) + ' against ' + I0.no : P0.id + ' · ' + P0.customer + ' · order value ' + P0.value + ' before GST', f: IF0, err: s.piErr || '',
-      set: ['no', 'date', 'amt', 'adv', 'got', 'ref'].reduce((m, k) => { m[k] = (e) => this.setState({ piErr: '', piF: Object.assign({}, this.state.piF, { [k]: e.target.value }) }); return m; }, {}),
-      edit: () => this.setState({ piFor: 'edit', piErr: '', piF: I0 ? { no: I0.no, date: isoOf(I0.date), amt: String(I0.amt), adv: String(I0.adv) } : { no: '', date: '2026-11-25', amt: '', adv: '' } }),
-      get: () => this.setState({ piFor: 'get', piErr: '', piF: { got: '2026-11-25', ref: '' } }),
-      save: (e) => { if (e && e.preventDefault) e.preventDefault(); const errs = {};
-        if (s.piFor === 'get') { if (!IF0.got) errs['pi-got'] = 'Enter the date.'; if (Object.keys(errs).length) { this.setState({ piErr: this.markErrs(errs) }); return; }
-          putPi(Object.assign({}, I0, { got: { date: this.fmt(IF0.got), ref: String(IF0.ref || '').trim(), by: me } })); this.say('Advance of ' + cash(I0.adv) + ' received for ' + P0.id + '.'); return; }
-        const no = String(IF0.no || '').trim(); const amt = Math.round(decOf(IF0.amt)); const adv = Math.round(decOf(IF0.adv)); const key = (v) => String(v || '').replace(/\s+/g, '').toLowerCase(); const twin = s.orders.concat(s.closedOrders).find((o) => o.id !== P0.id && o.pi && key(o.pi.no) === key(no));
-        if (!no) errs['pi-no'] = 'Enter the number from Busy.'; else if (twin) errs['pi-no'] = 'This number is already used for ' + twin.id + '.'; if (!IF0.date) errs['pi-date'] = 'Enter the date.'; if (!amt) errs['pi-amt'] = 'Enter the total.'; if (!adv) errs['pi-adv'] = 'Enter the advance.'; else if (amt && adv > amt) errs['pi-adv'] = 'The advance cannot be more than the total.';
-        if (Object.keys(errs).length) { this.setState({ piErr: this.markErrs(errs) }); return; }
-        putPi({ no: no, date: this.fmt(IF0.date), amt: amt, adv: adv, got: null, by: me }); this.say('Proforma invoice saved on ' + P0.id + '.'); } };
-
-    // Raw material for the Make items: the orders we placed with fabric, tape and other suppliers. Production does not wait for it.
-    const MT = P0.mats || []; const MF = s.mtF || {}; const MX = MT.find((m) => m.id === s.mtId); const hasMake = P0.lines.some((x) => x.type === 'Make');
-    const putMats = (fn) => this.setState((st) => ({ mtFor: '', mtErr: '', orders: st.orders.map((o) => (o.id === P0.id ? Object.assign({}, o, { mats: fn(o.mats || []) }) : o)) }));
-    const matQty = (m) => m.qty.toLocaleString('en-IN') + ' ' + m.unit;
-    const mt = { show: MT.length > 0 || (poLive && hasMake && !!P0.needMat), canAdd: poLive && hasMake, note: MT.length ? MT.filter((m) => m.got).length + ' of ' + MT.length + ' received' : 'Fabric, tape and other material bought for this PO. Nothing saved yet.',
-      add: () => this.setState({ mtFor: 'edit', mtId: '', mtErr: '', mtF: { item: '', party: '', qty: '', unit: 'metres', amt: '', no: '', ordered: '2026-11-25', tent: '', file: '' } }),
-      rows: MT.map((m) => { const late = !m.got && poLive && dayNo(m.tent) < dayNo(TDAY); return { title: m.item + ' · ' + matQty(m), pill: pill(m.got ? 'green' : late ? 'red' : 'blue'), status: m.got ? 'Received' : late ? 'Late' : 'Ordered',
-        sub: m.party + ' · ' + cash(m.amt) + (m.no ? ' · Supplier PO ' + m.no : ''), when: 'Ordered ' + m.ordered + (m.got ? ' · came in ' + m.got.date + (m.got.bill ? ' · bill ' + m.got.bill : '') : ' · expected ' + m.tent), can: poLive && !m.got,
-        editAria: 'Edit ' + m.item, removeAria: 'Remove ' + m.item, getAria: 'Mark ' + m.item + ' received',
-        edit: () => this.setState({ mtFor: 'edit', mtId: m.id, mtErr: '', mtF: { item: m.item, party: m.party, qty: String(m.qty), unit: m.unit, amt: String(m.amt), no: m.no || '', ordered: isoOf(m.ordered), tent: isoOf(m.tent), file: m.file || '' } }),
-        get: () => this.setState({ mtFor: 'get', mtId: m.id, mtErr: '', mtF: { got: '2026-11-25', bill: '', file: '' } }),
-        remove: () => { putMats((list) => list.filter((x) => x.id !== m.id)); this.say(m.item + ' removed.', 'Undo', () => putMats((list) => (list.some((x) => x.id === m.id) ? list : list.concat([m])))); } }; }),
-      open: s.mtFor === 'edit' || (s.mtFor === 'get' && !!MX), isEdit: s.mtFor === 'edit', isGet: s.mtFor === 'get', title: s.mtFor === 'get' ? 'Mark material received' : MX ? 'Edit supplier PO' : 'Add supplier PO', saveLabel: s.mtFor === 'get' ? 'Mark received' : MX ? 'Save changes' : 'Save supplier PO', fileLabel: s.mtFor === 'get' ? 'Supplier bill file (optional)' : 'Supplier PO file (optional)',
-      info: s.mtFor === 'get' && MX ? MX.item + ' · ' + matQty(MX) + ' from ' + MX.party : 'Material for ' + P0.id + ' · ' + P0.customer, f: MF, err: s.mtErr || '',
-      parties: Array.from(new Set(s.orders.concat(s.closedOrders).reduce((a, o) => a.concat((o.mats || []).map((m) => m.party)), []))).sort().map((v) => ({ v: v })),
-      set: ['item', 'party', 'qty', 'unit', 'amt', 'no', 'ordered', 'tent', 'got', 'bill'].reduce((r, k) => { r[k] = (e) => this.setState({ mtErr: '', mtF: Object.assign({}, this.state.mtF, { [k]: e.target.value }) }); return r; }, {}),
-      setFile: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.setState({ mtF: Object.assign({}, this.state.mtF, { file: f.name }) }); },
-      save: (e) => { if (e && e.preventDefault) e.preventDefault(); const errs = {}; const bad = () => { if (!Object.keys(errs).length) return false; this.setState({ mtErr: this.markErrs(errs) }); return true; };
-        if (s.mtFor === 'get') { if (!MF.got) errs['mt-got'] = 'Enter the date.'; else if (MF.got > '2026-11-25') errs['mt-got'] = 'This date has not come yet.'; else if (MF.got < isoOf(MX.ordered)) errs['mt-got'] = 'This is before the order date, ' + MX.ordered + '.'; if (bad()) return;
-          const got = { date: this.fmt(MF.got), bill: String(MF.bill || '').trim(), file: MF.file || '', by: me }; putMats((list) => list.map((x) => (x.id === MX.id ? Object.assign({}, x, { got: got }) : x))); this.say(MX.item + ' received.'); return; }
-        const item = String(MF.item || '').trim(); const party = String(MF.party || '').trim(); const qty = decOf(MF.qty); const amt = decOf(MF.amt);
-        if (!item) errs['mt-item'] = 'Enter the material.'; if (!party) errs['mt-party'] = 'Enter the party name.'; if (!qty) errs['mt-qty'] = 'Enter the quantity.'; if (!amt) errs['mt-amt'] = 'Enter the amount.'; if (!MF.ordered) errs['mt-ordered'] = 'Choose the order date.'; if (!MF.tent) errs['mt-tent'] = 'Choose the date the party gave.'; else if (MF.ordered && MF.tent < MF.ordered) errs['mt-tent'] = 'This is before the order date.';
-        if (bad()) return;
-        const rec = Object.assign({ by: me, got: null }, MX || { id: 'M' + Date.now() }, { item: item, party: party, qty: qty, unit: MF.unit || 'metres', amt: amt, no: String(MF.no || '').trim(), ordered: this.fmt(MF.ordered), tent: this.fmt(MF.tent), file: MF.file || '' });
-        putMats((list) => (MX ? list.map((x) => (x.id === MX.id ? rec : x)) : list.concat([rec]))); this.say(MX ? 'Supplier PO updated.' : item + ' saved on ' + P0.id + '.'); } };
 
     const stampOrder = (x, stage, extra) => Object.assign({}, x, extra || {}, { ptl: (x.ptl || []).concat([{ stage: stage, at: nowAt(), by: me }]) });
     const qList = s.qDraft || s.queue;
@@ -3790,7 +3641,7 @@ class Component extends DCLogic {
         id: id, pos: i + 1, customer: o.customer, deliver: o.deliver, prod: o.prod, make: makeText(o),
         since: added ? added.at : o.date, waitText: added ? durText(NOWMS() - atMs(added.at)) + ' in the queue' : '',
         stage: stageLabel, stagePill: pill(o.prod === 'In production' ? 'blue' : o.prod === 'Waiting' ? 'neutral' : 'green'),
-        stageSince: o.prod === 'In production' && cs ? 'since ' + cs.at + ' · ' + durText(NOWMS() - atMs(cs.at)) : o.prod === 'Waiting' ? 'Production not started' + (o.pi && !o.pi.got ? ' · advance not received' : '') : '',
+        stageSince: o.prod === 'In production' && cs ? 'since ' + cs.at + ' · ' + durText(NOWMS() - atMs(cs.at)) : o.prod === 'Waiting' ? 'Production not started' : '',
         bar: PSTAGES.slice(1, 6).map((st, k) => ({ style: 'height: 6px; flex: 1; border-radius: 3px; background: ' + (o.prod === 'In production' && k + 1 < ci ? '#15803D' : o.prod === 'In production' && k + 1 === ci ? '#C2410C' : '#E4E4DE') })),
         daysText: dl.text, daysStyle: dl.style,
         pillStyle: pill(prodKind(o.prod)),
@@ -4068,8 +3919,6 @@ class Component extends DCLogic {
       this.say(label + (EX ? ' packing updated.' : ' packed. Print the documents, then dispatch.'));
     };
     const DSx = s.shipments.find((x) => x.id === s.dsFor && x.state === 'packed'); const DF = s.dsF || {};
-    // What is left of the advance, after the invoices already sent for this order.
-    const advLeft = (o) => (o && o.pi && o.pi.got ? Math.max(0, o.pi.adv - s.shipments.filter((y) => y.orderId === o.id).reduce((a, y) => a + ((y.pack || {}).advUsed || 0), 0)) : 0);
     const saveDispatch = () => {
       const x = s.shipments.find((y) => y.id === s.dsFor);
       if (!x || x.state !== 'packed') { this.setState({ dsErr: 'This order is already dispatched.' }); return; }
@@ -4080,9 +3929,9 @@ class Component extends DCLogic {
       if (!(DF.lr || '').trim()) errs['ds-lr'] = 'Enter the GR / LR number.';
       if (Object.keys(errs).length) { this.setState({ dsErr: this.markErrs(errs) }); return; }
       const O = s.orders.find((o) => o.id === x.orderId); const grNo = DF.lr.trim();
-      const total = Math.round(nQ(DF.invAmt)); const adv = Math.min(advLeft(O), total); const left0 = total - adv; const invDate = this.fmt(DF.invDate);
+      const total = Math.round(nQ(DF.invAmt)); const invDate = this.fmt(DF.invDate);
       const done = Object.assign({}, x, { inv: inv, carrier: DF.carrier, lr: 'GR ' + grNo, sent: '25 Nov 2026', exp: this.fmt(DF.exp) || '2 Dec 2026', state: 'transit', late: 'On time',
-        pack: Object.assign({}, x.pack, { invDate: invDate, invDateIso: DF.invDate, invAmt: String(total), advUsed: adv, addl: addlFor((x.pack || {}).addl, inv), station: DF.station || '', grNo: grNo, grDate: this.fmt(DF.grDate) || '25 Nov 2026', grPaid: DF.grPaid !== false, cc: DF.cc !== false, door: DF.door !== false, note: DF.note || '' }),
+        pack: Object.assign({}, x.pack, { invDate: invDate, invDateIso: DF.invDate, invAmt: String(total), addl: addlFor((x.pack || {}).addl, inv), station: DF.station || '', grNo: grNo, grDate: this.fmt(DF.grDate) || '25 Nov 2026', grPaid: DF.grPaid !== false, cc: DF.cc !== false, door: DF.door !== false, note: DF.note || '' }),
         trk: (x.trk || []).concat([{ stage: 'Dispatched', at: nowAt(), src: 'by ' + me, place: 'Faridabad', note: 'Handed to ' + DF.carrier + ', GR ' + grNo }]) });
       const shipsAfter = s.shipments.map((y) => (y.id === x.id ? done : y));
       const allSent = !O || !O.sites || O.sites.every((st) => st.ship && (shipsAfter.find((y) => y.id === st.ship) || {}).state !== 'packed');
@@ -4091,7 +3940,7 @@ class Component extends DCLogic {
       this.setState({
         shipments: shipsAfter, dsFor: '', dsErr: '', openShip: x.id, shipFilter: 'All', lastShip: x.id,
         orders: closed ? s.orders.filter((o) => o.id !== O.id) : s.orders, closedOrders: closed ? s.closedOrders.concat([closed]) : s.closedOrders,
-        payments: s.payments.concat([{ inv: inv, date: invDate, customer: x.customer, amount: cash(total), received: cash(adv), adv: adv ? cash(adv) : '', ded: '–', bal: cash(left0), days: left0 ? Math.max(0, dayNo(TDAY) - dayNo(invDate)) + ' days' : '–', status: !left0 ? 'Paid' : adv ? 'Advance received' : 'Not due yet', kind: !left0 ? 'green' : adv ? 'amber' : 'blue' }]),
+        payments: s.payments.concat([{ inv: inv, date: invDate, customer: x.customer, amount: cash(total), received: cash(0), ded: '–', bal: cash(total), days: Math.max(0, dayNo(TDAY) - dayNo(invDate)) + ' days', status: 'Not due yet', kind: 'blue' }]),
         leads: CL ? s.leads.map((l) => (l.id === CL.id ? Object.assign({}, l, { activity: [{ date: '25 Nov 2026', type: 'Dispatched', by: me, note: x.po + ' · ' + inv + ' by ' + DF.carrier + ' GR ' + grNo + ' · ' + ((x.pack || {}).cartons || []).length + ' cartons to ' + shortAddr(x.addrObj || {}), next: '' }].concat(l.activity) }) : l)) : s.leads,
         screen: 'tracking', tb: Object.assign({}, s.tb, { ships: { size: ((s.tb || {}).ships || {}).size, find: x.id } })
       });
@@ -4099,14 +3948,8 @@ class Component extends DCLogic {
       this.say(x.po + ' dispatched. It is now in Tracking.' + (left ? ' ' + left + ' other site' + (left > 1 ? 's are' : ' is') + ' still to be packed or dispatched.' : ''));
     };
     const DSo = (DSx && s.orders.find((o) => o.id === DSx.orderId)) || { value: '', lines: [] };
-    const DSa = (() => {
-      const I = DSo.pi; if (!I) return { text: '' };
-      if (!I.got) return { text: 'The advance of ' + cash(I.adv) + ' on proforma invoice ' + I.no + ' has not been received yet.' };
-      const have = advLeft(DSo); const tot = Math.round(nQ(DF.invAmt)); const use = Math.min(have, tot);
-      return { ok: true, text: 'Advance received: ' + cash(have) + '.' + (tot ? ' Balance after the advance: ' + cash(tot - use) + '.' + (have > tot && !DSo.sites ? ' The advance is ' + cash(have - tot) + ' more than the invoice. Check the total.' : '') : ' It is taken off the invoice.') };
-    })();
     const ds = DSx ? { open: true, title: DSx.po + ' · ' + DSx.customer, info: ((DSx.pack || {}).cartons || []).length + ' cartons · to ' + shortAddr(DSx.addrObj || {}),
-      valueHint: 'Order value for this shipment: ' + cash(shareOf(DSo, nQ((DSx.pack || {}).orderQty))) + ' before GST.', advText: DSa.text, advStyle: 'margin: 0; font-size: 14px; padding: 10px 12px; border-radius: 8px; ' + (DSa.ok ? 'background: #E7F4EC; color: #15803D' : 'background: #FBF1DF; color: #8A4B05'),
+      valueHint: 'Order value for this shipment: ' + cash(shareOf(DSo, nQ((DSx.pack || {}).orderQty))) + ' before GST.',
       f: DF, hasErr: !!s.dsErr, err: s.dsErr, save: saveDispatch, close: () => this.setState({ dsFor: '', dsErr: '' }),
       set: ['inv', 'invDate', 'invAmt', 'carrier', 'station', 'lr', 'grDate', 'exp', 'note'].reduce((m, k) => { m[k] = (e) => this.setState({ dsF: Object.assign({}, this.state.dsF, { [k]: e.target.value }), dsErr: '' }); return m; }, {}),
       tick: ['grPaid', 'cc', 'door'].reduce((m, k) => { m[k] = (e) => this.setState({ dsF: Object.assign({}, this.state.dsF, { [k]: !!e.target.checked }) }); return m; }, {}) } : { open: false };
@@ -4199,14 +4042,14 @@ class Component extends DCLogic {
         open: goTo('lead', { leadId: c.id, leadPoSel: '' }), rowGo: rowGo(goTo('lead', { leadId: c.id, leadPoSel: '' })) };
     });
     const tc = table('clients', clientRows, [{ l: 'Customer / plant', g: (r) => r.name }, { l: 'Industry', g: (r) => r.industry }, { l: 'Orders', t: 'num', g: (r) => numOf(r.orders) }, { l: 'Order value', t: 'num', g: (r) => numOf(r.value) }, { l: 'Outstanding', t: 'num', g: (r) => numOf(r.out) }, { l: 'Latest order', g: (r) => r.latest }, { l: 'Handler', g: (r) => r.owner }],
-      { one: 'project', many: 'projects', sig: s.role, text: (r) => [r.name, r.plant, r.industry, r.latest, r.owner] });
+      { one: 'client', many: 'clients', sig: s.role, text: (r) => [r.name, r.plant, r.industry, r.latest, r.owner] });
     const payPass = (p, f) => (f === 'All' ? true : f === 'Late' ? p.kind === 'red' : f === 'Paid' ? p.kind === 'green' : p.kind !== 'green');
     const payAll = s.payments.filter((p) => inScope(p.customer));
     const openPay = (inv) => goTo('payments', { payInv: inv, rpF: null, rpErr: '' });
     const shipByInv = {}; s.shipments.forEach((x) => { if (x.state !== 'packed') shipByInv[x.inv] = x; });
     const delivOf = (inv) => { const x = shipByInv[inv]; if (!x) return { dvText: '–', dvSub: 'Before go-live', dvStyle: '', dvSort: '' }; const st = shipStatus(x); const e = (x.trk || []).find((y) => y.stage === 'Delivered');
       return { dvText: st === 'Overdue' ? x.late : st, dvSub: st === 'Delivered' ? (e ? 'on ' + e.at.split(',')[0] : '') : 'Expected ' + x.exp, dvStyle: st === 'Overdue' ? 'color: #B91C1C; font-weight: 600' : st === 'Delivered' ? 'color: #15803D; font-weight: 600' : '', dvSort: ['Overdue', 'In transit', 'Out for delivery', 'Delivered'].indexOf(st) }; };
-    const payRows = payAll.filter((p) => payPass(p, s.payF)).map((p) => Object.assign({}, p, delivOf(p.inv), { dedText: [p.adv ? 'Advance' : '', p.ded === '–' ? '' : p.ded].filter(Boolean).join(' · '), date: p.date || '–', pillStyle: pill(p.kind), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }));
+    const payRows = payAll.filter((p) => payPass(p, s.payF)).map((p) => Object.assign({}, p, delivOf(p.inv), { dedText: [p.ded === '–' ? '' : p.ded].filter(Boolean).join(' · '), date: p.date || '–', pillStyle: pill(p.kind), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }));
     const tp = table('payments', payRows, [{ l: 'Invoice', g: (r) => r.inv }, { l: 'Customer', g: (r) => r.customer }, { l: 'Amount', t: 'num', g: (r) => numOf(r.amount) }, { l: 'Received', t: 'num', g: (r) => numOf(r.received) }, { l: 'Balance', t: 'num', g: (r) => numOf(r.bal) }, { l: 'Days', t: 'num', g: (r) => numOf(r.days) }, { l: 'Delivery', t: 'step', g: (r) => r.dvSort }, { l: 'Status', g: (r) => r.status }],
       { one: 'invoice', many: 'invoices', def: 'Sort: as in Busy', sig: [s.payF, s.mineOnly, s.role].join(), text: (r) => [r.inv, r.customer, r.date, r.status, r.amount, r.dvText, (shipByInv[r.inv] || {}).lr, (shipByInv[r.inv] || {}).carrier] });
     const sumOf = (list, k) => list.reduce((t, p) => t + num0(p[k]), 0);
@@ -4235,7 +4078,7 @@ class Component extends DCLogic {
           const put = (v) => self.setState({ payments: self.state.payments.map((y) => (y.inv === PDx.inv ? v : y)) });
           self._dirty = false; put(now); self.setState({ rpF: null, rpErr: '' }); self.say(left ? 'Payment saved. ' + cash(left) + ' still to receive on ' + PDx.inv + '.' : PDx.inv + ' is paid in full.', 'Undo', () => put(was)); },
         hasGot: !!(PDx.got || []).length, got: (PDx.got || []).slice().reverse().map((g) => ({ a: g.date + ' · ' + cash(g.amt) + ' received' + (g.cut ? ' · ' + g.cut + ' cut' : ''), b: (g.ref ? 'Ref. ' + g.ref + ' · ' : '') + 'entered by ' + g.by })),
-        facts: [['Invoice date', PDx.date || '–'], ['Grand total', PDx.amount], ['Received', PDx.received + (PDx.adv ? ' (' + (PDx.adv === PDx.received ? 'advance' : PDx.adv + ' as advance') + ')' : '')], ['Deductions', PDx.ded === '–' ? 'None' : PDx.ded], ['Days since invoice', PDx.days === '–' ? 'Settled' : PDx.days], ['Payment terms', PDx.terms]].concat(PDx.dueText ? [['Due', PDx.dueText.replace(/^Due /, '')]] : [], [ ['Order', sh ? sh.po : 'Before go-live, not in the system'], ['Shipment', sh ? sh.carrier + ' · ' + sh.lr + ' · ' + shipStatus(sh) : 'Before go-live, not in the system']]).map((r) => ({ k: r[0], v: r[1] })),
+        facts: [['Invoice date', PDx.date || '–'], ['Grand total', PDx.amount], ['Received', PDx.received], ['Deductions', PDx.ded === '–' ? 'None' : PDx.ded], ['Days since invoice', PDx.days === '–' ? 'Settled' : PDx.days], ['Payment terms', PDx.terms]].concat(PDx.dueText ? [['Due', PDx.dueText.replace(/^Due /, '')]] : [], [ ['Order', sh ? sh.po : 'Before go-live, not in the system'], ['Shipment', sh ? sh.carrier + ' · ' + sh.lr + ' · ' + shipStatus(sh) : 'Before go-live, not in the system']]).map((r) => ({ k: r[0], v: r[1] })),
         hasShip: !!sh, bar: view.bar, tl: view.tl, openShip: sh ? goTo('tracking', { openShip: sh.id, shipFilter: 'All' }) : () => {}, hasLead: !!c, openLead: c ? openLead(c) : () => {} };
     })(this) : { open: false, facts: [] };
     // The dashboard counts everything for Admin, and only their own customers for Sales.
@@ -4247,7 +4090,7 @@ class Component extends DCLogic {
     const openCount = visibleLeads.filter((l) => isOpenStage(l.stage)).length;
     const LC = isClient(L);
     const D = this.docVals({ me: me, L: L, pill: pill, chip: chip }); po.sheets = D.sheetRows(P0);
-    const openUpload = () => this.setState(Object.assign({ screen: 'orders', upQueueNow: true, upMat: false, upF: {}, upLines: null, uploadOpen: true, uploadDone: false, upLead: L.id, pdfLead: L.id, upErr: '', upRepeat: isClient(L), upDdOpen: false }, chartFrom(L.custom)));
+    const openUpload = () => this.setState(Object.assign({ screen: 'orders', upQueueNow: true, upF: {}, upLines: null, uploadOpen: true, uploadDone: false, upLead: L.id, pdfLead: L.id, upErr: '', upRepeat: isClient(L), upDdOpen: false }, chartFrom(L.custom)));
     // The steps of one order, from the PO to the payment. A PO for many sites can have many parcels and invoices.
     const orderSteps = (o, live, entries, T) => {
       const day = T.day; const ships = shipsOf(o.id); const sent = ships.filter((x) => x.state !== 'packed'); const boxed = ships.filter((x) => x.state === 'packed'); const sites = (o.sites && o.sites.length) || 1;
@@ -4266,13 +4109,13 @@ class Component extends DCLogic {
       orderHist(o).slice().reverse().forEach((h) => {
         if (/^PO received/.test(h.title)) { if (!has(0, 'PO received')) rows[0].push({ date: h.date, type: h.title, note: h.detail }); return; }
         if (/^Customer reminder/.test(h.title) && entries.some((e) => /reminder/i.test(e.type) && e.date === h.date)) return;
-        rows[/^(Proforma|Advance)/.test(h.title) ? 0 : /^(Raw material|Production sheet)/.test(h.title) ? 1 : /packed/i.test(h.title) ? 2 : /dispatched/i.test(h.title) ? 3 : 1].push({ date: h.date, type: h.title.replace(/^Production · /, ''), note: h.detail });
+        rows[/^Production sheet/.test(h.title) ? 1 : /packed/i.test(h.title) ? 2 : /dispatched/i.test(h.title) ? 3 : 1].push({ date: h.date, type: h.title.replace(/^Production · /, ''), note: h.detail });
       });
       const track = (i, e, x) => rows[i].push({ date: e.at.split(',')[0], time: (e.at.split(', ')[1] || ''), type: e.stage, src: e.src === 'auto' ? 'from the transporter website' : e.src, note: [many ? x.po : '', e.place, e.note].filter(Boolean).join(' · ') });
       const pk = has(2, 'Packed'); const ds = has(3, 'Dispatched'); const dl = has(4, 'Delivered');
       ships.forEach((x) => (x.trk || []).forEach((e) => { if (e.stage === 'Packed') { if (!pk) track(2, e, x); } else if (e.stage === 'Packing changed') { if (!has(2, 'Packing changed')) track(2, e, x); } else if (e.stage === 'Dispatched') { if (!ds) track(3, e, x); } else if (e.stage !== 'Delivered' || !dl) track(4, e, x); }));
       const part = (n, word) => n + ' of ' + sites + ' sites ' + word; const qpos = s.queue.indexOf(o.id) + 1; const toTrack = (x) => goTo('tracking', { openShip: x.id, shipFilter: 'All' });
-      const sentBy = sent.length === 1 ? sent[0].carrier + ' · ' + sent[0].lr + ' · ' + sent[0].sent : sent.length + ' parcels'; const hints = [o.date + (o.custPo ? ' · Customer PO ' + o.custPo : '') + (o.pi ? (o.pi.got ? ' · Advance received' : live ? ' · Advance not received' : '') : ''), made ? (o.prodDone ? 'Ready on ' + o.prodDone : '') : o.prod === 'Not in queue' ? 'Not in the production queue yet' : o.prod === 'Ready to pack' ? (o.lines.some((x) => x.type === 'Make') ? 'Made items ready · waiting for buy-in items' : 'Nothing to make · waiting for buy-in items') : o.prod === 'In production' ? 'In production now' : 'Waiting · #' + qpos + ' of ' + s.queue.length + ' in queue',
+      const sentBy = sent.length === 1 ? sent[0].carrier + ' · ' + sent[0].lr + ' · ' + sent[0].sent : sent.length + ' parcels'; const hints = [o.date + (o.custPo ? ' · Customer PO ' + o.custPo : ''), made ? (o.prodDone ? 'Ready on ' + o.prodDone : '') : o.prod === 'Not in queue' ? 'Not in the production queue yet' : o.prod === 'Ready to pack' ? (o.lines.some((x) => x.type === 'Make') ? 'Made items ready · waiting for buy-in items' : 'Nothing to make · waiting for buy-in items') : o.prod === 'In production' ? 'In production now' : 'Waiting · #' + qpos + ' of ' + s.queue.length + ' in queue',
         done[2] ? [o.boxes ? o.boxes.split(' · ')[0] : '', many ? sites + ' sites' : '', o.packed].filter(Boolean).join(' · ') : many && ships.length ? part(ships.length, 'packed') : now === 2 ? 'Not packed yet' : '',
         done[3] ? (sent.length ? sentBy : 'No parcel recorded in the system') : many && sent.length ? part(sent.length, 'dispatched') : boxed.length ? 'Packed, not dispatched yet' : '',
         late.length ? late.map((x) => (sent.length > 1 ? x.inv + ': ' : '') + x.late).join(', ') : done[4] ? (dels.length ? dels[dels.length - 1].late : '') : sent.length ? (many ? part(dels.length, 'delivered') : 'Expected ' + sent[0].exp) : '',
@@ -4393,7 +4236,7 @@ class Component extends DCLogic {
         return out(said && !(L.stage === 'Approvals' && !wait) ? said.charAt(0).toUpperCase() + said.slice(1) : m[0], due, m[1], m[2], L.due);
       }
       if (!jo) return { show: false };
-      const sh = shipFor(jo.id); const pay = sh ? payFor(sh.inv) : null; const packed = s.shipments.find((x) => x.orderId === jo.id && x.state === 'packed'); const by = jo.id + ' · deliver by ' + jo.deliver + (openById[jo.id] && jo.pi && !jo.pi.got ? ' · advance of ' + cash(jo.pi.adv) + ' not received yet' : '');
+      const sh = shipFor(jo.id); const pay = sh ? payFor(sh.inv) : null; const packed = s.shipments.find((x) => x.orderId === jo.id && x.state === 'packed'); const by = jo.id + ' · deliver by ' + jo.deliver;
       if (packed) return out('Dispatch the packed goods', by, 'Open Dispatch', goTo('dispatch', { dispTab: 'packed' }));
       if (openById[jo.id]) {
         if (jo.prod === 'Not in queue') return out('Add this order to the production queue', by, 'Open ' + jo.id, goTo('po', { poId: jo.id }));
@@ -4409,7 +4252,7 @@ class Component extends DCLogic {
       const open = (key) => goTo('lead', { leadId: L.id, leadPoSel: '', pj: key }); const at = (k) => pjv === k; const isPo = Lpos.indexOf(pjv) >= 0; const few = (a) => a.slice(0, 3).join(', ') + (a.length > 3 ? ' and ' + (a.length - 3) + ' more' : ''); const nd = docs.length + D.leadPapers.length;
       return { head: !LC || !pjv, list: LC && !pjv, isPo: isPo, po: pjx.po, lists: pjx.lists, nx: nx.show && (!LC || isPo), grid: !LC || (!!pjv && !at('payments')), gridCls: LC ? 'leadone' : 'leadgrid', main: !LC || isPo || at('history'), side: !LC || at('contacts') || at('docs') || at('addresses'),
         contacts: !LC || at('contacts'), docs: !LC || at('docs'), addresses: at('addresses'), payments: at('payments'), value: inr(CS.value), out: inr(CS.out) + (CS.over45 ? ' (' + CS.over45 + ' invoice' + (CS.over45 === 1 ? '' : 's') + ' late)' : ''), outStyle: CS.over45 ? 'color: #B91C1C' : '',
-        back: pjv ? open('') : goTo(LC ? 'clients' : 'leads'), backLabel: pjv ? L.name : LC ? 'All projects' : 'All leads',
+        back: pjv ? open('') : goTo(LC ? 'clients' : 'leads'), backLabel: pjv ? L.name : LC ? 'All clients' : 'All leads',
         parts: [['contacts', 'Contacts', few(L.contacts.map((c) => c.name)) || 'None yet'], ['addresses', 'Delivery addresses', few((L.addresses || []).map((a) => a.label)) || 'None saved yet'], ['docs', 'Documents', nd ? nd + ' saved' : 'None yet'], ['payments', 'Invoices and payments', CS.pays.length ? CS.pays.length + (CS.pays.length === 1 ? ' invoice' : ' invoices') : 'No invoices yet'], ['history', 'Before the first order', pjx.hist]].map((r) => ({ label: r[1], sub: r[2], go: open(r[0]) })) };
     })();
     const withDocTable = (v) => Object.assign(v, { t: table('docs', v.rows, [{ l: 'Document no.', g: (r) => r.noText }, { l: 'Document', g: (r) => r.name }, { l: 'Customer / lead', g: (r) => r.custText }, { l: 'Linked PO', g: (r) => r.poText }, { l: 'Date', t: 'date', g: (r) => dateNo(r.dateText) }, { l: 'By', g: (r) => r.by }, { l: '' }],
@@ -4539,7 +4382,7 @@ class Component extends DCLogic {
       const open = s.gOpen && q.length >= 2; const out = [];
       if (open) {
         const take = (list) => list.slice(0, 5).forEach((r) => out.push(r));
-        take(visibleLeads.filter((l) => hit([l.name, l.plant, l.id, l.product].concat(l.contacts.map((c) => c.name)))).map((l) => ({ kind: isClient(l) ? 'Project' : 'Lead', title: l.name, sub: l.plant + ' · ' + orderShort(l), go: openLead(l) })));
+        take(visibleLeads.filter((l) => hit([l.name, l.plant, l.id, l.product].concat(l.contacts.map((c) => c.name)))).map((l) => ({ kind: isClient(l) ? 'Client' : 'Lead', title: l.name, sub: l.plant + ' · ' + orderShort(l), go: openLead(l) })));
         take(orderRowsEvery.concat(closedEvery).filter((o) => hit([o.id, o.custPo, o.customer])).map((o) => ({ kind: 'Purchase order', title: o.id + ' · ' + o.customer, sub: o.stageText + ' · deliver by ' + o.deliver, go: goTo('po', { poId: o.id }) })));
         take(s.shipments.filter((x) => hit([x.inv, x.po, x.lr, x.carrier, x.customer])).map((x) => ({ kind: 'Shipment', title: (x.inv || x.po) + ' · ' + x.customer, sub: x.state === 'packed' ? x.po + ' · packed, not dispatched' : x.po + ' · ' + x.carrier + ' ' + x.lr + ' · ' + shipStatus(x), go: x.state === 'packed' ? goTo('dispatch', { dispTab: 'packed' }) : goTo('tracking', { openShip: x.id, shipFilter: 'All' }) })));
         take(s.payments.filter((p) => hit([p.inv, p.customer])).map((p) => ({ kind: 'Payment', title: p.inv + ' · ' + p.customer, sub: p.status + ' · balance ' + p.bal, go: goTo('payments', { payInv: p.inv, payF: 'All' }) })));
@@ -4575,7 +4418,6 @@ class Component extends DCLogic {
       s.orders.filter((o) => isMine(o.customer) && o.ldStart && dayN(o.ldStart) - dayN('25 Nov 2026') >= 0 && dayN(o.ldStart) - dayN('25 Nov 2026') <= 7).forEach((o) => list.push(row('red', 'Penalty soon', o.id + ' · ' + o.customer, 'Penalty starts ' + o.ldStart + ' · ' + o.prod + ' · deliver by ' + o.deliver, 'Open PO', goTo('po', { poId: o.id, chartOpen: false }))));
       dOver.forEach((x) => list.push(row('red', 'Shipment late', x.inv + ' · ' + x.customer, x.carrier + ' ' + x.lr + ' to ' + x.dest + ' · ' + x.late, 'Track', goTo('tracking', { openShip: x.id, shipFilter: 'Overdue' }))));
       lateBuys.forEach((r) => list.push(row('red', r.late ? 'Buy-in late' : 'Too late', r.item + ' · ' + r.po, r.party + ' · ' + qn(r.left) + ' of ' + r.qtyText + ' pending · tentative ' + r.tent + (r.late ? ', ' + r.when : ', customer needs it by ' + r.deliver), 'Open PO', goTo('po', { poId: r.po, chartOpen: false }))));
-      s.orders.filter((o) => isMine(o.customer) && o.pi && !o.pi.got).forEach((o) => list.push(row('amber', 'Advance', o.id + ' · ' + o.customer, 'Advance of ' + cash(o.pi.adv) + ' not received yet · ' + o.pi.no, 'Open PO', goTo('po', { poId: o.id, chartOpen: false }))));
       over45.forEach((p) => list.push(row('red', 'Payment late', p.inv + ' · ' + p.customer, 'Balance ' + p.bal + ' · ' + p.status, 'Open invoice', goTo('payments', { payInv: p.inv }))));
       if (admin) pendingReqs.forEach((r) => list.push(row('amber', 'Approve', r.po + ' · ' + r.customer, 'Move to position ' + r.toPos + ' in production · asked by ' + r.by + ': ' + r.reason, '', null, { isReq: true, approve: r.approve, reject: r.reject })));
       followLeads.forEach((l) => list.push(row('amber', 'Follow-up', l.name, l.stage + ' · due ' + (l.follow === 'Today' ? 'today' : l.follow) + (admin ? ' · ' + l.owner : ''), 'Open lead', l.open)));
@@ -4625,7 +4467,7 @@ class Component extends DCLogic {
       ].map((c) => Object.assign({}, c, { typePill: pill(c.type === 'Make' ? 'accent' : 'blue') }));
     const tcat = table('cat', catRows, [{ l: 'Product', g: (r) => r.name }, { l: 'Category', g: (r) => r.cat }, { l: 'Standard', g: (r) => r.std }, { l: 'Customisation' }, { l: 'Type', g: (r) => r.type }], { one: 'product', many: 'products', def: 'Sort: as added', text: (r) => [r.name, r.cat, r.std, r.custom, r.type] });
     const tfab = table('fab', D.fabricRows, [{ l: 'Fabric', g: (r) => r.name }, { l: 'Type', g: (r) => r.kind }, { l: 'Blend' }, { l: 'GSM', t: 'num', g: (r) => numOf(r.gsm) }, { l: 'Weave', g: (r) => r.weave }, { l: 'Main standard' }, { l: 'Packing cover' }], { one: 'fabric', many: 'fabrics', def: 'Sort: as added', text: (r) => [r.name, r.kind, r.blend, r.gsm, r.weave, r.std] });
-    const tcp = table('ppays', cl.pays.map((p) => { const x = shipByInv[p.inv]; return Object.assign({}, p, delivOf(p.inv), { poText: x ? x.po : 'Before go-live', sentTo: x ? (x.addrObj ? shortAddr(x.addrObj) : x.dest) : '–', dedText: [p.adv ? 'Advance' : '', p.ded === '–' ? '' : p.ded].filter(Boolean).join(' · '), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }); }),
+    const tcp = table('ppays', cl.pays.map((p) => { const x = shipByInv[p.inv]; return Object.assign({}, p, delivOf(p.inv), { poText: x ? x.po : 'Before go-live', sentTo: x ? (x.addrObj ? shortAddr(x.addrObj) : x.dest) : '–', dedText: [p.ded === '–' ? '' : p.ded].filter(Boolean).join(' · '), open: openPay(p.inv), rowGo: rowGo(openPay(p.inv)) }); }),
       [{ l: 'Invoice', g: (r) => r.inv }, { l: 'Order', g: (r) => r.poText }, { l: 'Sent to', g: (r) => r.sentTo }, { l: 'Amount', t: 'num', g: (r) => numOf(r.amount) }, { l: 'Received', t: 'num', g: (r) => numOf(r.received) }, { l: 'Balance', t: 'num', g: (r) => numOf(r.bal) }, { l: 'Delivery', t: 'step', g: (r) => r.dvSort }, { l: 'Status', g: (r) => r.status }], { size: 10, one: 'invoice', many: 'invoices', def: 'Sort: as in Busy', sig: L.id, text: (r) => [r.inv] });
     const sideList = (key, list, one, many, sig) => table(key, list, [], { size: 10, side: true, one: one, many: many, sig: sig, text: () => [] });
     return Object.assign(D, {
@@ -4646,8 +4488,8 @@ class Component extends DCLogic {
         // One sidebar item per phase; the pages inside a phase are tabs at the top of the page.
         const page = (key, label, n, kind, what) => ({ key: key, label: label, n: n || 0, kind: kind, what: what });
         const phases = [
-          { label: 'Leads to PO', icon: I.leads, tone: 'ph-lead', pages: [page('leads', 'Leads', followLeads.length, 'amber', 'follow-ups due'), page('clients', 'Projects')] },
-          { label: 'PO to Invoice', icon: I.orders, tone: 'ph-po', pages: [page('orders', 'Purchase orders', nq, 'amber', 'not in production queue'), page('production', 'Production queue', pendingReqs.length, 'accent', 'requests to approve'), page('buyin', 'Buy-in items', lateBuys.length, 'red', 'late or too late'), page('dispatch', 'Packing and dispatch')] },
+          { label: 'Leads to PO', icon: I.leads, tone: 'ph-lead', pages: [page('leads', 'Leads', followLeads.length, 'amber', 'follow-ups due'), page('clients', 'Clients')] },
+          { label: 'PO to Invoice', icon: I.orders, tone: 'ph-po', pages: [page('orders', 'Purchase orders', nq, 'amber', 'not in production queue'), page('production', 'Production queue', pendingReqs.length, 'accent', 'requests to approve'), page('dispatch', 'Packing and dispatch')] },
           { label: 'Invoice to Payment', icon: I.payments, tone: 'ph-pay', pages: [page('tracking', 'Tracking', overdue.length, 'red', 'overdue shipments'), page('payments', 'Payments', over45.length, 'red', 'late payments')] }
         ];
         const open = (key) => goTo(key, key === 'production' ? { prodFocus: '' } : key === 'documents' ? { dcFolder: '', dcF: {}, dcView: '' } : {});
@@ -4690,7 +4532,7 @@ class Component extends DCLogic {
       asSales: () => this.setState({ role: 'sales', screen: 'dashboard', reqFor: '', mineOnly: false, tb: {}, menuOpen: false }),
       nav: { dashboard: navBtn(navKey === 'dashboard'), leads: navBtn(navKey === 'leads'), clients: navBtn(navKey === 'clients'), orders: navBtn(navKey === 'orders'), production: navBtn(navKey === 'production'), dispatch: navBtn(navKey === 'dispatch'), payments: navBtn(navKey === 'payments'), catalogue: navBtn(navKey === 'catalogue'), employees: navBtn(navKey === 'employees') },
       go: { dashboard: goTo('dashboard'), leads: goTo('leads'), clients: goTo('clients'), orders: goTo('orders'), production: goTo('production', { prodFocus: '' }), dispatch: goTo('dispatch'), payments: goTo('payments'), catalogue: goTo('catalogue'), employees: goTo('employees') },
-      isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isTrack: sc === 'tracking', isPay: sc === 'payments', isBuyin: sc === 'buyin', by: by, tb: tb, tpb: tpb, be: be, rc: rc, bd: bd, isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
+      isDash: sc === 'dashboard', isLeads: sc === 'leads', isClients: sc === 'clients', isLead: sc === 'lead', isOrders: sc === 'orders', isPo: sc === 'po', isProd: sc === 'production', isDisp: sc === 'dispatch', isTrack: sc === 'tracking', isPay: sc === 'payments', by: by, tpb: tpb, be: be, rc: rc, bd: bd, isCat: sc === 'catalogue', isEmp: sc === 'employees' && admin,
       hasPending: pendingReqs.length > 0, pendingCount: pendingReqs.length, hasOverdue: overdue.length > 0, overdueCount: overdue.length,
       tiles: tiles, dash: dash, todo: todo, dashSub: admin ? 'What needs attention across the whole business.' : 'Your leads, and the orders of your customers.',
       mine: { show: !admin, on: s.mineOnly ? 'true' : 'false', style: chip(!!s.mineOnly), toggle: () => this.setState({ mineOnly: !s.mineOnly }) }, pendingReqs: pendingReqs, noPending: pendingReqs.length === 0,
@@ -4741,7 +4583,7 @@ class Component extends DCLogic {
       cl: cl,
       lead: Object.assign({}, L, { itemRows: (L.items || []).map((it, i) => ({ n: i + 1, product: it.product || 'Not set', std: stdOf(it.product || ''), sizes: it.sizes || 'Not set', custom: it.custom || 'Not set', qty: it.qty || 'Not set', price: it.price && !/\d/.test(it.price) ? it.price : it.price ? (String(it.price).charAt(0) === '₹' ? it.price : '₹' + it.price) + ' per piece' : 'Not set' })), isClient: isClient(L), notClient: !isClient(L),
         canUploadPo: isClient(L) || isOpenStage(L.stage), poBtn: isClient(L) ? 'Upload repeat PO' : 'Upload PO for this lead', stageLabel: Lpos.length ? (going.length ? going.length + ' ongoing' : 'All orders complete') : L.stage, std: (function (p) { const a = []; if (/(^|, )FR /.test(p)) a.push('IS 15748:2022 (BIS)'); if (/Reflective (Safety Jacket|Vest)|Auto-Glow|LED/.test(p)) a.push('IS 15809:2017 (BIS) · EN ISO 20471'); if (/tape/i.test(p)) a.push('3M Scotchlite'); return a.length ? a.join(' · ') : 'As agreed with customer'; })(L.product), pillStyle: pill(Lpos.length ? (going.length ? 'blue' : 'green') : stageKind[L.stage]), isOpen: leadOpen, isWon: L.stage === 'Won', isLost: L.stage === 'Lost' }),
-      nx: Object.assign({ needLog: nx.label !== 'Log activity' && LC, head: LC && jo ? 'Next step for ' + jo.id : 'Next step' }, nx), ctHead: LC ? 'All contacts' : 'Contacts', tsecs: tsecs, pj: pj, pi: pi, mt: mt,
+      nx: Object.assign({ needLog: nx.label !== 'Log activity' && LC, head: LC && jo ? 'Next step for ' + jo.id : 'Next step' }, nx), ctHead: LC ? 'All contacts' : 'Contacts', tsecs: tsecs, pj: pj,
       steps: steps, stageOpts: this.leadStages().map((v) => ({ v: v })),
       setStage: (e) => { const to = e.target.value; const was = L; if (to === was.stage) return;
         if (to === 'Quoted' && !this.hasQuote(was)) { this.setState({}); this.say('There is no quotation on this lead yet.', 'Create quotation', () => D.mkQuote()); return; }
@@ -4774,7 +4616,7 @@ class Component extends DCLogic {
         this.setState(Object.assign({ actOpen: false }, entry.po ? { pj: entry.po } : {})); this.say('Activity saved' + (entry.po ? ' on ' + entry.po : '') + (actMoves ? '. Stage is now ' + actMoves : '') + (next ? '. Next follow-up: ' + next : '') + '.');
       },
 
-      clientRows: clientRows, clientsSub: (admin ? 'Every project. ' : 'Your projects only. ') + clientRows.length + ' in total.',
+      clientRows: clientRows, clientsSub: (admin ? 'Every client. ' : 'Your clients only. ') + clientRows.length + ' in total.',
       j: j, openUpload: openUpload,
       docOpen: s.docOpen, docType: s.docType, docNote: s.docNote, docAdmin: s.docAdmin,
       toggleDoc: () => this.setState({ docOpen: !s.docOpen, docFile: '', docNote: '', docAdmin: false }),
@@ -4796,11 +4638,10 @@ class Component extends DCLogic {
       orderFilters: orderFilterList.map((f) => ({ label: f + ' (' + ordersFor(f).length + ')', style: chip((s.orderFilter || 'All') === f), pick: () => this.setState({ orderFilter: f }) })),
       po: po, queueLen: s.queue.length,
       uploadOpen: s.uploadOpen, uploadDone: s.uploadDone, aiFields: aiFields, aiLines: aiLines,
-      toggleUpload: () => this.setState(Object.assign({ upQueueNow: true, upMat: false, upF: {}, upLines: null, upSites: null, uploadOpen: !s.uploadOpen, uploadDone: false, upErr: '', pdfLead: 'L8', upRepeat: false, upDdOpen: false, upLead: activeLeads.some((l) => l.id === 'L8') ? 'L8' : '' }, chartFrom(activeLeads.some((l) => l.id === 'L8') ? (s.leads.find((l) => l.id === 'L8') || {}).custom : ''))),
+      toggleUpload: () => this.setState(Object.assign({ upQueueNow: true, upF: {}, upLines: null, upSites: null, uploadOpen: !s.uploadOpen, uploadDone: false, upErr: '', pdfLead: 'L8', upRepeat: false, upDdOpen: false, upLead: activeLeads.some((l) => l.id === 'L8') ? 'L8' : '' }, chartFrom(activeLeads.some((l) => l.id === 'L8') ? (s.leads.find((l) => l.id === 'L8') || {}).custom : ''))),
       upIsRepeat: upIsRepeat, upNotRepeat: !upIsRepeat, upRepeatName: upRec ? upRec.name : '', upNoOpts: upLeadOpts.length === 0,
       upDdOpen: !!s.upDdOpen, upDdExpanded: s.upDdOpen ? 'true' : 'false', toggleDd: () => this.setState({ upDdOpen: !s.upDdOpen }),
       upDdLabel: upTarget && !upIsRepeat ? upTarget.name + ' · ' + upTarget.plant + ' · ' + upTarget.stage : 'Choose an active lead', upDdLabelStyle: upTarget ? 'color: #1B1E23; font-weight: 600' : 'color: #5D6470',
-      upMat: !!s.upMat, setUpMat: (e) => this.setState({ upMat: !!e.target.checked }),
       upQueueNow: s.upQueueNow !== false, setUpQueueNow: (e) => this.setState({ upQueueNow: !!e.target.checked }),
       up: up, pdfFile: pdfFile, upLeadOpts: upLeadOpts, upScope: admin ? 'all' : 'your', upHasMatch: !!upTarget, upMatchText: upMatchText, upMatchStyle: upMatchStyle,
       upHasErr: !!s.upErr, upErr: s.upErr, uploadMsg: s.uploadMsg, upSaveLabel: upTarget ? 'Save PO under ' + upTarget.name : 'Save PO',
@@ -4829,10 +4670,10 @@ class Component extends DCLogic {
         Object.assign(o, { custPo: String(up.custPo).trim(), date: this.fmt(up.date), deliver: this.fmt(up.deliver), ldOn: ldOn, ldStart: ldOn ? minusDays(this.fmt(up.deliver), -1) : '', ld: ldOn ? up.ld : 'No late-delivery penalty', terms: up.terms,
           value: orderValue ? '₹' + orderValue.toLocaleString('en-IN') : 'Not set', lines: outLines, sites: splitSites || undefined, contact: up.contact, shipTo: splitSites ? '' : up.shipTo });
         delete o.chart;
-        const anyMake = outLines.some((x) => x.type === 'Make'); const qNow = anyMake && s.upQueueNow !== false; o.needMat = anyMake && !!s.upMat; o.ptl = qNow ? [{ stage: 'Added to queue', at: nowAt(), by: me }] : []; if (!anyMake) o.prod = 'Ready to pack'; else if (!qNow) { o.prod = 'Not in queue'; o.holdNote = 'Saved without adding to the production queue.'; }
+        const anyMake = outLines.some((x) => x.type === 'Make'); const qNow = anyMake && s.upQueueNow !== false; o.ptl = qNow ? [{ stage: 'Added to queue', at: nowAt(), by: me }] : []; if (!anyMake) o.prod = 'Ready to pack'; else if (!qNow) { o.prod = 'Not in queue'; o.holdNote = 'Saved without adding to the production queue.'; }
         const repeat = isClient(upTarget);
         this.setState({ nextJob: jobNo, upSites: null, orders: s.orders.concat([o]), queue: qNow ? s.queue.concat([newId]) : s.queue, uploadOpen: false, uploadDone: true, upRepeat: false, lastUp: newId, chartOpen: true, uploadCount: s.uploadCount + 1, upErr: '', leadPoSel: newId,
-          uploadMsg: newId + (repeat ? ' saved for the client ' : ' saved under the lead ') + upTarget.name + (repeat ? ' (repeat order)' : '. The lead has moved from Leads to Projects') + (qNow ? '. It is in the production queue at position ' + (s.queue.length + 1) + '' + (outLines.some((x) => x.type === 'Make' && !(x.spec && (x.spec.art || x.spec.pic))) ? '. Add the final picture on the PO page to print the production sheets.' : ' and its production sheets are ready to print from the PO page.') : (anyMake ? '. Not in the production queue yet.' : '. Nothing to make, so it skips the production queue. Order its items in Buy-in items.')),
+          uploadMsg: newId + (repeat ? ' saved for the client ' : ' saved under the lead ') + upTarget.name + (repeat ? ' (repeat order)' : '. The lead has moved from Leads to Clients') + (qNow ? '. It is in the production queue at position ' + (s.queue.length + 1) + '' + (outLines.some((x) => x.type === 'Make' && !(x.spec && (x.spec.art || x.spec.pic))) ? '. Add the final picture on the PO page to print the production sheets.' : ' and its production sheets are ready to print from the PO page.') : (anyMake ? '. Not in the production queue yet.' : '. Nothing to make, so it skips the production queue. Order its items in Buy-in items.')),
           leads: s.leads.map((l) => (l.id === upTarget.id ? Object.assign({}, l, { stage: 'Won', pos: (l.pos || []).concat([newId]), follow: 'Closed', due: false,
             docs: [{ name: 'Customer PO ' + (o.custPo || 'for ' + newId), kind: 'Customer PO', type: 'PDF · ' + pdfFile, date: '25 Nov 2026', by: me, adminOnly: false }].concat(l.docs),
             activity: [{ date: '25 Nov 2026', type: 'PO received', by: me, note: 'Customer PO ' + (o.custPo ? o.custPo + ' ' : '') + 'uploaded as ' + newId + (repeat ? ' (repeat order).' : '. Lead became a client.'), next: '' }].concat(l.activity) }) : l)),
