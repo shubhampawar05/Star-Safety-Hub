@@ -1,3 +1,148 @@
+# A PO in a project shows its lead history too: 17 Dec 2026
+
+- The Steps of a PO now start with one **Lead** step, above "PO received". Its "Details" has everything from before the PO: requirement, meetings, samples, trial, quotation and approvals.
+- A repeat PO has no lead of its own, so its Lead step says which PO was the first one and links to it.
+
+# Invoice to Payment: record payments, late by the PO's own terms: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- **Record payment.** An invoice now has "Record payment": date, amount received, TDS cut, late penalty cut and bank reference. It shows what is left before saving. A part payment is fine. It cannot be more than the balance, in the future, or before the invoice. Saving has "Undo". The invoice keeps a list of its payments and who entered them. When everything is delivered and paid, the PO shows "Paid".
+- **Late follows the PO.** An invoice is late after the payment terms of its PO, for example 30 days after delivery. If the PO has no terms, it is late 45 days after the invoice. Before, it was always 45 days. Payments shows the due date, and the filter "Over 45 days" is now "Late". The Dashboard and alerts use the same rule.
+- **Tracking.** "Refresh tracking" on a parcel (a sample check in the prototype). A delivery date cannot be in the future or before dispatch.
+- Amounts with paise add up correctly in the totals.
+- Not built yet, from the PRD: one payment split over many invoices, import from Busy, profit for each PO, and reports.
+
+# Production sheet: final picture, versions and print history: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- **Final picture on the sheet.** A vest uses its drawing from the vest designer. Any other item uses an uploaded picture. "Draw the vest" also works from the sheet itself. A sheet with no picture cannot be printed. It can be opened to look at, and shows "Add final picture".
+- **Versions.** "Change sheet" edits the picture and the details (fabric, tape, pockets, logo). It asks who wanted the change and why, and saves a new version. Quantity, sizes and dates stay as on the PO. A sheet can be changed until production is finished.
+- **Print history.** Each print saves who printed, when, and which version. The same line is on the paper. "See this sheet" opens exactly what was printed. Old versions can be seen but not printed.
+- If the sheet changed after the last print, the PO page says in red which version the floor has.
+- The PO history and Documents show the prints and changes too.
+- A browser cannot tell if the print was cancelled, so the message after printing has "I did not print" to take the entry out.
+- Samples: PO-4402 (changed and printed again), PO-4419 (changed, new version not printed), PO-4477 (not printed yet), PO-4436 and PO-4471 (no picture yet).
+
+# PO to Invoice: full quantity, invoice typed from Busy, advance payment: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes. Some of this is not in the PRD, on purpose.
+
+- **An order goes out complete.** "Mark as packed" needs the full quantity of every item, and says how many are short or too many. An order for many sites is still packed site by site.
+- **The invoice is typed by hand from Busy:** number, date and total with GST. It can be typed while packing or while dispatching, and is needed to dispatch. One number cannot be used twice. The payment uses this total, not the PO value.
+- **Advance payment (rare).** A PO page has "Add proforma invoice" for a customer who pays before we start, then "Mark advance received". The advance is taken off the final invoice. A missing advance shows on the PO, the project, the queue, the dispatch form and the Dashboard, but production does not wait for it. Samples: PO-4478 (not received) and PO-4431 (received).
+- **Dispatched POs stay in Purchase orders.** New filters: Packed and Dispatched. The PO page also opens after dispatch, with its invoice.
+- A packed PO says "Packed". A PO for many sites says "2 of 3 sites packed" until all are packed.
+- A PO with only buy-in items skips the production queue.
+- The customer PO number is optional.
+- **Raw material orders, only for a PO that needs them.** Tick "We will buy raw material for this PO" while saving the PO. Its page then has a list of supplier POs for fabric, tape and other material: party, quantity, amount, dates and file, then "Mark received" with the bill number. They also show in the PO history and in Documents. Production does not wait for them. Samples: PO-4402 and PO-4419.
+- Only one PO is in production at a time. This was confirmed and has not changed.
+
+# A simpler project page: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes. This replaces the project page layout described below.
+
+- **The project page is a short list.** Each PO is one row: item, delivery date, and where it is now. Ongoing POs are first, then completed POs.
+- **Click a PO to see only that PO:** its next step, contact, delivery address and steps. The button at the top goes back to the customer.
+- Contacts, delivery addresses, documents, invoices and payments, and the history before the first order are under "Customer details". Each opens on its own.
+- The five number boxes are gone. The order value and the amount still to receive are under the customer's name.
+- A PO that is past its delivery date and not dispatched yet says so in red in its row.
+- Each PO and each part has its own link, such as `#/lead/L10/PO-4402`, and the browser's Back button works.
+
+# Each PO shows its own contact and address: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- On the project page, **each PO box shows its own contact person and delivery address.** Two POs of one customer can have different ones.
+- The contact of an ongoing PO can be changed there. The address can be changed until the PO is packed.
+- Until a contact or address is chosen for a PO, the first one saved for the customer is used.
+- The side cards are now "All contacts" and "All delivery addresses". Each one says which POs it is for. Documents say it too.
+- "Next step" says which PO it is about.
+- The PO upload form asks for the contact and the delivery address. Packing starts with the address chosen for the PO, and the PO page shows the contact.
+- Sample: the two POs of Ridge Mining now have different contacts and addresses.
+
+# More sample projects: 17 Dec 2026
+
+On the branch `simple-project-page-17dec`. `index.html` includes these changes.
+
+- **13 new sample customers on the Projects page**, one for each situation a project can be in:
+  - Redstone Foundry: one order, complete, nothing ongoing
+  - Silverpeak Textiles: seven orders, all complete
+  - Stonebridge Roads: first PO saved today, not in the production queue
+  - Lakeview Dairy: packed, not dispatched
+  - Amber Glass Works: delivered, payment not due yet
+  - Cedar Paper Mills: delivered, payment over 45 days
+  - Maple Auto Parts: delivered, part of the payment received
+  - Tidewater Shipyard: our items are made, waiting for buy-in items
+  - Falcon Airfield Services: one PO for three sites, at three different steps
+  - Granite Quarries: three orders ongoing together (one late on the way), one complete
+  - Brightway Couriers: buy-in items only, nothing to make
+  - Oakline Packaging: order past its delivery date, and an earlier one paid with a late penalty
+  - Harvest Agro Foods: one PO for two sites, complete
+- The same samples show in Purchase orders, Production queue, Buy-in items, Dispatch, Tracking and Payments.
+- An order with only buy-in items now says "Nothing to make · waiting for buy-in items".
+- The sample order of ABC Limited now has a value.
+
+# Ongoing and completed orders are separate: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes. This replaces the single long project timeline described below.
+
+- The project page has three separate parts: **Ongoing orders**, **Completed orders** (delivered and fully paid) and **Before the first order** (the lead history).
+- Each order has its own box, and only one box is open at a time, so the activities of two orders are never mixed.
+- A finished step shows one line, such as "Dispatched · TCI · LR 171702116 · 24 Oct 2026", with a Details link. The current step, and any late step, is open.
+- A closed ongoing order shows a small progress bar and what is happening now. Late work is in red.
+- Uploaded files say which order they belong to.
+- The status beside the customer's name is now "1 ongoing" or "All orders complete". The projects list counts orders the same way.
+
+# A project is one page: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **The five project tabs are gone.** The project page now has one timeline, like the lead page. Contacts, documents and delivery addresses are beside it, and all invoices and payments are below it.
+- The timeline has a part for the lead and a part for each order. The newest order is open; the others show one line and open with "Show steps". After five orders, the older ones go under "Earlier orders".
+- **Each order has six steps:** PO received, Production, Packed, Dispatched, Delivered, Payment. Production stages, buy-in items, parcels, transporter updates, files and invoices appear in their own step.
+- An order for several sites shows each parcel and invoice, for example "1 of 2 sites packed".
+- A late delivery, or a payment over 45 days, shows in red even when the order is closed up.
+- With more than one order, "Log activity" asks which order it is about.
+- Fixed: a delivered order that was sent in parts showed "Waiting" on the project page.
+- Old links to a tab, such as `/docs`, open the page.
+
+# Vest designer on the lead: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **The customise software is now part of the lead page.** "Design vest" is in the Sample sent step and in the Documents card, for leads that have a vest or reflective jacket.
+- Choose the vest colour, binding, tape, pattern, closure, pockets, logo places, D-ring and walkie-talkie holder, and see the front and back change. Add the customer's logo and a text on the back. The first choices come from the requirement.
+- **A saved design goes everywhere by itself:** the timeline (with the picture), the lead's documents, the Documents page, new sample sheets, TDS and quotations (details and picture), the PO lines and the production sheet. Documents already saved do not change.
+- The design has its own page to print, with a place for the customer to sign, and the picture can be downloaded.
+- The 88 pictures (25 MB) were traced into one drawing of a few KB. Pockets now follow the vest colour, colour names match the drawing, and the D-ring, holder and logos can be used together.
+- Fixed: a quotation copied the vest's TDS details onto other products, such as an FR coverall.
+- Only vests for now. There are no drawings for coveralls, trousers or jackets with sleeves.
+
+# One page for a lead, with a full timeline: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **A lead no longer has the Overview, Activity and Documents tabs.** Everything is on one page. Projects keep their tabs.
+- **The timeline goes step by step**, from New to PO received. Each step shows what happened in it, oldest first: the requirement and inquiry, meetings, calls, samples, files, approvals and quotations, with date and person. The current step is marked "Now".
+- **Each step still to come has its own button**, such as Log meeting, Create sample sheet or Create quotation.
+- A step that was passed with nothing recorded, or with an approval still pending, says so. A lost lead ends with Lost and the reason.
+- Work logged late, with an earlier date, goes into its own step. Future dates show "(planned)". A step with more than 8 entries shows the last 5 and a button for the rest.
+- Contacts and the list of all documents stay beside the timeline, or below it on a phone.
+- The sample leads now have a full history.
+
+# Lead stages and follow-ups fixed: 17 Dec 2026
+
+On the branch `fix-lead-stages-17dec`. `index.html` includes these changes.
+
+- **The lead stage moves by itself when work is logged.** Meeting or site visit: Meeting done. Sample sent: Sample sent. Trial started: Trial running. First approval: Approvals. Quotation made, uploaded or sent: Quoted. Price discussion: Negotiation. The form says so before saving.
+- It only moves forward. Calls, WhatsApp, emails and meetings dated in the future do not move it.
+- **The stage can be corrected by hand** on the lead page, forward or back, with Undo. The change is saved in the activity.
+- New activity types: Trial started, Price discussion.
+- **Follow-ups due** are worked out from the date, so a follow-up set for today or earlier always shows on the dashboard, in To do today, the bell, the menu count and the Leads filter.
+- **Quoted needs a quotation.** With both approvals but no quotation, the lead stays in Approvals and the next step is "Make the quotation".
+
 # UI/UX improvements: 16 Dec 2026
 
 On the branch `ui-ux-improvements-16dec`. `index.html` includes these changes.
