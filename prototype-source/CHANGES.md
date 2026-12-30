@@ -1,3 +1,12 @@
+# Simpler PO page, and Projects is now Clients: 30 Dec 2026
+
+On the branch `simpler-po-page-clients-30dec`. `index.html` includes these changes.
+
+- **Buy-in items tab removed** from PO to Invoice. Each PO still has its own "Buy-in items" section to place and receive orders. Late and to-buy items still show on the Dashboard and in alerts, and open the PO.
+- **Raw material orders removed** from the PO page, with the tick box "We will buy raw material for this PO" and its sample data.
+- **Advance payment removed** from the PO page, with the proforma invoice, the advance step and the advance taken off the invoice.
+- **Projects is now called Clients** everywhere: the tab, page, search and buttons.
+
 # A PO in a project shows its lead history too: 17 Dec 2026
 
 - The Steps of a PO now start with one **Lead** step, above "PO received". Its "Details" has everything from before the PO: requirement, meetings, samples, trial, quotation and approvals.
